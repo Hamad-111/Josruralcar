@@ -2931,8 +2931,8 @@ a {
 
 .contact-cards-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
 }
 
 .cinfo-card {
@@ -4927,6 +4927,140 @@ body.in-admin-portal .site-footer {
 
 .admin-pin-error:empty {
   display: none;
+}
+
+/* Fuel & Car Appliance Tariff Badges */
+.vcard-fuel-meta {
+  display: inline-block;
+  margin: 6px 0 10px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(30, 58, 138, 0.06);
+  border: 1px solid rgba(30, 58, 138, 0.14);
+  color: #1e3a8a;
+  font-size: 0.76rem;
+  font-weight: 600;
+}
+
+.sidebar-fuel-note {
+  display: block;
+  margin-top: 8px;
+  margin-bottom: 4px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  background: rgba(222, 177, 59, 0.12);
+  border: 1px solid rgba(222, 177, 59, 0.3);
+  color: #0b132b;
+  font-size: 0.75rem;
+  line-height: 1.35;
+  font-weight: 600;
+}
+
+.admin-rate-matrix-table th,
+.admin-rate-matrix-table td {
+  vertical-align: middle;
+  font-size: 0.84rem;
+}
+
+/* Floating WhatsApp App Launcher Icon */
+.whatsapp-floating-app {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 1900;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.wa-app-icon-circle {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #25d366 0%, #128c7e 100%);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 26px rgba(18, 140, 126, 0.42), 0 0 0 4px rgba(37, 211, 102, 0.2);
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.wa-app-icon-circle svg {
+  width: 32px;
+  height: 32px;
+}
+
+.whatsapp-floating-app:hover .wa-app-icon-circle {
+  transform: translateY(-3px) scale(1.06);
+  box-shadow: 0 14px 32px rgba(18, 140, 126, 0.55), 0 0 0 6px rgba(37, 211, 102, 0.28);
+}
+
+.wa-app-online-dot {
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: #4ade80;
+  border: 2px solid #ffffff;
+  animation: pulse-ring 2s infinite;
+}
+
+.wa-app-badge-label {
+  background: #0b132b;
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.24);
+  opacity: 0;
+  transform: translateX(8px);
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  white-space: nowrap;
+}
+
+.whatsapp-floating-app:hover .wa-app-badge-label {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+body.in-admin-portal .whatsapp-floating-app {
+  display: none;
+}
+
+.cinfo-card-whatsapp {
+  border-top: 3px solid #25d366;
+}
+
+@media (max-width: 1024px) {
+  .contact-cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .whatsapp-floating-app {
+    bottom: 18px;
+    right: 18px;
+  }
+  .wa-app-icon-circle {
+    width: 54px;
+    height: 54px;
+  }
+  .wa-app-icon-circle svg {
+    width: 28px;
+    height: 28px;
+  }
+  .wa-app-badge-label {
+    display: none;
+  }
 }
 
 .adm-nav-logout {
@@ -10960,5 +11094,222 @@ input:checked + .switch-slider:before {
   .regional-grid {
     grid-template-columns: 1fr;
   }
+}
+
+/* ================================
+   STRIPE HOSTED CHECKOUT & TEST SIMULATOR
+   ================================ */
+.stripe-checkout-panel {
+  border-top: 3px solid #635bff;
+}
+
+.badge-card-type.stripe-pill {
+  background: #635bff;
+  color: #ffffff;
+  font-weight: 800;
+  text-transform: lowercase;
+  letter-spacing: 0.02em;
+}
+
+.badge-card-type.gpay {
+  background: #ffffff;
+  color: #1e293b;
+  border: 1px solid #cbd5e1;
+  font-weight: 700;
+}
+
+.stripe-mode-status-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+  padding: 10px 12px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+}
+
+.stripe-mode-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  background: #e0e7ff;
+  color: #3730a3;
+}
+
+.stripe-mode-pill.test,
+.stripe-mode-pill.sandbox {
+  background: #fef3c7;
+  color: #92400e;
+  border: 1px solid #fcd34d;
+}
+
+.stripe-mode-pill.live {
+  background: #dcfce7;
+  color: #166534;
+  border: 1px solid #86efac;
+}
+
+.stripe-mode-hint {
+  font-size: 0.76rem;
+  color: #475569;
+  font-weight: 600;
+}
+
+.stripe-payer-summary-card {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin-bottom: 16px;
+}
+
+.stripe-payer-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 5px 0;
+  font-size: 0.84rem;
+  color: #64748b;
+}
+
+.stripe-payer-row:not(:last-child) {
+  border-bottom: 1px dashed #e2e8f0;
+}
+
+.stripe-payer-row strong {
+  color: var(--color-navy);
+  font-weight: 700;
+  text-align: right;
+  word-break: break-word;
+}
+
+.stripe-hosted-callout {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  background: linear-gradient(135deg, rgba(99, 91, 255, 0.08), rgba(15, 23, 42, 0.04));
+  border: 1px solid rgba(99, 91, 255, 0.25);
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin-bottom: 14px;
+  font-size: 0.82rem;
+  color: #334155;
+}
+
+.stripe-hosted-icon {
+  font-size: 1.1rem;
+  line-height: 1.2;
+}
+
+.stripe-hosted-callout strong {
+  display: block;
+  color: #312e81;
+  margin-bottom: 2px;
+}
+
+.stripe-hosted-callout p {
+  margin: 0;
+  line-height: 1.45;
+}
+
+.btn-stripe {
+  background: linear-gradient(135deg, #635bff 0%, #4f46e5 100%);
+  color: #ffffff;
+  border: 1px solid #4338ca;
+  box-shadow: 0 8px 20px rgba(99, 91, 255, 0.28);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+}
+
+.btn-stripe:hover:not(:disabled) {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+  box-shadow: 0 12px 24px rgba(99, 91, 255, 0.34);
+  color: #ffffff;
+}
+
+.stripe-sandbox-modal-card {
+  max-width: 460px;
+  overflow: hidden;
+}
+
+.stripe-sandbox-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  background: linear-gradient(135deg, #0a2540 0%, #1e1b4b 100%);
+  color: #ffffff;
+}
+
+.stripe-sandbox-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.stripe-wordmark {
+  font-size: 1.25rem;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  color: #ffffff;
+}
+
+.stripe-test-env-tag {
+  background: #f59e0b;
+  color: #111827;
+  font-size: 0.68rem;
+  font-weight: 900;
+  padding: 3px 8px;
+  border-radius: 6px;
+  letter-spacing: 0.06em;
+}
+
+.stripe-sandbox-amount-box {
+  text-align: center;
+  padding: 14px;
+  margin-bottom: 14px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+}
+
+.stripe-sandbox-merchant {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.stripe-sandbox-total {
+  font-size: 2rem;
+  font-weight: 900;
+  color: #0a2540;
+  margin: 4px 0;
+}
+
+.stripe-sandbox-ref {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #635bff;
+}
+
+.stripe-sandbox-note {
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 0.78rem;
+  color: #92400e;
+  line-height: 1.45;
 }
 

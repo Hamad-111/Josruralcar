@@ -252,7 +252,7 @@ const App = (() => {
       selectedDriverTripId: 'JR-8821'
     },
     booking: {
-      pickup: 'Stroud, Cotswolds, GL5',
+      pickup: 'Biggleswade, Central Bedfordshire, SG18',
       dropoff: 'London Heathrow Terminal 5',
       date: '2026-10-24',
       time: '04:30',
@@ -275,7 +275,7 @@ const App = (() => {
         rating: '4.98 ★ (520+ Transfers)',
         vehicle: 'Executive Mercedes-Benz E-Class',
         reg: 'YS24 OKL',
-        phone: '+44 1453 888999'
+        phone: '01767 601-601'
       }
     },
     vehicles: {
@@ -285,9 +285,13 @@ const App = (() => {
         plate: 'LO70 JSV',
         img: './assets/images/car_mercedes_eclass_white.jpg',
         sideImg: './assets/images/car_mercedes_white_side.jpg',
-        basePrice: 40,
-        tax: 5,
-        total: 45,
+        basePrice: 184,
+        tax: 6,
+        total: 190,
+        mpg: 42,
+        fuelCost: 23,
+        applianceFee: 0,
+        appliances: 'Dual-Zone Climate • Panoramic Roof • AMG Heated Leather',
         specs: '👤 3 Max • 🧳 2 Large • ❄️ Dual Climate • ⏱️ 60m Free Wait'
       },
       executive: {
@@ -295,9 +299,13 @@ const App = (() => {
         model: 'Mercedes-Benz E-Class Saloon AMG Line (J26 LMK)',
         plate: 'J26 LMK',
         img: './assets/images/car_mercedes_eclass_silver.jpg',
-        basePrice: 40,
-        tax: 5,
-        total: 45,
+        basePrice: 204,
+        tax: 6,
+        total: 210,
+        mpg: 40,
+        fuelCost: 24,
+        applianceFee: 10,
+        appliances: 'Acoustic Glass Cabin • Onboard Wi-Fi & USB-C Hub',
         specs: '👤 3 Max • 🧳 2 Large • ❄️ Dual Climate • ⏱️ 60m Free Wait'
       },
       estate: {
@@ -305,9 +313,13 @@ const App = (() => {
         model: 'Mercedes-Benz E-Class Estate',
         plate: 'GL25 EST',
         img: './assets/images/car_estate.jpg',
-        basePrice: 48,
-        tax: 7,
-        total: 55,
+        basePrice: 229,
+        tax: 6,
+        total: 235,
+        mpg: 36,
+        fuelCost: 27,
+        applianceFee: 15,
+        appliances: 'AWD Air Suspension • 4-Suitcase Load Bay • ISOFIX Child Seat',
         specs: '👤 4 Max • 🧳 4 Large • 👶 Child Seat Avail. • ❄️ Dual Climate'
       },
       mpv: {
@@ -315,9 +327,13 @@ const App = (() => {
         model: 'Mercedes-Benz V-Class MPV',
         plate: 'GL74 LUX',
         img: './assets/images/car_mpv.jpg',
-        basePrice: 85,
-        tax: 10,
-        total: 95,
+        basePrice: 279,
+        tax: 6,
+        total: 285,
+        mpg: 30,
+        fuelCost: 32,
+        applianceFee: 25,
+        appliances: '8 Captain Leather Chairs • Tri-Zone Climate • 240V/USB Power',
         specs: '👤 8 Max • 🧳 8 Large • 🛋️ Captain Chairs • ⚡ USB Chargers'
       }
     },
@@ -342,7 +358,7 @@ const App = (() => {
             customer_name: 'James Doe',
             customer_email: 'james@example.com',
             customer_phone: '+44 7700 900000',
-            pickup: 'Stroud, Cotswolds, GL5',
+            pickup: 'Biggleswade, Central Bedfordshire, SG18',
             dropoff: 'London Heathrow Terminal 5',
             date: '2026-10-24',
             time: '04:30',
@@ -358,12 +374,12 @@ const App = (() => {
             customer_name: 'Lady Clara Morrison',
             customer_email: 'clara@morrison.co.uk',
             customer_phone: '+44 7700 900888',
-            pickup: 'Tetbury, Cotswolds, GL8',
-            dropoff: 'London Heathrow Terminal 2',
+            pickup: 'Sandy, Central Bedfordshire, SG19',
+            dropoff: 'London Luton Airport (LTN)',
             date: '2026-10-25',
             time: '06:00',
             vehicle: 'Business Class (Mercedes S-Class LWB)',
-            amount: 145,
+            amount: 55,
             status: 'Confirmed',
             payment_status: 'Paid',
             assigned_driver: 'Sarah Jenkins',
@@ -372,14 +388,14 @@ const App = (() => {
           {
             ref: '#JR-7930',
             customer_name: 'Sir Robert Sterling',
-            customer_email: 'r.sterling@cotswolds.org',
+            customer_email: 'r.sterling@bedfordshire.org',
             customer_phone: '+44 7700 900712',
-            pickup: 'Cirencester, Cotswolds, GL7',
+            pickup: 'Ampthill, Central Bedfordshire, MK45',
             dropoff: 'London Gatwick North Terminal',
             date: todayStr,
             time: '14:15',
             vehicle: 'Luxury MPV (Mercedes V-Class)',
-            amount: 185,
+            amount: 220,
             status: 'En Route',
             payment_status: 'Paid',
             assigned_driver: 'Marcus Brody',
@@ -434,7 +450,7 @@ const App = (() => {
             role: 'admin',
             isAdmin: true,
             status: 'Active',
-            location: "Jo's Rural Cars HQ, Stroud, GL5 1AA",
+            location: "Jo's Rural Cars HQ, Biggleswade, SG18 0AA",
             notes: 'Head of Executive Dispatch.',
             rides: 0,
             spent: 0
@@ -446,7 +462,7 @@ const App = (() => {
             phone: '+44 7700 900000',
             tier: 'Standard',
             status: 'Active',
-            location: 'Reading, Berkshire',
+            location: 'Biggleswade, Central Bedfordshire',
             notes: 'Prefers quiet rides, terminal 5 departures drop-off.',
             rides: 14,
             spent: 1050
@@ -458,20 +474,20 @@ const App = (() => {
             phone: '+44 7700 900888',
             tier: 'Corporate',
             status: 'Active',
-            location: 'Tetbury, Gloucestershire',
-            notes: 'Regular Tetbury to Heathrow & Gatwick executive transfers.',
+            location: 'Flitwick, Central Bedfordshire',
+            notes: 'Regular Flitwick to Luton & Heathrow executive transfers.',
             rides: 8,
             spent: 960
           },
           {
             id: 'usr-3',
             name: 'Sir Robert Sterling',
-            email: 'r.sterling@cotswolds.org',
+            email: 'r.sterling@bedfordshire.org',
             phone: '+44 7700 900712',
             tier: 'Standard',
             status: 'Active',
-            location: 'Cirencester, Cotswolds',
-            notes: 'Luxury MPV preferred for Cotswolds tours & flight transfers.',
+            location: 'Ampthill, Central Bedfordshire',
+            notes: 'Luxury MPV preferred for Central Bedfordshire executive & airport transfers.',
             rides: 22,
             spent: 2450
           },
@@ -498,7 +514,10 @@ const App = (() => {
             category: 'Sedan',
             passengers: 3,
             luggage: 2,
-            basePrice: 40,
+            basePrice: 184,
+            mpg: 42,
+            fuelType: '2.0L Petrol Mild-Hybrid',
+            appliances: 'Dual-Zone Climate, Panoramic Roof, AMG Leather',
             driver: 'Zahor Ahmed',
             status: 'Available',
             img: './assets/images/car_mercedes_eclass_white.jpg'
@@ -510,7 +529,10 @@ const App = (() => {
             category: 'Executive',
             passengers: 3,
             luggage: 2,
-            basePrice: 40,
+            basePrice: 209,
+            mpg: 40,
+            fuelType: '2.0L Petrol Executive',
+            appliances: 'Acoustic Cabin Glass, Onboard Wi-Fi, Dual USB-C Hub',
             driver: 'Ibrar Ali',
             status: 'Available',
             img: './assets/images/car_mercedes_eclass_silver.jpg'
@@ -522,7 +544,10 @@ const App = (() => {
             category: 'Estate',
             passengers: 4,
             luggage: 4,
-            basePrice: 48,
+            basePrice: 234,
+            mpg: 36,
+            fuelType: '2.0L AWD Estate',
+            appliances: 'AWD Air Suspension, 4-Suitcase Bay, ISOFIX Seat',
             driver: 'David Miller',
             status: 'Available',
             img: './assets/images/car_estate.jpg'
@@ -534,21 +559,35 @@ const App = (() => {
             category: 'MPV',
             passengers: 8,
             luggage: 8,
-            basePrice: 85,
+            basePrice: 294,
+            mpg: 30,
+            fuelType: '2.0d Long-Wheelbase MPV',
+            appliances: '8 Captain Chairs, Tri-Zone Rear A/C, 240V/USB Power',
             driver: 'Marcus Brody',
             status: 'Available',
             img: './assets/images/car_mpv.jpg'
           }
         ];
+        const baseByPlate = {
+          'LO70 JSV': { basePrice: 184, mpg: 42, fuelType: '2.0L Petrol Mild-Hybrid', appliances: 'Dual-Zone Climate, Panoramic Roof, AMG Leather' },
+          'J26 LMK': { basePrice: 209, mpg: 40, fuelType: '2.0L Petrol Executive', appliances: 'Acoustic Cabin Glass, Onboard Wi-Fi, Dual USB-C Hub' },
+          'GL25 EST': { basePrice: 234, mpg: 36, fuelType: '2.0L AWD Estate', appliances: 'AWD Air Suspension, 4-Suitcase Bay, ISOFIX Seat' },
+          'GL74 LUX': { basePrice: 294, mpg: 30, fuelType: '2.0d Long-Wheelbase MPV', appliances: '8 Captain Chairs, Tri-Zone Rear A/C, 240V/USB Power' }
+        };
         try {
           const saved = localStorage.getItem('jos_admin_cars');
           if (saved) {
             const parsed = JSON.parse(saved);
             if (Array.isArray(parsed) && parsed.some(c => c.plate === 'LO70 JSV')) {
               return parsed.map(c => {
-                if (c.plate === 'LO70 JSV' && (!c.driver || c.driver === 'Sarah Jenkins')) return { ...c, driver: 'Zahor Ahmed' };
-                if (c.plate === 'J26 LMK' && (!c.driver || c.driver === 'Arthur Pendelton')) return { ...c, driver: 'Ibrar Ali' };
-                return c;
+                let updated = { ...c };
+                if (c.plate === 'LO70 JSV' && (!c.driver || c.driver === 'Sarah Jenkins')) updated.driver = 'Zahor Ahmed';
+                if (c.plate === 'J26 LMK' && (!c.driver || c.driver === 'Arthur Pendelton')) updated.driver = 'Ibrar Ali';
+                const defaultsForPlate = baseByPlate[c.plate];
+                if (defaultsForPlate && !c.mpg && Number(c.basePrice || 0) <= 95) {
+                  updated = { ...updated, ...defaultsForPlate };
+                }
+                return updated;
               });
             }
           }
@@ -640,17 +679,30 @@ const App = (() => {
         return defaultDrivers;
       })(),
       rates: (() => {
+        const defaultRates = {
+          rateVersion: 3,
+          heathrow: 135,
+          gatwick: 220,
+          luton: 55,
+          stansted: 100,
+          birmingham: 190,
+          bristol: 300,
+          petrolPrice: 1.45,
+          perMileRate: 2.50
+        };
         try {
           const saved = localStorage.getItem('jos_admin_rates');
-          if (saved) return JSON.parse(saved);
+          if (saved) {
+            const parsed = JSON.parse(saved);
+            if (parsed && parsed.rateVersion >= 3) {
+              return { ...defaultRates, ...parsed };
+            }
+          }
         } catch (e) {}
-        return {
-          heathrow: 45,
-          gatwick: 65,
-          luton: 55,
-          stansted: 60,
-          birmingham: 75
-        };
+        try {
+          localStorage.setItem('jos_admin_rates', JSON.stringify(defaultRates));
+        } catch (e) {}
+        return defaultRates;
       })(),
       policies: (() => {
         try {
@@ -839,6 +891,7 @@ const App = (() => {
     state.booking.passengers = passengers || state.booking.passengers;
 
     state.booking.nextStep = 'select-vehicle';
+    recalculateDynamicFares(state.booking.pickup, state.booking.dropoff);
     showToast('Route saved. Choose your executive vehicle.');
     navigateTo('select-vehicle');
   }
@@ -847,6 +900,7 @@ const App = (() => {
   function quickSelectAirport(airportName, basePrice) {
     state.booking.dropoff = airportName;
     state.booking.nextStep = 'select-vehicle';
+    recalculateDynamicFares(state.booking.pickup, state.booking.dropoff);
     showToast(`Destination set to ${airportName}. Choose your vehicle.`);
     navigateTo('select-vehicle');
   }
@@ -922,67 +976,267 @@ const App = (() => {
     }
   }
 
-  // 1. Curated Popular UK & Cotswold Locations for Smart User-Friendly Suggestions
+  // 1. Curated Popular UK & Central Bedfordshire Locations for Smart User-Friendly Suggestions
   const POPULAR_PICKUPS = [
-    { name: 'Stroud, Cotswolds, GL5', short: 'Stroud', tag: 'Cotswolds', icon: '📍' },
-    { name: 'Cirencester, Cotswolds, GL7', short: 'Cirencester', tag: 'Market Town', icon: '📍' },
-    { name: 'Cheltenham Spa, GL50', short: 'Cheltenham', tag: 'Gloucestershire', icon: '📍' },
-    { name: 'Oxford City Centre, OX1', short: 'Oxford', tag: 'University City', icon: '📍' },
-    { name: 'Tetbury & Highgrove, GL8', short: 'Tetbury', tag: 'Royal Cotswolds', icon: '📍' },
-    { name: 'Bath City Centre, BA1', short: 'Bath', tag: 'Somerset', icon: '📍' },
-    { name: 'Gloucester Quays & City, GL1', short: 'Gloucester', tag: 'Docks & Quays', icon: '📍' },
-    { name: 'Swindon Railway Station, SN1', short: 'Swindon', tag: 'High Speed Rail', icon: '📍' },
-    { name: 'Moreton-in-Marsh, GL56', short: 'Moreton', tag: 'North Cotswolds', icon: '📍' },
-    { name: 'Central London / Mayfair, W1', short: 'London Mayfair', tag: 'West End', icon: '🏛️' }
+    { name: 'Biggleswade Market Square, SG18', short: 'Biggleswade', tag: 'Central Bedfordshire', icon: '📍' },
+    { name: 'Sandy Railway Station, SG19', short: 'Sandy', tag: 'Central Bedfordshire', icon: '📍' },
+    { name: 'Ampthill Town Centre, MK45', short: 'Ampthill', tag: 'Central Bedfordshire', icon: '📍' },
+    { name: 'Flitwick Station (Thameslink), MK45', short: 'Flitwick', tag: 'Central Bedfordshire', icon: '📍' },
+    { name: 'Shefford High Street, SG17', short: 'Shefford', tag: 'Central Bedfordshire', icon: '📍' },
+    { name: 'Arlesey Railway Station, SG15', short: 'Arlesey', tag: 'Central Bedfordshire', icon: '📍' },
+    { name: 'Stotfold & Fairfield Park, SG5', short: 'Stotfold', tag: 'Central Bedfordshire', icon: '📍' },
+    { name: 'Dunstable Downs & High Street, LU6', short: 'Dunstable', tag: 'Central Bedfordshire', icon: '📍' },
+    { name: 'Leighton Buzzard Station, LU7', short: 'Leighton Buzzard', tag: 'Central Bedfordshire', icon: '📍' },
+    { name: 'Woburn Abbey & Estate, MK17', short: 'Woburn', tag: 'Central Bedfordshire', icon: '📍' },
+    { name: 'Cranfield Technology Park, MK43', short: 'Cranfield', tag: 'Central Bedfordshire', icon: '📍' },
+    { name: 'Bedford Town & Midland Station, MK40', short: 'Bedford', tag: 'Bedfordshire', icon: '📍' },
+    { name: 'Cambridge Science Park, CB4', short: 'Cambridge', tag: 'Cambridgeshire', icon: '📍' },
+    { name: 'Central London / Mayfair, W1', short: 'London Mayfair', tag: 'Greater London', icon: '🏛️' }
   ];
 
   const POPULAR_DROPOFFS = [
-    { name: 'London Heathrow Terminal 5 (LHR)', short: 'Heathrow T5', tag: 'British Airways Hub', icon: '✈️' },
-    { name: 'London Heathrow Terminal 2 & 3 (LHR)', short: 'Heathrow T2/3', tag: 'Star Alliance Hub', icon: '✈️' },
-    { name: 'London Heathrow Terminal 4 (LHR)', short: 'Heathrow T4', tag: 'SkyTeam Hub', icon: '✈️' },
-    { name: 'London Gatwick South Terminal (LGW)', short: 'Gatwick South', tag: 'London Gatwick', icon: '✈️' },
-    { name: 'London Gatwick North Terminal (LGW)', short: 'Gatwick North', tag: 'London Gatwick', icon: '✈️' },
-    { name: 'Birmingham International Airport (BHX)', short: 'Birmingham', tag: 'Midlands Airport', icon: '✈️' },
-    { name: 'London Luton Airport (LTN)', short: 'Luton', tag: 'London Luton', icon: '✈️' },
-    { name: 'London Stansted Airport (STN)', short: 'Stansted', tag: 'London Stansted', icon: '✈️' },
-    { name: 'Bristol Airport (BRS)', short: 'Bristol', tag: 'South West Airport', icon: '✈️' },
-    { name: 'Southampton Cruise Port, SO14', short: 'Southampton', tag: 'Ocean Terminal', icon: '🚢' },
-    { name: 'Central London / West End, W1', short: 'London West End', tag: 'City Centre', icon: '🏛️' }
+    { name: 'London Luton Airport (LTN)', short: 'Luton', tag: 'Bedfordshire Hub (20 mi)', icon: '✈️' },
+    { name: 'London Stansted Airport (STN)', short: 'Stansted', tag: 'Essex Hub (38 mi)', icon: '✈️' },
+    { name: 'London Heathrow Terminal 5 (LHR)', short: 'Heathrow T5', tag: 'British Airways Hub (52 mi)', icon: '✈️' },
+    { name: 'London Heathrow Terminal 2 & 3 (LHR)', short: 'Heathrow T2/3', tag: 'Star Alliance Hub (52 mi)', icon: '✈️' },
+    { name: 'London Heathrow Terminal 4 (LHR)', short: 'Heathrow T4', tag: 'SkyTeam Hub (52 mi)', icon: '✈️' },
+    { name: 'London Gatwick South Terminal (LGW)', short: 'Gatwick South', tag: 'West Sussex Hub (86 mi)', icon: '✈️' },
+    { name: 'London Gatwick North Terminal (LGW)', short: 'Gatwick North', tag: 'West Sussex Hub (86 mi)', icon: '✈️' },
+    { name: 'Birmingham International Airport (BHX)', short: 'Birmingham', tag: 'West Midlands Hub (74 mi)', icon: '✈️' },
+    { name: 'Bristol Airport (BRS)', short: 'Bristol', tag: 'Southwest Hub (118 mi)', icon: '✈️' },
+    { name: 'London City Airport (LCY)', short: 'London City', tag: 'East London Docklands (56 mi)', icon: '✈️' },
+    { name: 'Central London / West End, W1', short: 'London West End', tag: 'Central London (48 mi)', icon: '🏛️' },
+    { name: 'Cambridge City Centre & Science Park, CB1', short: 'Cambridge', tag: 'Innovation Corridor (24 mi)', icon: '🔬' },
+    { name: 'Oxford City Centre, OX1', short: 'Oxford', tag: 'Varsity Corridor (54 mi)', icon: '🎓' },
+    { name: 'Milton Keynes Central, MK9', short: 'Milton Keynes', tag: 'A421 Expressway (22 mi)', icon: '🏙️' },
+    { name: 'Southampton Cruise Port, SO14', short: 'Southampton', tag: 'Hampshire Terminal (104 mi)', icon: '🚢' },
+    { name: 'Manchester City / Airport (MAN)', short: 'Manchester', tag: 'North West (155 mi)', icon: '🏙️' },
+    { name: 'Edinburgh City / Airport (EDI)', short: 'Edinburgh', tag: 'Scotland Express (360 mi)', icon: '🏰' }
   ];
 
-  // Dynamic Route Metrics Calculator
+  const VEHICLE_APPLIANCE_PROFILES = {
+    sedan: {
+      mpg: 42,
+      applianceFee: 0,
+      classMultiplier: 1.0,
+      fuelLabel: '2.0L Petrol Hybrid (42 MPG)',
+      appliances: 'Dual-Zone Climate • Panoramic Roof • AMG Heated Leather'
+    },
+    executive: {
+      mpg: 40,
+      applianceFee: 10,
+      classMultiplier: 1.08,
+      fuelLabel: '2.0L Petrol Exec (40 MPG)',
+      appliances: 'Acoustic Cabin Glass • Onboard Wi-Fi & USB-C Hub'
+    },
+    estate: {
+      mpg: 36,
+      applianceFee: 15,
+      classMultiplier: 1.18,
+      fuelLabel: '2.0L AWD Estate (36 MPG)',
+      appliances: 'AWD Air Suspension • 4-Suitcase Load Bay • ISOFIX'
+    },
+    mpv: {
+      mpg: 30,
+      applianceFee: 25,
+      classMultiplier: 1.45,
+      fuelLabel: '2.0d LWB MPV (30 MPG)',
+      appliances: '8 Captain Leather Chairs • Tri-Zone A/C • 240V/USB Power'
+    }
+  };
+
+  const CENTRAL_BEDS_ANCHOR_TOTALS = {
+    luton: 55,
+    stansted: 100,
+    heathrow: 135,
+    birmingham: 190,
+    gatwick: 220,
+    bristol: 300
+  };
+
+  // Backwards compatibility alias for any lingering reference
+  const COTSWOLDS_ANCHOR_TOTALS = CENTRAL_BEDS_ANCHOR_TOTALS;
+
+  function isCentralBedsCoreLocation(text) {
+    const t = (text || '').toLowerCase();
+    return [
+      'central bedfordshire', 'bedfordshire', 'bedford',
+      'biggleswade', 'sandy', 'ampthill', 'flitwick', 'shefford',
+      'arlesey', 'stotfold', 'dunstable', 'leighton buzzard', 'houghton regis',
+      'cranfield', 'woburn', 'toddington', 'potton', 'barton-le-clay',
+      'henlow', 'clifton', 'langford', 'harlington', 'marston moretaine',
+      'eaton bray', 'caddington', 'silsoe', 'westoning', 'meppershall',
+      'sg15', 'sg16', 'sg17', 'sg18', 'sg19', 'sg5',
+      'mk40', 'mk41', 'mk42', 'mk43', 'mk44', 'mk45', 'mk17',
+      'lu5', 'lu6', 'lu7'
+    ].some(k => t.includes(k));
+  }
+
+  // Backwards compatibility alias
+  function isCotswoldsCoreLocation(text) {
+    return isCentralBedsCoreLocation(text);
+  }
+
+  // Dynamic Route Metrics Calculator across Central Bedfordshire & Other UK Regions
   function calculateRouteMetrics(pickup, dropoff) {
     const p = (pickup || '').toLowerCase();
     const d = (dropoff || '').toLowerCase();
+    const pair = `${p} ${d}`;
+    const hasBoth = (a, b) => (p.includes(a) && d.includes(b)) || (p.includes(b) && d.includes(a));
+    const hasAny = (keys) => keys.some(k => pair.includes(k));
+    const hasCentralLondon = hasAny(['london west end', 'mayfair', 'west end', 'central london', 'w1', 'ec1', 'sw1', 'city of london']) ||
+      ((p.includes('london') && !p.includes('heathrow') && !p.includes('gatwick') && !p.includes('luton') && !p.includes('stansted') && !p.includes('city airport')) ||
+       (d.includes('london') && !d.includes('heathrow') && !d.includes('gatwick') && !d.includes('luton') && !d.includes('stansted') && !d.includes('city airport')));
 
-    if (d.includes('heathrow') || p.includes('heathrow')) {
-      if (p.includes('oxford') || d.includes('oxford')) return { distance: '48 mi', time: '~55 min', route: 'via M40' };
-      if (p.includes('cheltenham') || d.includes('cheltenham')) return { distance: '88 mi', time: '~1h 38m', route: 'via A40 / M40' };
-      if (p.includes('cirencester') || d.includes('cirencester')) return { distance: '82 mi', time: '~1h 30m', route: 'via M4' };
-      return { distance: '92 mi', time: '~1h 45m', route: 'via M4 / A419' };
+    const wrap = (miles, time, route, regionLabel, terminalFee = 0, airportKey = null) => ({
+      miles,
+      distance: `${miles} mi`,
+      time,
+      route,
+      regionLabel,
+      terminalFee,
+      airportKey
+    });
+
+    if (pair.includes('luton') || pair.includes('ltn')) {
+      if (hasAny(['dunstable', 'houghton regis', 'lu5', 'lu6'])) return wrap(10, '~18 min', 'via A505', 'South West Beds', 5, 'luton');
+      if (hasAny(['flitwick', 'ampthill', 'harlington', 'toddington', 'mk45'])) return wrap(16, '~22 min', 'via M1 / A6', 'Mid Central Beds', 5, 'luton');
+      if (hasAny(['shefford', 'henlow', 'clifton', 'arlesey', 'sg17', 'sg15'])) return wrap(18, '~25 min', 'via A600 / A505', 'East Central Beds', 5, 'luton');
+      if (hasAny(['biggleswade', 'sandy', 'potton', 'sg18', 'sg19'])) return wrap(22, '~30 min', 'via A1 & A505', 'East Beds A1 Corridor', 5, 'luton');
+      if (hasAny(['cranfield', 'woburn', 'mk43', 'mk17'])) return wrap(24, '~28 min', 'via M1', 'West Beds Corridor', 5, 'luton');
+      if (hasAny(['bedford', 'mk40', 'mk41', 'mk42'])) return wrap(28, '~35 min', 'via A6', 'North Beds', 5, 'luton');
+      if (hasCentralLondon) return wrap(34, '~55 min', 'via M1', 'Greater London', 5 + 15, 'luton');
+      return wrap(20, '~28 min', 'via A505 / M1', 'Central Bedfordshire Corridor', 5, 'luton');
     }
-    if (d.includes('gatwick') || p.includes('gatwick')) {
-      return { distance: '124 mi', time: '~2h 10m', route: 'via M4 & M25' };
+
+    if (pair.includes('stansted') || pair.includes('stn')) {
+      if (hasAny(['biggleswade', 'sandy', 'potton', 'sg18', 'sg19'])) return wrap(36, '~44 min', 'via A1 & A120 / A505', 'East Central Beds', 7, 'stansted');
+      if (hasAny(['shefford', 'arlesey', 'stotfold', 'sg15', 'sg17', 'sg5'])) return wrap(34, '~42 min', 'via A505 & A120', 'South East Beds', 7, 'stansted');
+      if (hasAny(['cambridge'])) return wrap(30, '~35 min', 'via M11', 'Cambridgeshire', 7, 'stansted');
+      if (hasAny(['ampthill', 'flitwick', 'mk45'])) return wrap(42, '~50 min', 'via A507 & A505', 'Mid Central Beds', 7, 'stansted');
+      if (hasAny(['dunstable', 'leighton buzzard', 'lu6', 'lu7'])) return wrap(48, '~58 min', 'via M1 & A120', 'West Central Beds', 7, 'stansted');
+      if (hasCentralLondon) return wrap(40, '~55 min', 'via M11', 'Greater London', 7 + 15, 'stansted');
+      return wrap(38, '~46 min', 'via A1 / A505 & A120', 'Central Bedfordshire to Essex', 7, 'stansted');
     }
-    if (d.includes('birmingham') || p.includes('birmingham')) {
-      return { distance: '65 mi', time: '~1h 15m', route: 'via M5' };
+
+    if (pair.includes('heathrow') || pair.includes('lhr')) {
+      const londonUlez = hasCentralLondon ? 15 : 0;
+      if (hasAny(['dunstable', 'leighton buzzard', 'lu5', 'lu6', 'lu7'])) return wrap(44, '~50 min', 'via M1 & M25', 'West Central Beds', 6, 'heathrow');
+      if (hasAny(['ampthill', 'flitwick', 'toddington', 'mk45'])) return wrap(50, '~55 min', 'via M1 & M25', 'Mid Central Beds', 6, 'heathrow');
+      if (hasAny(['stotfold', 'arlesey', 'sg5', 'sg15'])) return wrap(48, '~52 min', 'via A1(M) & M25', 'South East Beds', 6, 'heathrow');
+      if (hasAny(['biggleswade', 'sandy', 'shefford', 'sg18', 'sg19', 'sg17'])) return wrap(52, '~58 min', 'via A1(M) & M25', 'Central Beds A1 Corridor', 6, 'heathrow');
+      if (hasAny(['cranfield', 'woburn', 'mk43', 'mk17'])) return wrap(48, '~54 min', 'via M1 & M25', 'West Central Beds', 6, 'heathrow');
+      if (hasCentralLondon) return wrap(18, '~42 min', 'via M4 / A4', 'Greater London', 6 + londonUlez, 'heathrow');
+      return wrap(52, '~58 min', 'via A1(M) / M1 & M25', 'Central Bedfordshire Corridor', 6, 'heathrow');
     }
-    if (d.includes('bristol') || p.includes('bristol')) {
-      return { distance: '44 mi', time: '~50 min', route: 'via M5' };
+
+    if (pair.includes('gatwick') || pair.includes('lgw')) {
+      if (hasAny(['dunstable', 'leighton buzzard', 'lu6', 'lu7'])) return wrap(80, '~1h 30m', 'via M1 & M25', 'West Central Beds', 6, 'gatwick');
+      if (hasAny(['ampthill', 'flitwick', 'mk45'])) return wrap(82, '~1h 32m', 'via M1 & M25', 'Mid Central Beds', 6, 'gatwick');
+      if (hasAny(['biggleswade', 'sandy', 'shefford', 'sg18', 'sg19', 'sg17'])) return wrap(86, '~1h 35m', 'via A1(M) & M25', 'Central Beds A1 Corridor', 6, 'gatwick');
+      if (hasCentralLondon) return wrap(38, '~1h 10m', 'via A23 / M23', 'Greater London', 6 + 15, 'gatwick');
+      return wrap(86, '~1h 35m', 'via A1(M) / M1 & M25', 'Central Beds to West Sussex', 6, 'gatwick');
     }
-    if (d.includes('luton') || p.includes('luton')) {
-      return { distance: '98 mi', time: '~1h 50m', route: 'via A419 & M4' };
+
+    if (pair.includes('birmingham') || pair.includes('bhx')) {
+      if (hasAny(['cranfield', 'woburn', 'mk43', 'mk17'])) return wrap(62, '~1h 08m', 'via M1 & M6', 'West Beds & Bucks', 5, 'birmingham');
+      if (hasAny(['dunstable', 'leighton buzzard', 'lu6', 'lu7'])) return wrap(68, '~1h 15m', 'via A5 / M1 & M6', 'West Central Beds', 5, 'birmingham');
+      if (hasAny(['biggleswade', 'sandy', 'ampthill', 'flitwick', 'shefford'])) return wrap(74, '~1h 20m', 'via A421 & M1 / M6', 'Central Beds to Midlands', 5, 'birmingham');
+      return wrap(74, '~1h 20m', 'via A421 & M1 / M6', 'Central Beds to West Midlands', 5, 'birmingham');
     }
-    if (d.includes('stansted') || p.includes('stansted')) {
-      return { distance: '132 mi', time: '~2h 20m', route: 'via M4 & M25' };
+
+    if (pair.includes('bristol') || pair.includes('brs')) {
+      return wrap(118, '~2h 05m', 'via M1, M25 & M4', 'Central Beds to Southwest', 6, 'bristol');
     }
-    if (d.includes('london') || p.includes('london')) {
-      return { distance: '102 mi', time: '~2h 05m', route: 'via M4' };
+
+    if (pair.includes('city airport') || pair.includes('lcy')) return wrap(56, '~1h 20m', 'via A1(M) & A406', 'Central Beds to London City', 6, 'city');
+    if (hasCentralLondon) return wrap(48, '~1h 20m', 'via A1(M) / A1 or M1', 'Central Beds to London (ULEZ / CCZ)', 15, null);
+    if (pair.includes('cambridge')) return wrap(24, '~32 min', 'via A603 / A505', 'Central Beds to Cambridge Corridor', 0, null);
+    if (pair.includes('oxford')) return wrap(54, '~1h 10m', 'via A421 & A34', 'Central Beds to Oxford Corridor', 0, null);
+    if (pair.includes('milton keynes')) return wrap(22, '~28 min', 'via A421 Expressway', 'Central Beds to Milton Keynes', 0, null);
+    if (pair.includes('manchester')) return wrap(155, '~2h 45m', 'via M1 & M6', 'Midlands to North West', 7, null);
+    if (pair.includes('edinburgh')) return wrap(360, '~6h 10m', 'via A1(M)', 'Cross-Country UK Express', 8, null);
+    if (pair.includes('southampton')) return wrap(104, '~1h 55m', 'via M25 & M3', 'Hampshire Cruise Port', 5, null);
+    return wrap(50, '~1h 05m', 'via Scenic UK Motorway', 'Central Bedfordshire Out-of-Area', 0, null);
+  }
+
+  function calculateVehicleQuote(vehicleKey, pickup, dropoff) {
+    const profile = VEHICLE_APPLIANCE_PROFILES[vehicleKey] || VEHICLE_APPLIANCE_PROFILES.sedan;
+    const metrics = calculateRouteMetrics(pickup, dropoff);
+    const rates = state.admin?.rates || {};
+    const petrolPrice = Number(rates.petrolPrice) || 1.45;
+    const perMileRate = Number(rates.perMileRate) || 2.50;
+
+    // 1. Outbound + 60% positioning fuel allowance estimate
+    const litresPerMile = 4.54609 / profile.mpg;
+    const fuelCost = Math.max(4, Math.round(litresPerMile * petrolPrice * metrics.miles * 1.60));
+
+    const terminalFee = metrics.terminalFee || 0;
+    let preFeeFare;
+
+    // 2. Fixed airport base rate adjustments on core Central Bedfordshire corridors
+    if (metrics.airportKey && isCentralBedsCoreLocation(pickup) && rates[metrics.airportKey]) {
+      const airportTarget = Number(rates[metrics.airportKey]);
+      const baseSedanPreFee = Math.max(30, airportTarget - terminalFee);
+      preFeeFare = baseSedanPreFee * profile.classMultiplier + profile.applianceFee;
+    } else {
+      // 3. Dynamic distance calculation for out-of-area journeys from Central Bedfordshire (@ £2.50/mi base)
+      const distanceTariff = metrics.miles * perMileRate * profile.classMultiplier;
+      preFeeFare = distanceTariff + profile.applianceFee;
     }
-    if (d.includes('oxford') || p.includes('oxford')) {
-      return { distance: '42 mi', time: '~55 min', route: 'via A40' };
-    }
-    return { distance: '86 mi', time: '~1h 35m', route: 'via Scenic Highway' };
+
+    const gross = Math.max(45, Math.round((preFeeFare + terminalFee) / 5) * 5);
+    const basePrice = Math.max(35, gross - terminalFee);
+
+    return {
+      vehicleKey,
+      metrics,
+      basePrice,
+      tax: terminalFee,
+      total: gross,
+      fuelCost,
+      applianceFee: profile.applianceFee,
+      mpg: profile.mpg,
+      fuelLabel: profile.fuelLabel,
+      appliances: profile.appliances
+    };
+  }
+
+  function recalculateDynamicFares(pickup = state.booking.pickup, dropoff = state.booking.dropoff) {
+    const cardIds = {
+      sedan: { price: 'cardSedanPrice', meta: 'cardSedanFuelMeta' },
+      executive: { price: 'cardExecutivePrice', meta: 'cardExecutiveFuelMeta' },
+      estate: { price: 'cardEstatePrice', meta: 'cardEstateFuelMeta' },
+      mpv: { price: 'cardMpvPrice', meta: 'cardMpvFuelMeta' }
+    };
+
+    Object.keys(state.vehicles).forEach(key => {
+      const quote = calculateVehicleQuote(key, pickup, dropoff);
+      const target = state.vehicles[key];
+      target.basePrice = quote.basePrice;
+      target.tax = quote.tax;
+      target.total = quote.total;
+      target.fuelCost = quote.fuelCost;
+      target.applianceFee = quote.applianceFee;
+      target.mpg = quote.mpg;
+      target.fuelLabel = quote.fuelLabel;
+      target.appliances = quote.appliances;
+      target.miles = quote.metrics.miles;
+      target.regionLabel = quote.metrics.regionLabel;
+
+      const dom = cardIds[key];
+      if (dom) {
+        const priceEl = document.getElementById(dom.price);
+        if (priceEl) priceEl.textContent = `£${quote.total}`;
+        const metaEl = document.getElementById(dom.meta);
+        if (metaEl) {
+          const feeTxt = quote.tax > 0 ? ` • £${quote.tax} Terminal/Zone` : '';
+          metaEl.textContent = `⛽ ${quote.mpg} MPG (~£${quote.fuelCost} petrol)${quote.applianceFee > 0 ? ` • £${quote.applianceFee} Equip.` : ''}${feeTxt}`;
+        }
+      }
+    });
+
+    updateSummarySidebar();
   }
 
   // 2. Sync Fleet Route Inputs with Application State
@@ -993,7 +1247,7 @@ const App = (() => {
     const timeIn = document.getElementById('fleetTimeInput');
     const passIn = document.getElementById('fleetPassengersInput');
 
-    if (pickupIn) pickupIn.value = state.booking.pickup || 'Stroud, Cotswolds, GL5';
+    if (pickupIn) pickupIn.value = state.booking.pickup || 'Biggleswade, Central Bedfordshire, SG18';
     if (dropoffIn) dropoffIn.value = state.booking.dropoff || 'London Heathrow Terminal 5';
     if (dateIn) dateIn.value = state.booking.date || new Date().toISOString().split('T')[0];
     if (timeIn) timeIn.value = state.booking.time || '04:30';
@@ -1069,7 +1323,7 @@ const App = (() => {
               <span>${item.icon}</span>
               <div>
                 <div>${item.name}</div>
-                <div class="item-sub">Gloucestershire &amp; Surrounds</div>
+                <div class="item-sub">Central Bedfordshire &amp; Surrounds</div>
               </div>
             </div>
             <span class="item-tag">${item.tag}</span>
@@ -1162,13 +1416,13 @@ const App = (() => {
       estBox.textContent = `Route: ${pShort} → ${dShort} (${metrics.distance} • ${metrics.time})`;
     }
     if (subBox) {
-      subBox.textContent = `Guaranteed fixed rate chauffeur quote ${metrics.route} • Instant driver dispatch`;
+      subBox.textContent = `${metrics.regionLabel} ${metrics.route} • Fixed fuel & appliance adjusted quote`;
     }
     if (fdaRoute) {
       fdaRoute.textContent = `${state.booking.pickup} → ${state.booking.dropoff}`;
     }
 
-    updateSummarySidebar();
+    recalculateDynamicFares(state.booking.pickup, state.booking.dropoff);
   }
 
   // 5. Passenger requests Chauffeur -> Dispatches Notification to Drivers!
@@ -1309,7 +1563,7 @@ const App = (() => {
       rating: '4.98 ★ (520+ Transfers)',
       vehicle: v.model || 'Executive Mercedes-Benz E-Class',
       reg: 'YS24 OKL',
-      phone: '+44 1453 888999'
+      phone: '01767 601-601'
     };
 
     // Play triumphant success audio chime
@@ -1405,6 +1659,7 @@ const App = (() => {
   // Update Summary Sidebars across all views
   function updateSummarySidebar() {
     const v = state.vehicles[state.booking.vehicleKey] || state.vehicles.executive;
+    const metrics = calculateRouteMetrics(state.booking.pickup, state.booking.dropoff);
     const dateDisplay = formatDateDisplay(state.booking.date);
     const timeDisplay = state.booking.time || '04:30 AM';
 
@@ -1413,6 +1668,8 @@ const App = (() => {
     const sDropoff = document.getElementById('sidebarDropoff');
     const sDate = document.getElementById('sidebarDate');
     const sTime = document.getElementById('sidebarTime');
+    const sRouteBadge = document.getElementById('sidebarRouteBadgeText');
+    const sFuelNote = document.getElementById('sidebarFuelApplianceNote');
     const sBaseFare = document.getElementById('sidebarBaseFare');
     const sTaxes = document.getElementById('sidebarTaxes');
     const sTotal = document.getElementById('sidebarTotal');
@@ -1421,6 +1678,11 @@ const App = (() => {
     if (sDropoff) sDropoff.textContent = state.booking.dropoff;
     if (sDate) sDate.textContent = dateDisplay;
     if (sTime) sTime.textContent = timeDisplay;
+    if (sRouteBadge) sRouteBadge.textContent = `🚗 Est. ${metrics.time} (${metrics.miles} mi • ${metrics.regionLabel})`;
+    if (sFuelNote) {
+      const petrolRate = Number(state.admin?.rates?.petrolPrice || 1.45).toFixed(2);
+      sFuelNote.textContent = `⛽ Incl. ~£${v.fuelCost || 20} petrol (${v.mpg || 40} MPG @ £${petrolRate}/L) & ${v.appliances || 'Executive Specs'}`;
+    }
     if (sBaseFare) sBaseFare.textContent = `£${v.basePrice.toFixed(2)}`;
     if (sTaxes) sTaxes.textContent = `£${v.tax.toFixed(2)}`;
     if (sTotal) sTotal.textContent = `£${v.total.toFixed(2)}`;
@@ -1463,7 +1725,18 @@ const App = (() => {
     if (revCarName) revCarName.textContent = v.name;
     if (finalFare) finalFare.textContent = `£${v.total.toFixed(2)}`;
     if (finalTotal) finalTotal.textContent = `£${v.total.toFixed(2)}`;
-    if (btnPayText) btnPayText.textContent = `Securely Complete Booking • £${v.total.toFixed(2)}`;
+    if (btnPayText) btnPayText.textContent = `Pay £${v.total.toFixed(2)} Securely with Stripe`;
+
+    const passNameEl = document.getElementById('stripePaySummaryName');
+    const passEmailEl = document.getElementById('stripePaySummaryEmail');
+    const routeEl = document.getElementById('stripePaySummaryRoute');
+    const vehEl = document.getElementById('stripePaySummaryVehicle');
+    const resolvedName = state.booking.passenger.fullName || (state.currentUser && state.currentUser.name) || 'Passenger';
+    const resolvedEmail = state.booking.passenger.email || (state.currentUser && state.currentUser.email) || 'guest@josruralcars.co.uk';
+    if (passNameEl) passNameEl.textContent = resolvedName;
+    if (passEmailEl) passEmailEl.textContent = resolvedEmail;
+    if (routeEl) routeEl.textContent = `${state.booking.pickup} → ${state.booking.dropoff}`;
+    if (vehEl) vehEl.textContent = `${v.name} (${v.model})`;
   }
 
   // Toggle Special Request Chips
@@ -1557,13 +1830,13 @@ const App = (() => {
           : [
             {
               ref: '#JR-8821',
-              pickup: 'Stroud, Cotswolds, GL5',
+              pickup: 'Biggleswade, Central Bedfordshire, SG18',
               dropoff: 'London Heathrow Terminal 5',
               date: '2026-10-24',
               time: '04:30',
               passengers: 2,
               vehicle: 'Executive Sedan (Mercedes-Benz)',
-              amount: 75,
+              amount: 135,
               status: 'Confirmed',
               payment_status: 'Paid',
               assigned_driver: 'Dave M. (Mercedes E-Class)',
@@ -1571,13 +1844,13 @@ const App = (() => {
             },
             {
               ref: '#JR-7412',
-              pickup: 'Tetbury, Gloucestershire',
-              dropoff: 'London Gatwick South Terminal',
+              pickup: 'Sandy, Central Bedfordshire, SG19',
+              dropoff: 'London Luton Airport (LTN)',
               date: '2026-10-14',
               time: '08:15',
               passengers: 4,
               vehicle: 'Mercedes V-Class Luxury MPV',
-              amount: 110,
+              amount: 55,
               status: 'Completed',
               payment_status: 'Paid',
               assigned_driver: 'Sarah Jenkins',
@@ -1779,26 +2052,68 @@ const App = (() => {
     }
   }
 
-  // Payment Submit & Supabase Persistence
-  async function handlePaymentSubmit(e) {
-    e.preventDefault();
-    const payBtn = document.getElementById('btnCompletePayment');
-    const originalText = payBtn ? payBtn.innerHTML : '';
+  const STRIPE_PENDING_KEY = 'jos_pending_stripe_booking';
+  const stripeRuntime = {
+    mode: 'checking',
+    configured: false,
+    pendingSandbox: null
+  };
 
-    if (payBtn) {
-      payBtn.disabled = true;
-      payBtn.innerHTML = `<span>⏳ Processing payment & saving to Supabase...</span>`;
+  // Query backend Stripe mode (live / test / local test simulator)
+  async function refreshStripeStatusBanner() {
+    let configData = { ok: true, mode: 'local_test_sandbox', configured: false };
+    try {
+      const resp = await fetch('/api/stripe-config', { headers: { Accept: 'application/json' } });
+      if (resp.ok) {
+        const parsed = await resp.json();
+        if (parsed && parsed.ok) configData = parsed;
+      }
+    } catch (err) {
+      // Static preview fallback uses local Stripe Test Simulator
     }
 
-    // Generate unique reference
-    const randomRef = '#JR-' + Math.floor(1000 + Math.random() * 9000);
-    state.booking.bookingRef = randomRef;
-    const v = state.vehicles[state.booking.vehicleKey] || state.vehicles.executive;
-    const pass = state.booking.passenger;
+    stripeRuntime.mode = configData.mode || 'local_test_sandbox';
+    stripeRuntime.configured = Boolean(configData.configured);
 
-    // Build database record matching Supabase schema
-    const bookingRecord = {
-      ref: randomRef,
+    const badge = document.getElementById('stripeModeBadge');
+    const hint = document.getElementById('stripeModeHint');
+    const adminBadge = document.getElementById('adminStripeStatusBadge');
+
+    if (badge) {
+      badge.className = 'stripe-mode-pill';
+      if (stripeRuntime.configured && stripeRuntime.mode === 'live') {
+        badge.classList.add('live');
+        badge.textContent = 'Stripe Live Checkout';
+      } else if (stripeRuntime.configured) {
+        badge.classList.add('test');
+        badge.textContent = 'Stripe Test Mode Active';
+      } else {
+        badge.classList.add('sandbox');
+        badge.textContent = 'Stripe Test Simulator Ready';
+      }
+    }
+
+    if (hint) {
+      hint.textContent = stripeRuntime.configured
+        ? 'Redirects to checkout.stripe.com (Card, Apple Pay, Google Pay)'
+        : 'Interactive Test Checkout (add STRIPE_SECRET_KEY in .env for checkout.stripe.com)';
+    }
+
+    if (adminBadge) {
+      adminBadge.textContent = stripeRuntime.configured
+        ? (stripeRuntime.mode === 'live' ? 'Stripe Live Active' : 'Stripe Test Mode Active')
+        : 'Stripe Test Simulator';
+    }
+
+    return stripeRuntime;
+  }
+
+  // Build normalized booking payload ready for Stripe & Supabase
+  function buildCurrentBookingRecord(bookingRef) {
+    const v = state.vehicles[state.booking.vehicleKey] || state.vehicles.executive;
+    const pass = state.booking.passenger || {};
+    return {
+      ref: bookingRef,
       customer_name: pass.fullName || (state.currentUser && state.currentUser.name) || 'James Doe',
       customer_email: pass.email || (state.currentUser && state.currentUser.email) || 'james@example.com',
       customer_phone: pass.phone ? `+44 ${pass.phone}` : ((state.currentUser && state.currentUser.phone) || '+44 7700 900000'),
@@ -1806,46 +2121,53 @@ const App = (() => {
       dropoff: state.booking.dropoff,
       date: state.booking.date,
       time: state.booking.time || '04:30',
-      passengers: parseInt(state.booking.passengers) || 2,
+      passengers: parseInt(state.booking.passengers, 10) || 2,
       luggage: 2,
       vehicle: `${v.name} (${v.model})`,
       amount: v.total,
       status: 'Confirmed',
       payment_status: 'Paid',
-      payment_method: 'Stripe Encrypted Card',
+      payment_method: 'Stripe Checkout',
       assigned_driver: state.booking.assignedDriver || 'Dave M. (Executive Mercedes-Benz E-Class)',
       flight_number: pass.flightNum || null,
       special_requests: pass.requests || [],
       admin_notes: pass.notes || null,
       active: true
     };
+  }
 
+  // Shared confirmation pipeline executed after Stripe payment verification
+  async function finalizeConfirmedBooking(bookingRecord, paymentMethodLabel = 'Stripe Checkout') {
+    if (!bookingRecord || !bookingRecord.ref) return null;
+
+    bookingRecord.payment_status = 'Paid';
+    bookingRecord.payment_method = paymentMethodLabel;
+    state.booking.bookingRef = bookingRecord.ref;
+
+    const alreadyRecorded = (state.admin.bookings || []).some(b => b.ref === bookingRecord.ref);
     const insertResult = await insertBooking(bookingRecord);
 
-    // Also attempt inserting a payment transaction in background
     try {
       await insertPayment({
-        booking_ref: randomRef,
+        booking_ref: bookingRecord.ref,
         customer_email: bookingRecord.customer_email,
-        amount: v.total,
+        amount: Number(bookingRecord.amount) || 75,
         currency: 'GBP',
         status: 'Paid',
-        payment_method: 'Visa •••• 4242'
+        payment_method: paymentMethodLabel
       });
-    } catch (e) {}
+    } catch (err) {}
 
-    // Update user stats
-    if (state.currentUser) {
+    if (state.currentUser && !alreadyRecorded) {
       state.currentUser.rides = (state.currentUser.rides || 0) + 1;
-      state.currentUser.spent = (state.currentUser.spent || 0) + v.total;
+      state.currentUser.spent = (state.currentUser.spent || 0) + (Number(bookingRecord.amount) || 0);
       try {
         localStorage.setItem('jos_current_user', JSON.stringify(state.currentUser));
-      } catch (e) {}
+      } catch (err) {}
     }
 
-    // Immediately record confirmed booking into Admin Panel
     if (!state.admin.bookings) state.admin.bookings = [];
-    const existingIdx = state.admin.bookings.findIndex(b => b.ref === randomRef);
+    const existingIdx = state.admin.bookings.findIndex(b => b.ref === bookingRecord.ref);
     if (existingIdx >= 0) {
       state.admin.bookings[existingIdx] = bookingRecord;
     } else {
@@ -1854,36 +2176,257 @@ const App = (() => {
     saveAdminBookings();
     updateAdminKpis();
     renderAdminBookings();
+    renderAdminPayments();
 
-    // Start and record ongoing ride as soon as pickup and drop-off are confirmed from user!
     const activeOngoingRide = startOngoingRide(bookingRecord);
     state.ongoingRide = activeOngoingRide;
     startOngoingRideTimer();
     renderAdminOngoingRides();
 
-    if (payBtn) {
-      payBtn.disabled = false;
-      payBtn.innerHTML = originalText;
-    }
-
-    // Populate Success Modal
-    document.getElementById('modalBookingRef').textContent = randomRef;
-    document.getElementById('modalPassengerName').textContent = bookingRecord.customer_name;
-    document.getElementById('modalPickupLoc').textContent = state.booking.pickup;
-    document.getElementById('modalDropoffLoc').textContent = state.booking.dropoff;
-    document.getElementById('modalDateTime').textContent = `${formatDateDisplay(state.booking.date)} at ${state.booking.time || '04:30'}`;
-    document.getElementById('modalVehicle').textContent = `${v.name} (${v.model})`;
-    document.getElementById('modalTotalPrice').textContent = `£${v.total.toFixed(2)}`;
+    const elRef = document.getElementById('modalBookingRef');
+    const elName = document.getElementById('modalPassengerName');
+    const elPick = document.getElementById('modalPickupLoc');
+    const elDrop = document.getElementById('modalDropoffLoc');
+    const elDT = document.getElementById('modalDateTime');
+    const elVeh = document.getElementById('modalVehicle');
+    const elTot = document.getElementById('modalTotalPrice');
+    if (elRef) elRef.textContent = bookingRecord.ref;
+    if (elName) elName.textContent = bookingRecord.customer_name;
+    if (elPick) elPick.textContent = bookingRecord.pickup;
+    if (elDrop) elDrop.textContent = bookingRecord.dropoff;
+    if (elDT) elDT.textContent = `${formatDateDisplay(bookingRecord.date)} at ${bookingRecord.time || '04:30'}`;
+    if (elVeh) elVeh.textContent = bookingRecord.vehicle;
+    if (elTot) elTot.textContent = `£${Number(bookingRecord.amount).toFixed(2)}`;
 
     const modal = document.getElementById('modalBookingSuccess');
     if (modal) modal.classList.add('show');
 
-    if (insertResult.success) {
-      showToast('Booking successfully saved to Supabase database!');
+    if (insertResult && insertResult.success) {
+      showToast('Stripe payment verified & booking saved to Supabase!');
       loadDashboardFromSupabase();
     } else {
-      showToast('Booking confirmed locally. (Supabase sync pending)');
+      showToast('Stripe payment verified & booking confirmed locally.');
     }
+
+    return bookingRecord;
+  }
+
+  // Launch Stripe Hosted Checkout Session (or Test Simulator if key not configured yet)
+  async function handlePaymentSubmit(e) {
+    if (e && typeof e.preventDefault === 'function') e.preventDefault();
+    const payBtn = document.getElementById('btnCompletePayment');
+    const originalHtml = payBtn ? payBtn.innerHTML : '';
+
+    if (payBtn) {
+      payBtn.disabled = true;
+      payBtn.innerHTML = `<span>⏳ Opening Secure Stripe Checkout...</span>`;
+    }
+
+    const randomRef = '#JR-' + Math.floor(1000 + Math.random() * 9000);
+    const bookingRecord = buildCurrentBookingRecord(randomRef);
+    const preferredMethod = document.getElementById('stripePreferredMethod')?.value || 'card_wallets';
+
+    try {
+      sessionStorage.setItem(STRIPE_PENDING_KEY, JSON.stringify({
+        bookingRecord,
+        createdAt: Date.now()
+      }));
+    } catch (err) {}
+
+    let sessionData = null;
+    try {
+      const originBase = (typeof window !== 'undefined' && window.location && window.location.origin && window.location.origin !== 'null')
+        ? window.location.origin
+        : 'http://localhost:5173';
+
+      const resp = await fetch('/api/create-checkout-session', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          bookingRef: randomRef,
+          amountGbp: bookingRecord.amount,
+          vehicleName: bookingRecord.vehicle,
+          pickup: bookingRecord.pickup,
+          dropoff: bookingRecord.dropoff,
+          date: bookingRecord.date,
+          time: bookingRecord.time,
+          customerEmail: bookingRecord.customer_email,
+          customerName: bookingRecord.customer_name,
+          preferredMethod,
+          origin: originBase
+        })
+      });
+
+      if (resp.ok) {
+        sessionData = await resp.json();
+      } else {
+        const errPayload = await resp.json().catch(() => ({}));
+        throw new Error(errPayload.error || `Stripe checkout error (${resp.status})`);
+      }
+    } catch (err) {
+      if (typeof window !== 'undefined' && (!window.location || window.location.protocol === 'file:' || err.message.includes('Failed to fetch'))) {
+        sessionData = {
+          ok: true,
+          mode: 'local_test_sandbox',
+          configured: false,
+          sessionId: `cs_test_local_${randomRef.replace('#', '')}_${Date.now()}`,
+          bookingRef: randomRef
+        };
+      } else {
+        if (payBtn) {
+          payBtn.disabled = false;
+          payBtn.innerHTML = originalHtml;
+        }
+        showToast(err.message || 'Could not start Stripe Checkout session.');
+        return;
+      }
+    }
+
+    if (sessionData && sessionData.configured && sessionData.url) {
+      if (payBtn) {
+        payBtn.disabled = false;
+        payBtn.innerHTML = originalHtml;
+      }
+      window.location.href = sessionData.url;
+      return;
+    }
+
+    // Interactive Local Test Mode Simulator (used before STRIPE_SECRET_KEY is added to .env)
+    stripeRuntime.pendingSandbox = {
+      bookingRecord,
+      sessionId: (sessionData && sessionData.sessionId) || `cs_test_local_${randomRef.replace('#', '')}_${Date.now()}`
+    };
+
+    if (payBtn) {
+      payBtn.disabled = false;
+      payBtn.innerHTML = originalHtml;
+    }
+
+    const amtEl = document.getElementById('stripeTestAmount');
+    const refEl = document.getElementById('stripeTestRef');
+    const routeEl = document.getElementById('stripeTestRoute');
+    const custEl = document.getElementById('stripeTestCustomer');
+    if (amtEl) amtEl.textContent = `£${Number(bookingRecord.amount).toFixed(2)}`;
+    if (refEl) refEl.textContent = `Booking Ref: ${bookingRecord.ref}`;
+    if (routeEl) routeEl.textContent = `${bookingRecord.pickup} → ${bookingRecord.dropoff}`;
+    if (custEl) custEl.textContent = `${bookingRecord.customer_name} (${bookingRecord.customer_email})`;
+
+    const sandboxModal = document.getElementById('modalStripeTestCheckout');
+    if (sandboxModal) sandboxModal.classList.add('show');
+  }
+
+  // Complete or cancel local Stripe Test Simulator checkout
+  async function completeLocalStripeSandbox(action) {
+    const sandboxModal = document.getElementById('modalStripeTestCheckout');
+    if (sandboxModal) sandboxModal.classList.remove('show');
+
+    if (action !== 'paid') {
+      stripeRuntime.pendingSandbox = null;
+      try { sessionStorage.removeItem(STRIPE_PENDING_KEY); } catch (err) {}
+      showToast('Stripe Test Checkout cancelled. No charge made.');
+      return { status: 'cancelled' };
+    }
+
+    let pending = stripeRuntime.pendingSandbox;
+    if (!pending) {
+      try {
+        const stored = JSON.parse(sessionStorage.getItem(STRIPE_PENDING_KEY) || 'null');
+        if (stored && stored.bookingRecord) {
+          pending = {
+            bookingRecord: stored.bookingRecord,
+            sessionId: `cs_test_local_${stored.bookingRecord.ref.replace('#', '')}_${Date.now()}`
+          };
+        }
+      } catch (err) {}
+    }
+
+    if (!pending || !pending.bookingRecord) {
+      showToast('No active test booking found.');
+      return { status: 'missing' };
+    }
+
+    const methodSelect = document.getElementById('stripeTestMethodSelect');
+    const selectedLabel = (methodSelect && methodSelect.value) || 'Visa •••• 4242 (Stripe Test)';
+
+    let verified = { ok: true, paid: true };
+    try {
+      const resp = await fetch(`/api/verify-checkout-session?session_id=${encodeURIComponent(pending.sessionId)}`);
+      if (resp.ok) {
+        verified = await resp.json();
+      }
+    } catch (err) {}
+
+    stripeRuntime.pendingSandbox = null;
+    try { sessionStorage.removeItem(STRIPE_PENDING_KEY); } catch (err) {}
+
+    if (!verified.paid) {
+      showToast('Stripe test session was not marked paid.');
+      return { status: 'unpaid' };
+    }
+
+    const finalized = await finalizeConfirmedBooking(pending.bookingRecord, selectedLabel);
+    return { status: 'paid', booking: finalized };
+  }
+
+  // Handle redirect return from checkout.stripe.com (?stripe_status=success|cancelled&session_id=...)
+  async function handleStripeCheckoutReturn() {
+    if (typeof window === 'undefined' || !window.location) return false;
+    const params = new URLSearchParams(window.location.search || '');
+    const stripeStatus = params.get('stripe_status');
+    const sessionId = params.get('session_id');
+    const refParam = params.get('ref');
+
+    if (!stripeStatus) return false;
+
+    try {
+      window.history.replaceState(null, '', `${window.location.pathname}#payment`);
+    } catch (err) {}
+
+    if (stripeStatus === 'cancelled') {
+      try { sessionStorage.removeItem(STRIPE_PENDING_KEY); } catch (err) {}
+      navigateTo('payment');
+      showToast('Stripe Checkout was cancelled. You can resume payment anytime.');
+      return 'cancelled';
+    }
+
+    if (stripeStatus === 'success' && sessionId) {
+      navigateTo('payment');
+      let verifyData = null;
+      try {
+        const resp = await fetch(`/api/verify-checkout-session?session_id=${encodeURIComponent(sessionId)}`);
+        if (resp.ok) verifyData = await resp.json();
+      } catch (err) {}
+
+      if (!verifyData || !verifyData.ok || !verifyData.paid) {
+        showToast('Unable to verify Stripe payment session. Please contact dispatch.');
+        return 'failed';
+      }
+
+      let pendingRecord = null;
+      try {
+        const saved = JSON.parse(sessionStorage.getItem(STRIPE_PENDING_KEY) || 'null');
+        if (saved && saved.bookingRecord) pendingRecord = saved.bookingRecord;
+      } catch (err) {}
+
+      if (!pendingRecord) {
+        const meta = verifyData.metadata || {};
+        pendingRecord = buildCurrentBookingRecord(meta.booking_ref || refParam || '#JR-PAID');
+        if (meta.pickup) pendingRecord.pickup = meta.pickup;
+        if (meta.dropoff) pendingRecord.dropoff = meta.dropoff;
+        if (meta.date) pendingRecord.date = meta.date;
+        if (meta.time) pendingRecord.time = meta.time;
+        if (meta.vehicle) pendingRecord.vehicle = meta.vehicle;
+        if (meta.customer_name) pendingRecord.customer_name = meta.customer_name;
+        if (meta.customer_email) pendingRecord.customer_email = meta.customer_email;
+        if (verifyData.amountTotalGbp) pendingRecord.amount = verifyData.amountTotalGbp;
+      }
+
+      try { sessionStorage.removeItem(STRIPE_PENDING_KEY); } catch (err) {}
+      await finalizeConfirmedBooking(pendingRecord, verifyData.paymentMethodLabel || 'Stripe Checkout');
+      return 'paid';
+    }
+
+    return false;
   }
 
   function closeSuccessModal() {
@@ -2092,11 +2635,11 @@ const App = (() => {
             {
               id: 'pay-1',
               booking_ref: '#JR-8821',
-              amount: 75.00,
+              amount: 135.00,
               status: 'Paid',
               payment_method: 'Visa •••• 4242',
               created_at: '2026-10-21',
-              pickup: 'Stroud, Cotswolds, GL5',
+              pickup: 'Biggleswade, Central Bedfordshire, SG18',
               dropoff: 'London Heathrow Terminal 5',
               vehicle: 'Executive Chauffeur Sedan',
               date: '2026-10-24',
@@ -2105,12 +2648,12 @@ const App = (() => {
             {
               id: 'pay-2',
               booking_ref: '#JR-7412',
-              amount: 110.00,
+              amount: 55.00,
               status: 'Paid',
               payment_method: 'Mastercard •••• 8821',
               created_at: '2026-10-14',
-              pickup: 'Tetbury, Gloucestershire',
-              dropoff: 'London Gatwick South Terminal',
+              pickup: 'Sandy, Central Bedfordshire, SG19',
+              dropoff: 'London Luton Airport (LTN)',
               vehicle: 'Mercedes V-Class MPV',
               date: '2026-10-14',
               time: '08:15'
@@ -2120,11 +2663,11 @@ const App = (() => {
       }
 
       container.innerHTML = payments.map(p => {
-        const amt = Number(p.amount) || 75;
+        const amt = Number(p.amount) || 135;
         const ref = p.booking_ref || '#JR-8821';
         const method = p.payment_method || 'Stripe Encrypted Card';
         const dateStr = p.created_at ? new Date(p.created_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : 'Recent';
-        const pickup = (p.pickup || 'Stroud, Cotswolds').replace(/'/g, "\\'");
+        const pickup = (p.pickup || 'Biggleswade, Central Bedfordshire').replace(/'/g, "\\'");
         const dropoff = (p.dropoff || 'Heathrow T5').replace(/'/g, "\\'");
         const vehicle = (p.vehicle || 'Executive Sedan').replace(/'/g, "\\'");
         const dateVal = p.date || dateStr;
@@ -2289,7 +2832,7 @@ const App = (() => {
     if (modal) {
       modal.classList.add('show');
     } else {
-      showToast('Connecting you with 24/7 UK Dispatch Support on 01453 888 999...');
+      showToast('Connecting you with 24/7 UK Dispatch Support on 01767 601-601 / 01462 441-441...');
     }
   }
 
@@ -2486,7 +3029,7 @@ const App = (() => {
           role: isAllowlistedAdmin ? 'admin' : 'customer',
           isAdmin: isAllowlistedAdmin,
           status: supProfile.status || 'Active',
-          location: supProfile.address || supProfile.location || 'Gloucestershire, UK',
+          location: supProfile.address || supProfile.location || 'Central Bedfordshire, UK',
           notes: supProfile.notes || '',
           rides: Number(supProfile.trips_count || supProfile.rides || 0),
           spent: Number(supProfile.total_spent || supProfile.spent || 0)
@@ -2504,7 +3047,7 @@ const App = (() => {
           role: isAllowlistedAdmin ? 'admin' : 'customer',
           isAdmin: isAllowlistedAdmin,
           status: 'Active',
-          location: isAllowlistedAdmin ? "Jo's Rural Cars HQ, Stroud, GL5 1AA" : 'Gloucestershire, Cotswolds',
+          location: isAllowlistedAdmin ? "Jo's Rural Cars HQ, Biggleswade, SG18 0AA" : 'Central Bedfordshire, UK',
           notes: isAllowlistedAdmin ? 'Head of Executive Dispatch.' : 'Verified via passenger portal',
           rides: 0,
           spent: 0
@@ -2614,7 +3157,7 @@ const App = (() => {
         role: 'customer',
         isAdmin: false,
         status: 'Active',
-        location: 'Cotswolds / London',
+        location: 'Central Bedfordshire / London',
         notes: 'Registered online via passenger portal',
         rides: 0,
         spent: 0,
@@ -2631,7 +3174,7 @@ const App = (() => {
           phone,
           tier: 'Standard',
           status: 'Active',
-          location: 'Cotswolds / London',
+          location: 'Central Bedfordshire / London',
           notes: 'Registered via web portal'
         });
       } catch (err) {}
@@ -2781,7 +3324,7 @@ const App = (() => {
           role: 'customer',
           isAdmin: false,
           status: 'Active',
-          location: 'Cotswolds & London',
+          location: 'Central Bedfordshire & London',
           notes: 'Google OAuth Verified Profile',
           rides: 1,
           spent: 85,
@@ -3003,7 +3546,7 @@ const App = (() => {
       const sPass = document.getElementById('signinPassDisplay');
       const sVeh = document.getElementById('signinVehicleDisplay');
 
-      if (sPickup) sPickup.textContent = state.booking.pickup || 'Stroud, Cotswolds, GL5';
+      if (sPickup) sPickup.textContent = state.booking.pickup || 'Biggleswade, Central Bedfordshire, SG18';
       if (sDropoff) sDropoff.textContent = state.booking.dropoff || 'London Heathrow Airport (LHR)';
       if (sDate) sDate.textContent = `📅 ${formatDateDisplay(state.booking.date)}`;
       if (sTime) sTime.textContent = `⏰ ${state.booking.time || '04:30 AM'}`;
@@ -3221,7 +3764,7 @@ const App = (() => {
         role: 'customer',
         isAdmin: false,
         status: 'Active',
-        location: 'Cotswolds / London',
+        location: 'Central Bedfordshire / London',
         notes: 'Registered online via customer sign in portal',
         rides: 0,
         spent: 0,
@@ -3238,7 +3781,7 @@ const App = (() => {
           phone: newUser.phone,
           tier: 'Standard',
           status: 'Active',
-          location: 'Cotswolds / London',
+          location: 'Central Bedfordshire / London',
           notes: 'Registered via web portal'
         });
       } catch (err) {}
@@ -3484,6 +4027,7 @@ const App = (() => {
     if (defaultPickup) {
       state.booking.pickup = defaultPickup;
     }
+    recalculateDynamicFares(state.booking.pickup, state.booking.dropoff);
     showToast(`Selected ${airportName}. Choose your executive vehicle.`);
     navigateTo('select-vehicle');
   }
@@ -3646,12 +4190,12 @@ const App = (() => {
               customer_name: 'James Doe',
               customer_email: 'james@example.com',
               customer_phone: '+44 7700 900000',
-              pickup: 'Stroud, Cotswolds, GL5',
+              pickup: 'Biggleswade, Central Bedfordshire, SG18',
               dropoff: 'London Heathrow Terminal 5',
               date: '2026-10-24',
               time: '04:30',
               vehicle: 'Executive (Mercedes-Benz S-Class)',
-              amount: 75,
+              amount: 135,
               status: 'Confirmed',
               payment_status: 'Paid',
               assigned_driver: 'Arthur Pendelton',
@@ -3662,12 +4206,12 @@ const App = (() => {
               customer_name: 'Lady Clara Morrison',
               customer_email: 'clara@morrison.co.uk',
               customer_phone: '+44 7700 900888',
-              pickup: 'Tetbury, Cotswolds, GL8',
-              dropoff: 'London Heathrow Terminal 2',
+              pickup: 'Sandy, Central Bedfordshire, SG19',
+              dropoff: 'London Luton Airport (LTN)',
               date: '2026-10-25',
               time: '06:00',
               vehicle: 'Business Class (Mercedes S-Class LWB)',
-              amount: 145,
+              amount: 55,
               status: 'Confirmed',
               payment_status: 'Paid',
               assigned_driver: 'Sarah Jenkins',
@@ -3676,14 +4220,14 @@ const App = (() => {
             {
               ref: '#JR-7930',
               customer_name: 'Sir Robert Sterling',
-              customer_email: 'r.sterling@cotswolds.org',
+              customer_email: 'r.sterling@bedfordshire.org',
               customer_phone: '+44 7700 900712',
-              pickup: 'Cirencester, Cotswolds, GL7',
+              pickup: 'Ampthill, Central Bedfordshire, MK45',
               dropoff: 'London Gatwick North Terminal',
               date: todayStr,
               time: '14:15',
               vehicle: 'Luxury MPV (Mercedes V-Class)',
-              amount: 185,
+              amount: 220,
               status: 'En Route',
               payment_status: 'Paid',
               assigned_driver: 'Marcus Brody',
@@ -3729,7 +4273,7 @@ const App = (() => {
                 role: isAllowAdmin ? 'admin' : 'customer',
                 isAdmin: isAllowAdmin,
                 status: p.status || 'Active',
-                location: p.address || 'Gloucestershire, UK',
+                location: p.address || 'Central Bedfordshire, UK',
                 notes: p.notes || '',
                 rides: Number(p.trips_count || 0),
                 spent: Number(p.total_spent || 0)
@@ -3763,11 +4307,15 @@ const App = (() => {
 
       // Sync System Rates Inputs
       const r = state.admin.rates;
-      if (document.getElementById('sysRateHeathrow')) document.getElementById('sysRateHeathrow').value = r.heathrow || 45;
-      if (document.getElementById('sysRateGatwick')) document.getElementById('sysRateGatwick').value = r.gatwick || 65;
+      if (document.getElementById('sysRateHeathrow')) document.getElementById('sysRateHeathrow').value = r.heathrow || 135;
+      if (document.getElementById('sysRateGatwick')) document.getElementById('sysRateGatwick').value = r.gatwick || 220;
       if (document.getElementById('sysRateLuton')) document.getElementById('sysRateLuton').value = r.luton || 55;
-      if (document.getElementById('sysRateStansted')) document.getElementById('sysRateStansted').value = r.stansted || 60;
-      if (document.getElementById('sysRateBirmingham')) document.getElementById('sysRateBirmingham').value = r.birmingham || 75;
+      if (document.getElementById('sysRateStansted')) document.getElementById('sysRateStansted').value = r.stansted || 100;
+      if (document.getElementById('sysRateBirmingham')) document.getElementById('sysRateBirmingham').value = r.birmingham || 190;
+      if (document.getElementById('sysRateBristol')) document.getElementById('sysRateBristol').value = r.bristol || 300;
+      if (document.getElementById('sysRatePetrol')) document.getElementById('sysRatePetrol').value = Number(r.petrolPrice || 1.45).toFixed(2);
+      if (document.getElementById('sysRatePerMile')) document.getElementById('sysRatePerMile').value = Number(r.perMileRate || 2.50).toFixed(2);
+      renderAdminRegionalRateMatrix();
 
       // Sync System Policies Checkboxes
       const p = state.admin.policies;
@@ -4024,7 +4572,7 @@ const App = (() => {
           <td>${b.pickup || ''} &rarr; ${b.dropoff || ''}</td>
           <td>${formatDateDisplay(b.date)} ${b.time || ''}</td>
           <td><strong>&pound;${amount.toFixed(2)}</strong></td>
-          <td><span class="badge-status badge-confirmed">💳 Card (Stripe)</span></td>
+          <td><span class="badge-status badge-confirmed">💳 ${b.payment_method || 'Stripe Checkout'}</span></td>
           <td><span class="badge-status ${statusClass}">✓ ${status}</span></td>
         </tr>
       `;
@@ -4586,7 +5134,7 @@ const App = (() => {
     const phone = document.getElementById('usrFormPhone').value.trim();
     const email = document.getElementById('usrFormEmail').value.trim();
     const tier = document.getElementById('usrFormTier').value;
-    const location = document.getElementById('usrFormLocation').value.trim() || 'Cotswolds & London';
+    const location = document.getElementById('usrFormLocation').value.trim() || 'Central Bedfordshire & London';
     const status = document.getElementById('usrFormStatus').value;
     const notes = document.getElementById('usrFormNotes').value.trim() || 'Standard executive service';
 
@@ -4656,7 +5204,8 @@ const App = (() => {
             <div class="admin-car-specs-row">
               <span class="spec-pill">👤 ${car.passengers || 3} Max</span>
               <span class="spec-pill">🧳 ${car.luggage || 2} Luggage</span>
-              <span class="spec-pill">💷 &pound;${car.basePrice || 45} Base</span>
+              <span class="spec-pill">⛽ ${car.mpg || 40} MPG</span>
+              <span class="spec-pill">💷 &pound;${car.basePrice || 184} Base</span>
             </div>
 
             <div style="font-size: 0.82rem; color: #475569; margin-bottom: 14px; background: #f8fafc; padding: 8px 10px; border-radius: 6px; border: 1px solid var(--color-border); display: flex; align-items: center; justify-content: space-between; gap: 8px;">
@@ -5349,32 +5898,76 @@ const App = (() => {
     showToast(`Dispatch transfer ${randomRef} created successfully.`);
   }
 
+  // Render UK Regional & Car Appliance Tariff Matrix in Admin System Pane
+  function renderAdminRegionalRateMatrix() {
+    const el = document.getElementById('adminRegionalRateMatrix');
+    if (!el) return;
+
+    const sampleCorridors = [
+      { label: 'Central Beds (Biggleswade) → Luton (LTN)', pickup: 'Biggleswade Market Square, SG18', dropoff: 'London Luton Airport (LTN)' },
+      { label: 'Central Beds (Biggleswade) → Stansted (STN)', pickup: 'Biggleswade Market Square, SG18', dropoff: 'London Stansted Airport (STN)' },
+      { label: 'Central Beds (Biggleswade) → Heathrow (LHR)', pickup: 'Biggleswade Market Square, SG18', dropoff: 'London Heathrow Terminal 5 (LHR)' },
+      { label: 'Central Beds (Ampthill) → Gatwick (LGW)', pickup: 'Ampthill Town Centre, MK45', dropoff: 'London Gatwick South Terminal (LGW)' },
+      { label: 'Central Beds (Flitwick) → Birmingham (BHX)', pickup: 'Flitwick Station (Thameslink), MK45', dropoff: 'Birmingham International Airport (BHX)' },
+      { label: 'Central Beds (Sandy) → Cambridge (CB1)', pickup: 'Sandy Railway Station, SG19', dropoff: 'Cambridge Science Park, CB4' },
+      { label: 'Central Beds (Biggleswade) → Central London (W1)', pickup: 'Biggleswade Market Square, SG18', dropoff: 'Central London / Mayfair, W1' },
+      { label: 'Central Beds (Cranfield) → Oxford (OX1)', pickup: 'Cranfield Technology Park, MK43', dropoff: 'Oxford City Centre, OX1' },
+      { label: 'Central Beds (Dunstable) → Luton (LTN)', pickup: 'Dunstable Downs & High Street, LU6', dropoff: 'London Luton Airport (LTN)' },
+      { label: 'Central Beds (Leighton Buzzard) → Heathrow (LHR)', pickup: 'Leighton Buzzard Station, LU7', dropoff: 'London Heathrow Terminal 5 (LHR)' },
+      { label: 'Central Beds (Biggleswade) → Bristol (BRS)', pickup: 'Biggleswade Market Square, SG18', dropoff: 'Bristol Airport (BRS)' },
+      { label: 'Central Beds (Biggleswade) → Manchester (MAN)', pickup: 'Biggleswade Market Square, SG18', dropoff: 'Manchester City / Airport (MAN)' }
+    ];
+
+    el.innerHTML = sampleCorridors.map(c => {
+      const s = calculateVehicleQuote('sedan', c.pickup, c.dropoff);
+      const ex = calculateVehicleQuote('executive', c.pickup, c.dropoff);
+      const es = calculateVehicleQuote('estate', c.pickup, c.dropoff);
+      const mp = calculateVehicleQuote('mpv', c.pickup, c.dropoff);
+      return `
+        <tr>
+          <td><strong>${c.label}</strong><br><span class="text-xs text-muted">${s.metrics.miles} mi &bull; ${s.metrics.regionLabel}</span></td>
+          <td>£${s.total}<br><span class="text-xs text-muted">~£${s.fuelCost} fuel</span></td>
+          <td>£${ex.total}<br><span class="text-xs text-muted">Wi-Fi/Quiet</span></td>
+          <td>£${es.total}<br><span class="text-xs text-muted">AWD/ISOFIX</span></td>
+          <td><strong>£${mp.total}</strong><br><span class="text-xs text-muted">8-Pax/~£${mp.fuelCost} fuel</span></td>
+        </tr>
+      `;
+    }).join('');
+  }
+
   // Save System Rates
-  function saveSystemRates() {
+  async function saveSystemRates() {
     if (!requireAdminAccess()) return;
-    const heathrow = Number(document.getElementById('sysRateHeathrow')?.value) || 45;
-    const gatwick = Number(document.getElementById('sysRateGatwick')?.value) || 65;
+    const heathrow = Number(document.getElementById('sysRateHeathrow')?.value) || 135;
+    const gatwick = Number(document.getElementById('sysRateGatwick')?.value) || 220;
     const luton = Number(document.getElementById('sysRateLuton')?.value) || 55;
-    const stansted = Number(document.getElementById('sysRateStansted')?.value) || 60;
-    const birmingham = Number(document.getElementById('sysRateBirmingham')?.value) || 75;
+    const stansted = Number(document.getElementById('sysRateStansted')?.value) || 100;
+    const birmingham = Number(document.getElementById('sysRateBirmingham')?.value) || 190;
+    const bristol = Number(document.getElementById('sysRateBristol')?.value) || 300;
+    const petrolPrice = parseFloat(document.getElementById('sysRatePetrol')?.value) || 1.45;
+    const perMileRate = parseFloat(document.getElementById('sysRatePerMile')?.value) || 2.50;
 
     state.admin.rates = {
+      rateVersion: 3,
       heathrow,
       gatwick,
       luton,
       stansted,
-      birmingham
+      birmingham,
+      bristol,
+      petrolPrice,
+      perMileRate
     };
 
     saveAdminRatesStorage();
+    recalculateDynamicFares(state.booking.pickup, state.booking.dropoff);
+    renderAdminRegionalRateMatrix();
 
-    // Dynamically update vehicle fleet base rates
-    if (state.vehicles.sedan) {
-      state.vehicles.sedan.basePrice = heathrow;
-      state.vehicles.sedan.total = heathrow + state.vehicles.sedan.tax;
-    }
+    try {
+      await updateSystemSettings({ per_mile_rate: perMileRate, base_price: heathrow });
+    } catch (e) {}
 
-    showToast('Airport transfer rates saved and published live.');
+    showToast('Regional rates, petrol tariff, and car appliance tiers published live.');
   }
 
   // Toggle System Setting
@@ -5587,14 +6180,14 @@ CREATE POLICY "Public Insert Payments" ON public.payments FOR INSERT WITH CHECK 
       if (found) {
         ride = startOngoingRide(found);
       } else {
-        // Fallback to currently confirmed booking in state or standard Cotswolds transfer
+        // Fallback to currently confirmed booking in state or standard Central Bedfordshire transfer
         ride = startOngoingRide({
           ref: `#${cleanRef}`,
-          pickup: state.booking.pickup || 'Stroud, Cotswolds, GL5',
+          pickup: state.booking.pickup || 'Biggleswade, Central Bedfordshire, SG18',
           dropoff: state.booking.dropoff || 'London Heathrow Terminal 5',
           date: state.booking.date || new Date().toISOString().split('T')[0],
           time: state.booking.time || '04:30',
-          amount: 75.00,
+          amount: 135.00,
           customer_name: (state.currentUser && state.currentUser.name) || 'James Doe',
           assigned_driver: 'Dave M. (Mercedes E-Class)',
           vehicle: 'Executive Mercedes-Benz E-Class',
@@ -5622,7 +6215,7 @@ CREATE POLICY "Public Insert Payments" ON public.payments FOR INSERT WITH CHECK 
     const pickupMeta = document.getElementById('trackPickupMeta');
     const dropoffMeta = document.getElementById('trackDropoffMeta');
 
-    if (pickupAddress) pickupAddress.textContent = ride.pickup || 'Stroud, Cotswolds, GL5';
+    if (pickupAddress) pickupAddress.textContent = ride.pickup || 'Biggleswade, Central Bedfordshire, SG18';
     if (dropoffAddress) dropoffAddress.textContent = ride.dropoff || 'London Heathrow Terminal 5';
     if (pickupMeta) pickupMeta.textContent = `Pickup Scheduled: ${formatDateDisplay(ride.date)} at ${ride.time || '04:30 AM'}`;
     if (dropoffMeta) dropoffMeta.innerHTML = `Drop-off: ${ride.dropoff} &bull; Flight Telemetry Active`;
@@ -5697,7 +6290,7 @@ CREATE POLICY "Public Insert Payments" ON public.payments FOR INSERT WITH CHECK 
       [RIDE_STAGES.EN_ROUTE]: {
         x: 160, y: 160,
         driverStatus: `${ride.driverName || 'Dave M.'} • En Route to Passenger (~7 mins away)`,
-        speed: '32 mph • On Cotswolds Arterial',
+        speed: '32 mph • On Central Bedfordshire Arterial',
         carTag: 'En Route to Pickup',
         dist: '~86 Miles',
         eta: 'Arriving in 7 mins'
@@ -5758,7 +6351,7 @@ CREATE POLICY "Public Insert Payments" ON public.payments FOR INSERT WITH CHECK 
     // Update Floating Telemetry Strip
     const livePassLoc = document.getElementById('liveMapPassengerLocation');
     if (livePassLoc) {
-      livePassLoc.textContent = ride.pickup || 'Cirencester, Cotswolds, GL7';
+      livePassLoc.textContent = ride.pickup || 'Biggleswade, Central Bedfordshire, SG18';
     }
 
     const liveDriverLoc = document.getElementById('liveMapDriverLocation');
@@ -5877,6 +6470,15 @@ CREATE POLICY "Public Insert Payments" ON public.payments FOR INSERT WITH CHECK 
         stepTime.textContent = timeline[i - 1].timestamp || timeline[i - 1].time || 'Logged';
       }
     }
+  }
+
+  function escapeHtml(value) {
+    return String(value ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
   }
 
   // Render Recorded Milestones Timeline
@@ -6054,7 +6656,7 @@ CREATE POLICY "Public Insert Payments" ON public.payments FOR INSERT WITH CHECK 
       if (ride) {
         tripTitle.textContent = `${ride.ref}: ${ride.pickup} → ${ride.dropoff}`;
       } else {
-        tripTitle.textContent = `#${cleanRef}: Stroud, Cotswolds → London Heathrow T5`;
+        tripTitle.textContent = `#${cleanRef}: Biggleswade, Central Bedfordshire → London Heathrow T5`;
       }
     }
 
@@ -6120,7 +6722,7 @@ CREATE POLICY "Public Insert Payments" ON public.payments FOR INSERT WITH CHECK 
           activeList.push({
             ref: b.ref,
             customer_name: b.customer_name || 'Passenger',
-            pickup: b.pickup || 'Stroud, Cotswolds',
+            pickup: b.pickup || 'Biggleswade, Central Bedfordshire',
             dropoff: b.dropoff || 'London Heathrow',
             vehicle: b.vehicle || 'Mercedes-Benz E-Class',
             driverName: b.assigned_driver || 'Dave M.',
@@ -6293,11 +6895,14 @@ CREATE POLICY "Public Insert Payments" ON public.payments FOR INSERT WITH CHECK 
     }
     navigateTo(initialHash);
 
-    // Initialize authenticated user header & badges
+    // Initialize authenticated user header & badges and dynamic fuel/region quotes
+    recalculateDynamicFares(state.booking.pickup, state.booking.dropoff);
     updateUserUI();
 
     // Run Supabase health check and load real bookings
     initSupabase();
+    refreshStripeStatusBanner();
+    handleStripeCheckoutReturn();
   }
 
   // Run on DOM loaded
@@ -6462,6 +7067,9 @@ CREATE POLICY "Public Insert Payments" ON public.payments FOR INSERT WITH CHECK 
     closeManualBookingModal,
     handleManualBookingSubmit,
     saveSystemRates,
+    calculateRouteMetrics,
+    calculateVehicleQuote,
+    recalculateDynamicFares,
     toggleSystemSetting,
     syncAdminWithSupabase,
     exportBookingsCsv,
@@ -6471,7 +7079,11 @@ CREATE POLICY "Public Insert Payments" ON public.payments FOR INSERT WITH CHECK 
     handleAdminPinSubmit,
     lockAdminSession,
     isAuthorizedAdminSession,
-    isAdminPanelUnlocked
+    isAdminPanelUnlocked,
+    completeLocalStripeSandbox,
+    refreshStripeStatusBanner,
+    handleStripeCheckoutReturn,
+    finalizeConfirmedBooking
   };
 })();
 

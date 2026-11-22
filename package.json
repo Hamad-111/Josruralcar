@@ -7,7 +7,10 @@
     "dev": "vite --host",
     "build": "vite build",
     "preview": "vite preview",
-    "start": "node server.js"
+    "start": "node server.js",
+    "test:seo": "node scratch/verify_seo.js",
+    "test:payment": "node scratch/test_payment_verification_comprehensive.js",
+    "test": "npm run test:payment && npm run test:seo"
   },
   "devDependencies": {
     "vite": "^6.2.0"
