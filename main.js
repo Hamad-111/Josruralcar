@@ -252,6 +252,7 @@ const App = (() => {
       selectedDriverTripId: 'JR-8821'
     },
     booking: {
+      bookingType: 'airport',
       pickup: 'Biggleswade, Central Bedfordshire, SG18',
       dropoff: 'London Heathrow Terminal 5',
       date: '2026-10-24',
@@ -890,14 +891,146 @@ const App = (() => {
     state.booking.time = time || state.booking.time;
     state.booking.passengers = passengers || state.booking.passengers;
 
+    const metrics = calculateRouteMetrics(state.booking.pickup, state.booking.dropoff);
+    if (metrics.isLocalTaxi) {
+      state.booking.bookingType = 'local';
+    } else if (isOutOfAreaOrAirportLocation(state.booking.dropoff) || isOutOfAreaOrAirportLocation(state.booking.pickup)) {
+      state.booking.bookingType = 'airport';
+    }
+
     state.booking.nextStep = 'select-vehicle';
     recalculateDynamicFares(state.booking.pickup, state.booking.dropoff);
-    showToast('Route saved. Choose your executive vehicle.');
+    showToast(metrics.isLocalTaxi ? 'Local Central Beds route saved. Call dispatch anytime or choose your vehicle.' : 'Route saved. Choose your executive vehicle.');
+    navigateTo('select-vehicle');
+  }
+
+  // Toggle Booking Mode between Airport/Out-of-Area and Local Taxi
+  function setBookingMode(mode, source = 'hero') {
+    const normalized = mode === 'local' ? 'local' : 'airport';
+    state.booking.bookingType = normalized;
+
+    const pEl = document.getElementById(source === 'fleet' ? 'fleetPickupInput' : 'widgetPickup');
+    const dEl = document.getElementById(source === 'fleet' ? 'fleetDropoffInput' : 'widgetDropoff');
+
+    if (normalized === 'local') {
+      if (pEl && (!pEl.value.trim() || isOutOfAreaOrAirportLocation(pEl.value))) {
+        pEl.value = 'Biggleswade, Central Bedfordshire, SG18';
+      }
+      if (dEl && (!dEl.value.trim() || isOutOfAreaOrAirportLocation(dEl.value))) {
+        dEl.value = 'Sandy, Central Bedfordshire, SG19';
+      }
+    } else {
+      if (dEl && (!dEl.value.trim() || !isOutOfAreaOrAirportLocation(dEl.value))) {
+        dEl.value = 'London Heathrow Terminal 5';
+      }
+    }
+
+    if (pEl && pEl.value.trim()) state.booking.pickup = pEl.value.trim();
+    if (dEl && dEl.value.trim()) state.booking.dropoff = dEl.value.trim();
+
+    updateBookingModeAndCallUI();
+    if (source === 'fleet') {
+      onFleetRouteInputChanged();
+    } else {
+      recalculateDynamicFares(state.booking.pickup, state.booking.dropoff);
+    }
+  }
+
+  function onHeroWidgetRouteChanged() {
+    const pickup = document.getElementById('widgetPickup')?.value.trim() || '';
+    const dropoff = document.getElementById('widgetDropoff')?.value.trim() || '';
+    if (pickup) state.booking.pickup = pickup;
+    if (dropoff) state.booking.dropoff = dropoff;
+
+    if (isLocalTaxiJourney(pickup, dropoff, state.booking.bookingType)) {
+      if (isCentralBedsCoreLocation(pickup) && isCentralBedsCoreLocation(dropoff) && !isOutOfAreaOrAirportLocation(dropoff)) {
+        state.booking.bookingType = 'local';
+      }
+    } else if (isOutOfAreaOrAirportLocation(dropoff) || isOutOfAreaOrAirportLocation(pickup)) {
+      state.booking.bookingType = 'airport';
+    }
+    updateBookingModeAndCallUI();
+  }
+
+  function updateBookingModeAndCallUI() {
+    const pickup = state.booking.pickup || '';
+    const dropoff = state.booking.dropoff || '';
+    const metrics = calculateRouteMetrics(pickup, dropoff);
+    const isLocal = Boolean(metrics.isLocalTaxi || state.booking.bookingType === 'local');
+
+    // Sync Hero & Fleet mode tab buttons
+    const heroAirportBtn = document.getElementById('btnHeroModeAirport');
+    const heroLocalBtn = document.getElementById('btnHeroModeLocal');
+    if (heroAirportBtn) heroAirportBtn.classList.toggle('active', !isLocal);
+    if (heroLocalBtn) heroLocalBtn.classList.toggle('active', isLocal);
+
+    const fleetAirportBtn = document.getElementById('btnFleetModeAirport');
+    const fleetLocalBtn = document.getElementById('btnFleetModeLocal');
+    if (fleetAirportBtn) fleetAirportBtn.classList.toggle('active', !isLocal);
+    if (fleetLocalBtn) fleetLocalBtn.classList.toggle('active', isLocal);
+
+    // Update Hero Local Call Option banner
+    const heroCallBanner = document.getElementById('heroLocalCallBanner');
+    if (heroCallBanner) {
+      heroCallBanner.style.display = isLocal ? 'block' : 'none';
+    }
+
+    const heroSearchText = document.getElementById('btnWidgetSearchText');
+    if (heroSearchText) {
+      heroSearchText.textContent = isLocal ? 'Search Local Taxis & Fares' : 'Search Vehicles';
+    }
+
+    // Build pre-filled WhatsApp local inquiry link
+    const waText = encodeURIComponent(
+      `Hello Jo's Rural Cars, I would like to book a local Central Bedfordshire taxi from ${pickup} to ${dropoff} on ${state.booking.date || 'upcoming date'} at ${state.booking.time || 'flexible time'} (${state.booking.passengers || '1-2 Passengers'}).`
+    );
+    const waUrl = `https://wa.me/447426885604?text=${waText}`;
+    ['heroLocalWhatsAppLink', 'fleetLocalWhatsAppLink', 'sidebarLocalWhatsAppLink'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.href = waUrl;
+    });
+
+    // Update Local Taxi Call banners across Select Vehicle, Sidebar, Modal, Passenger Details & Payment
+    const fleetCallBanner = document.getElementById('fleetLocalCallOption');
+    if (fleetCallBanner) fleetCallBanner.style.display = isLocal ? 'block' : 'none';
+
+    const sidebarCallBox = document.getElementById('sidebarLocalCallCard');
+    if (sidebarCallBox) sidebarCallBox.style.display = isLocal ? 'block' : 'none';
+
+    const fdaCallBtn = document.getElementById('btnFleetLocalCallDispatch');
+    if (fdaCallBtn) fdaCallBtn.style.display = isLocal ? 'inline-flex' : 'none';
+
+    const modalCallStrip = document.getElementById('modalLocalCallStrip');
+    if (modalCallStrip) modalCallStrip.style.display = isLocal ? 'block' : 'none';
+
+    const passCallStrip = document.getElementById('passLocalCallBanner');
+    if (passCallStrip) passCallStrip.style.display = isLocal ? 'block' : 'none';
+
+    const payCallStrip = document.getElementById('paymentLocalCallBanner');
+    if (payCallStrip) payCallStrip.style.display = isLocal ? 'block' : 'none';
+
+    // Update Fleet Route Pill Badge
+    const fleetPulseText = document.getElementById('fleetPulseModeText');
+    if (fleetPulseText) {
+      fleetPulseText.textContent = isLocal
+        ? 'Local Central Beds Taxi • Call 01767 601-601 or 01462 441-441'
+        : 'Chauffeurs Ready in Central Bedfordshire • £2.50 / Mile Out of Area';
+    }
+  }
+
+  // Quick Local Taxi Booking Helper from Homepage Coverage Section
+  function bookLocalTaxi(pickup, dropoff) {
+    state.booking.bookingType = 'local';
+    if (pickup) state.booking.pickup = pickup;
+    if (dropoff) state.booking.dropoff = dropoff;
+    recalculateDynamicFares(state.booking.pickup, state.booking.dropoff);
+    showToast(`Local taxi route selected: ${pickup.split(',')[0]} → ${dropoff.split(',')[0]}. Call option & vehicle fares ready.`);
     navigateTo('select-vehicle');
   }
 
   // Quick Select Airport from Airport Cards
   function quickSelectAirport(airportName, basePrice) {
+    state.booking.bookingType = 'airport';
     state.booking.dropoff = airportName;
     state.booking.nextStep = 'select-vehicle';
     recalculateDynamicFares(state.booking.pickup, state.booking.dropoff);
@@ -918,6 +1051,7 @@ const App = (() => {
     if (selectedRow) selectedRow.classList.add('selected-vcard');
 
     updateSummarySidebar();
+    updateBookingModeAndCallUI();
   }
 
   // Synthesized Web Audio API sound generator for dispatch alerts
@@ -976,15 +1110,42 @@ const App = (() => {
     }
   }
 
-  // 1. Curated Popular UK & Central Bedfordshire Locations for Smart User-Friendly Suggestions
+  // 1. Curated Popular Central Bedfordshire & Local Coverage Towns + UK Destinations
+  const CENTRAL_BEDS_LOCAL_TOWNS = [
+    { key: 'sandy', aliases: ['sandy', 'sg19 1', 'sg19 2', 'sg19 3'], name: 'Sandy, Central Bedfordshire, SG19', lat: 52.1306, lng: -0.2923 },
+    { key: 'biggleswade', aliases: ['biggleswade', 'sg18'], name: 'Biggleswade Market Square, SG18', lat: 52.0853, lng: -0.2647 },
+    { key: 'henlow', aliases: ['henlow', 'henlow camp'], name: 'Henlow & Henlow Camp, SG16', lat: 52.0315, lng: -0.2818 },
+    { key: 'campton', aliases: ['campton'], name: 'Campton, Central Bedfordshire, SG17', lat: 52.0258, lng: -0.3435 },
+    { key: 'potton', aliases: ['potton'], name: 'Potton, Central Bedfordshire, SG19', lat: 52.1268, lng: -0.2146 },
+    { key: 'shefford', aliases: ['shefford'], name: 'Shefford High Street, SG17', lat: 52.0375, lng: -0.3350 },
+    { key: 'arlesey', aliases: ['arlesey', 'sg15'], name: 'Arlesey Railway Station, SG15', lat: 52.0124, lng: -0.2654 },
+    { key: 'chicksands', aliases: ['chicksands'], name: 'Chicksands, Central Bedfordshire, SG17', lat: 52.0389, lng: -0.3652 },
+    { key: 'lower_stondon', aliases: ['lower stondon', 'stondon', 'sg16'], name: 'Lower Stondon, Central Bedfordshire, SG16', lat: 52.0085, lng: -0.3125 },
+    { key: 'langford', aliases: ['langford'], name: 'Langford, Central Bedfordshire, SG18', lat: 52.0558, lng: -0.2738 },
+    { key: 'clifton', aliases: ['clifton'], name: 'Clifton, Central Bedfordshire, SG17', lat: 52.0431, lng: -0.3055 },
+    { key: 'stotfold', aliases: ['stotfold', 'fairfield park', 'sg5'], name: 'Stotfold & Fairfield Park, SG5', lat: 52.0138, lng: -0.2266 },
+    { key: 'ampthill', aliases: ['ampthill'], name: 'Ampthill Town Centre, MK45', lat: 52.0273, lng: -0.4910 },
+    { key: 'flitwick', aliases: ['flitwick', 'mk45'], name: 'Flitwick Station (Thameslink), MK45', lat: 52.0033, lng: -0.4968 },
+    { key: 'cranfield', aliases: ['cranfield', 'mk43'], name: 'Cranfield Technology Park, MK43', lat: 52.0695, lng: -0.6085 },
+    { key: 'woburn', aliases: ['woburn', 'mk17'], name: 'Woburn Abbey & Estate, MK17', lat: 51.9889, lng: -0.6184 },
+    { key: 'dunstable', aliases: ['dunstable', 'houghton regis', 'lu5', 'lu6'], name: 'Dunstable Downs & High Street, LU6', lat: 51.8861, lng: -0.5210 },
+    { key: 'leighton_buzzard', aliases: ['leighton buzzard', 'lu7'], name: 'Leighton Buzzard Station, LU7', lat: 51.9167, lng: -0.6617 },
+    { key: 'bedford', aliases: ['bedford', 'mk40', 'mk41', 'mk42'], name: 'Bedford Town & Midland Station, MK40', lat: 52.1356, lng: -0.4667 }
+  ];
+
   const POPULAR_PICKUPS = [
-    { name: 'Biggleswade Market Square, SG18', short: 'Biggleswade', tag: 'Central Bedfordshire', icon: '📍' },
-    { name: 'Sandy Railway Station, SG19', short: 'Sandy', tag: 'Central Bedfordshire', icon: '📍' },
+    { name: 'Sandy Railway Station, SG19', short: 'Sandy', tag: 'Local Coverage Hub', icon: '📍' },
+    { name: 'Biggleswade Market Square, SG18', short: 'Biggleswade', tag: 'Local Coverage Hub', icon: '📍' },
+    { name: 'Henlow & Henlow Camp, SG16', short: 'Henlow', tag: 'Local Coverage Hub', icon: '📍' },
+    { name: 'Campton, Central Bedfordshire, SG17', short: 'Campton', tag: 'Local Coverage Hub', icon: '📍' },
+    { name: 'Potton, Central Bedfordshire, SG19', short: 'Potton', tag: 'Local Coverage Hub', icon: '📍' },
+    { name: 'Shefford High Street, SG17', short: 'Shefford', tag: 'Local Coverage Hub', icon: '📍' },
+    { name: 'Arlesey Railway Station, SG15', short: 'Arlesey', tag: 'Local Coverage Hub', icon: '📍' },
+    { name: 'Chicksands, Central Bedfordshire, SG17', short: 'Chicksands', tag: 'Local Coverage Hub', icon: '📍' },
+    { name: 'Lower Stondon, Central Bedfordshire, SG16', short: 'Lower Stondon', tag: 'Local Coverage Hub', icon: '📍' },
+    { name: 'Stotfold & Fairfield Park, SG5', short: 'Stotfold', tag: 'Central Bedfordshire', icon: '📍' },
     { name: 'Ampthill Town Centre, MK45', short: 'Ampthill', tag: 'Central Bedfordshire', icon: '📍' },
     { name: 'Flitwick Station (Thameslink), MK45', short: 'Flitwick', tag: 'Central Bedfordshire', icon: '📍' },
-    { name: 'Shefford High Street, SG17', short: 'Shefford', tag: 'Central Bedfordshire', icon: '📍' },
-    { name: 'Arlesey Railway Station, SG15', short: 'Arlesey', tag: 'Central Bedfordshire', icon: '📍' },
-    { name: 'Stotfold & Fairfield Park, SG5', short: 'Stotfold', tag: 'Central Bedfordshire', icon: '📍' },
     { name: 'Dunstable Downs & High Street, LU6', short: 'Dunstable', tag: 'Central Bedfordshire', icon: '📍' },
     { name: 'Leighton Buzzard Station, LU7', short: 'Leighton Buzzard', tag: 'Central Bedfordshire', icon: '📍' },
     { name: 'Woburn Abbey & Estate, MK17', short: 'Woburn', tag: 'Central Bedfordshire', icon: '📍' },
@@ -995,6 +1156,15 @@ const App = (() => {
   ];
 
   const POPULAR_DROPOFFS = [
+    { name: 'Sandy, Central Bedfordshire, SG19', short: 'Sandy', tag: 'Local Taxi • Call Option', icon: '🚕', isLocal: true },
+    { name: 'Biggleswade, Central Bedfordshire, SG18', short: 'Biggleswade', tag: 'Local Taxi • Call Option', icon: '🚕', isLocal: true },
+    { name: 'Henlow & Henlow Camp, SG16', short: 'Henlow', tag: 'Local Taxi • Call Option', icon: '🚕', isLocal: true },
+    { name: 'Campton, Central Bedfordshire, SG17', short: 'Campton', tag: 'Local Taxi • Call Option', icon: '🚕', isLocal: true },
+    { name: 'Potton, Central Bedfordshire, SG19', short: 'Potton', tag: 'Local Taxi • Call Option', icon: '🚕', isLocal: true },
+    { name: 'Shefford High Street, SG17', short: 'Shefford', tag: 'Local Taxi • Call Option', icon: '🚕', isLocal: true },
+    { name: 'Arlesey Railway Station, SG15', short: 'Arlesey', tag: 'Local Taxi • Call Option', icon: '🚕', isLocal: true },
+    { name: 'Chicksands, Central Bedfordshire, SG17', short: 'Chicksands', tag: 'Local Taxi • Call Option', icon: '🚕', isLocal: true },
+    { name: 'Lower Stondon, Central Bedfordshire, SG16', short: 'Lower Stondon', tag: 'Local Taxi • Call Option', icon: '🚕', isLocal: true },
     { name: 'London Luton Airport (LTN)', short: 'Luton', tag: 'Bedfordshire Hub (20 mi)', icon: '✈️' },
     { name: 'London Stansted Airport (STN)', short: 'Stansted', tag: 'Essex Hub (38 mi)', icon: '✈️' },
     { name: 'London Heathrow Terminal 5 (LHR)', short: 'Heathrow T5', tag: 'British Airways Hub (52 mi)', icon: '✈️' },
@@ -1057,19 +1227,68 @@ const App = (() => {
   // Backwards compatibility alias for any lingering reference
   const COTSWOLDS_ANCHOR_TOTALS = CENTRAL_BEDS_ANCHOR_TOTALS;
 
+  function findLocalTownMatch(text) {
+    const t = (text || '').toLowerCase();
+    if (!t) return null;
+    for (const town of CENTRAL_BEDS_LOCAL_TOWNS) {
+      if (town.aliases.some(alias => t.includes(alias))) {
+        return town;
+      }
+    }
+    return null;
+  }
+
   function isCentralBedsCoreLocation(text) {
     const t = (text || '').toLowerCase();
+    if (findLocalTownMatch(t)) return true;
     return [
       'central bedfordshire', 'bedfordshire', 'bedford',
-      'biggleswade', 'sandy', 'ampthill', 'flitwick', 'shefford',
-      'arlesey', 'stotfold', 'dunstable', 'leighton buzzard', 'houghton regis',
-      'cranfield', 'woburn', 'toddington', 'potton', 'barton-le-clay',
-      'henlow', 'clifton', 'langford', 'harlington', 'marston moretaine',
+      'biggleswade', 'sandy', 'henlow', 'campton', 'potton',
+      'shefford', 'arlesey', 'chicksands', 'lower stondon', 'stondon',
+      'ampthill', 'flitwick', 'stotfold', 'dunstable', 'leighton buzzard',
+      'houghton regis', 'cranfield', 'woburn', 'toddington', 'barton-le-clay',
+      'clifton', 'langford', 'harlington', 'marston moretaine',
       'eaton bray', 'caddington', 'silsoe', 'westoning', 'meppershall',
       'sg15', 'sg16', 'sg17', 'sg18', 'sg19', 'sg5',
       'mk40', 'mk41', 'mk42', 'mk43', 'mk44', 'mk45', 'mk17',
       'lu5', 'lu6', 'lu7'
     ].some(k => t.includes(k));
+  }
+
+  function isOutOfAreaOrAirportLocation(text) {
+    const t = (text || '').toLowerCase();
+    if (!t) return false;
+    const outKeys = [
+      'luton', 'ltn', 'stansted', 'stn', 'heathrow', 'lhr',
+      'gatwick', 'lgw', 'birmingham', 'bhx', 'bristol', 'brs',
+      'city airport', 'lcy', 'london', 'mayfair', 'west end',
+      'cambridge', 'oxford', 'milton keynes', 'southampton',
+      'manchester', 'edinburgh', 'w1', 'ec1', 'sw1', 'cb1', 'cb4', 'ox1', 'mk9'
+    ];
+    return outKeys.some(k => t.includes(k));
+  }
+
+  function isLocalTaxiJourney(pickup, dropoff, modeOverride = null) {
+    if (isOutOfAreaOrAirportLocation(pickup) || isOutOfAreaOrAirportLocation(dropoff)) {
+      return false;
+    }
+    if (modeOverride === 'local') return true;
+    return isCentralBedsCoreLocation(pickup) && isCentralBedsCoreLocation(dropoff);
+  }
+
+  function estimateRoadMilesBetweenTowns(t1, t2) {
+    if (!t1 || !t2) return 5;
+    if (t1.key === t2.key) return 2;
+    const toRad = (deg) => (deg * Math.PI) / 180;
+    const R = 3958.8; // Earth radius in miles
+    const dLat = toRad(t2.lat - t1.lat);
+    const dLon = toRad(t2.lng - t1.lng);
+    const a =
+      Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+      Math.cos(toRad(t1.lat)) * Math.cos(toRad(t2.lat)) * Math.sin(dLon / 2) * Math.sin(dLon / 2);
+    const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    const straightMiles = R * c;
+    return Math.max(2, Math.round(straightMiles * 1.28));
   }
 
   // Backwards compatibility alias
@@ -1088,20 +1307,21 @@ const App = (() => {
       ((p.includes('london') && !p.includes('heathrow') && !p.includes('gatwick') && !p.includes('luton') && !p.includes('stansted') && !p.includes('city airport')) ||
        (d.includes('london') && !d.includes('heathrow') && !d.includes('gatwick') && !d.includes('luton') && !d.includes('stansted') && !d.includes('city airport')));
 
-    const wrap = (miles, time, route, regionLabel, terminalFee = 0, airportKey = null) => ({
+    const wrap = (miles, time, route, regionLabel, terminalFee = 0, airportKey = null, isLocalTaxi = false) => ({
       miles,
       distance: `${miles} mi`,
       time,
       route,
       regionLabel,
       terminalFee,
-      airportKey
+      airportKey,
+      isLocalTaxi
     });
 
     if (pair.includes('luton') || pair.includes('ltn')) {
       if (hasAny(['dunstable', 'houghton regis', 'lu5', 'lu6'])) return wrap(10, '~18 min', 'via A505', 'South West Beds', 5, 'luton');
       if (hasAny(['flitwick', 'ampthill', 'harlington', 'toddington', 'mk45'])) return wrap(16, '~22 min', 'via M1 / A6', 'Mid Central Beds', 5, 'luton');
-      if (hasAny(['shefford', 'henlow', 'clifton', 'arlesey', 'sg17', 'sg15'])) return wrap(18, '~25 min', 'via A600 / A505', 'East Central Beds', 5, 'luton');
+      if (hasAny(['shefford', 'henlow', 'campton', 'chicksands', 'lower stondon', 'stondon', 'clifton', 'arlesey', 'sg17', 'sg16', 'sg15'])) return wrap(18, '~25 min', 'via A600 / A505', 'East Central Beds', 5, 'luton');
       if (hasAny(['biggleswade', 'sandy', 'potton', 'sg18', 'sg19'])) return wrap(22, '~30 min', 'via A1 & A505', 'East Beds A1 Corridor', 5, 'luton');
       if (hasAny(['cranfield', 'woburn', 'mk43', 'mk17'])) return wrap(24, '~28 min', 'via M1', 'West Beds Corridor', 5, 'luton');
       if (hasAny(['bedford', 'mk40', 'mk41', 'mk42'])) return wrap(28, '~35 min', 'via A6', 'North Beds', 5, 'luton');
@@ -1111,7 +1331,7 @@ const App = (() => {
 
     if (pair.includes('stansted') || pair.includes('stn')) {
       if (hasAny(['biggleswade', 'sandy', 'potton', 'sg18', 'sg19'])) return wrap(36, '~44 min', 'via A1 & A120 / A505', 'East Central Beds', 7, 'stansted');
-      if (hasAny(['shefford', 'arlesey', 'stotfold', 'sg15', 'sg17', 'sg5'])) return wrap(34, '~42 min', 'via A505 & A120', 'South East Beds', 7, 'stansted');
+      if (hasAny(['shefford', 'henlow', 'campton', 'chicksands', 'lower stondon', 'stondon', 'arlesey', 'stotfold', 'sg15', 'sg16', 'sg17', 'sg5'])) return wrap(34, '~42 min', 'via A505 & A120', 'South East Beds', 7, 'stansted');
       if (hasAny(['cambridge'])) return wrap(30, '~35 min', 'via M11', 'Cambridgeshire', 7, 'stansted');
       if (hasAny(['ampthill', 'flitwick', 'mk45'])) return wrap(42, '~50 min', 'via A507 & A505', 'Mid Central Beds', 7, 'stansted');
       if (hasAny(['dunstable', 'leighton buzzard', 'lu6', 'lu7'])) return wrap(48, '~58 min', 'via M1 & A120', 'West Central Beds', 7, 'stansted');
@@ -1123,8 +1343,8 @@ const App = (() => {
       const londonUlez = hasCentralLondon ? 15 : 0;
       if (hasAny(['dunstable', 'leighton buzzard', 'lu5', 'lu6', 'lu7'])) return wrap(44, '~50 min', 'via M1 & M25', 'West Central Beds', 6, 'heathrow');
       if (hasAny(['ampthill', 'flitwick', 'toddington', 'mk45'])) return wrap(50, '~55 min', 'via M1 & M25', 'Mid Central Beds', 6, 'heathrow');
-      if (hasAny(['stotfold', 'arlesey', 'sg5', 'sg15'])) return wrap(48, '~52 min', 'via A1(M) & M25', 'South East Beds', 6, 'heathrow');
-      if (hasAny(['biggleswade', 'sandy', 'shefford', 'sg18', 'sg19', 'sg17'])) return wrap(52, '~58 min', 'via A1(M) & M25', 'Central Beds A1 Corridor', 6, 'heathrow');
+      if (hasAny(['stotfold', 'arlesey', 'henlow', 'lower stondon', 'stondon', 'sg5', 'sg15', 'sg16'])) return wrap(48, '~52 min', 'via A1(M) & M25', 'South East Beds', 6, 'heathrow');
+      if (hasAny(['biggleswade', 'sandy', 'potton', 'shefford', 'campton', 'chicksands', 'sg18', 'sg19', 'sg17'])) return wrap(52, '~58 min', 'via A1(M) & M25', 'Central Beds A1 Corridor', 6, 'heathrow');
       if (hasAny(['cranfield', 'woburn', 'mk43', 'mk17'])) return wrap(48, '~54 min', 'via M1 & M25', 'West Central Beds', 6, 'heathrow');
       if (hasCentralLondon) return wrap(18, '~42 min', 'via M4 / A4', 'Greater London', 6 + londonUlez, 'heathrow');
       return wrap(52, '~58 min', 'via A1(M) / M1 & M25', 'Central Bedfordshire Corridor', 6, 'heathrow');
@@ -1133,7 +1353,7 @@ const App = (() => {
     if (pair.includes('gatwick') || pair.includes('lgw')) {
       if (hasAny(['dunstable', 'leighton buzzard', 'lu6', 'lu7'])) return wrap(80, '~1h 30m', 'via M1 & M25', 'West Central Beds', 6, 'gatwick');
       if (hasAny(['ampthill', 'flitwick', 'mk45'])) return wrap(82, '~1h 32m', 'via M1 & M25', 'Mid Central Beds', 6, 'gatwick');
-      if (hasAny(['biggleswade', 'sandy', 'shefford', 'sg18', 'sg19', 'sg17'])) return wrap(86, '~1h 35m', 'via A1(M) & M25', 'Central Beds A1 Corridor', 6, 'gatwick');
+      if (hasAny(['biggleswade', 'sandy', 'potton', 'shefford', 'henlow', 'campton', 'chicksands', 'lower stondon', 'arlesey', 'sg18', 'sg19', 'sg17', 'sg16', 'sg15'])) return wrap(86, '~1h 35m', 'via A1(M) & M25', 'Central Beds A1 Corridor', 6, 'gatwick');
       if (hasCentralLondon) return wrap(38, '~1h 10m', 'via A23 / M23', 'Greater London', 6 + 15, 'gatwick');
       return wrap(86, '~1h 35m', 'via A1(M) / M1 & M25', 'Central Beds to West Sussex', 6, 'gatwick');
     }
@@ -1141,7 +1361,7 @@ const App = (() => {
     if (pair.includes('birmingham') || pair.includes('bhx')) {
       if (hasAny(['cranfield', 'woburn', 'mk43', 'mk17'])) return wrap(62, '~1h 08m', 'via M1 & M6', 'West Beds & Bucks', 5, 'birmingham');
       if (hasAny(['dunstable', 'leighton buzzard', 'lu6', 'lu7'])) return wrap(68, '~1h 15m', 'via A5 / M1 & M6', 'West Central Beds', 5, 'birmingham');
-      if (hasAny(['biggleswade', 'sandy', 'ampthill', 'flitwick', 'shefford'])) return wrap(74, '~1h 20m', 'via A421 & M1 / M6', 'Central Beds to Midlands', 5, 'birmingham');
+      if (hasAny(['biggleswade', 'sandy', 'potton', 'ampthill', 'flitwick', 'shefford', 'henlow', 'campton', 'chicksands', 'lower stondon', 'arlesey'])) return wrap(74, '~1h 20m', 'via A421 & M1 / M6', 'Central Beds to Midlands', 5, 'birmingham');
       return wrap(74, '~1h 20m', 'via A421 & M1 / M6', 'Central Beds to West Midlands', 5, 'birmingham');
     }
 
@@ -1157,6 +1377,19 @@ const App = (() => {
     if (pair.includes('manchester')) return wrap(155, '~2h 45m', 'via M1 & M6', 'Midlands to North West', 7, null);
     if (pair.includes('edinburgh')) return wrap(360, '~6h 10m', 'via A1(M)', 'Cross-Country UK Express', 8, null);
     if (pair.includes('southampton')) return wrap(104, '~1h 55m', 'via M25 & M3', 'Hampshire Cruise Port', 5, null);
+
+    // Local Central Bedfordshire journeys (Sandy, Biggleswade, Henlow, Campton, Potton, Shefford, Arlesey, Chicksands, Lower Stondon, etc.)
+    const pTown = findLocalTownMatch(pickup);
+    const dTown = findLocalTownMatch(dropoff);
+    if (pTown && dTown) {
+      const localMiles = estimateRoadMilesBetweenTowns(pTown, dTown);
+      const localMins = Math.max(7, Math.round(localMiles * 2.4 + 3));
+      return wrap(localMiles, `~${localMins} min`, 'via Central Beds Local Roads', 'Local Central Beds Taxi', 0, null, true);
+    }
+    if (isCentralBedsCoreLocation(pickup) && isCentralBedsCoreLocation(dropoff)) {
+      return wrap(5, '~15 min', 'via Central Beds Local Roads', 'Local Central Beds Taxi', 0, null, true);
+    }
+
     return wrap(50, '~1h 05m', 'via Scenic UK Motorway', 'Central Bedfordshire Out-of-Area', 0, null);
   }
 
@@ -1169,24 +1402,31 @@ const App = (() => {
 
     // 1. Outbound + 60% positioning fuel allowance estimate
     const litresPerMile = 4.54609 / profile.mpg;
-    const fuelCost = Math.max(4, Math.round(litresPerMile * petrolPrice * metrics.miles * 1.60));
+    const fuelCost = Math.max(3, Math.round(litresPerMile * petrolPrice * metrics.miles * 1.60));
 
     const terminalFee = metrics.terminalFee || 0;
     let preFeeFare;
+    let minFare = 45;
 
-    // 2. Fixed airport base rate adjustments on core Central Bedfordshire corridors
-    if (metrics.airportKey && isCentralBedsCoreLocation(pickup) && rates[metrics.airportKey]) {
+    if (metrics.isLocalTaxi) {
+      // Local Central Bedfordshire taxi tariff (fair local minimum £15, scaled cleanly by vehicle class)
+      minFare = 15;
+      const effectiveMiles = Math.max(4, metrics.miles);
+      const distanceTariff = effectiveMiles * perMileRate * profile.classMultiplier;
+      preFeeFare = distanceTariff + profile.applianceFee;
+    } else if (metrics.airportKey && isCentralBedsCoreLocation(pickup) && rates[metrics.airportKey]) {
+      // Fixed airport base rate adjustments on core Central Bedfordshire corridors
       const airportTarget = Number(rates[metrics.airportKey]);
       const baseSedanPreFee = Math.max(30, airportTarget - terminalFee);
       preFeeFare = baseSedanPreFee * profile.classMultiplier + profile.applianceFee;
     } else {
-      // 3. Dynamic distance calculation for out-of-area journeys from Central Bedfordshire (@ £2.50/mi base)
+      // Dynamic distance calculation for out-of-area journeys from Central Bedfordshire (@ £2.50/mi base)
       const distanceTariff = metrics.miles * perMileRate * profile.classMultiplier;
       preFeeFare = distanceTariff + profile.applianceFee;
     }
 
-    const gross = Math.max(45, Math.round((preFeeFare + terminalFee) / 5) * 5);
-    const basePrice = Math.max(35, gross - terminalFee);
+    const gross = Math.max(minFare, Math.round((preFeeFare + terminalFee) / 5) * 5);
+    const basePrice = Math.max(minFare === 15 ? 15 : 35, gross - terminalFee);
 
     return {
       vehicleKey,
@@ -1237,6 +1477,7 @@ const App = (() => {
     });
 
     updateSummarySidebar();
+    updateBookingModeAndCallUI();
   }
 
   // 2. Sync Fleet Route Inputs with Application State
@@ -1345,7 +1586,7 @@ const App = (() => {
               <span>${item.icon}</span>
               <div>
                 <div>${item.name}</div>
-                <div class="item-sub">Fixed Airport Chauffeur Rate</div>
+                <div class="item-sub">${item.isLocal ? 'Local Central Beds Taxi • Call Option Available' : 'Fixed Airport / UK Chauffeur Rate'}</div>
               </div>
             </div>
             <span class="item-tag">${item.tag}</span>
@@ -1404,6 +1645,12 @@ const App = (() => {
 
     // Calculate dynamic route metrics
     const metrics = calculateRouteMetrics(state.booking.pickup, state.booking.dropoff);
+    if (metrics.isLocalTaxi) {
+      state.booking.bookingType = 'local';
+    } else if (isOutOfAreaOrAirportLocation(state.booking.dropoff) || isOutOfAreaOrAirportLocation(state.booking.pickup)) {
+      state.booking.bookingType = 'airport';
+    }
+
     const pShort = (state.booking.pickup || 'Pickup').split(',')[0];
     const dShort = (state.booking.dropoff || 'Drop-off').split(',')[0].split('(')[0].trim();
 
@@ -1416,7 +1663,9 @@ const App = (() => {
       estBox.textContent = `Route: ${pShort} → ${dShort} (${metrics.distance} • ${metrics.time})`;
     }
     if (subBox) {
-      subBox.textContent = `${metrics.regionLabel} ${metrics.route} • Fixed fuel & appliance adjusted quote`;
+      subBox.textContent = metrics.isLocalTaxi
+        ? `${metrics.regionLabel} ${metrics.route} • Direct phone call option (01767 601-601 / 01462 441-441) or book online`
+        : `${metrics.regionLabel} ${metrics.route} • Fixed fuel & appliance adjusted quote`;
     }
     if (fdaRoute) {
       fdaRoute.textContent = `${state.booking.pickup} → ${state.booking.dropoff}`;
@@ -4019,10 +4268,12 @@ const App = (() => {
   // Sync UI with current State
   function syncUIWithState() {
     updateSummarySidebar();
+    updateBookingModeAndCallUI();
   }
 
   // Book specific airport transfer from Airports page
   function bookAirportTransfer(airportName, defaultPickup, price) {
+    state.booking.bookingType = isOutOfAreaOrAirportLocation(airportName) ? 'airport' : 'local';
     state.booking.dropoff = airportName;
     if (defaultPickup) {
       state.booking.pickup = defaultPickup;
@@ -6897,6 +7148,7 @@ CREATE POLICY "Public Insert Payments" ON public.payments FOR INSERT WITH CHECK 
 
     // Initialize authenticated user header & badges and dynamic fuel/region quotes
     recalculateDynamicFares(state.booking.pickup, state.booking.dropoff);
+    updateBookingModeAndCallUI();
     updateUserUI();
 
     // Run Supabase health check and load real bookings
@@ -6918,6 +7170,11 @@ CREATE POLICY "Public Insert Payments" ON public.payments FOR INSERT WITH CHECK 
     startBookingFlow,
     focusBookingWidget,
     handleHeroSearch,
+    setBookingMode,
+    onHeroWidgetRouteChanged,
+    updateBookingModeAndCallUI,
+    bookLocalTaxi,
+    isLocalTaxiJourney,
     quickSelectAirport,
     bookAirportTransfer,
     filterAirports,

@@ -11313,3 +11313,280 @@ input:checked + .switch-slider:before {
   line-height: 1.45;
 }
 
+/* ============================================== */
+/* LOCAL TAXI MODE & DIRECT CALL OPTION STYLES    */
+/* ============================================== */
+.booking-mode-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  background: #f1f5f9;
+  padding: 5px;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  margin-bottom: 14px;
+}
+
+.booking-mode-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 12px;
+  border-radius: 9px;
+  border: none;
+  background: transparent;
+  color: #475569;
+  font-weight: 700;
+  font-size: 0.82rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.booking-mode-tab:hover {
+  color: var(--color-navy);
+  background: rgba(255, 255, 255, 0.7);
+}
+
+.booking-mode-tab.active {
+  background: #0b132b;
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(11, 19, 43, 0.2);
+}
+
+.fleet-mode-switcher {
+  display: inline-flex;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.14);
+  padding: 4px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  margin-bottom: 12px;
+}
+
+.fleet-mode-switcher .booking-mode-tab {
+  color: #475569;
+  background: #f8fafc;
+  padding: 7px 14px;
+  font-size: 0.8rem;
+}
+
+.fleet-mode-switcher .booking-mode-tab.active {
+  background: #0b132b;
+  color: #fde68a;
+  border: 1px solid rgba(222, 177, 59, 0.5);
+}
+
+.local-call-option-card {
+  background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+  border: 1.5px solid #f59e0b;
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin: 4px 0 6px;
+  box-shadow: 0 6px 18px rgba(245, 158, 11, 0.14);
+}
+
+.local-call-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+
+.local-call-badge {
+  background: #0b132b;
+  color: #fde68a;
+  font-size: 0.68rem;
+  font-weight: 800;
+  padding: 3px 8px;
+  border-radius: 999px;
+  letter-spacing: 0.04em;
+}
+
+.local-call-header strong {
+  font-size: 0.86rem;
+  color: #0b132b;
+}
+
+.local-call-areas {
+  font-size: 0.74rem;
+  color: #78350f;
+  margin: 0 0 10px;
+  line-height: 1.4;
+}
+
+.local-call-actions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+  gap: 8px;
+}
+
+.btn-call-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 9px;
+  text-decoration: none;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  border: 1px solid transparent;
+}
+
+.btn-call-option:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 14px rgba(15, 23, 42, 0.14);
+}
+
+.btn-call-option > span {
+  font-size: 1.05rem;
+  line-height: 1;
+}
+
+.btn-call-option small {
+  display: block;
+  font-size: 0.65rem;
+  opacity: 0.85;
+  line-height: 1.2;
+}
+
+.btn-call-option strong {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.btn-call-primary {
+  background: #0b132b;
+  color: #ffffff;
+  border-color: #1e293b;
+}
+
+.btn-call-secondary {
+  background: #ffffff;
+  color: #0b132b;
+  border-color: #cbd5e1;
+}
+
+.btn-call-wa {
+  background: #065f46;
+  color: #ffffff;
+  border-color: #047857;
+}
+
+.fleet-local-call-banner {
+  margin-top: 16px;
+  background: linear-gradient(135deg, #0b132b 0%, #172554 100%);
+  border: 1.5px solid #deb13b;
+  border-radius: 14px;
+  padding: 16px 20px;
+  color: #ffffff;
+  box-shadow: 0 10px 26px rgba(11, 19, 43, 0.18);
+}
+
+.fleet-local-call-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.fleet-local-call-top h4 {
+  color: #fde68a;
+  font-size: 1.02rem;
+  margin: 4px 0 4px;
+}
+
+.fleet-local-call-top p {
+  font-size: 0.82rem;
+  color: #cbd5e1;
+  margin: 0;
+  line-height: 1.45;
+}
+
+.fleet-local-call-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.fleet-local-call-btns .btn-call-primary {
+  background: #deb13b;
+  color: #0b132b;
+  border-color: #f59e0b;
+}
+
+.sidebar-local-call-card {
+  background: linear-gradient(135deg, #0b132b 0%, #1e293b 100%);
+  color: #ffffff;
+  border: 1.5px solid #deb13b;
+  border-radius: 12px;
+  padding: 14px;
+  margin-bottom: 14px;
+}
+
+.sidebar-local-call-card h4 {
+  color: #fde68a;
+  font-size: 0.9rem;
+  margin: 0 0 4px;
+}
+
+.sidebar-local-call-card p {
+  font-size: 0.76rem;
+  color: #cbd5e1;
+  margin: 0 0 10px;
+  line-height: 1.4;
+}
+
+.sidebar-local-call-links {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.local-taxi-call-strip {
+  background: #fffbeb;
+  border: 1.5px solid #f59e0b;
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin-bottom: 18px;
+}
+
+.local-taxi-call-strip.dark-strip {
+  background: rgba(245, 158, 11, 0.14);
+  border-color: rgba(245, 158, 11, 0.45);
+  color: #ffffff;
+  margin-top: 14px;
+  margin-bottom: 0;
+  text-align: left;
+}
+
+.local-taxi-call-strip .strip-flex {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.local-taxi-call-strip .strip-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.route-chip-local {
+  background: #fef3c7 !important;
+  color: #92400e !important;
+  border-color: #fcd34d !important;
+}
+
+.route-chip-local:hover {
+  background: #fde68a !important;
+  color: #78350f !important;
+}
+

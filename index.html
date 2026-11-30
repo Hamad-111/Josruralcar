@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Jo's Rural Cars | Central Bedfordshire Airport Transfers (£2.50/mi)</title>
-  <meta name="description" content="Fixed-price premium airport transfers and executive chauffeur service from Central Bedfordshire (Biggleswade, Sandy, Ampthill, Flitwick, Shefford, Dunstable) at £2.50 per mile." />
-  <meta name="keywords" content="Jo's Rural Cars, Central Bedfordshire airport transfers, Biggleswade taxi, Sandy airport transfer, Ampthill chauffeur, Flitwick to Heathrow, Shefford taxi, Dunstable airport transfers, Leighton Buzzard chauffeur, Central Bedfordshire to Luton taxi, Heathrow airport transfers, Gatwick chauffeur UK, Stansted airport taxi, Birmingham airport transfer, £2.50 per mile out of area, luxury Mercedes chauffeur, 7 seater airport transfer, Cotswolds, fixed price airport taxi, flight monitoring" />
+  <meta name="description" content="Fixed-price airport transfers (£2.50/mi out of area) and local taxis across Sandy, Biggleswade, Henlow, Campton, Potton, Shefford, Arlesey, Chicksands &amp; Lower Stondon." />
+  <meta name="keywords" content="Jo's Rural Cars, Central Bedfordshire airport transfers, Sandy taxi, Biggleswade taxi, Henlow taxi, Campton taxi, Potton taxi, Shefford taxi, Arlesey taxi, Chicksands taxi, Lower Stondon taxi, Ampthill chauffeur, Flitwick to Heathrow, Dunstable airport transfers, Leighton Buzzard chauffeur, Central Bedfordshire to Luton taxi, Heathrow airport transfers, Gatwick chauffeur UK, Stansted airport taxi, Birmingham airport transfer, £2.50 per mile out of area, luxury Mercedes chauffeur, 7 seater airport transfer, Cotswolds, fixed price airport taxi, flight monitoring" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
   <meta name="author" content="Jo's Rural Cars" />
   <link rel="canonical" href="https://www.josruralcars.com/" />
@@ -42,7 +42,7 @@
         "url": "https://www.josruralcars.com/",
         "logo": "https://www.josruralcars.com/assets/images/logo.png",
         "image": "https://www.josruralcars.com/assets/images/logo.png",
-        "description": "Premium fixed-price airport transfers and executive chauffeur service from Central Bedfordshire (Biggleswade, Sandy, Ampthill, Flitwick, Shefford, Dunstable) to all UK airports at £2.50 per mile out of area.",
+        "description": "Premium fixed-price airport transfers and local taxi service covering Sandy, Biggleswade, Henlow, Campton, Potton, Shefford, Arlesey, Chicksands, Lower Stondon, and all of Central Bedfordshire at £2.50 per mile out of area.",
         "telephone": "+44 1767 601-601",
         "email": "dispatch@josruralcars.co.uk",
         "priceRange": "££",
@@ -163,7 +163,7 @@
             "name": "Which areas in Central Bedfordshire do you cover?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "We provide executive chauffeur service and airport transfers across Central Bedfordshire including Biggleswade, Sandy, Ampthill, Flitwick, Shefford, Arlesey, Stotfold, Dunstable, Leighton Buzzard, Cranfield, Woburn, and all surrounding villages to destinations across the UK at £2.50 per mile."
+              "text": "We provide local taxis and executive airport transfers across Sandy, Biggleswade, Henlow, Campton, Potton, Shefford, Arlesey, Chicksands, Lower Stondon, Stotfold, Ampthill, Flitwick, Dunstable, Leighton Buzzard, Cranfield, Woburn, and surrounding villages, with out-of-area destinations across the UK at £2.50 per mile."
             }
           }
         ]
@@ -269,7 +269,7 @@
             </span>
             <h1 class="hero-title">Reliable Airport &amp; Out-of-Area Transfers from Central Bedfordshire</h1>
             <p class="hero-subtitle">
-              Premium chauffeur transfers from Central Bedfordshire (Biggleswade, Sandy, Ampthill, Flitwick, Shefford, Dunstable) to all UK airports and out-of-area destinations at a guaranteed &pound;2.50 per mile tariff.
+              Local taxis &amp; executive airport transfers covering Sandy, Biggleswade, Henlow, Campton, Potton, Shefford, Arlesey, Chicksands &amp; Lower Stondon — plus UK-wide travel at &pound;2.50 per mile out of area.
             </p>
 
             <div class="hero-feature-tags">
@@ -287,7 +287,7 @@
               </span>
               <span class="hero-tag">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                24/7 Support
+                Direct Phone Dispatch
               </span>
             </div>
 
@@ -300,9 +300,35 @@
           <!-- Hero Booking Widget Card -->
           <div class="hero-widget-card" id="heroBookingCard">
             <div class="widget-header">
-              <h3 class="widget-title">Book Your Premium Ride</h3>
-              <p class="widget-sub">Fixed prices, instant confirmation</p>
+              <h3 class="widget-title">Book Your Ride</h3>
+              <p class="widget-sub">Local Central Beds taxis or UK airport transfers</p>
             </div>
+
+            <!-- Airport vs Local Taxi Mode Switcher -->
+            <div class="booking-mode-tabs" role="tablist" aria-label="Service Type">
+              <button type="button" class="booking-mode-tab active" id="btnHeroModeAirport" onclick="App.setBookingMode('airport', 'hero')">
+                <span>✈️</span> Airport / Out-of-Area
+              </button>
+              <button type="button" class="booking-mode-tab" id="btnHeroModeLocal" onclick="App.setBookingMode('local', 'hero')">
+                <span>🚕</span> Local Taxi (Call / Book)
+              </button>
+            </div>
+
+            <datalist id="centralBedsLocalTownsList">
+              <option value="Sandy, Central Bedfordshire, SG19"></option>
+              <option value="Biggleswade, Central Bedfordshire, SG18"></option>
+              <option value="Henlow &amp; Henlow Camp, SG16"></option>
+              <option value="Campton, Central Bedfordshire, SG17"></option>
+              <option value="Potton, Central Bedfordshire, SG19"></option>
+              <option value="Shefford, Central Bedfordshire, SG17"></option>
+              <option value="Arlesey, Central Bedfordshire, SG15"></option>
+              <option value="Chicksands, Central Bedfordshire, SG17"></option>
+              <option value="Lower Stondon, Central Bedfordshire, SG16"></option>
+              <option value="London Luton Airport (LTN)"></option>
+              <option value="London Stansted Airport (STN)"></option>
+              <option value="London Heathrow Terminal 5"></option>
+              <option value="London Gatwick South Terminal (LGW)"></option>
+            </datalist>
 
             <form id="heroBookingForm" class="booking-widget-form" onsubmit="App.handleHeroSearch(event)">
               <div class="form-group">
@@ -312,7 +338,7 @@
                 </label>
                 <div class="input-wrapper">
                   <svg class="field-icon text-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a8 8 0 0 0-8 8c0 5.4 8 12 8 12s8-6.6 8-12a8 8 0 0 0-8-8z"></path><circle cx="12" cy="10" r="3"></circle></svg>
-                  <input type="text" id="widgetPickup" class="form-control" placeholder="Postcode or Town Name (e.g. Biggleswade, SG18)" value="Biggleswade, Central Bedfordshire, SG18" required />
+                  <input type="text" id="widgetPickup" class="form-control" list="centralBedsLocalTownsList" oninput="App.onHeroWidgetRouteChanged()" placeholder="Town or Postcode (e.g. Sandy, Biggleswade, Henlow)" value="Biggleswade, Central Bedfordshire, SG18" required />
                 </div>
               </div>
 
@@ -323,7 +349,7 @@
                 </label>
                 <div class="input-wrapper">
                   <svg class="field-icon text-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 19 21 12 17 5 21 12 2"></polygon></svg>
-                  <input type="text" id="widgetDropoff" class="form-control" placeholder="Destination Postcode (e.g. Heathrow T5)" value="London Heathrow Terminal 5" required />
+                  <input type="text" id="widgetDropoff" class="form-control" list="centralBedsLocalTownsList" oninput="App.onHeroWidgetRouteChanged()" placeholder="Destination (Airport, Potton, Shefford, Arlesey...)" value="London Heathrow Terminal 5" required />
                 </div>
               </div>
 
@@ -349,14 +375,46 @@
                 </select>
               </div>
 
+              <!-- Local Taxi Call Option Banner (Automatically revealed for Local Taxi bookings) -->
+              <div class="local-call-option-card" id="heroLocalCallBanner" style="display: none;">
+                <div class="local-call-header">
+                  <span class="local-call-badge">🚕 LOCAL TAXI CALL OPTION</span>
+                  <strong>Call Dispatch Directly</strong>
+                </div>
+                <p class="local-call-areas">Covering Sandy, Biggleswade, Henlow, Campton, Potton, Shefford, Arlesey, Chicksands &amp; Lower Stondon</p>
+                <div class="local-call-actions">
+                  <a href="tel:+441767601601" class="btn-call-option btn-call-primary">
+                    <span>📞</span>
+                    <div>
+                      <small>Biggleswade &bull; Sandy &bull; Potton</small>
+                      <strong>01767 601-601</strong>
+                    </div>
+                  </a>
+                  <a href="tel:+441462441441" class="btn-call-option btn-call-secondary">
+                    <span>📞</span>
+                    <div>
+                      <small>Henlow &bull; Shefford &bull; Arlesey</small>
+                      <strong>01462 441-441</strong>
+                    </div>
+                  </a>
+                  <a href="https://wa.me/447426885604" target="_blank" rel="noopener noreferrer" id="heroLocalWhatsAppLink" class="btn-call-option btn-call-wa">
+                    <span>💬</span>
+                    <div>
+                      <small>WhatsApp Book</small>
+                      <strong>+44 7426 885604</strong>
+                    </div>
+                  </a>
+                </div>
+              </div>
+
               <div class="widget-trust-notes">
                 <span>✓ Fixed Pricing</span>
                 <span>✓ No Hidden Fees</span>
-                <span>✓ Instant Confirmation</span>
+                <span>✓ Call or Book Online</span>
               </div>
 
               <button type="submit" class="btn btn-navy btn-block btn-xl font-bold" id="btnWidgetSearch">
-                Search Vehicles
+                <span id="btnWidgetSearchText">Search Vehicles</span>
                 <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
               </button>
             </form>
@@ -637,35 +695,73 @@
           <div class="section-header text-center">
             <span class="hero-badge-pill" style="margin-bottom: 12px; display: inline-flex;">
               <span class="status-dot-pulse"></span>
-              Central Bedfordshire Base &bull; &pound;2.50 / Mile Out of Area
+              Central Bedfordshire Base &bull; Local Taxis &amp; &pound;2.50 / Mile Out of Area
             </span>
-            <h2 class="section-title">Popular Central Bedfordshire &amp; Regional Out-of-Area Corridors</h2>
-            <p class="section-sub">Guaranteed transparent rate of &pound;2.50 per mile for all out-of-area journeys from Central Bedfordshire towns, rail interchanges, and business parks.</p>
+            <h2 class="section-title">Central Bedfordshire Coverage &amp; Out-of-Area Corridors</h2>
+            <p class="section-sub">Local taxi dispatch &amp; fixed-price airport transfers across Sandy, Biggleswade, Henlow, Campton, Potton, Shefford, Arlesey, Chicksands &amp; Lower Stondon — plus UK travel at &pound;2.50/mile.</p>
           </div>
 
           <div class="regional-grid">
             <div class="regional-town-card">
-              <h4>Biggleswade &amp; Sandy (A1 Corridor)</h4>
-              <p>Direct executive transfers from SG18 &amp; SG19 to London Luton, Stansted, Heathrow, and Central London.</p>
+              <h4>Biggleswade, Sandy &amp; Potton (SG18–SG19)</h4>
+              <p>Fast local taxis &amp; direct transfers from Biggleswade, Sandy &amp; Potton to Luton, Stansted, Heathrow, and Cambridge.</p>
               <div class="town-routes">
+                <button type="button" onclick="App.bookLocalTaxi('Biggleswade Market Square, SG18', 'Sandy, Central Bedfordshire, SG19')">
+                  <span>🚕 Local: Biggleswade &harr; Sandy</span>
+                  <strong>Call / Book</strong>
+                </button>
+                <button type="button" onclick="App.bookLocalTaxi('Potton, Central Bedfordshire, SG19', 'Biggleswade Market Square, SG18')">
+                  <span>🚕 Local: Potton &harr; Biggleswade</span>
+                  <strong>Call / Book</strong>
+                </button>
                 <button type="button" onclick="App.bookAirportTransfer('London Luton Airport (LTN)', 'Biggleswade, SG18', 55)">
-                  <span>Biggleswade &rarr; Luton (LTN)</span>
+                  <span>Biggleswade / Sandy &rarr; Luton (LTN)</span>
                   <strong>From £55</strong>
-                </button>
-                <button type="button" onclick="App.bookAirportTransfer('London Stansted Airport (STN)', 'Sandy, SG19', 95)">
-                  <span>Sandy &rarr; Stansted (STN)</span>
-                  <strong>From £95</strong>
-                </button>
-                <button type="button" onclick="App.bookAirportTransfer('London Heathrow (LHR)', 'Biggleswade, SG18', 135)">
-                  <span>Biggleswade &rarr; Heathrow (LHR)</span>
-                  <strong>From £135</strong>
                 </button>
               </div>
             </div>
 
             <div class="regional-town-card">
-              <h4>Ampthill &amp; Flitwick (Thameslink Corridor)</h4>
-              <p>Reliable airport chauffeurs and executive travel from MK45, Flitwick Thameslink interchange, and Millbrook.</p>
+              <h4>Shefford, Campton &amp; Chicksands (SG17)</h4>
+              <p>Dedicated local taxis &amp; airport transfers for Shefford, Campton, Chicksands Base, Haynes, and surrounding villages.</p>
+              <div class="town-routes">
+                <button type="button" onclick="App.bookLocalTaxi('Shefford High Street, SG17', 'Chicksands, Central Bedfordshire, SG17')">
+                  <span>🚕 Local: Shefford &harr; Chicksands</span>
+                  <strong>Call / Book</strong>
+                </button>
+                <button type="button" onclick="App.bookLocalTaxi('Campton, Central Bedfordshire, SG17', 'Biggleswade Market Square, SG18')">
+                  <span>🚕 Local: Campton &harr; Biggleswade</span>
+                  <strong>Call / Book</strong>
+                </button>
+                <button type="button" onclick="App.bookAirportTransfer('London Luton Airport (LTN)', 'Shefford, SG17', 50)">
+                  <span>Shefford / Chicksands &rarr; Luton (LTN)</span>
+                  <strong>From £50</strong>
+                </button>
+              </div>
+            </div>
+
+            <div class="regional-town-card">
+              <h4>Henlow, Arlesey &amp; Lower Stondon (SG15–SG16)</h4>
+              <p>Reliable door-to-door taxis across Henlow, Henlow Camp, Arlesey Station, Lower Stondon &amp; Stotfold with phone booking.</p>
+              <div class="town-routes">
+                <button type="button" onclick="App.bookLocalTaxi('Henlow &amp; Henlow Camp, SG16', 'Lower Stondon, Central Bedfordshire, SG16')">
+                  <span>🚕 Local: Henlow &harr; Lower Stondon</span>
+                  <strong>Call / Book</strong>
+                </button>
+                <button type="button" onclick="App.bookLocalTaxi('Lower Stondon, Central Bedfordshire, SG16', 'Arlesey Railway Station, SG15')">
+                  <span>🚕 Local: Lower Stondon &harr; Arlesey</span>
+                  <strong>Call / Book</strong>
+                </button>
+                <button type="button" onclick="App.bookAirportTransfer('London Stansted Airport (STN)', 'Arlesey, SG15', 90)">
+                  <span>Henlow / Arlesey &rarr; Stansted (STN)</span>
+                  <strong>From £90</strong>
+                </button>
+              </div>
+            </div>
+
+            <div class="regional-town-card">
+              <h4>Ampthill, Flitwick &amp; Mid Beds (MK45)</h4>
+              <p>Executive airport transfers &amp; Thameslink rail connections from Ampthill, Flitwick, Silsoe, and Millbrook.</p>
               <div class="town-routes">
                 <button type="button" onclick="App.bookAirportTransfer('London Luton Airport (LTN)', 'Flitwick, MK45', 45)">
                   <span>Flitwick &rarr; Luton (LTN)</span>
@@ -683,27 +779,8 @@
             </div>
 
             <div class="regional-town-card">
-              <h4>Shefford, Arlesey &amp; Stotfold</h4>
-              <p>Door-to-door premium transfers from SG15, SG17, and SG5 (Fairfield Park) with flight tracking and 60m free wait.</p>
-              <div class="town-routes">
-                <button type="button" onclick="App.bookAirportTransfer('London Luton Airport (LTN)', 'Shefford, SG17', 50)">
-                  <span>Shefford &rarr; Luton (LTN)</span>
-                  <strong>From £50</strong>
-                </button>
-                <button type="button" onclick="App.bookAirportTransfer('London Stansted Airport (STN)', 'Arlesey, SG15', 90)">
-                  <span>Arlesey &rarr; Stansted (STN)</span>
-                  <strong>From £90</strong>
-                </button>
-                <button type="button" onclick="App.bookAirportTransfer('London Heathrow (LHR)', 'Stotfold, SG5', 125)">
-                  <span>Stotfold &rarr; Heathrow (LHR)</span>
-                  <strong>From £125</strong>
-                </button>
-              </div>
-            </div>
-
-            <div class="regional-town-card">
-              <h4>Dunstable &amp; Leighton Buzzard</h4>
-              <p>Fixed-rate airport transfers and long-distance travel from LU5, LU6, and LU7 to London airports and the Midlands.</p>
+              <h4>Dunstable, Leighton Buzzard &amp; Cranfield</h4>
+              <p>Corporate &amp; private transfers across LU5, LU6, LU7, Woburn (MK17), and Cranfield Technology Park (MK43).</p>
               <div class="town-routes">
                 <button type="button" onclick="App.bookAirportTransfer('London Luton Airport (LTN)', 'Dunstable, LU6', 35)">
                   <span>Dunstable &rarr; Luton (LTN)</span>
@@ -713,25 +790,6 @@
                   <span>Leighton Buzzard &rarr; Heathrow</span>
                   <strong>From £115</strong>
                 </button>
-                <button type="button" onclick="App.bookAirportTransfer('Birmingham Airport (BHX)', 'Dunstable, LU6', 175)">
-                  <span>Dunstable &rarr; Birmingham (BHX)</span>
-                  <strong>From £175</strong>
-                </button>
-              </div>
-            </div>
-
-            <div class="regional-town-card">
-              <h4>Woburn &amp; Cranfield Innovation Hub</h4>
-              <p>Corporate chauffeur transfers for Cranfield University, Cranfield Technology Park, and Woburn Estate (MK17 &amp; MK43).</p>
-              <div class="town-routes">
-                <button type="button" onclick="App.bookAirportTransfer('London Luton Airport (LTN)', 'Cranfield, MK43', 65)">
-                  <span>Cranfield &rarr; Luton (LTN)</span>
-                  <strong>From £65</strong>
-                </button>
-                <button type="button" onclick="App.bookAirportTransfer('London Heathrow (LHR)', 'Woburn, MK17', 125)">
-                  <span>Woburn &rarr; Heathrow (LHR)</span>
-                  <strong>From £125</strong>
-                </button>
                 <button type="button" onclick="App.bookAirportTransfer('Birmingham Airport (BHX)', 'Cranfield, MK43', 160)">
                   <span>Cranfield &rarr; Birmingham (BHX)</span>
                   <strong>From £160</strong>
@@ -740,19 +798,19 @@
             </div>
 
             <div class="regional-town-card">
-              <h4>Central London &amp; Long Distance Out-of-Area</h4>
-              <p>Transparent &pound;2.50 per mile flat tariff from Central Bedfordshire to London West End, Cambridge, Oxford, and across the UK.</p>
+              <h4>Local Taxi Phone Booking &amp; Out-of-Area Travel</h4>
+              <p>Booking a local trip across our 9 Central Beds towns? Call dispatch directly or book &pound;2.50/mile UK out-of-area travel online.</p>
               <div class="town-routes">
+                <button type="button" onclick="window.location.href='tel:+441767601601'">
+                  <span>📞 Call Local Line 1</span>
+                  <strong>01767 601-601</strong>
+                </button>
+                <button type="button" onclick="window.location.href='tel:+441462441441'">
+                  <span>📞 Call Local Line 2</span>
+                  <strong>01462 441-441</strong>
+                </button>
                 <button type="button" onclick="App.bookAirportTransfer('Central London / West End, W1', 'Biggleswade, SG18', 135)">
                   <span>Central Beds &rarr; London West End</span>
-                  <strong>From £135</strong>
-                </button>
-                <button type="button" onclick="App.bookAirportTransfer('Cambridge City Centre, CB1', 'Sandy, SG19', 60)">
-                  <span>Central Beds &rarr; Cambridge</span>
-                  <strong>From £60</strong>
-                </button>
-                <button type="button" onclick="App.bookAirportTransfer('Oxford City Centre, OX1', 'Ampthill, MK45', 135)">
-                  <span>Central Beds &rarr; Oxford</span>
                   <strong>From £135</strong>
                 </button>
               </div>
@@ -1551,15 +1609,23 @@
               <!-- Route Header -->
               <div class="fleet-route-header">
                 <div class="fleet-header-left">
+                  <div class="fleet-mode-switcher" role="tablist" aria-label="Journey Service Type">
+                    <button type="button" class="booking-mode-tab active" id="btnFleetModeAirport" onclick="App.setBookingMode('airport', 'fleet')">
+                      <span>✈️</span> Airport / Out-of-Area
+                    </button>
+                    <button type="button" class="booking-mode-tab" id="btnFleetModeLocal" onclick="App.setBookingMode('local', 'fleet')">
+                      <span>🚕</span> Local Taxi (Call / Book)
+                    </button>
+                  </div>
                   <div class="fleet-step-tag">
                     <span class="step-num-pill">STEP 1</span>
                     <h2 class="step-tag-title">Enter Journey Route</h2>
                   </div>
-                  <p class="fleet-step-desc">Enter your pickup and destination to calculate fixed chauffeur rates &amp; dispatch to nearby drivers.</p>
+                  <p class="fleet-step-desc">Enter your pickup and destination to calculate fixed fares across Central Bedfordshire (Sandy, Biggleswade, Henlow, Campton, Potton, Shefford, Arlesey, Chicksands &amp; Lower Stondon).</p>
                 </div>
                 <div class="fleet-live-pulse-badge">
                   <span class="status-dot-pulse"></span>
-                  <span>Chauffeurs Ready in Central Bedfordshire &bull; &pound;2.50 / Mile</span>
+                  <span id="fleetPulseModeText">Chauffeurs Ready in Central Bedfordshire &bull; &pound;2.50 / Mile Out of Area</span>
                 </div>
               </div>
 
@@ -1578,32 +1644,37 @@
                   <div class="route-input-group" id="pickupInputGroup">
                     <label for="fleetPickupInput" class="route-input-label">
                       <span class="label-primary">Pickup Location</span>
-                      <span class="label-hint">UK address, hotel, or postcode</span>
+                      <span class="label-hint">Local village, address, or postcode</span>
                     </label>
                     <div class="route-field-wrapper">
                       <span class="route-field-icon">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2a8 8 0 0 0-8 8c0 5.4 8 12 8 12s8-6.6 8-12a8 8 0 0 0-8-8z"></path><circle cx="12" cy="10" r="3"></circle></svg>
                       </span>
-                      <input type="text" id="fleetPickupInput" class="form-control fleet-modern-input" placeholder="Where should the chauffeur pick you up? (e.g. Biggleswade, SG18)" value="Biggleswade, Central Bedfordshire, SG18" autocomplete="off" oninput="App.onFleetRouteInputChanged()" onfocus="App.openRouteSuggestions('pickup')" required />
+                      <input type="text" id="fleetPickupInput" class="form-control fleet-modern-input" placeholder="Where should we pick you up? (e.g. Sandy, Biggleswade, Henlow...)" value="Biggleswade, Central Bedfordshire, SG18" autocomplete="off" oninput="App.onFleetRouteInputChanged()" onfocus="App.openRouteSuggestions('pickup')" required />
                       <button type="button" class="btn-input-clear" id="btnFleetClearPickup" onclick="App.clearFleetInput('fleetPickupInput')" title="Clear pickup location">&times;</button>
                       <!-- Autocomplete Dropdown for Pickup -->
                       <div class="route-suggestions-dropdown" id="fleetPickupSuggestions" style="display: none;">
-                        <div class="suggestions-header">Popular Pickups in Central Bedfordshire &amp; Nearby</div>
+                        <div class="suggestions-header">Covered Local Areas &amp; Central Bedfordshire Pickups</div>
                         <div class="suggestions-list" id="fleetPickupSuggestionsList">
                           <!-- Populated dynamically by JS -->
                         </div>
                       </div>
                     </div>
 
-                    <!-- Quick Pickup Suggestions Chips -->
+                    <!-- Quick Pickup Suggestions Chips (All 9 Covered Local Towns + Key Hubs) -->
                     <div class="route-quick-chips">
-                      <span class="quick-chip-label">Popular Pickups:</span>
-                      <button type="button" class="route-chip-btn" onclick="App.setFleetPickupLocation('Biggleswade Market Square, SG18')">📍 Biggleswade</button>
+                      <span class="quick-chip-label">Covered Pickups:</span>
                       <button type="button" class="route-chip-btn" onclick="App.setFleetPickupLocation('Sandy Railway Station, SG19')">📍 Sandy</button>
+                      <button type="button" class="route-chip-btn" onclick="App.setFleetPickupLocation('Biggleswade Market Square, SG18')">📍 Biggleswade</button>
+                      <button type="button" class="route-chip-btn" onclick="App.setFleetPickupLocation('Henlow & Henlow Camp, SG16')">📍 Henlow</button>
+                      <button type="button" class="route-chip-btn" onclick="App.setFleetPickupLocation('Campton, Central Bedfordshire, SG17')">📍 Campton</button>
+                      <button type="button" class="route-chip-btn" onclick="App.setFleetPickupLocation('Potton, Central Bedfordshire, SG19')">📍 Potton</button>
+                      <button type="button" class="route-chip-btn" onclick="App.setFleetPickupLocation('Shefford High Street, SG17')">📍 Shefford</button>
+                      <button type="button" class="route-chip-btn" onclick="App.setFleetPickupLocation('Arlesey Railway Station, SG15')">📍 Arlesey</button>
+                      <button type="button" class="route-chip-btn" onclick="App.setFleetPickupLocation('Chicksands, Central Bedfordshire, SG17')">📍 Chicksands</button>
+                      <button type="button" class="route-chip-btn" onclick="App.setFleetPickupLocation('Lower Stondon, Central Bedfordshire, SG16')">📍 Lower Stondon</button>
                       <button type="button" class="route-chip-btn" onclick="App.setFleetPickupLocation('Ampthill Town Centre, MK45')">📍 Ampthill</button>
                       <button type="button" class="route-chip-btn" onclick="App.setFleetPickupLocation('Flitwick Station (Thameslink), MK45')">📍 Flitwick</button>
-                      <button type="button" class="route-chip-btn" onclick="App.setFleetPickupLocation('Shefford High Street, SG17')">📍 Shefford</button>
-                      <button type="button" class="route-chip-btn" onclick="App.setFleetPickupLocation('Dunstable Downs & High Street, LU6')">📍 Dunstable</button>
                     </div>
                   </div>
 
@@ -1621,17 +1692,17 @@
                   <div class="route-input-group" id="dropoffInputGroup">
                     <label for="fleetDropoffInput" class="route-input-label">
                       <span class="label-primary">Drop-off Destination</span>
-                      <span class="label-hint">Airport terminal, hotel, or city</span>
+                      <span class="label-hint">Local Central Beds town, airport terminal, or city</span>
                     </label>
                     <div class="route-field-wrapper">
                       <span class="route-field-icon">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="12 2 19 21 12 17 5 21 12 2"></polygon></svg>
                       </span>
-                      <input type="text" id="fleetDropoffInput" class="form-control fleet-modern-input" placeholder="Where are you heading? (e.g. London Heathrow T5, Gatwick, etc.)" value="London Heathrow Terminal 5" autocomplete="off" oninput="App.onFleetRouteInputChanged()" onfocus="App.openRouteSuggestions('dropoff')" required />
+                      <input type="text" id="fleetDropoffInput" class="form-control fleet-modern-input" placeholder="Local town (Sandy, Henlow, Potton...) or UK Airport (Heathrow, Luton...)" value="London Heathrow Terminal 5" autocomplete="off" oninput="App.onFleetRouteInputChanged()" onfocus="App.openRouteSuggestions('dropoff')" required />
                       <button type="button" class="btn-input-clear" id="btnFleetClearDropoff" onclick="App.clearFleetInput('fleetDropoffInput')" title="Clear destination">&times;</button>
                       <!-- Autocomplete Dropdown for Drop-off -->
                       <div class="route-suggestions-dropdown" id="fleetDropoffSuggestions" style="display: none;">
-                        <div class="suggestions-header">Major UK Airports &amp; Key Cities</div>
+                        <div class="suggestions-header">Local Central Beds Destinations &amp; Major UK Airports</div>
                         <div class="suggestions-list" id="fleetDropoffSuggestionsList">
                           <!-- Populated dynamically by JS -->
                         </div>
@@ -1648,6 +1719,20 @@
                       <button type="button" class="route-chip-btn chip-airport" onclick="App.setFleetDropoffAirport('London Luton Airport (LTN)')">✈️ Luton</button>
                       <button type="button" class="route-chip-btn chip-airport" onclick="App.setFleetDropoffAirport('London Stansted Airport (STN)')">✈️ Stansted</button>
                       <button type="button" class="route-chip-btn chip-airport" onclick="App.setFleetDropoffAirport('Bristol Airport (BRS)')">✈️ Bristol</button>
+                    </div>
+
+                    <!-- Quick Local Taxi Destinations -->
+                    <div class="route-quick-chips" style="margin-top: 6px;">
+                      <span class="quick-chip-label">🚕 Local Taxis:</span>
+                      <button type="button" class="route-chip-btn route-chip-local" onclick="App.setFleetDropoffAirport('Sandy, Central Bedfordshire, SG19')">🚕 Sandy</button>
+                      <button type="button" class="route-chip-btn route-chip-local" onclick="App.setFleetDropoffAirport('Biggleswade, Central Bedfordshire, SG18')">🚕 Biggleswade</button>
+                      <button type="button" class="route-chip-btn route-chip-local" onclick="App.setFleetDropoffAirport('Henlow & Henlow Camp, SG16')">🚕 Henlow</button>
+                      <button type="button" class="route-chip-btn route-chip-local" onclick="App.setFleetDropoffAirport('Campton, Central Bedfordshire, SG17')">🚕 Campton</button>
+                      <button type="button" class="route-chip-btn route-chip-local" onclick="App.setFleetDropoffAirport('Potton, Central Bedfordshire, SG19')">🚕 Potton</button>
+                      <button type="button" class="route-chip-btn route-chip-local" onclick="App.setFleetDropoffAirport('Shefford High Street, SG17')">🚕 Shefford</button>
+                      <button type="button" class="route-chip-btn route-chip-local" onclick="App.setFleetDropoffAirport('Arlesey Railway Station, SG15')">🚕 Arlesey</button>
+                      <button type="button" class="route-chip-btn route-chip-local" onclick="App.setFleetDropoffAirport('Chicksands, Central Bedfordshire, SG17')">🚕 Chicksands</button>
+                      <button type="button" class="route-chip-btn route-chip-local" onclick="App.setFleetDropoffAirport('Lower Stondon, Central Bedfordshire, SG16')">🚕 Lower Stondon</button>
                     </div>
                   </div>
                 </div>
@@ -1680,6 +1765,40 @@
                     <strong id="fleetRouteEstText">Route: Biggleswade &rarr; Heathrow T5 (52 mi &bull; ~58 min)</strong>
                     <span class="summary-pill-sub" id="fleetRouteSubText">Guaranteed rate: &pound;2.50 / mile out-of-area &bull; Instant driver dispatch</span>
                   </div>
+                </div>
+              </div>
+
+              <!-- Local Taxi Direct Call Option Banner (Automatically shown for Local Bookings) -->
+              <div class="fleet-local-call-banner" id="fleetLocalCallOption" style="display: none;">
+                <div class="fleet-local-call-top">
+                  <div>
+                    <span class="local-call-badge" style="background: rgba(255,255,255,0.14); color: #fde68a;">🚕 LOCAL TAXI BOOKING &bull; CALL OPTION</span>
+                    <h4>Book Your Local Taxi by Phone or Continue Online</h4>
+                    <p>Serving Sandy, Biggleswade, Henlow, Campton, Potton, Shefford, Arlesey, Chicksands &amp; Lower Stondon. Call our dispatch desk immediately for instant local pickup, or select your vehicle below to dispatch online.</p>
+                  </div>
+                </div>
+                <div class="fleet-local-call-btns">
+                  <a href="tel:+441767601601" class="btn-call-option btn-call-primary">
+                    <span>📞</span>
+                    <div>
+                      <small>Biggleswade, Sandy &amp; Potton</small>
+                      <strong>Call 01767 601-601</strong>
+                    </div>
+                  </a>
+                  <a href="tel:+441462441441" class="btn-call-option btn-call-secondary">
+                    <span>📞</span>
+                    <div>
+                      <small>Henlow, Campton, Shefford, Arlesey, Chicksands &amp; Lower Stondon</small>
+                      <strong>Call 01462 441-441</strong>
+                    </div>
+                  </a>
+                  <a href="https://wa.me/447426885604" target="_blank" rel="noopener noreferrer" id="fleetLocalWhatsAppLink" class="btn-call-option btn-call-wa">
+                    <span>💬</span>
+                    <div>
+                      <small>WhatsApp Local Dispatch</small>
+                      <strong>+44 7426 885604</strong>
+                    </div>
+                  </a>
                 </div>
               </div>
             </div>
@@ -1825,10 +1944,15 @@
                 <h4>Ready to dispatch your route to Central Bedfordshire chauffeurs?</h4>
                 <p>Route: <strong id="fdaRouteSummary">Biggleswade, Central Bedfordshire, SG18 &rarr; London Heathrow Terminal 5</strong></p>
               </div>
-              <button type="button" class="btn btn-gold btn-xl font-bold fda-btn" id="btnFleetDispatchSelected" onclick="App.requestFleetChauffeur()">
-                <span>📲 Notify Fleet Drivers &amp; Request Ride</span>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="btn-arrow" style="width:20px; height:20px;"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-              </button>
+              <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center;">
+                <a href="tel:+441767601601" id="btnFleetLocalCallDispatch" class="btn btn-outline-white btn-lg" style="display: none; border-color: #deb13b; color: #fde68a;">
+                  📞 Call 01767 601-601
+                </a>
+                <button type="button" class="btn btn-gold btn-xl font-bold fda-btn" id="btnFleetDispatchSelected" onclick="App.requestFleetChauffeur()">
+                  <span>📲 Notify Fleet Drivers &amp; Request Ride</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="btn-arrow" style="width:20px; height:20px;"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                </button>
+              </div>
             </div>
           </div>
 
@@ -1914,6 +2038,35 @@
                 </div>
               </div>
 
+              <!-- Local Taxi Call Option Box (shown for local Central Beds journeys) -->
+              <div class="sidebar-local-call-card" id="sidebarLocalCallCard" style="display: none;">
+                <h4>🚕 Local Taxi Phone Dispatch</h4>
+                <p>Prefer to confirm your local taxi immediately over the phone? Call our local dispatch team:</p>
+                <div class="sidebar-local-call-links">
+                  <a href="tel:+441767601601" class="btn-call-option btn-call-primary">
+                    <span>📞</span>
+                    <div>
+                      <small>Biggleswade &bull; Sandy &bull; Potton</small>
+                      <strong>01767 601-601</strong>
+                    </div>
+                  </a>
+                  <a href="tel:+441462441441" class="btn-call-option btn-call-secondary">
+                    <span>📞</span>
+                    <div>
+                      <small>Henlow &bull; Shefford &bull; Arlesey &bull; Stondon</small>
+                      <strong>01462 441-441</strong>
+                    </div>
+                  </a>
+                  <a href="https://wa.me/447426885604" target="_blank" rel="noopener noreferrer" id="sidebarLocalWhatsAppLink" class="btn-call-option btn-call-wa">
+                    <span>💬</span>
+                    <div>
+                      <small>WhatsApp Local Booking</small>
+                      <strong>+44 7426 885604</strong>
+                    </div>
+                  </a>
+                </div>
+              </div>
+
               <!-- Assistance Box -->
               <div class="need-assistance-card">
                 <div class="assistance-icon">ℹ️</div>
@@ -1981,6 +2134,23 @@
                 </div>
                 <div class="acb-driver-status">
                   <span>📍 Accepted notification &bull; On standby for your journey</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- LOCAL TAXI CALL OPTION STRIP (Shown for local Central Beds journeys) -->
+            <div class="local-taxi-call-strip" id="passLocalCallBanner" style="display: none;">
+              <div class="strip-flex">
+                <div>
+                  <span class="local-call-badge">🚕 LOCAL TAXI CALL OPTION</span>
+                  <div style="margin-top: 4px; font-weight: 700; color: #0b132b; font-size: 0.9rem;">
+                    Need an immediate local pickup? Call dispatch directly instead of filling out the form:
+                  </div>
+                </div>
+                <div class="strip-btns">
+                  <a href="tel:+441767601601" class="btn btn-navy btn-sm">📞 01767 601-601</a>
+                  <a href="tel:+441462441441" class="btn btn-outline btn-sm">📞 01462 441-441</a>
+                  <a href="https://wa.me/447426885604" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">💬 WhatsApp</a>
                 </div>
               </div>
             </div>
@@ -2283,6 +2453,22 @@
                   <span>⏱️ Free Waiting Time</span>
                   <span>❄️ Air Conditioning</span>
                   <span>👔 Professional Driver</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Local Taxi Call Option Strip on Payment Page -->
+            <div class="local-taxi-call-strip" id="paymentLocalCallBanner" style="display: none;">
+              <div class="strip-flex">
+                <div>
+                  <span class="local-call-badge">🚕 LOCAL TAXI BOOKING &bull; CALL OPTION</span>
+                  <div style="margin-top: 4px; font-weight: 700; color: #0b132b; font-size: 0.9rem;">
+                    Pay securely online with Stripe below, or call us directly to book by phone:
+                  </div>
+                </div>
+                <div class="strip-btns">
+                  <a href="tel:+441767601601" class="btn btn-navy btn-sm">📞 Call 01767 601-601</a>
+                  <a href="tel:+441462441441" class="btn btn-outline btn-sm">📞 Call 01462 441-441</a>
                 </div>
               </div>
             </div>
@@ -5256,7 +5442,7 @@
           <span class="footer-brand-name">JO'S RURAL CARS</span>
         </div>
         <p class="footer-bio">
-          Providing premium, reliable, and professional airport transfer and out-of-area chauffeur services across Central Bedfordshire (Biggleswade, Sandy, Ampthill, Flitwick, Shefford, Dunstable) and the wider UK at &pound;2.50 per mile.
+          Local taxis &amp; premium airport transfers covering Sandy, Biggleswade, Henlow, Campton, Potton, Shefford, Arlesey, Chicksands, Lower Stondon &amp; all Central Bedfordshire at &pound;2.50 per mile out of area.
         </p>
         <div class="social-links-row">
           <a href="#" class="social-icon" title="Facebook">FB</a>
@@ -5317,7 +5503,7 @@
           ✉️ <a href="mailto:bookings@josruralcars.co.uk">bookings@josruralcars.co.uk</a>
         </p>
         <p class="footer-contact-item">
-          📍 Central Bedfordshire (Biggleswade, Sandy, Shefford, Ampthill, Flitwick), United Kingdom
+          📍 Central Bedfordshire (Sandy, Biggleswade, Henlow, Campton, Potton, Shefford, Arlesey, Chicksands &amp; Lower Stondon), UK
         </p>
         <div class="footer-payments-row">
           <span>💳 Visa</span>
@@ -5404,6 +5590,22 @@
             <button type="button" class="btn btn-gold btn-sm dsim-accept-btn" onclick="App.acceptDriverDispatch('Dave M.')">
               ⚡ Accept as Chauffeur Dave M.
             </button>
+          </div>
+
+          <!-- Local Taxi Call Option Strip inside Dispatch Radar Modal -->
+          <div class="local-taxi-call-strip dark-strip" id="modalLocalCallStrip" style="display: none;">
+            <div class="strip-flex">
+              <div>
+                <span class="local-call-badge" style="background: #deb13b; color: #0b132b;">🚕 PREFER PHONE DISPATCH?</span>
+                <div style="margin-top: 4px; font-weight: 700; color: #ffffff; font-size: 0.85rem;">
+                  Speak with our Central Beds dispatch team right now for your local taxi:
+                </div>
+              </div>
+              <div class="strip-btns">
+                <a href="tel:+441767601601" class="btn btn-gold btn-sm">📞 01767 601-601</a>
+                <a href="tel:+441462441441" class="btn btn-outline-white btn-sm">📞 01462 441-441</a>
+              </div>
+            </div>
           </div>
 
           <div class="dispatch-timer-bar">
