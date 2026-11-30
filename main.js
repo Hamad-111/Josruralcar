@@ -253,6 +253,7 @@ const App = (() => {
     },
     booking: {
       bookingType: 'airport',
+      confirmedRouteSignature: null,
       pickup: 'Biggleswade, Central Bedfordshire, SG18',
       dropoff: 'London Heathrow Terminal 5',
       date: '2026-10-24',
@@ -876,7 +877,7 @@ const App = (() => {
     }
   }
 
-  // Handle Home Search Form Submit (Start booking flow)
+  // Handle Home Search Form Submit (Start booking flow -> show Start-to-End Map Calculation first)
   function handleHeroSearch(e) {
     e.preventDefault();
     const pickup = document.getElementById('widgetPickup')?.value.trim();
@@ -890,6 +891,7 @@ const App = (() => {
     state.booking.date = date || state.booking.date;
     state.booking.time = time || state.booking.time;
     state.booking.passengers = passengers || state.booking.passengers;
+    state.booking.confirmedRouteSignature = null;
 
     const metrics = calculateRouteMetrics(state.booking.pickup, state.booking.dropoff);
     if (metrics.isLocalTaxi) {
@@ -900,14 +902,18 @@ const App = (() => {
 
     state.booking.nextStep = 'select-vehicle';
     recalculateDynamicFares(state.booking.pickup, state.booking.dropoff);
-    showToast(metrics.isLocalTaxi ? 'Local Central Beds route saved. Call dispatch anytime or choose your vehicle.' : 'Route saved. Choose your executive vehicle.');
+    showToast(metrics.isLocalTaxi
+      ? `Map calculation ready (${metrics.distance}). Confirm route or call dispatch to start ride.`
+      : `Map calculation ready (${metrics.distance}). Confirm per-mile route to start ride.`);
     navigateTo('select-vehicle');
+    setTimeout(() => scrollToRouteMap(), 140);
   }
 
   // Toggle Booking Mode between Airport/Out-of-Area and Local Taxi
   function setBookingMode(mode, source = 'hero') {
     const normalized = mode === 'local' ? 'local' : 'airport';
     state.booking.bookingType = normalized;
+    state.booking.confirmedRouteSignature = null;
 
     const pEl = document.getElementById(source === 'fleet' ? 'fleetPickupInput' : 'widgetPickup');
     const dEl = document.getElementById(source === 'fleet' ? 'fleetDropoffInput' : 'widgetDropoff');
@@ -941,6 +947,7 @@ const App = (() => {
     const dropoff = document.getElementById('widgetDropoff')?.value.trim() || '';
     if (pickup) state.booking.pickup = pickup;
     if (dropoff) state.booking.dropoff = dropoff;
+    state.booking.confirmedRouteSignature = null;
 
     if (isLocalTaxiJourney(pickup, dropoff, state.booking.bookingType)) {
       if (isCentralBedsCoreLocation(pickup) && isCentralBedsCoreLocation(dropoff) && !isOutOfAreaOrAirportLocation(dropoff)) {
@@ -949,6 +956,7 @@ const App = (() => {
     } else if (isOutOfAreaOrAirportLocation(dropoff) || isOutOfAreaOrAirportLocation(pickup)) {
       state.booking.bookingType = 'airport';
     }
+    recalculateDynamicFares(state.booking.pickup, state.booking.dropoff);
     updateBookingModeAndCallUI();
   }
 
@@ -977,7 +985,7 @@ const App = (() => {
 
     const heroSearchText = document.getElementById('btnWidgetSearchText');
     if (heroSearchText) {
-      heroSearchText.textContent = isLocal ? 'Search Local Taxis & Fares' : 'Search Vehicles';
+      heroSearchText.textContent = isLocal ? 'View Map Calculation & Call Options' : 'View Route Map & Fare Calculation';
     }
 
     // Build pre-filled WhatsApp local inquiry link
@@ -1021,21 +1029,25 @@ const App = (() => {
   // Quick Local Taxi Booking Helper from Homepage Coverage Section
   function bookLocalTaxi(pickup, dropoff) {
     state.booking.bookingType = 'local';
+    state.booking.confirmedRouteSignature = null;
     if (pickup) state.booking.pickup = pickup;
     if (dropoff) state.booking.dropoff = dropoff;
     recalculateDynamicFares(state.booking.pickup, state.booking.dropoff);
-    showToast(`Local taxi route selected: ${pickup.split(',')[0]} → ${dropoff.split(',')[0]}. Call option & vehicle fares ready.`);
+    showToast(`Local route ready on map: ${pickup.split(',')[0]} → ${dropoff.split(',')[0]}. Confirm map or call to start ride.`);
     navigateTo('select-vehicle');
+    setTimeout(() => scrollToRouteMap(), 140);
   }
 
   // Quick Select Airport from Airport Cards
   function quickSelectAirport(airportName, basePrice) {
     state.booking.bookingType = 'airport';
+    state.booking.confirmedRouteSignature = null;
     state.booking.dropoff = airportName;
     state.booking.nextStep = 'select-vehicle';
     recalculateDynamicFares(state.booking.pickup, state.booking.dropoff);
-    showToast(`Destination set to ${airportName}. Choose your vehicle.`);
+    showToast(`Route map ready for ${airportName}. Review per-mile calculation & start ride.`);
     navigateTo('select-vehicle');
+    setTimeout(() => scrollToRouteMap(), 140);
   }
 
   // Select Vehicle in Fleet or Vehicle Selection
@@ -1442,6 +1454,341 @@ const App = (() => {
     };
   }
 
+  // Geographic coordinates for UK Hubs & Airports (paired with CENTRAL_BEDS_LOCAL_TOWNS for Route Map View)
+  const UK_OUT_HUBS_GEO = [
+    { aliases: ['luton', 'ltn'], name: 'London Luton (LTN)', lat: 51.8763, lng: -0.3717 },
+    { aliases: ['stansted', 'stn'], name: 'London Stansted (STN)', lat: 51.8860, lng: 0.2389 },
+    { aliases: ['heathrow', 'lhr'], name: 'London Heathrow (LHR)', lat: 51.4700, lng: -0.4543 },
+    { aliases: ['gatwick', 'lgw'], name: 'London Gatwick (LGW)', lat: 51.1537, lng: -0.1821 },
+    { aliases: ['city airport', 'lcy'], name: 'London City (LCY)', lat: 51.5048, lng: 0.0495 },
+    { aliases: ['birmingham', 'bhx'], name: 'Birmingham Airport (BHX)', lat: 52.4539, lng: -1.7480 },
+    { aliases: ['bristol', 'brs'], name: 'Bristol Airport (BRS)', lat: 51.3827, lng: -2.7191 },
+    { aliases: ['london west end', 'mayfair', 'west end', 'central london', 'w1', 'ec1', 'sw1', 'city of london'], name: 'Central London', lat: 51.5074, lng: -0.1278 },
+    { aliases: ['cambridge', 'cb1', 'cb4'], name: 'Cambridge', lat: 52.2053, lng: 0.1218 },
+    { aliases: ['oxford', 'ox1'], name: 'Oxford', lat: 51.7520, lng: -1.2577 },
+    { aliases: ['milton keynes', 'mk9'], name: 'Milton Keynes', lat: 52.0406, lng: -0.7594 },
+    { aliases: ['southampton', 'so14'], name: 'Southampton Port', lat: 50.9097, lng: -1.4044 },
+    { aliases: ['manchester', 'man'], name: 'Manchester', lat: 53.3588, lng: -2.2727 },
+    { aliases: ['edinburgh', 'edi'], name: 'Edinburgh', lat: 55.9508, lng: -3.3615 }
+  ];
+
+  function resolveGeoPoint(addressText, isDropoff = false) {
+    const t = String(addressText || '').toLowerCase();
+    const local = findLocalTownMatch(t);
+    if (local) {
+      return { lat: local.lat, lng: local.lng, label: local.name.split(',')[0] };
+    }
+    for (const hub of UK_OUT_HUBS_GEO) {
+      if (hub.aliases.some(a => t.includes(a))) {
+        return { lat: hub.lat, lng: hub.lng, label: hub.name };
+      }
+    }
+    if (t.includes('london')) {
+      return { lat: 51.5074, lng: -0.1278, label: 'London' };
+    }
+    // Fallback geographic placement: Central Beds base for pickup, regional offset for custom dropoffs
+    if (!isDropoff) {
+      return { lat: 52.0853, lng: -0.2647, label: (addressText || 'Biggleswade').split(',')[0] };
+    }
+    return { lat: 51.7500, lng: -0.3500, label: (addressText || 'Destination').split(',')[0] };
+  }
+
+  function getRouteSignature(pickup = state.booking.pickup, dropoff = state.booking.dropoff) {
+    return `${String(pickup || '').trim().toLowerCase()}|${String(dropoff || '').trim().toLowerCase()}`;
+  }
+
+  function isCurrentRouteConfirmed() {
+    if (!state.booking.pickup || !state.booking.dropoff) return false;
+    return Boolean(
+      state.booking.confirmedRouteSignature &&
+      state.booking.confirmedRouteSignature === getRouteSignature(state.booking.pickup, state.booking.dropoff)
+    );
+  }
+
+  function scrollToRouteMap() {
+    const mapSection = document.getElementById('fleetRouteMapSection');
+    if (mapSection && typeof mapSection.scrollIntoView === 'function') {
+      mapSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  }
+
+  function syncRouteConfirmationGateUI() {
+    const confirmed = isCurrentRouteConfirmed();
+    const listEl = document.getElementById('fleetVehicleSelectList');
+    if (listEl && listEl.classList) {
+      if (confirmed) listEl.classList.remove('awaiting-map-confirm');
+      else listEl.classList.add('awaiting-map-confirm');
+    }
+
+    const gateBanner = document.getElementById('fleetStep2GateBanner');
+    if (gateBanner) {
+      gateBanner.style.display = confirmed ? 'none' : 'flex';
+    }
+
+    const statusBadge = document.getElementById('mapViewConfirmStatusBadge');
+    if (statusBadge) {
+      statusBadge.textContent = confirmed ? '✓ Map Calculation Confirmed' : '⏳ Review Map to Start Ride';
+      if (statusBadge.classList) {
+        if (confirmed) {
+          statusBadge.classList.remove('badge-confirmed');
+          statusBadge.classList.add('badge-completed');
+        } else {
+          statusBadge.classList.remove('badge-completed');
+          statusBadge.classList.add('badge-confirmed');
+        }
+      }
+    }
+
+    const confirmBtn = document.getElementById('btnConfirmRouteStartRide');
+    if (confirmBtn) {
+      if (confirmBtn.classList) {
+        if (confirmed) confirmBtn.classList.add('is-confirmed');
+        else confirmBtn.classList.remove('is-confirmed');
+      }
+      confirmBtn.innerHTML = confirmed
+        ? '✓ Route Confirmed &mdash; Choose Vehicle &amp; Start Ride &darr;'
+        : '✓ Confirm Map &amp; Start Ride &rarr;';
+    }
+
+    const helperNote = document.getElementById('mapConfirmHelperNote');
+    if (helperNote) {
+      helperNote.textContent = confirmed
+        ? 'Route confirmed! Select your vehicle below and click Start Ride to dispatch.'
+        : 'First check your start-to-end mileage above, then click to choose your car and start the ride.';
+    }
+  }
+
+  function confirmRouteAndUnlockRide() {
+    const pickupIn = document.getElementById('fleetPickupInput');
+    const dropoffIn = document.getElementById('fleetDropoffInput');
+    const pickup = (pickupIn?.value || state.booking.pickup || '').trim();
+    const dropoff = (dropoffIn?.value || state.booking.dropoff || '').trim();
+
+    if (!pickup || !dropoff) {
+      showToast('Please set both starting pickup and drop-off locations first.');
+      return;
+    }
+
+    state.booking.pickup = pickup;
+    state.booking.dropoff = dropoff;
+    state.booking.confirmedRouteSignature = getRouteSignature(pickup, dropoff);
+    syncRouteConfirmationGateUI();
+
+    const metrics = calculateRouteMetrics(pickup, dropoff);
+    playNotificationAudio('transmit');
+    showToast(`✓ Route confirmed (${metrics.distance} • ${metrics.time}). Choose your vehicle to start the ride!`);
+
+    const step2El = document.getElementById('fleetStep2Section');
+    if (step2El && typeof step2El.scrollIntoView === 'function') {
+      step2El.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+
+  function renderBookingRouteMapAndCalculation(pickup = state.booking.pickup, dropoff = state.booking.dropoff) {
+    const metrics = calculateRouteMetrics(pickup, dropoff);
+    const rates = state.admin?.rates || {};
+    const perMileRate = Number(rates.perMileRate) || 2.50;
+
+    const sedanQ = calculateVehicleQuote('sedan', pickup, dropoff);
+    const execQ = calculateVehicleQuote('executive', pickup, dropoff);
+    const estateQ = calculateVehicleQuote('estate', pickup, dropoff);
+    const mpvQ = calculateVehicleQuote('mpv', pickup, dropoff);
+
+    const pShort = (pickup || 'Starting Point').split(',')[0].trim();
+    const dShort = (dropoff || 'Drop Location').split(',')[0].split('(')[0].trim();
+
+    // Update Hero Preview Pill
+    const hRoute = document.getElementById('heroPreviewRouteLabel');
+    const hCalc = document.getElementById('heroPreviewCalcText');
+    const hFare = document.getElementById('heroPreviewFareBadge');
+    if (hRoute) hRoute.textContent = `${pShort} → ${dShort}`;
+    if (hCalc) {
+      hCalc.textContent = metrics.isLocalTaxi
+        ? `${metrics.distance} • ${metrics.time} • Local Tariff (£${perMileRate.toFixed(2)}/mi, min £15)`
+        : `${metrics.distance} × £${perMileRate.toFixed(2)}/mi • ${metrics.time} • View Map Before Start`;
+    }
+    if (hFare) hFare.textContent = `From £${sedanQ.total}`;
+
+    // Update Map Calculation Breakdown Panel
+    const elPickup = document.getElementById('mapCalcPickup');
+    const elDropoff = document.getElementById('mapCalcDropoff');
+    const elMiles = document.getElementById('mapCalcMiles');
+    const elRate = document.getElementById('mapCalcRate');
+    const elFormula = document.getElementById('mapCalcFormula');
+    const elFeesLabel = document.getElementById('mapCalcFeesLabel');
+    const elFees = document.getElementById('mapCalcFees');
+    const elTotal = document.getElementById('mapCalcTotal');
+    const elSummary = document.getElementById('mapCalcClassSummary');
+    const elCorridor = document.getElementById('mapViewCorridorPill');
+    const elTaxLabel = document.getElementById('sidebarTaxLabel');
+
+    const rawDistanceTotal = (metrics.miles * perMileRate).toFixed(2);
+    if (elPickup) elPickup.textContent = pickup || 'Central Bedfordshire';
+    if (elDropoff) elDropoff.textContent = dropoff || 'UK Destination';
+    if (elMiles) elMiles.textContent = `${metrics.miles} miles (${metrics.time})`;
+    if (elRate) elRate.textContent = `£${perMileRate.toFixed(2)} / mile`;
+    if (elFormula) {
+      if (metrics.isLocalTaxi && metrics.miles * perMileRate < 15) {
+        elFormula.textContent = `${metrics.miles} mi × £${perMileRate.toFixed(2)}/mi = £${rawDistanceTotal} (Local min £15.00)`;
+      } else if (metrics.airportKey && isCentralBedsCoreLocation(pickup) && rates[metrics.airportKey]) {
+        elFormula.textContent = `${metrics.miles} mi @ £${perMileRate.toFixed(2)}/mi (Corridor Fixed Rate)`;
+      } else {
+        elFormula.textContent = `${metrics.miles} mi × £${perMileRate.toFixed(2)}/mi = £${rawDistanceTotal}`;
+      }
+    }
+    if (elFeesLabel) {
+      elFeesLabel.textContent = metrics.isLocalTaxi ? 'Local Surcharges' : 'Airport Drop-Off / Zone Tolls';
+    }
+    if (elFees) {
+      elFees.textContent = metrics.terminalFee > 0 ? `£${metrics.terminalFee.toFixed(2)}` : '£0.00 (None)';
+    }
+    if (elTaxLabel) {
+      elTaxLabel.textContent = metrics.isLocalTaxi ? 'Local Surcharges / Tolls' : 'Airport Drop-Off / Zone Tolls';
+    }
+    if (elTotal) elTotal.textContent = `£${sedanQ.total.toFixed(2)}`;
+    if (elSummary) {
+      elSummary.textContent = `Exec £${execQ.total} • Estate £${estateQ.total} • MPV £${mpvQ.total}`;
+    }
+    if (elCorridor) elCorridor.textContent = `${metrics.route} (${metrics.regionLabel})`;
+
+    // Project Start & Drop Points geographically into 800x380 SVG Map
+    const startGeo = resolveGeoPoint(pickup, false);
+    const endGeo = resolveGeoPoint(dropoff, true);
+
+    const cosLat = Math.cos(((startGeo.lat + endGeo.lat) / 2) * (Math.PI / 180));
+    const minLatSpan = 0.08;
+    const minLngSpan = 0.14;
+    const rawLatSpan = Math.abs(startGeo.lat - endGeo.lat);
+    const rawLngSpan = Math.abs(startGeo.lng - endGeo.lng) * cosLat;
+    const baseSpan = Math.max(rawLatSpan, rawLngSpan, minLatSpan);
+    const padSpan = baseSpan * 0.42;
+
+    const midLat = (startGeo.lat + endGeo.lat) / 2;
+    const midLng = (startGeo.lng + endGeo.lng) / 2;
+
+    // SVG drawable area x: [95..705] (w=610), y: [65..315] (h=250)
+    const spanY = Math.max(rawLatSpan, minLatSpan) + padSpan;
+    const spanX = Math.max(rawLngSpan / cosLat, minLngSpan) + padSpan / cosLat;
+    const scaleFactor = Math.min(580 / (spanX * cosLat), 235 / spanY);
+
+    const project = (lat, lng) => ({
+      x: Math.round(400 + (lng - midLng) * cosLat * scaleFactor),
+      y: Math.round(190 - (lat - midLat) * scaleFactor)
+    });
+
+    const pStart = project(startGeo.lat, startGeo.lng);
+    const pEnd = project(endGeo.lat, endGeo.lng);
+
+    // Ensure non-overlapping pins when same town entered
+    if (Math.hypot(pEnd.x - pStart.x, pEnd.y - pStart.y) < 90) {
+      pStart.x = 290; pStart.y = 215;
+      pEnd.x = 510; pEnd.y = 165;
+    }
+
+    // Bezier midpoint arc offset perpendicular to segment
+    const dx = pEnd.x - pStart.x;
+    const dy = pEnd.y - pStart.y;
+    const mx = (pStart.x + pEnd.x) / 2;
+    const my = (pStart.y + pEnd.y) / 2;
+    const ctrlX = Math.round(mx - dy * 0.18);
+    const ctrlY = Math.round(my + dx * 0.14 - 22);
+    const arcMidX = Math.round(0.25 * pStart.x + 0.5 * ctrlX + 0.25 * pEnd.x);
+    const arcMidY = Math.round(0.25 * pStart.y + 0.5 * ctrlY + 0.25 * pEnd.y);
+
+    // Collect context landmarks visible inside SVG frame
+    const allRefs = [
+      ...CENTRAL_BEDS_LOCAL_TOWNS.map(t => ({ name: t.name.split(',')[0], lat: t.lat, lng: t.lng, kind: 'town' })),
+      ...UK_OUT_HUBS_GEO.map(h => ({ name: h.name, lat: h.lat, lng: h.lng, kind: 'hub' }))
+    ];
+    const visibleLandmarks = allRefs
+      .map(item => ({ ...item, ...project(item.lat, item.lng) }))
+      .filter(pt =>
+        pt.x > 45 && pt.x < 755 && pt.y > 40 && pt.y < 345 &&
+        Math.hypot(pt.x - pStart.x, pt.y - pStart.y) > 42 &&
+        Math.hypot(pt.x - pEnd.x, pt.y - pEnd.y) > 42
+      )
+      .slice(0, 10);
+
+    const landmarksMarkup = visibleLandmarks.map(pt => `
+      <g transform="translate(${pt.x}, ${pt.y})" opacity="0.72">
+        <circle r="${pt.kind === 'hub' ? 4.5 : 3.2}" fill="${pt.kind === 'hub' ? '#475569' : '#64748b'}" stroke="#ffffff" stroke-width="1.5" />
+        <text x="0" y="14" font-size="9.5" font-weight="600" fill="#475569" text-anchor="middle">${escapeHtml(pt.name)}</text>
+      </g>
+    `).join('');
+
+    const midBadgeText = `${metrics.miles} mi • £${perMileRate.toFixed(2)}/mi • ${metrics.time}`;
+    const midBadgeW = Math.max(150, midBadgeText.length * 6.8);
+    const startLabelSafe = escapeHtml(pShort.length > 22 ? `${pShort.slice(0, 22)}...` : pShort);
+    const endLabelSafe = escapeHtml(dShort.length > 22 ? `${dShort.slice(0, 22)}...` : dShort);
+
+    const mapLayer = document.getElementById('bookingRouteMapDynamicLayer');
+    if (mapLayer) {
+      mapLayer.innerHTML = `
+        <!-- Geographic Grid & Highways -->
+        <g stroke="#e2e8f0" stroke-width="1" opacity="0.85">
+          <line x1="0" y1="95" x2="800" y2="95" />
+          <line x1="0" y1="190" x2="800" y2="190" />
+          <line x1="0" y1="285" x2="800" y2="285" />
+          <line x1="200" y1="0" x2="200" y2="380" />
+          <line x1="400" y1="0" x2="400" y2="380" />
+          <line x1="600" y1="0" x2="600" y2="380" />
+        </g>
+        <!-- Stylized Regional Road Network -->
+        <path d="M -20,${Math.max(40, Math.min(340, pStart.y + 40))} Q 380,${Math.max(50, my)} 820,${Math.max(40, Math.min(340, pEnd.y - 30))}" fill="none" stroke="#fde68a" stroke-width="7" opacity="0.55" stroke-linecap="round" />
+        <path d="M ${Math.max(60, pStart.x - 140)},-10 Q ${mx},${my} ${Math.min(740, pEnd.x + 140)},390" fill="none" stroke="#dbeafe" stroke-width="6" opacity="0.7" stroke-linecap="round" />
+
+        ${landmarksMarkup}
+
+        <!-- Base Route Shadow Track -->
+        <path d="M ${pStart.x},${pStart.y} Q ${ctrlX},${ctrlY} ${pEnd.x},${pEnd.y}" fill="none" stroke="#cbd5e1" stroke-width="9" stroke-linecap="round" />
+        <!-- Animated Primary Gradient Route -->
+        <path d="M ${pStart.x},${pStart.y} Q ${ctrlX},${ctrlY} ${pEnd.x},${pEnd.y}" fill="none" stroke="url(#bookingRouteGrad)" stroke-width="5" stroke-linecap="round" stroke-dasharray="10 5" class="anim-route-dash" />
+
+        <!-- Midpoint Distance & Per-Mile Pill -->
+        <g transform="translate(${arcMidX}, ${arcMidY})" filter="url(#mapPinShadow)">
+          <rect x="${-midBadgeW / 2}" y="-14" width="${midBadgeW}" height="28" rx="14" fill="#0b132b" stroke="#deb13b" stroke-width="1.6" />
+          <text x="0" y="1" fill="#fde68a" font-size="11" font-weight="800" text-anchor="middle" dominant-baseline="central">${escapeHtml(midBadgeText)}</text>
+        </g>
+
+        <!-- Starting Point Beacon (Pickup) -->
+        <g transform="translate(${pStart.x}, ${pStart.y})" filter="url(#mapPinShadow)">
+          <circle r="22" fill="#10b981" opacity="0.22" class="passenger-radar-wave" />
+          <circle r="11" fill="#10b981" stroke="#ffffff" stroke-width="3" />
+          <text x="0" y="-20" fill="#065f46" font-size="11.5" font-weight="800" text-anchor="middle">📍 ${startLabelSafe}</text>
+        </g>
+
+        <!-- Drop Location Pin (Ending Point) -->
+        <g transform="translate(${pEnd.x}, ${pEnd.y})" filter="url(#mapPinShadow)">
+          <circle r="22" fill="#ef4444" opacity="0.22" class="passenger-radar-wave" />
+          <circle r="11" fill="#ef4444" stroke="#ffffff" stroke-width="3" />
+          <text x="0" y="-20" fill="#991b1b" font-size="11.5" font-weight="800" text-anchor="middle">🏁 ${endLabelSafe}</text>
+        </g>
+      `;
+    }
+
+    // Update scale pill
+    const scaleLabel = document.getElementById('mapViewScaleLabel');
+    if (scaleLabel) {
+      scaleLabel.textContent = metrics.miles <= 15
+        ? `📏 Local Central Beds View (${metrics.miles} mi)`
+        : metrics.miles <= 90
+        ? `📏 Regional Home Counties View (${metrics.miles} mi)`
+        : `📏 UK Long-Distance View (${metrics.miles} mi)`;
+    }
+
+    // Render Mini Sidebar Route SVG
+    const miniSvg = document.getElementById('sidebarMiniRouteSvg');
+    if (miniSvg) {
+      miniSvg.innerHTML = `
+        <path d="M 32,48 Q 160,12 288,48" fill="none" stroke="#93c5fd" stroke-width="3.5" stroke-dasharray="6 4" stroke-linecap="round" />
+        <circle cx="32" cy="48" r="6" fill="#10b981" stroke="#ffffff" stroke-width="2" />
+        <circle cx="288" cy="48" r="6" fill="#ef4444" stroke="#ffffff" stroke-width="2" />
+      `;
+    }
+
+    syncRouteConfirmationGateUI();
+  }
+
   function recalculateDynamicFares(pickup = state.booking.pickup, dropoff = state.booking.dropoff) {
     const cardIds = {
       sedan: { price: 'cardSedanPrice', meta: 'cardSedanFuelMeta' },
@@ -1478,6 +1825,7 @@ const App = (() => {
 
     updateSummarySidebar();
     updateBookingModeAndCallUI();
+    renderBookingRouteMapAndCalculation(pickup, dropoff);
   }
 
   // 2. Sync Fleet Route Inputs with Application State
@@ -1712,6 +2060,14 @@ const App = (() => {
     state.booking.date = date;
     state.booking.time = time;
     state.booking.passengers = passengers;
+
+    if (!isCurrentRouteConfirmed()) {
+      syncRouteConfirmationGateUI();
+      scrollToRouteMap();
+      showToast('🗺️ Please review the start-to-end per-mile map calculation above and click "Confirm Map & Start Ride" first.');
+      return;
+    }
+
     state.booking.dispatchStatus = 'awaiting_driver_acceptance';
     state.booking.assignedDriver = null;
 
@@ -4274,13 +4630,15 @@ const App = (() => {
   // Book specific airport transfer from Airports page
   function bookAirportTransfer(airportName, defaultPickup, price) {
     state.booking.bookingType = isOutOfAreaOrAirportLocation(airportName) ? 'airport' : 'local';
+    state.booking.confirmedRouteSignature = null;
     state.booking.dropoff = airportName;
     if (defaultPickup) {
       state.booking.pickup = defaultPickup;
     }
     recalculateDynamicFares(state.booking.pickup, state.booking.dropoff);
-    showToast(`Selected ${airportName}. Choose your executive vehicle.`);
+    showToast(`Route map ready for ${airportName}. Review per-mile calculation & start ride.`);
     navigateTo('select-vehicle');
+    setTimeout(() => scrollToRouteMap(), 140);
   }
 
   // Filter Airports cards by category on Airports page
@@ -6529,21 +6887,25 @@ CREATE POLICY "Public Insert Payments" ON public.payments FOR INSERT WITH CHECK 
   function updateLiveMapTelemetry(ride) {
     if (!ride) return;
 
+    const metrics = calculateRouteMetrics(ride.pickup || state.booking.pickup, ride.dropoff || state.booking.dropoff);
+    const totalMiles = metrics.miles || 52;
+    const transitRemaining = Math.max(1, Math.round(totalMiles * 0.45));
+
     const stagePositions = {
       [RIDE_STAGES.CONFIRMED]: {
         x: 80, y: 180,
         driverStatus: `${ride.driverName || 'Dave M.'} • Standby at Depot (15 mins away)`,
         speed: '0 mph • Chauffeur Pre-Trip Inspection',
         carTag: 'Depot Standby',
-        dist: '~88 Miles',
-        eta: '~ETA 06:40 AM'
+        dist: `~${totalMiles} Miles`,
+        eta: metrics.time || '~ETA'
       },
       [RIDE_STAGES.EN_ROUTE]: {
         x: 160, y: 160,
         driverStatus: `${ride.driverName || 'Dave M.'} • En Route to Passenger (~7 mins away)`,
         speed: '32 mph • On Central Bedfordshire Arterial',
         carTag: 'En Route to Pickup',
-        dist: '~86 Miles',
+        dist: `~${totalMiles} Miles`,
         eta: 'Arriving in 7 mins'
       },
       [RIDE_STAGES.ARRIVED]: {
@@ -6551,20 +6913,20 @@ CREATE POLICY "Public Insert Payments" ON public.payments FOR INSERT WITH CHECK 
         driverStatus: `${ride.driverName || 'Dave M.'} • Arrived at Passenger Pickup Location!`,
         speed: '0 mph • Meet & Greet at Doorstep',
         carTag: 'At Pickup Point',
-        dist: '~85 Miles to Terminal',
+        dist: `~${totalMiles} Miles to Drop`,
         eta: 'Boarding now'
       },
       [RIDE_STAGES.IN_PROGRESS]: {
         x: 480, y: 210,
         driverStatus: `${ride.driverName || 'Dave M.'} • Passenger On Board • In Transit to ${ride.dropoff || 'Airport'}`,
-        speed: '65 mph • Cruising along M4/M25 Corridor',
+        speed: '65 mph • Cruising along Route Corridor',
         carTag: 'Passenger On Board',
-        dist: '~38 Miles',
-        eta: '35 mins remaining'
+        dist: `~${transitRemaining} Miles`,
+        eta: 'En route to destination'
       },
       [RIDE_STAGES.DROPPED_OFF]: {
         x: 720, y: 160,
-        driverStatus: `${ride.driverName || 'Dave M.'} • Safely Arrived at ${ride.dropoff || 'Airport Terminal'}`,
+        driverStatus: `${ride.driverName || 'Dave M.'} • Safely Arrived at ${ride.dropoff || 'Destination'}`,
         speed: '0 mph • Luggage Assisted & Dropped Off',
         carTag: 'Drop-off Complete',
         dist: '0 Miles',
@@ -7327,6 +7689,11 @@ CREATE POLICY "Public Insert Payments" ON public.payments FOR INSERT WITH CHECK 
     calculateRouteMetrics,
     calculateVehicleQuote,
     recalculateDynamicFares,
+    renderBookingRouteMapAndCalculation,
+    syncRouteConfirmationGateUI,
+    confirmRouteAndUnlockRide,
+    isCurrentRouteConfirmed,
+    scrollToRouteMap,
     toggleSystemSetting,
     syncAdminWithSupabase,
     exportBookingsCsv,

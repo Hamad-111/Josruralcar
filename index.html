@@ -375,6 +375,18 @@
                 </select>
               </div>
 
+              <!-- Live Start-to-End Map & Per-Mile Calculation Preview Pill -->
+              <div class="hero-route-map-pill" id="heroRouteMapPreviewPill">
+                <div class="hrmp-left">
+                  <span class="hrmp-icon">🗺️</span>
+                  <div>
+                    <div class="hrmp-route" id="heroPreviewRouteLabel">Biggleswade &rarr; London Heathrow T5</div>
+                    <div class="hrmp-calc" id="heroPreviewCalcText">52 mi &times; &pound;2.50/mi &bull; View Map Before Starting Ride</div>
+                  </div>
+                </div>
+                <div class="hrmp-fare" id="heroPreviewFareBadge">From &pound;135</div>
+              </div>
+
               <!-- Local Taxi Call Option Banner (Automatically revealed for Local Taxi bookings) -->
               <div class="local-call-option-card" id="heroLocalCallBanner" style="display: none;">
                 <div class="local-call-header">
@@ -408,13 +420,13 @@
               </div>
 
               <div class="widget-trust-notes">
-                <span>✓ Fixed Pricing</span>
+                <span>✓ Per-Mile Map View First</span>
                 <span>✓ No Hidden Fees</span>
-                <span>✓ Call or Book Online</span>
+                <span>✓ Call or Start Ride</span>
               </div>
 
               <button type="submit" class="btn btn-navy btn-block btn-xl font-bold" id="btnWidgetSearch">
-                <span id="btnWidgetSearchText">Search Vehicles</span>
+                <span id="btnWidgetSearchText">View Route Map &amp; Fare Calculation</span>
                 <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
               </button>
             </form>
@@ -1803,155 +1815,269 @@
               </div>
             </div>
 
-            <!-- STEP 2: SELECT VEHICLE & DISPATCH TO DRIVERS -->
-            <div class="fleet-step2-header">
-              <div class="step2-badge-row">
-                <span class="step-num-pill step2-pill">STEP 2</span>
-                <h2 class="step2-title">Select Vehicle &amp; Dispatch to Nearby Chauffeurs</h2>
-              </div>
-              <p class="step2-desc">
-                Choose your vehicle class below. Nearby verified chauffeurs will receive an instant notification with your route details. Once accepted, you will move forward to passenger details with your confirmed driver.
-              </p>
-            </div>
-
-            <div class="vehicle-select-list">
-              <!-- Vehicle 1: Mercedes-Benz E-Class Saloon Polar White (LO70 JSV) -->
-              <div class="vehicle-card-row popular-border selected-vcard" id="cardSedan" onclick="App.selectVehicle('sedan')">
-                <div class="popular-ribbon-tag">MOST POPULAR</div>
-                <div class="vcard-img-wrap">
-                  <img src="./assets/images/car_mercedes_eclass_white.jpg" alt="Mercedes-Benz E-Class Saloon AMG Line (Polar White) LO70 JSV" />
-                  <span class="vcard-plate-chip">LO70 JSV</span>
-                </div>
-                <div class="vcard-info">
-                  <div class="vcard-title-row">
-                    <div>
-                      <h3 class="vcard-name">Mercedes-Benz E-Class (Polar White)</h3>
-                      <span class="vcard-sub-model">AMG Line Saloon &bull; Reg: LO70 JSV</span>
-                    </div>
-                    <div class="vcard-price-block">
-                      <span class="vcard-price-label">FIXED</span>
-                      <span class="vcard-price-value" id="cardSedanPrice">£190</span>
-                    </div>
+            <!-- STEP 1B: INTERACTIVE START-TO-END ROUTE MAP & PER-MILE CALCULATION -->
+            <div class="fleet-route-map-section" id="fleetRouteMapSection">
+              <div class="route-map-sec-header">
+                <div>
+                  <div class="fleet-step-tag">
+                    <span class="step-num-pill">MAP VIEW</span>
+                    <h2 class="step-tag-title">Starting to Ending Point &bull; Per-Mile Calculation</h2>
                   </div>
-                  <p class="vcard-tagline">Pristine Polar White AMG Line executive saloon with panoramic roof, diamond grille &amp; luxury leather interior.</p>
-                  <div class="vcard-specs">
-                    <span>👤 3 Max</span>
-                    <span>🧳 2 Large</span>
-                    <span>❄️ Dual Climate</span>
-                    <span>⏱️ 60m Free Wait</span>
-                  </div>
-                  <span class="vcard-fuel-meta" id="cardSedanFuelMeta">⛽ 42 MPG (~£23 petrol) &bull; £6 Terminal/Zone</span>
-                  <button type="button" class="btn btn-primary vcard-action-btn" onclick="App.requestFleetChauffeur('sedan', event)">
-                    <span>Choose White E-Class &amp; Notify Driver</span>
-                    <span class="btn-arrow">&rarr;</span>
-                  </button>
+                  <p class="fleet-step-desc">Review your exact distance from start to drop location and our per-mile rate calculation before starting your ride.</p>
                 </div>
+                <span class="badge-status badge-confirmed" id="mapViewConfirmStatusBadge">⏳ Review Map to Start Ride</span>
               </div>
 
-              <!-- Vehicle 2: Mercedes-Benz E-Class Saloon Iridium Silver (J26 LMK) -->
-              <div class="vehicle-card-row" id="cardExecutive" onclick="App.selectVehicle('executive')">
-                <div class="vcard-img-wrap">
-                  <img src="./assets/images/car_mercedes_eclass_silver.jpg" alt="Mercedes-Benz E-Class Saloon AMG Line (Iridium Silver) J26 LMK" />
-                  <span class="vcard-plate-chip">J26 LMK</span>
-                </div>
-                <div class="vcard-info">
-                  <div class="vcard-title-row">
-                    <div>
-                      <h3 class="vcard-name">Mercedes-Benz E-Class (Iridium Silver)</h3>
-                      <span class="vcard-sub-model">AMG Line Saloon &bull; Reg: J26 LMK</span>
-                    </div>
-                    <div class="vcard-price-block">
-                      <span class="vcard-price-label">FIXED</span>
-                      <span class="vcard-price-value" id="cardExecutivePrice">£210</span>
-                    </div>
+              <div class="route-map-split-grid">
+                <!-- Left: Visual Geographic Route Map -->
+                <div class="route-map-canvas-panel">
+                  <div class="route-map-hud-bar">
+                    <span class="hud-live-chip"><span class="radar-dot"></span> ROUTE MAP VIEW</span>
+                    <span class="hud-corridor-chip" id="mapViewCorridorPill">via A1(M) &amp; M25</span>
                   </div>
-                  <p class="vcard-tagline">Signature Iridium Silver executive saloon, acoustic cabin glass, onboard Wi-Fi &amp; USB-C hub with flight tracking.</p>
-                  <div class="vcard-specs">
-                    <span>👤 3 Max</span>
-                    <span>🧳 2 Large</span>
-                    <span>📶 Onboard Wi-Fi</span>
-                    <span>⏱️ 60m Free Wait</span>
+                  <svg class="booking-route-svg" id="bookingRouteSvgMap" viewBox="0 0 800 380" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Route map showing starting point to drop-off destination per mile">
+                    <defs>
+                      <linearGradient id="bookingMapBg" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#f8fafc" />
+                        <stop offset="100%" stop-color="#eff6ff" />
+                      </linearGradient>
+                      <linearGradient id="bookingRouteGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#10b981" />
+                        <stop offset="50%" stop-color="#2563eb" />
+                        <stop offset="100%" stop-color="#f59e0b" />
+                      </linearGradient>
+                      <filter id="mapPinShadow" x="-30%" y="-30%" width="160%" height="160%">
+                        <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.32" />
+                      </filter>
+                    </defs>
+                    <rect width="800" height="380" fill="url(#bookingMapBg)" rx="12" />
+                    <g id="bookingRouteMapDynamicLayer"></g>
+                  </svg>
+                  <div class="route-map-legend-bar">
+                    <span><i class="legend-dot start-dot"></i> Start (Pickup)</span>
+                    <span><i class="legend-dot end-dot"></i> Drop Location</span>
+                    <span id="mapViewScaleLabel">📏 Regional UK Scale</span>
                   </div>
-                  <span class="vcard-fuel-meta" id="cardExecutiveFuelMeta">⛽ 40 MPG (~£24 petrol) &bull; £10 Equip. &bull; £6 Terminal/Zone</span>
-                  <button type="button" class="btn btn-navy vcard-action-btn" onclick="App.requestFleetChauffeur('executive', event)">
-                    <span>Choose Silver E-Class &amp; Notify Driver</span>
-                    <span class="btn-arrow">&rarr;</span>
-                  </button>
                 </div>
-              </div>
 
-              <!-- Vehicle 3: Estate -->
-              <div class="vehicle-card-row" id="cardEstate" onclick="App.selectVehicle('estate')">
-                <div class="vcard-img-wrap">
-                  <img src="./assets/images/car_estate.jpg" alt="Executive Estate" />
-                </div>
-                <div class="vcard-info">
-                  <div class="vcard-title-row">
-                    <h3 class="vcard-name">Estate All-Terrain</h3>
-                    <div class="vcard-price-block">
-                      <span class="vcard-price-label">FIXED</span>
-                      <span class="vcard-price-value" id="cardEstatePrice">£235</span>
-                    </div>
-                  </div>
-                  <p class="vcard-tagline">AWD Air Suspension &amp; extended luggage bay for families with extra cases or outdoor kit.</p>
-                  <div class="vcard-specs">
-                    <span>👤 4 Max</span>
-                    <span>🧳 4 Large</span>
-                    <span>👶 Child Seat Avail.</span>
-                    <span>❄️ Dual Climate</span>
-                  </div>
-                  <span class="vcard-fuel-meta" id="cardEstateFuelMeta">⛽ 36 MPG (~£27 petrol) &bull; £15 Equip. &bull; £6 Terminal/Zone</span>
-                  <button type="button" class="btn btn-navy vcard-action-btn" onclick="App.requestFleetChauffeur('estate', event)">
-                    <span>Choose Estate &amp; Notify Driver</span>
-                    <span class="btn-arrow">&rarr;</span>
-                  </button>
-                </div>
-              </div>
+                <!-- Right: Per-Mile Fare Formula & Confirm-to-Start Panel -->
+                <div class="route-calc-panel" id="mapCalculationBreakdown">
+                  <h3 class="rcalc-title">Journey Calculation Summary</h3>
 
-              <!-- Vehicle 4: Luxury MPV -->
-              <div class="vehicle-card-row" id="cardMpv" onclick="App.selectVehicle('mpv')">
-                <div class="vcard-img-wrap">
-                  <img src="./assets/images/car_mpv.jpg" alt="Luxury MPV" />
-                </div>
-                <div class="vcard-info">
-                  <div class="vcard-title-row">
-                    <h3 class="vcard-name">Luxury MPV</h3>
-                    <div class="vcard-price-block">
-                      <span class="vcard-price-label">FIXED</span>
-                      <span class="vcard-price-value" id="cardMpvPrice">£285</span>
+                  <div class="rcalc-endpoints">
+                    <div class="rcalc-point">
+                      <span class="rcalc-pin-tag start">📍 START</span>
+                      <strong id="mapCalcPickup">Biggleswade, Central Bedfordshire, SG18</strong>
+                    </div>
+                    <div class="rcalc-point">
+                      <span class="rcalc-pin-tag end">🏁 DROP LOCATION</span>
+                      <strong id="mapCalcDropoff">London Heathrow Terminal 5</strong>
                     </div>
                   </div>
-                  <p class="vcard-tagline">Spacious 8-seater Mercedes V-Class with Captain Chairs, Tri-Zone Rear Climate &amp; 240V/USB-C Power.</p>
-                  <div class="vcard-specs">
-                    <span>👤 8 Max</span>
-                    <span>🧳 8 Large</span>
-                    <span>🛋️ Captain Chairs</span>
-                    <span>⚡ USB Chargers</span>
+
+                  <div class="rcalc-math-box">
+                    <div class="rcalc-row">
+                      <span>Calculated Distance &amp; Time</span>
+                      <strong id="mapCalcMiles">52 miles (~58 min)</strong>
+                    </div>
+                    <div class="rcalc-row">
+                      <span>Tariff Rate Per Mile</span>
+                      <strong id="mapCalcRate">&pound;2.50 / mile</strong>
+                    </div>
+                    <div class="rcalc-row">
+                      <span>Per-Mile Distance Formula</span>
+                      <strong id="mapCalcFormula">52 mi &times; &pound;2.50/mi = &pound;130.00</strong>
+                    </div>
+                    <div class="rcalc-row" id="mapCalcFeesRow">
+                      <span id="mapCalcFeesLabel">Terminal / Zone Charges</span>
+                      <strong id="mapCalcFees">&pound;6.00</strong>
+                    </div>
+                    <div class="rcalc-divider"></div>
+                    <div class="rcalc-total-row">
+                      <div>
+                        <span>Estimated Saloon Fare</span>
+                        <small id="mapCalcClassSummary">Exec &pound;155 &bull; Estate &pound;175 &bull; MPV &pound;220</small>
+                      </div>
+                      <strong class="rcalc-total-val" id="mapCalcTotal">&pound;135.00</strong>
+                    </div>
                   </div>
-                  <span class="vcard-fuel-meta" id="cardMpvFuelMeta">⛽ 30 MPG (~£32 fuel) &bull; £25 Equip. &bull; £6 Terminal/Zone</span>
-                  <button type="button" class="btn btn-navy vcard-action-btn" onclick="App.requestFleetChauffeur('mpv', event)">
-                    <span>Choose MPV &amp; Notify Driver</span>
-                    <span class="btn-arrow">&rarr;</span>
+
+                  <button type="button" class="btn btn-gold btn-xl btn-block font-bold rcalc-confirm-btn" id="btnConfirmRouteStartRide" onclick="App.confirmRouteAndUnlockRide()">
+                    ✓ Confirm Map &amp; Start Ride &rarr;
                   </button>
+                  <p class="rcalc-helper-note" id="mapConfirmHelperNote">
+                    First check your start-to-end mileage above, then click to choose your car and start the ride.
+                  </p>
                 </div>
               </div>
             </div>
 
-            <!-- Prominent Fleet Dispatch Action Card -->
-            <div class="fleet-dispatch-action-card">
-              <div class="fda-info">
-                <div class="fda-badge">⚡ INSTANT DISPATCH BROADCAST</div>
-                <h4>Ready to dispatch your route to Central Bedfordshire chauffeurs?</h4>
-                <p>Route: <strong id="fdaRouteSummary">Biggleswade, Central Bedfordshire, SG18 &rarr; London Heathrow Terminal 5</strong></p>
+            <!-- STEP 2: SELECT VEHICLE & START RIDE (Unlocked after reviewing Map View) -->
+            <div class="fleet-step2-section" id="fleetStep2Section">
+              <div class="fleet-step2-header">
+                <div class="step2-badge-row">
+                  <span class="step-num-pill step2-pill">STEP 2</span>
+                  <h2 class="step2-title">Choose Vehicle &amp; Start Ride</h2>
+                </div>
+                <p class="step2-desc">
+                  After reviewing the map per-mile calculation above, pick your vehicle below to start your ride and notify nearby verified chauffeurs.
+                </p>
               </div>
-              <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center;">
-                <a href="tel:+441767601601" id="btnFleetLocalCallDispatch" class="btn btn-outline-white btn-lg" style="display: none; border-color: #deb13b; color: #fde68a;">
-                  📞 Call 01767 601-601
-                </a>
-                <button type="button" class="btn btn-gold btn-xl font-bold fda-btn" id="btnFleetDispatchSelected" onclick="App.requestFleetChauffeur()">
-                  <span>📲 Notify Fleet Drivers &amp; Request Ride</span>
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="btn-arrow" style="width:20px; height:20px;"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-                </button>
+
+              <!-- Gate Notice while awaiting Map Confirmation -->
+              <div class="step2-gate-banner" id="fleetStep2GateBanner">
+                <div class="gate-banner-content">
+                  <span class="gate-icon">🗺️</span>
+                  <div>
+                    <strong>Step 1B Map Calculation Required First</strong>
+                    <p>Review the Starting-to-Ending per-mile calculation in the Map View above, then confirm to start your ride.</p>
+                  </div>
+                </div>
+                <div class="gate-banner-actions">
+                  <button type="button" class="btn btn-outline btn-sm" onclick="App.scrollToRouteMap()">View Map &uarr;</button>
+                  <button type="button" class="btn btn-gold btn-sm font-bold" onclick="App.confirmRouteAndUnlockRide()">✓ Confirm Map &amp; Start Ride &rarr;</button>
+                </div>
+              </div>
+
+              <div class="vehicle-select-list awaiting-map-confirm" id="fleetVehicleSelectList">
+                <!-- Vehicle 1: Mercedes-Benz E-Class Saloon Polar White (LO70 JSV) -->
+                <div class="vehicle-card-row popular-border selected-vcard" id="cardSedan" onclick="App.selectVehicle('sedan')">
+                  <div class="popular-ribbon-tag">MOST POPULAR</div>
+                  <div class="vcard-img-wrap">
+                    <img src="./assets/images/car_mercedes_eclass_white.jpg" alt="Mercedes-Benz E-Class Saloon AMG Line (Polar White) LO70 JSV" />
+                    <span class="vcard-plate-chip">LO70 JSV</span>
+                  </div>
+                  <div class="vcard-info">
+                    <div class="vcard-title-row">
+                      <div>
+                        <h3 class="vcard-name">Mercedes-Benz E-Class (Polar White)</h3>
+                        <span class="vcard-sub-model">AMG Line Saloon &bull; Reg: LO70 JSV</span>
+                      </div>
+                      <div class="vcard-price-block">
+                        <span class="vcard-price-label">FIXED</span>
+                        <span class="vcard-price-value" id="cardSedanPrice">£190</span>
+                      </div>
+                    </div>
+                    <p class="vcard-tagline">Pristine Polar White AMG Line executive saloon with panoramic roof, diamond grille &amp; luxury leather interior.</p>
+                    <div class="vcard-specs">
+                      <span>👤 3 Max</span>
+                      <span>🧳 2 Large</span>
+                      <span>❄️ Dual Climate</span>
+                      <span>⏱️ 60m Free Wait</span>
+                    </div>
+                    <span class="vcard-fuel-meta" id="cardSedanFuelMeta">⛽ 42 MPG (~£23 petrol) &bull; £6 Terminal/Zone</span>
+                    <button type="button" class="btn btn-primary vcard-action-btn" onclick="App.requestFleetChauffeur('sedan', event)">
+                      <span>Choose White E-Class &amp; Start Ride</span>
+                      <span class="btn-arrow">&rarr;</span>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Vehicle 2: Mercedes-Benz E-Class Saloon Iridium Silver (J26 LMK) -->
+                <div class="vehicle-card-row" id="cardExecutive" onclick="App.selectVehicle('executive')">
+                  <div class="vcard-img-wrap">
+                    <img src="./assets/images/car_mercedes_eclass_silver.jpg" alt="Mercedes-Benz E-Class Saloon AMG Line (Iridium Silver) J26 LMK" />
+                    <span class="vcard-plate-chip">J26 LMK</span>
+                  </div>
+                  <div class="vcard-info">
+                    <div class="vcard-title-row">
+                      <div>
+                        <h3 class="vcard-name">Mercedes-Benz E-Class (Iridium Silver)</h3>
+                        <span class="vcard-sub-model">AMG Line Saloon &bull; Reg: J26 LMK</span>
+                      </div>
+                      <div class="vcard-price-block">
+                        <span class="vcard-price-label">FIXED</span>
+                        <span class="vcard-price-value" id="cardExecutivePrice">£210</span>
+                      </div>
+                    </div>
+                    <p class="vcard-tagline">Signature Iridium Silver executive saloon, acoustic cabin glass, onboard Wi-Fi &amp; USB-C hub with flight tracking.</p>
+                    <div class="vcard-specs">
+                      <span>👤 3 Max</span>
+                      <span>🧳 2 Large</span>
+                      <span>📶 Onboard Wi-Fi</span>
+                      <span>⏱️ 60m Free Wait</span>
+                    </div>
+                    <span class="vcard-fuel-meta" id="cardExecutiveFuelMeta">⛽ 40 MPG (~£24 petrol) &bull; £10 Equip. &bull; £6 Terminal/Zone</span>
+                    <button type="button" class="btn btn-navy vcard-action-btn" onclick="App.requestFleetChauffeur('executive', event)">
+                      <span>Choose Silver E-Class &amp; Start Ride</span>
+                      <span class="btn-arrow">&rarr;</span>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Vehicle 3: Estate -->
+                <div class="vehicle-card-row" id="cardEstate" onclick="App.selectVehicle('estate')">
+                  <div class="vcard-img-wrap">
+                    <img src="./assets/images/car_estate.jpg" alt="Executive Estate" />
+                  </div>
+                  <div class="vcard-info">
+                    <div class="vcard-title-row">
+                      <h3 class="vcard-name">Estate All-Terrain</h3>
+                      <div class="vcard-price-block">
+                        <span class="vcard-price-label">FIXED</span>
+                        <span class="vcard-price-value" id="cardEstatePrice">£235</span>
+                      </div>
+                    </div>
+                    <p class="vcard-tagline">AWD Air Suspension &amp; extended luggage bay for families with extra cases or outdoor kit.</p>
+                    <div class="vcard-specs">
+                      <span>👤 4 Max</span>
+                      <span>🧳 4 Large</span>
+                      <span>👶 Child Seat Avail.</span>
+                      <span>❄️ Dual Climate</span>
+                    </div>
+                    <span class="vcard-fuel-meta" id="cardEstateFuelMeta">⛽ 36 MPG (~£27 petrol) &bull; £15 Equip. &bull; £6 Terminal/Zone</span>
+                    <button type="button" class="btn btn-navy vcard-action-btn" onclick="App.requestFleetChauffeur('estate', event)">
+                      <span>Choose Estate &amp; Start Ride</span>
+                      <span class="btn-arrow">&rarr;</span>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Vehicle 4: Luxury MPV -->
+                <div class="vehicle-card-row" id="cardMpv" onclick="App.selectVehicle('mpv')">
+                  <div class="vcard-img-wrap">
+                    <img src="./assets/images/car_mpv.jpg" alt="Luxury MPV" />
+                  </div>
+                  <div class="vcard-info">
+                    <div class="vcard-title-row">
+                      <h3 class="vcard-name">Luxury MPV</h3>
+                      <div class="vcard-price-block">
+                        <span class="vcard-price-label">FIXED</span>
+                        <span class="vcard-price-value" id="cardMpvPrice">£285</span>
+                      </div>
+                    </div>
+                    <p class="vcard-tagline">Spacious 8-seater Mercedes V-Class with Captain Chairs, Tri-Zone Rear Climate &amp; 240V/USB-C Power.</p>
+                    <div class="vcard-specs">
+                      <span>👤 8 Max</span>
+                      <span>🧳 8 Large</span>
+                      <span>🛋️ Captain Chairs</span>
+                      <span>⚡ USB Chargers</span>
+                    </div>
+                    <span class="vcard-fuel-meta" id="cardMpvFuelMeta">⛽ 30 MPG (~£32 fuel) &bull; £25 Equip. &bull; £6 Terminal/Zone</span>
+                    <button type="button" class="btn btn-navy vcard-action-btn" onclick="App.requestFleetChauffeur('mpv', event)">
+                      <span>Choose MPV &amp; Start Ride</span>
+                      <span class="btn-arrow">&rarr;</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Prominent Fleet Dispatch Action Card -->
+              <div class="fleet-dispatch-action-card">
+                <div class="fda-info">
+                  <div class="fda-badge">⚡ INSTANT DISPATCH &amp; START RIDE</div>
+                  <h4>Ready to start your ride with Central Bedfordshire chauffeurs?</h4>
+                  <p>Route: <strong id="fdaRouteSummary">Biggleswade, Central Bedfordshire, SG18 &rarr; London Heathrow Terminal 5</strong></p>
+                </div>
+                <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center;">
+                  <a href="tel:+441767601601" id="btnFleetLocalCallDispatch" class="btn btn-outline-white btn-lg" style="display: none; border-color: #deb13b; color: #fde68a;">
+                    📞 Call 01767 601-601
+                  </a>
+                  <button type="button" class="btn btn-gold btn-xl font-bold fda-btn" id="btnFleetDispatchSelected" onclick="App.requestFleetChauffeur()">
+                    <span>🚀 Start Ride &amp; Notify Drivers</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="btn-arrow" style="width:20px; height:20px;"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                  </button>
+                </div>
               </div>
             </div>
           </div>
@@ -1998,7 +2124,8 @@
               </div>
 
               <!-- Route Map Graphic -->
-              <div class="route-map-preview">
+              <div class="route-map-preview" onclick="App.scrollToRouteMap()" style="cursor: pointer;" title="Click to view full start-to-end map calculation">
+                <svg class="sidebar-mini-map-svg" id="sidebarMiniRouteSvg" viewBox="0 0 320 96" preserveAspectRatio="xMidYMid meet"></svg>
                 <div class="route-badge-overlay">
                   <span id="sidebarRouteBadgeText">🚗 Est. ~58 min (52 mi • Central Bedfordshire Corridor)</span>
                 </div>
@@ -2011,7 +2138,7 @@
                   <span id="sidebarBaseFare">£184.00</span>
                 </div>
                 <div class="price-row">
-                  <span>Airport Drop-Off / Zone Tolls</span>
+                  <span id="sidebarTaxLabel">Airport Drop-Off / Zone Tolls</span>
                   <span id="sidebarTaxes">£6.00</span>
                 </div>
                 <div class="price-divider"></div>

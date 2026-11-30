@@ -11590,3 +11590,345 @@ input:checked + .switch-slider:before {
   color: #78350f !important;
 }
 
+/* ============================================== */
+/* START-TO-END ROUTE MAP & PER-MILE VIEW STYLES  */
+/* ============================================== */
+.hero-route-map-pill {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
+  border: 1.5px solid #bfdbfe;
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+
+.hrmp-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.hrmp-icon {
+  font-size: 1.25rem;
+  flex-shrink: 0;
+}
+
+.hrmp-route {
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: #0b132b;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hrmp-calc {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #1e40af;
+}
+
+.hrmp-fare {
+  flex-shrink: 0;
+  background: #0b132b;
+  color: #fde68a;
+  font-size: 0.82rem;
+  font-weight: 800;
+  padding: 5px 10px;
+  border-radius: 8px;
+}
+
+.fleet-route-map-section {
+  background: #ffffff;
+  border: 1.5px solid #cbd5e1;
+  border-top: 3.5px solid #2563eb;
+  border-radius: var(--radius-lg);
+  padding: 22px;
+  margin-top: 22px;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
+}
+
+.route-map-sec-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.route-map-split-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 18px;
+  align-items: stretch;
+}
+
+.route-map-canvas-panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.route-map-hud-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 12px;
+  background: #0b132b;
+  color: #ffffff;
+  font-size: 0.74rem;
+}
+
+.hud-live-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 800;
+  color: #fde68a;
+  letter-spacing: 0.04em;
+}
+
+.hud-corridor-chip {
+  background: rgba(255, 255, 255, 0.12);
+  color: #e2e8f0;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+.booking-route-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  min-height: 245px;
+}
+
+.sidebar-mini-map-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  position: relative;
+  z-index: 1;
+}
+
+.route-map-legend-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 8px 12px;
+  background: #f1f5f9;
+  border-top: 1px solid #e2e8f0;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #475569;
+}
+
+.legend-dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  margin-right: 4px;
+}
+
+.legend-dot.start-dot {
+  background: #10b981;
+}
+
+.legend-dot.end-dot {
+  background: #ef4444;
+}
+
+.route-calc-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 16px;
+}
+
+.rcalc-title {
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--color-navy);
+  margin: 0 0 10px;
+}
+
+.rcalc-endpoints {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.rcalc-point {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 9px;
+  padding: 8px 10px;
+}
+
+.rcalc-pin-tag {
+  display: block;
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  margin-bottom: 2px;
+}
+
+.rcalc-pin-tag.start {
+  color: #047857;
+}
+
+.rcalc-pin-tag.end {
+  color: #b91c1c;
+}
+
+.rcalc-point strong {
+  font-size: 0.84rem;
+  color: #0f172a;
+  display: block;
+  line-height: 1.3;
+}
+
+.rcalc-math-box {
+  background: #ffffff;
+  border: 1px solid #dbeafe;
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin-bottom: 12px;
+}
+
+.rcalc-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.78rem;
+  color: #475569;
+  margin-bottom: 6px;
+}
+
+.rcalc-row strong {
+  color: #0f172a;
+  text-align: right;
+}
+
+.rcalc-divider {
+  height: 1px;
+  background: #e2e8f0;
+  margin: 8px 0;
+}
+
+.rcalc-total-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.rcalc-total-row span {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: #0b132b;
+}
+
+.rcalc-total-row small {
+  display: block;
+  font-size: 0.68rem;
+  color: #64748b;
+}
+
+.rcalc-total-val {
+  font-size: 1.35rem;
+  font-weight: 900;
+  color: #0b132b;
+}
+
+.rcalc-confirm-btn.is-confirmed {
+  background: #10b981 !important;
+  color: #ffffff !important;
+  border-color: #059669 !important;
+}
+
+.rcalc-helper-note {
+  font-size: 0.72rem;
+  color: #64748b;
+  text-align: center;
+  margin: 8px 0 0;
+  line-height: 1.35;
+}
+
+.step2-gate-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+  border: 1.5px solid #f59e0b;
+  border-radius: 12px;
+  padding: 14px 18px;
+  margin-bottom: 16px;
+}
+
+.gate-banner-content {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.gate-icon {
+  font-size: 1.5rem;
+}
+
+.gate-banner-content strong {
+  display: block;
+  font-size: 0.92rem;
+  color: #78350f;
+}
+
+.gate-banner-content p {
+  margin: 2px 0 0;
+  font-size: 0.8rem;
+  color: #92400e;
+}
+
+.gate-banner-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.vehicle-select-list.awaiting-map-confirm {
+  opacity: 0.58;
+  filter: grayscale(15%);
+  transition: opacity 0.25s ease, filter 0.25s ease;
+}
+
+.vehicle-select-list.awaiting-map-confirm .vcard-action-btn {
+  opacity: 0.75;
+}
+
+@media (max-width: 900px) {
+  .route-map-split-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
