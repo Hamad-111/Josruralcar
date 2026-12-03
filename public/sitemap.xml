@@ -3,41 +3,175 @@
         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
         xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9
         http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
+
+  <!-- Primary canonical domain: josruralcars.co.uk -->
   <url>
-    <loc>https://www.josruralcars.com/</loc>
-    <lastmod>2026-11-09T14:50:00+00:00</lastmod>
+    <loc>https://www.josruralcars.co.uk/</loc>
+    <lastmod>2026-11-30T00:00:00+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.00</priority>
   </url>
   <url>
-    <loc>https://www.josruralcars.com/#airports</loc>
-    <lastmod>2026-11-09T14:50:00+00:00</lastmod>
+    <loc>https://josruralcars.co.uk/</loc>
+    <lastmod>2026-11-30T00:00:00+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.00</priority>
+  </url>
+
+  <!-- Airports section -->
+  <url>
+    <loc>https://www.josruralcars.co.uk/#airports</loc>
+    <lastmod>2026-11-30T00:00:00+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+
+  <!-- Central Bedfordshire Local Taxi Coverage Hub -->
+  <url>
+    <loc>https://www.josruralcars.co.uk/#central-beds-corridors</loc>
+    <lastmod>2026-11-30T00:00:00+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+  </url>
+
+  <!-- Per-town taxi landing anchors: Biggleswade & Sandy area -->
+  <url>
+    <loc>https://www.josruralcars.co.uk/#biggleswade-taxi</loc>
+    <lastmod>2026-11-30T00:00:00+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+  </url>
+  <url>
+    <loc>https://www.josruralcars.co.uk/#sandy-taxi</loc>
+    <lastmod>2026-11-30T00:00:00+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+  </url>
+  <url>
+    <loc>https://www.josruralcars.co.uk/#potton-taxi</loc>
+    <lastmod>2026-11-30T00:00:00+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+
+  <!-- Shefford, Campton, Chicksands area -->
+  <url>
+    <loc>https://www.josruralcars.co.uk/#shefford-taxi</loc>
+    <lastmod>2026-11-30T00:00:00+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.josruralcars.co.uk/#campton-taxi</loc>
+    <lastmod>2026-11-30T00:00:00+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.josruralcars.co.uk/#chicksands-taxi</loc>
+    <lastmod>2026-11-30T00:00:00+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+
+  <!-- Henlow, Arlesey, Lower Stondon area -->
+  <url>
+    <loc>https://www.josruralcars.co.uk/#henlow-taxi</loc>
+    <lastmod>2026-11-30T00:00:00+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+  </url>
+  <url>
+    <loc>https://www.josruralcars.co.uk/#arlesey-taxi</loc>
+    <lastmod>2026-11-30T00:00:00+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.josruralcars.co.uk/#lower-stondon-taxi</loc>
+    <lastmod>2026-11-30T00:00:00+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+
+  <!-- Wider Central Beds towns -->
+  <url>
+    <loc>https://www.josruralcars.co.uk/#ampthill-taxi</loc>
+    <lastmod>2026-11-30T00:00:00+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
   </url>
   <url>
-    <loc>https://www.josruralcars.com/#cotswolds-corridors</loc>
-    <lastmod>2026-11-09T14:50:00+00:00</lastmod>
+    <loc>https://www.josruralcars.co.uk/#flitwick-taxi</loc>
+    <lastmod>2026-11-30T00:00:00+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://www.josruralcars.co.uk/#dunstable-taxi</loc>
+    <lastmod>2026-11-30T00:00:00+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://www.josruralcars.co.uk/#leighton-buzzard-taxi</loc>
+    <lastmod>2026-11-30T00:00:00+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://www.josruralcars.co.uk/#stotfold-taxi</loc>
+    <lastmod>2026-11-30T00:00:00+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+
+  <!-- Airport transfer landing anchors -->
+  <url>
+    <loc>https://www.josruralcars.co.uk/#airport-transfers</loc>
+    <lastmod>2026-11-30T00:00:00+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.josruralcars.co.uk/#luton-airport-taxi</loc>
+    <lastmod>2026-11-30T00:00:00+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.josruralcars.co.uk/#heathrow-taxi</loc>
+    <lastmod>2026-11-30T00:00:00+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+
+  <!-- Booking, Contact -->
+  <url>
+    <loc>https://www.josruralcars.co.uk/#select-vehicle</loc>
+    <lastmod>2026-11-30T00:00:00+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://www.josruralcars.co.uk/#contact</loc>
+    <lastmod>2026-11-30T00:00:00+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.70</priority>
+  </url>
+
+  <!-- .com domain also listed (redirects to .co.uk; keeps crawl coverage) -->
+  <url>
+    <loc>https://www.josruralcars.com/</loc>
+    <lastmod>2026-11-30T00:00:00+00:00</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://www.josruralcars.com/#select-vehicle</loc>
-    <lastmod>2026-11-09T14:50:00+00:00</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://www.josruralcars.com/#contact</loc>
-    <lastmod>2026-11-09T14:50:00+00:00</lastmod>
-    <changefreq>monthly</changefreq>
     <priority>0.70</priority>
   </url>
   <url>
     <loc>https://josruralcars.com/</loc>
-    <lastmod>2026-11-09T14:50:00+00:00</lastmod>
+    <lastmod>2026-11-30T00:00:00+00:00</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>1.00</priority>
+    <priority>0.70</priority>
   </url>
-</urlset>
 
+</urlset>

@@ -3,6 +3,8 @@ Allow: /
 Disallow: /admin
 Disallow: /scratch/
 
+Sitemap: https://www.josruralcars.co.uk/sitemap.xml
+Sitemap: https://josruralcars.co.uk/sitemap.xml
 Sitemap: https://www.josruralcars.com/sitemap.xml
 Sitemap: https://josruralcars.com/sitemap.xml
 

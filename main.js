@@ -1021,7 +1021,7 @@ const App = (() => {
     const fleetPulseText = document.getElementById('fleetPulseModeText');
     if (fleetPulseText) {
       fleetPulseText.textContent = isLocal
-        ? 'Local Central Beds Taxi • Call 01767 601-601 or 01462 441-441'
+        ? 'Local Central Beds Taxi • Call 01767 601-601 or 01462 667-667'
         : 'Chauffeurs Ready in Central Bedfordshire • £2.50 / Mile Out of Area';
     }
   }
@@ -2012,7 +2012,7 @@ const App = (() => {
     }
     if (subBox) {
       subBox.textContent = metrics.isLocalTaxi
-        ? `${metrics.regionLabel} ${metrics.route} • Direct phone call option (01767 601-601 / 01462 441-441) or book online`
+        ? `${metrics.regionLabel} ${metrics.route} • Direct phone call option (01767 601-601 / 01462 667-667) or book online`
         : `${metrics.regionLabel} ${metrics.route} • Fixed fuel & appliance adjusted quote`;
     }
     if (fdaRoute) {
@@ -3437,7 +3437,7 @@ const App = (() => {
     if (modal) {
       modal.classList.add('show');
     } else {
-      showToast('Connecting you with 24/7 UK Dispatch Support on 01767 601-601 / 01462 441-441...');
+      showToast('Connecting you with 24/7 UK Dispatch Support on 01767 601-601 / 01462 667-667...');
     }
   }
 

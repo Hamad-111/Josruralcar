@@ -399,19 +399,34 @@ a {
   box-shadow: 0 4px 12px rgba(180, 83, 9, 0.35);
 }
 
+.header-landlines-group {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  line-height: 1.15;
+}
 .phone-link {
   display: flex;
   align-items: center;
   gap: 6px;
-  font-size: 0.90rem;
+  font-size: 0.86rem;
   font-weight: 700;
   color: var(--color-text-main);
   white-space: nowrap;
   flex-shrink: 0;
   text-decoration: none;
 }
+.phone-link .icon-sm {
+  width: 15px;
+  height: 15px;
+}
 .phone-link:hover {
   color: var(--color-primary);
+}
+@media (max-width: 1080px) {
+  .phone-link-secondary {
+    display: none;
+  }
 }
 
 .icon-sm {
