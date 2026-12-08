@@ -104,8 +104,16 @@
   [pickupEl, dropoffEl].forEach((input) => {
     if (!input) return;
     input.addEventListener('input', () => {
-      if (routeLineEl && pickupEl && dropoffEl) {
-        routeLineEl.textContent = `${pickupEl.value.trim() || 'Pickup'} → ${dropoffEl.value.trim() || 'Destination'}`;
+      const pVal = pickupEl ? pickupEl.value.trim() : '';
+      const dVal = dropoffEl ? dropoffEl.value.trim() : '';
+      const currentIdx = routeSelect ? routeSelect.value : 'custom';
+      const preset = currentIdx !== 'custom' ? routes[Number(currentIdx)] : null;
+      if (preset && (pVal !== preset.from || dVal !== preset.to)) {
+        if (routeSelect) routeSelect.value = 'custom';
+        highlightQuickChip(-1);
+        updateEstimate();
+      } else if (routeLineEl) {
+        routeLineEl.textContent = `${pVal || 'Pickup'} → ${dVal || 'Destination'}`;
       }
     });
   });
@@ -130,7 +138,10 @@
       if (data.slug) params.set('utm_source', data.slug);
       params.set('utm_medium', 'town-website');
       const targetUrl = `${base}/?${params.toString()}#select-vehicle`;
-      window.open(targetUrl, '_blank', 'noopener,noreferrer');
+      const opened = window.open(targetUrl, '_blank', 'noopener,noreferrer');
+      if (!opened) {
+        window.location.href = targetUrl;
+      }
     });
   }
 

@@ -18,12 +18,13 @@ function normalizeOrigin(url) {
   return String(url || '').trim().replace(/\/+$/, '');
 }
 
-export function buildBookingDeepLink(mainPrimaryUrl, { pickup, dropoff, passengers = '2 Passengers', sourceSlug }) {
+export function buildBookingDeepLink(mainPrimaryUrl, { pickup, dropoff, passengers = '2 Passengers', vehicle, sourceSlug }) {
   const base = normalizeOrigin(mainPrimaryUrl);
   const params = new URLSearchParams();
   if (pickup) params.set('pickup', pickup);
   if (dropoff) params.set('dropoff', dropoff);
   if (passengers) params.set('passengers', passengers);
+  if (vehicle) params.set('vehicle', vehicle);
   if (sourceSlug) params.set('utm_source', sourceSlug);
   params.set('utm_medium', 'town-website');
   return `${base}/?${params.toString()}#select-vehicle`;
@@ -237,6 +238,13 @@ export function renderIndexHtml(site, allSites, domainsConfig) {
   const fleetHtml = FLEET_TIERS.map(car => {
     const sampleFare = Math.round(site.routes[0].fare * car.multiplier);
     const perksHtml = car.perks.map(p => `<li>✓ ${escapeHtml(p)}</li>`).join('');
+    const fleetBookLink = buildBookingDeepLink(mainPrimary, {
+      pickup: site.defaultPickup,
+      dropoff: site.defaultDropoff,
+      passengers: car.id === 'mpv' ? '5-8 Passengers' : car.id === 'estate' ? '4 Passengers' : '2 Passengers',
+      vehicle: car.id,
+      sourceSlug: site.slug
+    });
     return `
         <article class="fleet-card">
           <div class="fleet-img-wrap">
@@ -251,7 +259,7 @@ export function renderIndexHtml(site, allSites, domainsConfig) {
               <span>🧳 ${escapeHtml(car.luggage)}</span>
             </div>
             <ul class="fleet-perks">${perksHtml}</ul>
-            <a class="btn btn-outline btn-block" href="${escapeHtml(heroBookLink)}" target="_blank" rel="noopener noreferrer">
+            <a class="btn btn-outline btn-block" href="${escapeHtml(fleetBookLink)}" target="_blank" rel="noopener noreferrer">
               Book ${escapeHtml(car.shortName)} →
             </a>
           </div>
@@ -1626,8 +1634,16 @@ export function renderAppJs() {
   [pickupEl, dropoffEl].forEach((input) => {
     if (!input) return;
     input.addEventListener('input', () => {
-      if (routeLineEl && pickupEl && dropoffEl) {
-        routeLineEl.textContent = \`\${pickupEl.value.trim() || 'Pickup'} → \${dropoffEl.value.trim() || 'Destination'}\`;
+      const pVal = pickupEl ? pickupEl.value.trim() : '';
+      const dVal = dropoffEl ? dropoffEl.value.trim() : '';
+      const currentIdx = routeSelect ? routeSelect.value : 'custom';
+      const preset = currentIdx !== 'custom' ? routes[Number(currentIdx)] : null;
+      if (preset && (pVal !== preset.from || dVal !== preset.to)) {
+        if (routeSelect) routeSelect.value = 'custom';
+        highlightQuickChip(-1);
+        updateEstimate();
+      } else if (routeLineEl) {
+        routeLineEl.textContent = \`\${pVal || 'Pickup'} → \${dVal || 'Destination'}\`;
       }
     });
   });
@@ -1652,7 +1668,10 @@ export function renderAppJs() {
       if (data.slug) params.set('utm_source', data.slug);
       params.set('utm_medium', 'town-website');
       const targetUrl = \`\${base}/?\${params.toString()}#select-vehicle\`;
-      window.open(targetUrl, '_blank', 'noopener,noreferrer');
+      const opened = window.open(targetUrl, '_blank', 'noopener,noreferrer');
+      if (!opened) {
+        window.location.href = targetUrl;
+      }
     });
   }
 

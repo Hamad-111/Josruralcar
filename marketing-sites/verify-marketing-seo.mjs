@@ -181,6 +181,40 @@ for (const site of SITES) {
     assert.ok(html.includes('class="mobile-sticky-bar"'), 'Missing mobile sticky bottom quick-action bar');
   });
 
+  check(`[${site.folder}] Every anchor (#id), tel:, mailto:, Fleet vehicle link & external URL is valid`, () => {
+    const ids = new Set();
+    for (const m of html.matchAll(/\bid="([^"]+)"/gi)) ids.add(m[1]);
+
+    // Check every <a href="...">
+    const hrefs = [...html.matchAll(/<a\b[^>]*href="([^"]*)"/gi)].map(m => m[1]);
+    assert.ok(hrefs.length >= 30, `Expected >=30 links, found ${hrefs.length}`);
+    for (const h of hrefs) {
+      assert.ok(h.trim().length > 0 && h !== '#', `Empty or dead href="${h}"`);
+      if (h.startsWith('#')) {
+        const targetId = h.slice(1);
+        assert.ok(ids.has(targetId), `Broken internal anchor href="${h}" (no id="${targetId}" in DOM)`);
+      } else if (h.startsWith('http://') || h.startsWith('https://')) {
+        // Must parse as a valid URL
+        new URL(h);
+      } else {
+        assert.match(h, /^(tel:\+44|mailto:)/i, `Unexpected href protocol: ${h}`);
+      }
+    }
+
+    // Verify all 4 Fleet booking buttons carry their specific vehicle query param
+    for (const veh of ['sedan', 'estate', 'executive', 'mpv']) {
+      assert.ok(html.includes(`vehicle=${veh}`), `Missing vehicle=${veh} deep link in Fleet section`);
+    }
+    assert.ok(html.includes('passengers=5-8+Passengers&amp;vehicle=mpv'), 'MPV button should prefill 5-8 Passengers');
+
+    // Verify every <button> has explicit type="button" or type="submit"
+    const buttons = [...html.matchAll(/<button\b([^>]*)>/gi)];
+    assert.ok(buttons.length >= 18, `Expected >=18 interactive buttons, found ${buttons.length}`);
+    for (const b of buttons) {
+      assert.match(b[1], /\btype="(button|submit)"/i, `Button missing explicit type: <button ${b[1]}>`);
+    }
+  });
+
   console.log(`✅ Verified standalone site: ${site.folder} (${expectedOrigin})`);
 }
 
@@ -234,8 +268,8 @@ async function runInboundPrefillCheck() {
   const win = {
     location: {
       hash: '#select-vehicle',
-      search: '?pickup=Upper+Caldecote%2C+SG18&dropoff=Biggleswade+Market+Square%2C+SG18&passengers=4+Passengers&utm_source=upper-caldecote-sg18',
-      href: 'https://www.josruralcars.co.uk/?pickup=Upper+Caldecote%2C+SG18&dropoff=Biggleswade+Market+Square%2C+SG18#select-vehicle',
+      search: '?pickup=Upper+Caldecote%2C+SG18&dropoff=Biggleswade+Market+Square%2C+SG18&passengers=5-8+Passengers&vehicle=mpv&utm_source=upper-caldecote-sg18',
+      href: 'https://www.josruralcars.co.uk/?pickup=Upper+Caldecote%2C+SG18&dropoff=Biggleswade+Market+Square%2C+SG18&vehicle=mpv#select-vehicle',
       origin: 'https://www.josruralcars.co.uk',
       pathname: '/'
     },
@@ -273,7 +307,8 @@ async function runInboundPrefillCheck() {
   assert.equal(els.get('widgetDropoff').value, 'Biggleswade Market Square, SG18');
   assert.equal(els.get('fleetPickupInput').value, 'Upper Caldecote, SG18');
   assert.equal(els.get('fleetDropoffInput').value, 'Biggleswade Market Square, SG18');
-  assert.equal(els.get('widgetPassengers').value, '4 Passengers');
+  assert.equal(els.get('widgetPassengers').value, '5-8 Passengers');
+  assert.equal(els.get('cardMpv').classList.contains('selected-vcard'), true, 'Inbound ?vehicle=mpv selects MPV card on main site');
 
   const localQuote = AppInstance.calculateVehicleQuote('sedan', 'Upper Caldecote, SG18', 'Biggleswade Market Square, SG18');
   assert.equal(localQuote.metrics.isLocalTaxi, true, 'Upper Caldecote -> Biggleswade detected as local taxi');

@@ -7510,13 +7510,15 @@ CREATE POLICY "Public Insert Payments" ON public.payments FOR INSERT WITH CHECK 
         }
       }, 400);
     }
-    // Apply inbound route prefill from any of the 7 UK regional marketing websites (?pickup=...&dropoff=...)
+    // Apply inbound route prefill from any of the 7 UK regional marketing websites (?pickup=...&dropoff=...&vehicle=...)
+    let inboundVehicle = null;
     try {
       if (typeof URLSearchParams !== 'undefined' && window.location && window.location.search) {
         const inbound = new URLSearchParams(window.location.search);
         const qPickup = inbound.get('pickup')?.trim();
         const qDropoff = inbound.get('dropoff')?.trim();
         const qPassengers = inbound.get('passengers')?.trim();
+        const qVehicle = inbound.get('vehicle')?.trim().toLowerCase();
         if (qPickup) {
           state.booking.pickup = qPickup;
           const wp = document.getElementById('widgetPickup');
@@ -7536,6 +7538,9 @@ CREATE POLICY "Public Insert Payments" ON public.payments FOR INSERT WITH CHECK 
           const wPass = document.getElementById('widgetPassengers');
           if (wPass) wPass.value = qPassengers;
         }
+        if (qVehicle && state.vehicles[qVehicle]) {
+          inboundVehicle = qVehicle;
+        }
         if (qPickup || qDropoff) {
           state.booking.confirmedRouteSignature = null;
           state.booking.bookingType = isOutOfAreaOrAirportLocation(state.booking.dropoff) ? 'airport' : 'local';
@@ -7549,6 +7554,9 @@ CREATE POLICY "Public Insert Payments" ON public.payments FOR INSERT WITH CHECK 
 
     // Initialize authenticated user header & badges and dynamic fuel/region quotes
     recalculateDynamicFares(state.booking.pickup, state.booking.dropoff);
+    if (inboundVehicle) {
+      selectVehicle(inboundVehicle);
+    }
     updateBookingModeAndCallUI();
     updateUserUI();
 
