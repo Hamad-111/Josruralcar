@@ -1,16 +1,13 @@
 /**
- * Hyper-local, 100% unique Central Bedfordshire content for Jo's Rural Cars'
- * 7 dedicated town domains:
- *   1. www.josruralcarssandy.com          (Sandy, SG19)
- *   2. www.josruralcarsbiggleswade.com    (Biggleswade, SG18)
- *   3. www.josruralcarsshefford.com       (Shefford, SG17)
- *   4. www.josruralcarshenlow.com         (Henlow & Henlow Camp, SG16)
- *   5. www.josruralcarschicksands.com     (Chicksands, SG17)
- *   6. www.josruralcarsarlesey.com        (Arlesey, SG15)
- *   7. www.josruralcarsuppercaldecote.com (Upper Caldecote, SG18)
- *
- * Connected to both main domains (josruralcars.co.uk & josruralcars.com)
- * and official customer landlines (01767 601-601 & 01462 667-667).
+ * Environment-matched, hyper-local, user-friendly data for Jo's Rural Cars'
+ * 7 dedicated Central Bedfordshire town domains:
+ *   1. www.josruralcarssandy.com          (Sandy, SG19 — Greensand Pine Ridge & Rail)
+ *   2. www.josruralcarsbiggleswade.com    (Biggleswade, SG18 — Georgian Market Town & River Ivel)
+ *   3. www.josruralcarsshefford.com       (Shefford, SG17 — River Flit & Countryside Crossroads)
+ *   4. www.josruralcarshenlow.com         (Henlow, SG16 — Champneys Spa Estate & Village)
+ *   5. www.josruralcarschicksands.com     (Chicksands, SG17 — Historic Priory, Pine Woods & Civic Hub)
+ *   6. www.josruralcarsarlesey.com        (Arlesey, SG15 — Fast Commuter Rail & Fairfield Parkland)
+ *   7. www.josruralcarsuppercaldecote.com (Upper Caldecote, SG18 — Rural Village Green & Hedgerows)
  */
 
 export const BRAND_CONTACT = {
@@ -33,56 +30,65 @@ export const BRAND_CONTACT = {
 export const FLEET_TIERS = [
   {
     id: 'sedan',
+    shortName: 'Saloon',
     name: 'Executive Saloon',
     model: 'Mercedes-Benz E-Class / BMW 5 Series',
     passengers: 'Up to 3 Passengers',
+    paxShort: '1–3 Pax',
     luggage: '3 Medium Suitcases + 2 Cabin Bags',
     image: './assets/images/car_sedan.jpg',
     multiplier: 1.0,
-    perks: ['Fixed door-to-door fare', 'Complimentary bottled water', 'Free 60-min airport wait']
+    perks: ['Fixed upfront fare', 'Bottled water & USB charging', 'Free 60-min airport wait']
+  },
+  {
+    id: 'estate',
+    shortName: 'Estate',
+    name: 'Executive Estate',
+    model: 'Mercedes-Benz E-Class Estate / Volvo V90',
+    passengers: 'Up to 4 Passengers',
+    paxShort: '1–4 Pax',
+    luggage: '4 Large Suitcases + Pushchairs / Golf',
+    image: './assets/images/car_estate.jpg',
+    multiplier: 1.15,
+    perks: ['Extra-deep boot space', 'Great for holidays & prams', 'No surge or hidden fees']
   },
   {
     id: 'executive',
+    shortName: 'Executive',
     name: 'First-Class Executive',
     model: 'Mercedes-Benz E-Class AMG / S-Class',
     passengers: 'Up to 3 Passengers',
+    paxShort: 'VIP 1–3',
     luggage: '3 Large Suitcases + 3 Cabin Bags',
     image: './assets/images/car_executive.jpg',
     multiplier: 1.25,
     perks: ['Formal executive chauffeur', 'Privacy glass & leather cabin', 'Real-time flight telemetry']
   },
   {
-    id: 'estate',
-    name: 'Executive Estate',
-    model: 'Mercedes-Benz E-Class Estate / Volvo V90',
-    passengers: 'Up to 4 Passengers',
-    luggage: '4 Large Suitcases + Bikes / Golf / Prams',
-    image: './assets/images/car_estate.jpg',
-    multiplier: 1.15,
-    perks: ['Extra-large luggage boot', 'Great for holidays & sports gear', 'No surge or hidden fees']
-  },
-  {
     id: 'mpv',
+    shortName: '8-Seat MPV',
     name: 'Luxury 8-Seater MPV',
     model: 'Mercedes-Benz V-Class / Vito Tourer',
     passengers: 'Up to 8 Passengers',
+    paxShort: '5–8 Pax',
     luggage: '8 Large Suitcases + Hand Luggage',
     image: './assets/images/car_mpv.jpg',
     multiplier: 1.55,
-    perks: ['Spacious group seating', 'Child & booster seats on request', 'Ideal for family airport runs']
+    perks: ['Roomy family & group seating', 'Child & booster seats free', 'Best value for 4+ travellers']
   }
 ];
 
 export const SITES = [
   // =========================================================================
-  // 1. SANDY — www.josruralcarssandy.com (SG19)
+  // 1. SANDY — www.josruralcarssandy.com (Greensand Pine Ridge & Rail)
   // =========================================================================
   {
     folder: '01-sandy',
     slug: 'sandy-sg19',
+    townName: 'Sandy',
     shortLabel: 'Sandy Taxi (SG19)',
     brandTitle: "Jo's Rural Cars Sandy",
-    brandSub: 'SANDY SG19 • LOCAL TAXIS & AIRPORTS',
+    brandSub: 'SANDY SG19 • GREENSAND RIDGE & RAIL TAXIS',
     pageTitle: "Sandy Taxi SG19 & Airport Transfers | Jo's Rural Cars",
     metaDescription: "24/7 licensed taxi in Sandy (SG19), Beeston, Blunham, Potton & Sandy Station. Local cabs from £15, Luton from £55, Heathrow £135. Call 01767 601-601.",
     keywords: "Sandy taxi, taxi Sandy SG19, Sandy railway station taxi, Beeston taxi, Blunham taxi, Moggerhanger taxi, Potton taxi, Sandy to Luton airport taxi, Sandy to Heathrow taxi, Sandy to Stansted taxi, RSPB The Lodge taxi, Jo's Rural Cars Sandy, 01767 601-601",
@@ -90,19 +96,40 @@ export const SITES = [
     geoPlacename: 'Sandy, Central Bedfordshire, SG19, United Kingdom',
     geoLat: '52.1292',
     geoLng: '-0.2966',
-    heroImage: './assets/images/airport_luton.jpg',
-    heroImageAlt: "Jo's Rural Cars Sandy SG19 local taxi and UK airport transfer fleet",
-    theme: {
-      navy: '#0A192F',
-      navyLight: '#132C52',
-      accent: '#E0A82E',
-      accentSoft: '#FBECC9',
-      badgeBg: 'rgba(16, 185, 129, 0.24)',
-      highlight: '#059669'
+    heroImage: './assets/images/env_sandy.jpg',
+    heroImageAlt: "Executive Mercedes taxi along Sandy's sunlit Greensand Ridge pine woods in Bedfordshire",
+    environment: {
+      settingLabel: 'Greensand Pine Ridge • RSPB Heathland • East Coast Rail',
+      welcomeNote: 'Friendly local private hire serving Sandy Town, Sandy Station, Beeston, Blunham & Potton — designed for effortless 1-tap booking on mobile or by phone.',
+      primaryPhone: { display: '01767 601-601', href: 'tel:+441767601601', tag: 'Native 01767 Sandy Line' },
+      secondaryPhone: { display: '01462 667-667', href: 'tel:+441462667667', tag: 'Bedfordshire Regional Line' },
+      localFacts: [
+        { icon: '🌲', label: 'Local Setting', value: 'Greensand Ridge & RSPB Lodge' },
+        { icon: '🚆', label: 'Rail Gateway', value: 'Sandy Station (45m King\'s Cross)' },
+        { icon: '🛣️', label: 'Key Road Link', value: 'Direct A1 Great North Road' },
+        { icon: '✈️', label: 'Luton Airport', value: '30–40 min • Fixed £55' }
+      ],
+      quickChips: [
+        { icon: '🛍️', label: 'Biggleswade £15', routeIndex: 0 },
+        { icon: '🏡', label: 'Potton / Blunham £15', routeIndex: 1 },
+        { icon: '🏥', label: 'Bedford Hospital £22', routeIndex: 3 },
+        { icon: '✈️', label: 'Luton Airport £55', routeIndex: 4 },
+        { icon: '✈️', label: 'Heathrow £135', routeIndex: 7 }
+      ]
     },
-    heroBadge: 'Sandy SG19 • Sandy Station, Beeston, Blunham & A1 Corridor • 01767 601-601',
-    heroHeading: '24/7 Local Taxis & Airport Transfers in Sandy (SG19)',
-    heroSubtitle: 'Trusted Central Bedfordshire private hire stationed along the A1 corridor for Sandy Town Centre, Sandy Railway Station, Beeston, Girtford, Seddington, Blunham, Moggerhanger, Tempsford & Potton. Local journeys from £15 and fixed airport fares.',
+    theme: {
+      primary: '#143326',
+      primaryLight: '#1E4D3A',
+      surface: '#FAF7F0',
+      surfaceTint: '#F0EBE0',
+      accent: '#D99B26',
+      accentText: '#10241B',
+      highlight: '#1B5E42',
+      heroOverlay: 'linear-gradient(108deg, rgba(14, 37, 27, 0.90) 0%, rgba(20, 51, 38, 0.78) 52%, rgba(20, 51, 38, 0.42) 100%)'
+    },
+    heroBadge: 'Sandy SG19 • Sandy Station, RSPB Lodge, Beeston & Blunham',
+    heroHeading: 'Friendly 24/7 Local Taxis & Airport Cars in Sandy',
+    heroSubtitle: 'Step straight from Sandy Railway Station, RSPB The Lodge, Beeston, Blunham, Moggerhanger, or Potton into a warm, licensed vehicle. Clear upfront prices from £15 locally and fixed fares to every UK airport.',
     heroMetrics: [
       { value: 'SG19', label: 'Sandy & Village Base' },
       { value: '£15', label: 'Local Sandy Rides' },
@@ -136,16 +163,16 @@ export const SITES = [
       }
     ],
     routesTitle: 'Popular Sandy (SG19) Local & Airport Fixed Fares',
-    routesSubtitle: 'Guaranteed Saloon fares from Sandy with zero surge multipliers and £2.50/mile UK out-of-area pricing.',
+    routesSubtitle: 'Tap any route below to book online immediately, or switch between Local Rides and Airport Transfers.',
     routes: [
-      { from: 'Sandy Town / Station (SG19)', to: 'Biggleswade Market Square / Retail Park (SG18)', miles: 4, duration: '8–12 min', fare: 15 },
-      { from: 'Sandy (SG19)', to: 'Potton / Blunham / Moggerhanger', miles: 4, duration: '8–11 min', fare: 15 },
-      { from: 'Sandy (SG19)', to: 'Upper Caldecote / Ickwell / Northill', miles: 4, duration: '9–12 min', fare: 15 },
-      { from: 'Sandy (SG19)', to: 'Bedford Hospital & Midland Station (MK40)', miles: 9, duration: '16–22 min', fare: 22 },
-      { from: 'Sandy / Beeston (SG19)', to: 'London Luton Airport (LTN)', miles: 21, duration: '30–40 min', fare: 55 },
-      { from: 'Sandy / Potton (SG19)', to: 'Cambridge City & Addenbrooke\'s (CB2)', miles: 20, duration: '28–38 min', fare: 52 },
-      { from: 'Sandy (SG19)', to: 'London Stansted Airport (STN)', miles: 40, duration: '50–60 min', fare: 100 },
-      { from: 'Sandy (SG19)', to: 'London Heathrow Airport (LHR)', miles: 54, duration: '65–80 min', fare: 135 }
+      { type: 'local', from: 'Sandy Town / Station (SG19)', to: 'Biggleswade Market Square / Retail Park (SG18)', miles: 4, duration: '8–12 min', fare: 15 },
+      { type: 'local', from: 'Sandy (SG19)', to: 'Potton / Blunham / Moggerhanger', miles: 4, duration: '8–11 min', fare: 15 },
+      { type: 'local', from: 'Sandy (SG19)', to: 'Upper Caldecote / Ickwell / Northill', miles: 4, duration: '9–12 min', fare: 15 },
+      { type: 'local', from: 'Sandy (SG19)', to: 'Bedford Hospital & Midland Station (MK40)', miles: 9, duration: '16–22 min', fare: 22 },
+      { type: 'airport', from: 'Sandy / Beeston (SG19)', to: 'London Luton Airport (LTN)', miles: 21, duration: '30–40 min', fare: 55 },
+      { type: 'local', from: 'Sandy / Potton (SG19)', to: 'Cambridge City & Addenbrooke\'s (CB2)', miles: 20, duration: '28–38 min', fare: 52 },
+      { type: 'airport', from: 'Sandy (SG19)', to: 'London Stansted Airport (STN)', miles: 40, duration: '50–60 min', fare: 100 },
+      { type: 'airport', from: 'Sandy (SG19)', to: 'London Heathrow Airport (LHR)', miles: 54, duration: '65–80 min', fare: 135 }
     ],
     areasTitle: 'Sandy Neighbourhoods & Surrounding SG19 Villages Served',
     areasSubtitle: 'Local private hire and executive airport pickups across every Sandy street and neighbouring village.',
@@ -153,7 +180,7 @@ export const SITES = [
       { name: 'Sandy Town & Market Square', postcode: 'SG19 1', note: 'High Street, Sandye Place & Medical Centre' },
       { name: 'Sandy Railway Station', postcode: 'SG19 1AW', note: 'East Coast Main Line Commuter Pickups' },
       { name: 'Beeston & Seddington', postcode: 'SG19 1', note: 'A1 Corridor, Beeston Green & Residential' },
-      { name: 'Girtford & Tempsford', postcode: 'SG19 1 / SG19 2', note: 'Girtford Bridge, A1 North & Millenium Park' },
+      { name: 'Girtford & Tempsford', postcode: 'SG19 1 / SG19 2', note: 'Girtford Bridge, A1 North & Millennium Park' },
       { name: 'Blunham & Moggerhanger', postcode: 'MK44 3', note: 'Moggerhanger Park, Hospice & Village Rides' },
       { name: 'Potton, Sutton & Everton', postcode: 'SG19 2', note: 'Market Square, Deepdale & Gamlingay Links' },
       { name: 'RSPB The Lodge & Everton Rd', postcode: 'SG19 2DL', note: 'Visitor Reserve & Rural Estate Transfers' },
@@ -205,14 +232,15 @@ export const SITES = [
   },
 
   // =========================================================================
-  // 2. BIGGLESWADE — www.josruralcarsbiggleswade.com (SG18)
+  // 2. BIGGLESWADE — www.josruralcarsbiggleswade.com (Georgian Market Town)
   // =========================================================================
   {
     folder: '02-biggleswade',
     slug: 'biggleswade-sg18',
+    townName: 'Biggleswade',
     shortLabel: 'Biggleswade Taxi (SG18)',
     brandTitle: "Jo's Rural Cars Biggleswade",
-    brandSub: 'BIGGLESWADE SG18 • HOME DISPATCH HUB',
+    brandSub: 'BIGGLESWADE SG18 • MARKET SQUARE & AIRPORTS',
     pageTitle: "Biggleswade Taxi SG18 & Airport Cars | Jo's Rural Cars",
     metaDescription: "Biggleswade (SG18) local taxis & airport transfers covering Market Square, Kings Reach, A1 Retail Park, Station & Shuttleworth. Call 01767 601-601.",
     keywords: "Biggleswade taxi, taxi Biggleswade SG18, Biggleswade station taxi, Kings Reach Biggleswade taxi, A1 Retail Park taxi, Shuttleworth taxi, Langford taxi, Biggleswade to Luton airport, Biggleswade to Heathrow taxi, Biggleswade cabs 01767, Jo's Rural Cars Biggleswade",
@@ -220,19 +248,40 @@ export const SITES = [
     geoPlacename: 'Biggleswade, Central Bedfordshire, SG18, United Kingdom',
     geoLat: '52.0853',
     geoLng: '-0.2654',
-    heroImage: './assets/images/hero_car.jpg',
-    heroImageAlt: "Jo's Rural Cars Biggleswade SG18 executive saloon and local taxi dispatch",
+    heroImage: './assets/images/env_biggleswade.jpg',
+    heroImageAlt: "Executive silver Mercedes taxi in Biggleswade's sunlit Georgian market town square",
+    environment: {
+      settingLabel: 'Georgian Market Square • River Ivel • Shuttleworth Heritage',
+      welcomeNote: 'Our Central Bedfordshire home base — serving Biggleswade Market Square, Kings Reach, A1 Retail Park, Station & Shuttleworth with clear fixed fares.',
+      primaryPhone: { display: '01767 601-601', href: 'tel:+441767601601', tag: 'Native 01767 Biggleswade Line' },
+      secondaryPhone: { display: '01462 667-667', href: 'tel:+441462667667', tag: 'Secondary Local Line' },
+      localFacts: [
+        { icon: '🏛️', label: 'Town Centre', value: 'Market Square & Kings Reach' },
+        { icon: '🚆', label: 'Main Station', value: 'Biggleswade (Great Northern)' },
+        { icon: '🛩️', label: 'Local Landmark', value: 'Shuttleworth & Jordan\'s Mill' },
+        { icon: '✈️', label: 'Airport Hub', value: 'Luton £55 • Heathrow £135' }
+      ],
+      quickChips: [
+        { icon: '📍', label: 'Sandy / Caldecote £15', routeIndex: 0 },
+        { icon: '🛩️', label: 'Shuttleworth £15', routeIndex: 1 },
+        { icon: '✈️', label: 'Luton Airport £55', routeIndex: 3 },
+        { icon: '✈️', label: 'Stansted £100', routeIndex: 4 },
+        { icon: '✈️', label: 'Heathrow £135', routeIndex: 5 }
+      ]
+    },
     theme: {
-      navy: '#0B162C',
-      navyLight: '#162B52',
-      accent: '#D4A437',
-      accentSoft: '#F6E7BE',
-      badgeBg: 'rgba(29, 78, 216, 0.28)',
-      highlight: '#1D4ED8'
+      primary: '#132644',
+      primaryLight: '#1E3A66',
+      surface: '#FBF9F5',
+      surfaceTint: '#F1ECE2',
+      accent: '#C8922D',
+      accentText: '#0E1B30',
+      highlight: '#1D4ED8',
+      heroOverlay: 'linear-gradient(108deg, rgba(14, 28, 52, 0.90) 0%, rgba(22, 43, 76, 0.78) 52%, rgba(22, 43, 76, 0.42) 100%)'
     },
     heroBadge: 'Biggleswade SG18 Home Base • Market Square, Kings Reach & A1 Retail Park',
-    heroHeading: 'Biggleswade\'s 24/7 Local Taxi & Executive Airport Service',
-    heroSubtitle: 'Headquartered right in Biggleswade (SG18) with our local 01767 601-601 dispatch desk. Serving Biggleswade Station, Market Square, Kings Reach, A1 Retail Park, Stratton Business Park, Langford, Dunton, Sutton & Shuttleworth with fixed transparent fares.',
+    heroHeading: 'Biggleswade\'s Friendly 24/7 Local Taxi & Airport Service',
+    heroSubtitle: 'Headquartered right in Biggleswade (SG18) with our local 01767 601-601 desk. Fast, courteous pickups for Market Square, Kings Reach, A1 Retail Park, Biggleswade Station, Stratton Business Park & Shuttleworth.',
     heroMetrics: [
       { value: '01767', label: 'Native Biggleswade Line' },
       { value: '£15', label: 'Local SG18 Minimum' },
@@ -268,14 +317,14 @@ export const SITES = [
     routesTitle: 'Popular Biggleswade (SG18) Local & Airport Fares',
     routesSubtitle: 'Guaranteed fixed Saloon prices starting from Biggleswade Market Square, Station, or Kings Reach.',
     routes: [
-      { from: 'Biggleswade (SG18)', to: 'Sandy / Upper Caldecote / Langford', miles: 4, duration: '8–12 min', fare: 15 },
-      { from: 'Biggleswade (SG18)', to: 'Shuttleworth / Old Warden / Potton', miles: 4, duration: '9–13 min', fare: 15 },
-      { from: 'Biggleswade (SG18)', to: 'Shefford / Henlow / Arlesey Station', miles: 6, duration: '12–16 min', fare: 18 },
-      { from: 'Biggleswade (SG18)', to: 'London Luton Airport (LTN)', miles: 19, duration: '28–38 min', fare: 55 },
-      { from: 'Biggleswade (SG18)', to: 'London Stansted Airport (STN)', miles: 38, duration: '48–58 min', fare: 100 },
-      { from: 'Biggleswade (SG18)', to: 'London Heathrow Airport (LHR)', miles: 52, duration: '65–80 min', fare: 135 },
-      { from: 'Biggleswade (SG18)', to: 'Birmingham Airport (BHX)', miles: 76, duration: '85–100 min', fare: 190 },
-      { from: 'Biggleswade (SG18)', to: 'London Gatwick Airport (LGW)', miles: 86, duration: '95–115 min', fare: 220 }
+      { type: 'local', from: 'Biggleswade (SG18)', to: 'Sandy / Upper Caldecote / Langford', miles: 4, duration: '8–12 min', fare: 15 },
+      { type: 'local', from: 'Biggleswade (SG18)', to: 'Shuttleworth / Old Warden / Potton', miles: 4, duration: '9–13 min', fare: 15 },
+      { type: 'local', from: 'Biggleswade (SG18)', to: 'Shefford / Henlow / Arlesey Station', miles: 6, duration: '12–16 min', fare: 18 },
+      { type: 'airport', from: 'Biggleswade (SG18)', to: 'London Luton Airport (LTN)', miles: 19, duration: '28–38 min', fare: 55 },
+      { type: 'airport', from: 'Biggleswade (SG18)', to: 'London Stansted Airport (STN)', miles: 38, duration: '48–58 min', fare: 100 },
+      { type: 'airport', from: 'Biggleswade (SG18)', to: 'London Heathrow Airport (LHR)', miles: 52, duration: '65–80 min', fare: 135 },
+      { type: 'airport', from: 'Biggleswade (SG18)', to: 'Birmingham Airport (BHX)', miles: 76, duration: '85–100 min', fare: 190 },
+      { type: 'airport', from: 'Biggleswade (SG18)', to: 'London Gatwick Airport (LGW)', miles: 86, duration: '95–115 min', fare: 220 }
     ],
     areasTitle: 'Biggleswade Estates, Business Parks & SG18 Villages Covered',
     areasSubtitle: 'Local dispatch across all Biggleswade neighbourhoods and surrounding rural parishes.',
@@ -335,14 +384,15 @@ export const SITES = [
   },
 
   // =========================================================================
-  // 3. SHEFFORD — www.josruralcarsshefford.com (SG17)
+  // 3. SHEFFORD — www.josruralcarsshefford.com (River Flit & Meadow Town)
   // =========================================================================
   {
     folder: '03-shefford',
     slug: 'shefford-sg17',
+    townName: 'Shefford',
     shortLabel: 'Shefford Taxi (SG17)',
     brandTitle: "Jo's Rural Cars Shefford",
-    brandSub: 'SHEFFORD SG17 • LOCAL CABS & AIRPORTS',
+    brandSub: 'SHEFFORD SG17 • RIVER FLIT & LOCAL TAXIS',
     pageTitle: "Shefford Taxi SG17 & Luton Airport Cars | Jo's Rural Cars",
     metaDescription: "Reliable 24/7 taxi in Shefford (SG17), Campton, Clifton, Meppershall & Southill. Fast Luton Airport runs from £50 & rail station links. Call 01462 667-667.",
     keywords: "Shefford taxi, taxi Shefford SG17, Shefford to Luton airport taxi, Campton taxi, Clifton Bedfordshire taxi, Meppershall taxi, Southill taxi, Shefford to Arlesey station taxi, Shefford to Heathrow taxi, Jo's Rural Cars Shefford, 01462 667-667",
@@ -350,19 +400,40 @@ export const SITES = [
     geoPlacename: 'Shefford, Central Bedfordshire, SG17, United Kingdom',
     geoLat: '52.0378',
     geoLng: '-0.3340',
-    heroImage: './assets/images/car_mercedes_eclass_silver.jpg',
-    heroImageAlt: "Jo's Rural Cars Shefford SG17 executive taxi serving High Street, Campton and Clifton",
+    heroImage: './assets/images/env_shefford.jpg',
+    heroImageAlt: "Executive dark-navy Mercedes taxi beside Shefford's sunlit riverside bridge and meadows",
+    environment: {
+      settingLabel: 'River Flit Bridges • Historic High Street • Rolling SG17 Meadows',
+      welcomeNote: 'Door-to-door village & town taxis bridging Shefford, Campton, Clifton, Meppershall & Southill directly to Arlesey/Flitwick trains and Luton Airport.',
+      primaryPhone: { display: '01462 667-667', href: 'tel:+441462667667', tag: 'Shefford Local Dispatch' },
+      secondaryPhone: { display: '01767 601-601', href: 'tel:+441767601601', tag: 'Central Beds Backup Line' },
+      localFacts: [
+        { icon: '🌉', label: 'Town Setting', value: 'River Flit & Cozy High Street' },
+        { icon: '🚆', label: 'Rail Feeders', value: 'Arlesey (10m) & Flitwick (14m)' },
+        { icon: '🛣️', label: 'Key Crossroads', value: 'A507 & A600 Direct Routes' },
+        { icon: '✈️', label: 'Luton Airport', value: 'Only 25 min • Fixed £50' }
+      ],
+      quickChips: [
+        { icon: '🏡', label: 'Campton / Clifton £15', routeIndex: 0 },
+        { icon: '🚆', label: 'Arlesey Station £15', routeIndex: 1 },
+        { icon: '🚆', label: 'Hitchin / Flitwick £20', routeIndex: 3 },
+        { icon: '✈️', label: 'Luton Airport £50', routeIndex: 4 },
+        { icon: '✈️', label: 'Heathrow £135', routeIndex: 6 }
+      ]
+    },
     theme: {
-      navy: '#0D1B2A',
-      navyLight: '#1B334D',
-      accent: '#D4A437',
-      accentSoft: '#F3E5B8',
-      badgeBg: 'rgba(15, 118, 110, 0.30)',
-      highlight: '#0F766E'
+      primary: '#133840',
+      primaryLight: '#1D525E',
+      surface: '#F4F8F7',
+      surfaceTint: '#E6F0EE',
+      accent: '#C98338',
+      accentText: '#FFFFFF',
+      highlight: '#0F6674',
+      heroOverlay: 'linear-gradient(108deg, rgba(13, 42, 48, 0.90) 0%, rgba(19, 56, 64, 0.78) 52%, rgba(19, 56, 64, 0.40) 100%)'
     },
     heroBadge: 'Shefford SG17 • High Street, Campton, Clifton, Meppershall & A507',
-    heroHeading: 'Shefford (SG17) Local Taxis & Fixed-Price Airport Cars',
-    heroSubtitle: 'Door-to-door private hire across Shefford High Street, Campton, Clifton, Meppershall, Stanford, Southill, Broom, Haynes & Beadlow. Only 25 minutes from London Luton Airport (from £50) with rapid rail transfers to Arlesey, Biggleswade & Flitwick.',
+    heroHeading: 'Welcoming Local Taxis & Airport Cars for Shefford',
+    heroSubtitle: 'Smooth, reliable pickups across Shefford High Street, Campton, Clifton, Meppershall, Stanford, Southill & Haynes. Reach Arlesey or Flitwick train stations in minutes and London Luton Airport from £50 fixed.',
     heroMetrics: [
       { value: 'SG17', label: 'Shefford & Villages' },
       { value: '£50', label: 'Shefford → Luton (LTN)' },
@@ -398,14 +469,14 @@ export const SITES = [
     routesTitle: 'Shefford (SG17) Local, Station & Airport Fixed Fares',
     routesSubtitle: 'Fixed Saloon starting rates from Shefford with Executive, Estate, and 8-Seater MPV options.',
     routes: [
-      { from: 'Shefford High Street (SG17)', to: 'Chicksands / Campton / Clifton / Meppershall', miles: 3, duration: '6–10 min', fare: 15 },
-      { from: 'Shefford (SG17)', to: 'Arlesey Railway Station (SG15)', miles: 5, duration: '10–14 min', fare: 15 },
-      { from: 'Shefford (SG17)', to: 'Biggleswade Town & Station (SG18)', miles: 6, duration: '12–16 min', fare: 18 },
-      { from: 'Shefford (SG17)', to: 'Hitchin Town / Flitwick Station', miles: 7, duration: '14–18 min', fare: 20 },
-      { from: 'Shefford / Campton (SG17)', to: 'London Luton Airport (LTN)', miles: 15, duration: '24–32 min', fare: 50 },
-      { from: 'Shefford (SG17)', to: 'London Stansted Airport (STN)', miles: 36, duration: '45–55 min', fare: 95 },
-      { from: 'Shefford (SG17)', to: 'London Heathrow Airport (LHR)', miles: 51, duration: '62–78 min', fare: 135 },
-      { from: 'Shefford (SG17)', to: 'London Gatwick Airport (LGW)', miles: 84, duration: '95–115 min', fare: 215 }
+      { type: 'local', from: 'Shefford High Street (SG17)', to: 'Chicksands / Campton / Clifton / Meppershall', miles: 3, duration: '6–10 min', fare: 15 },
+      { type: 'local', from: 'Shefford (SG17)', to: 'Arlesey Railway Station (SG15)', miles: 5, duration: '10–14 min', fare: 15 },
+      { type: 'local', from: 'Shefford (SG17)', to: 'Biggleswade Town & Station (SG18)', miles: 6, duration: '12–16 min', fare: 18 },
+      { type: 'local', from: 'Shefford (SG17)', to: 'Hitchin Town / Flitwick Station', miles: 7, duration: '14–18 min', fare: 20 },
+      { type: 'airport', from: 'Shefford / Campton (SG17)', to: 'London Luton Airport (LTN)', miles: 15, duration: '24–32 min', fare: 50 },
+      { type: 'airport', from: 'Shefford (SG17)', to: 'London Stansted Airport (STN)', miles: 36, duration: '45–55 min', fare: 95 },
+      { type: 'airport', from: 'Shefford (SG17)', to: 'London Heathrow Airport (LHR)', miles: 51, duration: '62–78 min', fare: 135 },
+      { type: 'airport', from: 'Shefford (SG17)', to: 'London Gatwick Airport (LGW)', miles: 84, duration: '95–115 min', fare: 215 }
     ],
     areasTitle: 'Shefford Town & Surrounding SG17 Parishes Covered',
     areasSubtitle: '24/7 door-to-door private hire across Shefford and every neighbouring village.',
@@ -465,14 +536,15 @@ export const SITES = [
   },
 
   // =========================================================================
-  // 4. HENLOW — www.josruralcarshenlow.com (SG16)
+  // 4. HENLOW — www.josruralcarshenlow.com (Champneys Spa Estate & Village)
   // =========================================================================
   {
     folder: '04-henlow',
     slug: 'henlow-sg16',
+    townName: 'Henlow',
     shortLabel: 'Henlow Taxi (SG16)',
     brandTitle: "Jo's Rural Cars Henlow",
-    brandSub: 'HENLOW SG16 • CHAMPNEYS, CAMP & AIRPORTS',
+    brandSub: 'HENLOW SG16 • CHAMPNEYS SPA & ESTATE CARS',
     pageTitle: "Henlow Taxi SG16, Henlow Camp & Champneys | Jo's Rural Cars",
     metaDescription: "24/7 taxis in Henlow, Henlow Camp, Champneys Health Spa & Lower Stondon (SG16). Arlesey Station in 5 min, Luton from £50, Heathrow £135. Call 01462 667-667.",
     keywords: "Henlow taxi, taxi Henlow SG16, Henlow Camp taxi, Champneys Henlow taxi, Lower Stondon taxi, Shillington taxi, Henlow to Arlesey station taxi, Henlow to Luton airport, Henlow to Heathrow chauffeur, Henlow to Hitchin taxi, Jo's Rural Cars Henlow, 01462 667-667",
@@ -480,19 +552,40 @@ export const SITES = [
     geoPlacename: 'Henlow, Central Bedfordshire, SG16, United Kingdom',
     geoLat: '52.0320',
     geoLng: '-0.2810',
-    heroImage: './assets/images/car_executive.jpg',
-    heroImageAlt: "Jo's Rural Cars Henlow SG16 luxury Mercedes chauffeur for Champneys Henlow and Henlow Camp",
-    theme: {
-      navy: '#0F172A',
-      navyLight: '#1E293B',
-      accent: '#D97706',
-      accentSoft: '#FEF3C7',
-      badgeBg: 'rgba(180, 83, 9, 0.30)',
-      highlight: '#B45309'
+    heroImage: './assets/images/env_henlow.jpg',
+    heroImageAlt: "Luxury black Mercedes chauffeur arriving at a stately Georgian country spa manor in Henlow",
+    environment: {
+      settingLabel: 'Champneys Stately Spa Gardens • Henlow Village • RAF Heritage',
+      welcomeNote: 'Boutique five-star hospitality for Champneys Henlow guests alongside warm, dependable everyday cabs for Henlow Village, Henlow Camp & Lower Stondon.',
+      primaryPhone: { display: '01462 667-667', href: 'tel:+441462667667', tag: 'Native 01462 Henlow Line' },
+      secondaryPhone: { display: '01767 601-601', href: 'tel:+441767601601', tag: 'Bedfordshire 24/7 Desk' },
+      localFacts: [
+        { icon: '✨', label: 'Spa Resort', value: 'Champneys Henlow Specialists' },
+        { icon: '🚆', label: 'Nearest Rail', value: 'Arlesey Station (5–9 min)' },
+        { icon: '🍽️', label: 'Nearby Dining', value: 'Hitchin Town (10–15 min)' },
+        { icon: '✈️', label: 'Airport Runs', value: 'Luton £50 • Stansted £90' }
+      ],
+      quickChips: [
+        { icon: '🚆', label: 'Arlesey Station £15', routeIndex: 0 },
+        { icon: '✨', label: 'Champneys Spa £15', routeIndex: 1 },
+        { icon: '🍽️', label: 'Hitchin Town £16', routeIndex: 2 },
+        { icon: '✈️', label: 'Luton Airport £50', routeIndex: 4 },
+        { icon: '✈️', label: 'Heathrow £135', routeIndex: 6 }
+      ]
     },
-    heroBadge: 'Henlow SG16 • Henlow Village, Henlow Camp, Champneys Spa & Lower Stondon',
-    heroHeading: 'Henlow (SG16), Henlow Camp & Champneys Executive Taxis',
-    heroSubtitle: 'Dedicated 24/7 private hire serving Henlow Village, Henlow Camp, Champneys Henlow Health Resort, Lower Stondon, Stondon & Shillington. Five minutes from Arlesey Railway Station, £50 fixed to Luton Airport, and direct luxury Mercedes airport transfers.',
+    theme: {
+      primary: '#1E2E29',
+      primaryLight: '#2E453E',
+      surface: '#FBF9F6',
+      surfaceTint: '#F2ECE4',
+      accent: '#C6A054',
+      accentText: '#14211D',
+      highlight: '#7A5C28',
+      heroOverlay: 'linear-gradient(108deg, rgba(22, 34, 30, 0.90) 0%, rgba(30, 46, 41, 0.76) 52%, rgba(30, 46, 41, 0.38) 100%)'
+    },
+    heroBadge: 'Henlow SG16 • Champneys Health Spa, Henlow Camp & Lower Stondon',
+    heroHeading: 'Serene Spa Chauffeurs & 24/7 Local Taxis in Henlow',
+    heroSubtitle: 'Whether you are arriving for a luxury spa break at Champneys Henlow, catching the train from Henlow Camp to Arlesey Station in 5 minutes, or travelling from Lower Stondon to Luton & Heathrow, enjoy calm, punctual local care.',
     heroMetrics: [
       { value: 'SG16', label: 'Henlow & Stondon Base' },
       { value: '5 Min', label: 'Henlow ↔ Arlesey Rail' },
@@ -528,14 +621,14 @@ export const SITES = [
     routesTitle: 'Henlow (SG16), Champneys & Lower Stondon Fixed Fares',
     routesSubtitle: 'All-inclusive Saloon prices from Henlow Village, Henlow Camp, or Champneys Henlow.',
     routes: [
-      { from: 'Henlow / Henlow Camp (SG16)', to: 'Arlesey Railway Station (SG15)', miles: 3, duration: '5–9 min', fare: 15 },
-      { from: 'Henlow / Lower Stondon (SG16)', to: 'Champneys Henlow / Clifton / Langford', miles: 3, duration: '6–10 min', fare: 15 },
-      { from: 'Henlow / Lower Stondon (SG16)', to: 'Hitchin Town & Station (SG4–SG5)', miles: 5, duration: '10–15 min', fare: 16 },
-      { from: 'Henlow (SG16)', to: 'Shefford / Biggleswade (SG17–SG18)', miles: 5, duration: '10–14 min', fare: 16 },
-      { from: 'Henlow / Lower Stondon (SG16)', to: 'London Luton Airport (LTN)', miles: 14, duration: '22–30 min', fare: 50 },
-      { from: 'Henlow / Henlow Camp (SG16)', to: 'London Stansted Airport (STN)', miles: 35, duration: '44–54 min', fare: 90 },
-      { from: 'Henlow / Champneys (SG16)', to: 'London Heathrow Airport (LHR)', miles: 50, duration: '62–78 min', fare: 135 },
-      { from: 'Champneys Henlow (SG16)', to: 'Central London / Mayfair (W1)', miles: 44, duration: '65–85 min', fare: 130 }
+      { type: 'local', from: 'Henlow / Henlow Camp (SG16)', to: 'Arlesey Railway Station (SG15)', miles: 3, duration: '5–9 min', fare: 15 },
+      { type: 'local', from: 'Henlow / Lower Stondon (SG16)', to: 'Champneys Henlow / Clifton / Langford', miles: 3, duration: '6–10 min', fare: 15 },
+      { type: 'local', from: 'Henlow / Lower Stondon (SG16)', to: 'Hitchin Town & Station (SG4–SG5)', miles: 5, duration: '10–15 min', fare: 16 },
+      { type: 'local', from: 'Henlow (SG16)', to: 'Shefford / Biggleswade (SG17–SG18)', miles: 5, duration: '10–14 min', fare: 16 },
+      { type: 'airport', from: 'Henlow / Lower Stondon (SG16)', to: 'London Luton Airport (LTN)', miles: 14, duration: '22–30 min', fare: 50 },
+      { type: 'airport', from: 'Henlow / Henlow Camp (SG16)', to: 'London Stansted Airport (STN)', miles: 35, duration: '44–54 min', fare: 90 },
+      { type: 'airport', from: 'Henlow / Champneys (SG16)', to: 'London Heathrow Airport (LHR)', miles: 50, duration: '62–78 min', fare: 135 },
+      { type: 'local', from: 'Champneys Henlow (SG16)', to: 'Central London / Mayfair (W1)', miles: 44, duration: '65–85 min', fare: 130 }
     ],
     areasTitle: 'Henlow, Henlow Camp & Neighbouring SG16 Areas Covered',
     areasSubtitle: 'Local private hire and spa chauffeur pickups across SG16 and borders.',
@@ -595,14 +688,15 @@ export const SITES = [
   },
 
   // =========================================================================
-  // 5. CHICKSANDS — www.josruralcarschicksands.com (SG17)
+  // 5. CHICKSANDS — www.josruralcarschicksands.com (Priory Stone & Pine Woods)
   // =========================================================================
   {
     folder: '05-chicksands',
     slug: 'chicksands-sg17',
+    townName: 'Chicksands',
     shortLabel: 'Chicksands Taxi (SG17)',
     brandTitle: "Jo's Rural Cars Chicksands",
-    brandSub: 'CHICKSANDS SG17 • MOD, PRIORY HOUSE & AIRPORTS',
+    brandSub: 'CHICKSANDS SG17 • PRIORY, MOD & WOODLAND TAXIS',
     pageTitle: "Chicksands Taxi SG17, MOD & Priory House | Jo's Rural Cars",
     metaDescription: "Vetted 24/7 taxis for MOD Chicksands, Central Beds Council Priory House, Bike Park & SG17 villages. Luton £50, Flitwick/Arlesey rail links. 01462 667-667.",
     keywords: "Chicksands taxi, MOD Chicksands taxi, Priory House Chicksands taxi, Chicksands Bike Park taxi, Chicksands to Luton airport, Chicksands to Flitwick station, Chicksands to Arlesey station, Chicksands to Heathrow taxi, Haynes taxi, Clophill taxi, Jo's Rural Cars Chicksands",
@@ -610,19 +704,40 @@ export const SITES = [
     geoPlacename: 'Chicksands, Central Bedfordshire, SG17, United Kingdom',
     geoLat: '52.0439',
     geoLng: '-0.3547',
-    heroImage: './assets/images/airport_heathrow.jpg',
-    heroImageAlt: "Jo's Rural Cars Chicksands SG17 vetted private hire serving MOD Chicksands and Priory House",
+    heroImage: './assets/images/env_chicksands.jpg',
+    heroImageAlt: "Polished black executive Mercedes along Chicksands priory stone wall and woodland pines",
+    environment: {
+      settingLabel: 'Chicksands Priory Stone • Rowney Warren Pines • Civic & MOD Hub',
+      welcomeNote: 'Disciplined, DBS-vetted private hire for MOD Chicksands, Priory House Council HQ, Rowney Warren Woods & neighbouring Clophill/Silsoe — with instant digital receipts.',
+      primaryPhone: { display: '01462 667-667', href: 'tel:+441462667667', tag: 'Chicksands 24/7 Desk' },
+      secondaryPhone: { display: '01767 601-601', href: 'tel:+441767601601', tag: 'Bedfordshire Line' },
+      localFacts: [
+        { icon: '🛡️', label: 'Driver Standard', value: 'DBS-Vetted & Council Licensed' },
+        { icon: '🏛️', label: 'Key Locations', value: 'MOD Gate & Priory House HQ' },
+        { icon: '🚆', label: 'Dual Rail Links', value: 'Flitwick & Arlesey (12–17m)' },
+        { icon: '🧾', label: 'Expense Ready', value: 'Itemised Digital Receipts' }
+      ],
+      quickChips: [
+        { icon: '🏘️', label: 'Shefford / Campton £15', routeIndex: 0 },
+        { icon: '🚆', label: 'Flitwick Rail £18', routeIndex: 1 },
+        { icon: '🚆', label: 'Arlesey Rail £18', routeIndex: 2 },
+        { icon: '✈️', label: 'Luton Airport £50', routeIndex: 4 },
+        { icon: '✈️', label: 'Heathrow £135', routeIndex: 6 }
+      ]
+    },
     theme: {
-      navy: '#111827',
-      navyLight: '#1E2A3A',
-      accent: '#C89B3C',
-      accentSoft: '#FDE68A',
-      badgeBg: 'rgba(37, 99, 235, 0.28)',
-      highlight: '#2563EB'
+      primary: '#162235',
+      primaryLight: '#243550',
+      surface: '#F6F7FA',
+      surfaceTint: '#EAEFF5',
+      accent: '#C99A2E',
+      accentText: '#111B2A',
+      highlight: '#2554B0',
+      heroOverlay: 'linear-gradient(108deg, rgba(16, 26, 42, 0.91) 0%, rgba(22, 34, 53, 0.79) 52%, rgba(22, 34, 53, 0.42) 100%)'
     },
     heroBadge: 'Chicksands SG17 • MOD Chicksands, Priory House HQ & Rowney Warren',
-    heroHeading: 'Chicksands (SG17) Vetted Taxis & Airport Transfers',
-    heroSubtitle: 'Discreet, punctual, DBS-vetted private hire serving MOD Chicksands, Central Bedfordshire Council (Priory House), Chicksands Priory, Chicksands Bike Park, Campton, Haynes, Clophill & Silsoe. Direct rail links to Flitwick & Arlesey and fixed airport runs from £50.',
+    heroHeading: 'Dependable Vetted Taxis & Airport Cars in Chicksands',
+    heroSubtitle: 'Calm, punctual, DBS-checked private hire for MOD Chicksands main gate, Central Bedfordshire Council (Priory House), Chicksands Priory, Bike Park, Clophill & Silsoe. Itemised expense receipts and fixed UK airport fares.',
     heroMetrics: [
       { value: 'Vetted', label: 'Licensed & DBS Drivers' },
       { value: '£50', label: 'Chicksands → Luton' },
@@ -658,14 +773,14 @@ export const SITES = [
     routesTitle: 'Chicksands (SG17) Rail, Local & Airport Fixed Fares',
     routesSubtitle: 'Transparent fixed Saloon rates from MOD Chicksands, Priory House, and surrounding villages.',
     routes: [
-      { from: 'Chicksands / Priory House (SG17)', to: 'Shefford High Street / Campton / Beadlow', miles: 3, duration: '6–9 min', fare: 15 },
-      { from: 'Chicksands (SG17)', to: 'Flitwick Station (Thameslink) / Ampthill', miles: 6, duration: '12–16 min', fare: 18 },
-      { from: 'Chicksands (SG17)', to: 'Arlesey Railway Station (Great Northern)', miles: 6, duration: '12–17 min', fare: 18 },
-      { from: 'Chicksands (SG17)', to: 'Bedford Town & Midland Station (MK40)', miles: 10, duration: '18–24 min', fare: 24 },
-      { from: 'Chicksands / Haynes (SG17)', to: 'London Luton Airport (LTN)', miles: 15, duration: '24–32 min', fare: 50 },
-      { from: 'Chicksands (SG17)', to: 'London Stansted Airport (STN)', miles: 38, duration: '48–58 min', fare: 100 },
-      { from: 'Chicksands (SG17)', to: 'London Heathrow Airport (LHR)', miles: 52, duration: '64–80 min', fare: 135 },
-      { from: 'Chicksands (SG17)', to: 'Birmingham Airport (BHX)', miles: 74, duration: '82–96 min', fare: 185 }
+      { type: 'local', from: 'Chicksands / Priory House (SG17)', to: 'Shefford High Street / Campton / Beadlow', miles: 3, duration: '6–9 min', fare: 15 },
+      { type: 'local', from: 'Chicksands (SG17)', to: 'Flitwick Station (Thameslink) / Ampthill', miles: 6, duration: '12–16 min', fare: 18 },
+      { type: 'local', from: 'Chicksands (SG17)', to: 'Arlesey Railway Station (Great Northern)', miles: 6, duration: '12–17 min', fare: 18 },
+      { type: 'local', from: 'Chicksands (SG17)', to: 'Bedford Town & Midland Station (MK40)', miles: 10, duration: '18–24 min', fare: 24 },
+      { type: 'airport', from: 'Chicksands / Haynes (SG17)', to: 'London Luton Airport (LTN)', miles: 15, duration: '24–32 min', fare: 50 },
+      { type: 'airport', from: 'Chicksands (SG17)', to: 'London Stansted Airport (STN)', miles: 38, duration: '48–58 min', fare: 100 },
+      { type: 'airport', from: 'Chicksands (SG17)', to: 'London Heathrow Airport (LHR)', miles: 52, duration: '64–80 min', fare: 135 },
+      { type: 'airport', from: 'Chicksands (SG17)', to: 'Birmingham Airport (BHX)', miles: 74, duration: '82–96 min', fare: 185 }
     ],
     areasTitle: 'Chicksands Landmarks & Neighbouring Villages Served',
     areasSubtitle: 'Pre-booked taxis covering every SG17 & MK45 destination around Chicksands.',
@@ -725,14 +840,15 @@ export const SITES = [
   },
 
   // =========================================================================
-  // 6. ARLESEY — www.josruralcarsarlesey.com (SG15)
+  // 6. ARLESEY — www.josruralcarsarlesey.com (Fast Commuter Rail & Parkland)
   // =========================================================================
   {
     folder: '06-arlesey',
     slug: 'arlesey-sg15',
+    townName: 'Arlesey',
     shortLabel: 'Arlesey Taxi (SG15)',
     brandTitle: "Jo's Rural Cars Arlesey",
-    brandSub: 'ARLESEY SG15 • STATION, FAIRFIELD & AIRPORTS',
+    brandSub: 'ARLESEY SG15 • STATION & FAIRFIELD PARK TAXIS',
     pageTitle: "Arlesey Taxi SG15, Station & Fairfield Park | Jo's Rural Cars",
     metaDescription: "24/7 taxi in Arlesey (SG15), Arlesey Railway Station, Fairfield Park & Stotfold. Luton Airport from £45, Stansted £90, Heathrow £132. Call 01462 667-667.",
     keywords: "Arlesey taxi, taxi Arlesey SG15, Arlesey railway station taxi, Fairfield Park taxi, Stotfold taxi, Arlesey to Luton airport taxi, Arlesey to Stansted taxi, Arlesey to Heathrow taxi, Arlesey to Hitchin taxi, Jo's Rural Cars Arlesey, 01462 667-667",
@@ -740,19 +856,40 @@ export const SITES = [
     geoPlacename: 'Arlesey, Central Bedfordshire, SG15, United Kingdom',
     geoLat: '52.0125',
     geoLng: '-0.2643',
-    heroImage: './assets/images/airport_stansted.jpg',
-    heroImageAlt: "Jo's Rural Cars Arlesey SG15 station taxis and fixed-price airport cars",
+    heroImage: './assets/images/env_arlesey.jpg',
+    heroImageAlt: "Executive silver Mercedes waiting outside Arlesey's red-brick commuter railway station and parkland",
+    environment: {
+      settingLabel: 'Arlesey Mainline Station • Victorian Fairfield Park • A1(M) J10',
+      welcomeNote: 'Fast, commuter-friendly taxis serving Arlesey Railway Station, High Street, Fairfield Park & Stotfold — built for effortless train & airport connections.',
+      primaryPhone: { display: '01462 667-667', href: 'tel:+441462667667', tag: 'Native 01462 Arlesey Line' },
+      secondaryPhone: { display: '01767 601-601', href: 'tel:+441767601601', tag: 'Central Beds Line' },
+      localFacts: [
+        { icon: '🚆', label: 'Mainline Rail', value: 'Arlesey Station (37m King\'s Cross)' },
+        { icon: '🌳', label: 'Parkland Hub', value: 'Fairfield Park & Stotfold' },
+        { icon: '🛣️', label: 'Motorway Link', value: 'Minutes to A1(M) J10 & A507' },
+        { icon: '✈️', label: 'Airport Fares', value: 'Luton £45 • Stansted £90' }
+      ],
+      quickChips: [
+        { icon: '🌳', label: 'Fairfield / Stotfold £15', routeIndex: 0 },
+        { icon: '🍽️', label: 'Hitchin / Letchworth £15', routeIndex: 2 },
+        { icon: '✈️', label: 'Luton Airport £45', routeIndex: 4 },
+        { icon: '✈️', label: 'Stansted £90', routeIndex: 5 },
+        { icon: '✈️', label: 'Heathrow £132', routeIndex: 6 }
+      ]
+    },
     theme: {
-      navy: '#0B132B',
-      navyLight: '#1C2541',
-      accent: '#DEB13B',
-      accentSoft: '#FEF0C7',
-      badgeBg: 'rgba(59, 130, 246, 0.28)',
-      highlight: '#3B82F6'
+      primary: '#18254A',
+      primaryLight: '#253970',
+      surface: '#F6F8FC',
+      surfaceTint: '#E9EEF8',
+      accent: '#E09F1F',
+      accentText: '#111A36',
+      highlight: '#2451B7',
+      heroOverlay: 'linear-gradient(108deg, rgba(18, 29, 60, 0.90) 0%, rgba(24, 37, 74, 0.78) 52%, rgba(24, 37, 74, 0.42) 100%)'
     },
     heroBadge: 'Arlesey SG15 • Arlesey Station, Fairfield Park, Stotfold & A1(M) J10',
-    heroHeading: 'Arlesey (SG15) Station Taxis & Direct Airport Transfers',
-    heroSubtitle: 'Your local 01462 667-667 taxi service covering Arlesey High Street, Arlesey Railway Station, Church End, Fairfield Park, Stotfold & Astwick. Direct A507 & A1(M) J10 links with Luton Airport from £45 and Stansted Airport from £90.',
+    heroHeading: 'Fast Station Taxis & Airport Cars for Arlesey & Fairfield',
+    heroSubtitle: 'Your native 01462 667-667 taxi team covering Arlesey Railway Station, High Street, Fairfield Park, Stotfold & Hitchin. Guaranteed forecourt pickups for late trains, £45 fixed to Luton Airport, and £90 to Stansted.',
     heroMetrics: [
       { value: 'SG15', label: 'Arlesey Station Hub' },
       { value: '£45', label: 'Arlesey → Luton (LTN)' },
@@ -788,14 +925,14 @@ export const SITES = [
     routesTitle: 'Arlesey (SG15), Fairfield Park & Stotfold Fixed Fares',
     routesSubtitle: 'Fixed Saloon starting estimates with zero late-night surge charges.',
     routes: [
-      { from: 'Arlesey Station / High St (SG15)', to: 'Fairfield Park / Stotfold / Henlow', miles: 3, duration: '6–10 min', fare: 15 },
-      { from: 'Arlesey (SG15)', to: 'Lower Stondon / Champneys Henlow', miles: 4, duration: '8–11 min', fare: 15 },
-      { from: 'Arlesey (SG15)', to: 'Hitchin / Letchworth Garden City (SG5–SG6)', miles: 5, duration: '10–14 min', fare: 15 },
-      { from: 'Arlesey (SG15)', to: 'Shefford / Biggleswade (SG17–SG18)', miles: 6, duration: '11–15 min', fare: 16 },
-      { from: 'Arlesey / Fairfield Park (SG15)', to: 'London Luton Airport (LTN)', miles: 13, duration: '20–28 min', fare: 45 },
-      { from: 'Arlesey / Stotfold (SG15)', to: 'London Stansted Airport (STN)', miles: 34, duration: '42–52 min', fare: 90 },
-      { from: 'Arlesey (SG15)', to: 'London Heathrow Airport (LHR)', miles: 49, duration: '58–72 min', fare: 132 },
-      { from: 'Arlesey (SG15)', to: 'London Gatwick Airport (LGW)', miles: 82, duration: '90–110 min', fare: 215 }
+      { type: 'local', from: 'Arlesey Station / High St (SG15)', to: 'Fairfield Park / Stotfold / Henlow', miles: 3, duration: '6–10 min', fare: 15 },
+      { type: 'local', from: 'Arlesey (SG15)', to: 'Lower Stondon / Champneys Henlow', miles: 4, duration: '8–11 min', fare: 15 },
+      { type: 'local', from: 'Arlesey (SG15)', to: 'Hitchin / Letchworth Garden City (SG5–SG6)', miles: 5, duration: '10–14 min', fare: 15 },
+      { type: 'local', from: 'Arlesey (SG15)', to: 'Shefford / Biggleswade (SG17–SG18)', miles: 6, duration: '11–15 min', fare: 16 },
+      { type: 'airport', from: 'Arlesey / Fairfield Park (SG15)', to: 'London Luton Airport (LTN)', miles: 13, duration: '20–28 min', fare: 45 },
+      { type: 'airport', from: 'Arlesey / Stotfold (SG15)', to: 'London Stansted Airport (STN)', miles: 34, duration: '42–52 min', fare: 90 },
+      { type: 'airport', from: 'Arlesey (SG15)', to: 'London Heathrow Airport (LHR)', miles: 49, duration: '58–72 min', fare: 132 },
+      { type: 'airport', from: 'Arlesey (SG15)', to: 'London Gatwick Airport (LGW)', miles: 82, duration: '90–110 min', fare: 215 }
     ],
     areasTitle: 'Arlesey, Fairfield Park & Surrounding SG15/SG5 Areas',
     areasSubtitle: 'Door-to-door licensed taxis serving Arlesey and the Bedfordshire–Hertfordshire border.',
@@ -855,14 +992,15 @@ export const SITES = [
   },
 
   // =========================================================================
-  // 7. UPPER CALDECOTE — www.josruralcarsuppercaldecote.com (SG18)
+  // 7. UPPER CALDECOTE — www.josruralcarsuppercaldecote.com (English Village Green)
   // =========================================================================
   {
     folder: '07-upper-caldecote',
     slug: 'upper-caldecote-sg18',
+    townName: 'Upper Caldecote',
     shortLabel: 'Upper Caldecote Taxi (SG18)',
     brandTitle: "Jo's Rural Cars Upper Caldecote",
-    brandSub: 'UPPER CALDECOTE SG18 • RURAL & AIRPORT CARS',
+    brandSub: 'UPPER CALDECOTE SG18 • VILLAGE & AIRPORT CARS',
     pageTitle: "Upper Caldecote Taxi SG18 & Airport Cars | Jo's Rural Cars",
     metaDescription: "Dedicated 24/7 village taxi for Upper Caldecote, Lower Caldecote, Northill, Ickwell & Old Warden (SG18). Stations 5 min, Luton £55. Call 01767 601-601.",
     keywords: "Upper Caldecote taxi, Lower Caldecote taxi, Caldecote SG18 taxi, Northill taxi, Ickwell taxi, Old Warden taxi, Upper Caldecote to Biggleswade station, Upper Caldecote to Sandy station, Upper Caldecote to Luton airport, Upper Caldecote to Heathrow taxi, Jo's Rural Cars Upper Caldecote",
@@ -870,19 +1008,40 @@ export const SITES = [
     geoPlacename: 'Upper Caldecote, Central Bedfordshire, SG18, United Kingdom',
     geoLat: '52.1046',
     geoLng: '-0.2899',
-    heroImage: './assets/images/car_mercedes_eclass_white.jpg',
-    heroImageAlt: "Jo's Rural Cars Upper Caldecote SG18 rural private hire serving Northill, Ickwell and Caldecote",
+    heroImage: './assets/images/env_upper_caldecote.jpg',
+    heroImageAlt: "Pearl-white Mercedes saloon beside Upper Caldecote's sunlit English village green and hedgerows",
+    environment: {
+      settingLabel: 'English Village Green • Northill & Ickwell Lanes • Golden Farmland',
+      welcomeNote: 'Warm countryside private hire for Upper & Lower Caldecote, Northill, Ickwell Green & Old Warden — guaranteed rural pickups where app-only cabs fail.',
+      primaryPhone: { display: '01767 601-601', href: 'tel:+441767601601', tag: 'Native 01767 Caldecote Line' },
+      secondaryPhone: { display: '01462 667-667', href: 'tel:+441462667667', tag: 'Bedfordshire 24/7 Desk' },
+      localFacts: [
+        { icon: '🌾', label: 'Village Setting', value: 'Caldecote, Northill & Ickwell' },
+        { icon: '🚆', label: '5-Min Stations', value: 'Biggleswade & Sandy Rail' },
+        { icon: '🏡', label: 'Rural Promise', value: 'Confirmed Pre-Booked Pickups' },
+        { icon: '✈️', label: 'Doorstep Flights', value: 'Luton £55 • Heathrow £135' }
+      ],
+      quickChips: [
+        { icon: '🚆', label: 'Biggleswade £15', routeIndex: 0 },
+        { icon: '🚆', label: 'Sandy Station £15', routeIndex: 1 },
+        { icon: '🌿', label: 'Northill / Ickwell £15', routeIndex: 2 },
+        { icon: '✈️', label: 'Luton Airport £55', routeIndex: 4 },
+        { icon: '✈️', label: 'Heathrow £135', routeIndex: 6 }
+      ]
+    },
     theme: {
-      navy: '#102033',
-      navyLight: '#1B3554',
-      accent: '#C89B3C',
-      accentSoft: '#F6E8C3',
-      badgeBg: 'rgba(22, 101, 52, 0.34)',
-      highlight: '#15803D'
+      primary: '#1E3423',
+      primaryLight: '#2E4E36',
+      surface: '#FAF8F2',
+      surfaceTint: '#EFECE1',
+      accent: '#C98A26',
+      accentText: '#142417',
+      highlight: '#2B6137',
+      heroOverlay: 'linear-gradient(108deg, rgba(22, 41, 27, 0.90) 0%, rgba(30, 52, 35, 0.76) 52%, rgba(30, 52, 35, 0.38) 100%)'
     },
     heroBadge: 'Upper Caldecote SG18 • Lower Caldecote, Northill, Ickwell & Old Warden',
-    heroHeading: 'Upper Caldecote (SG18) Rural Taxis & Airport Transfers',
-    heroSubtitle: 'Dependable countryside private hire dedicated to Upper Caldecote, Lower Caldecote, Northill, Ickwell Green, Thorncote Green, Hatch & Old Warden. Five minutes from Biggleswade & Sandy Railway Stations and direct fixed-fare UK airport transfers.',
+    heroHeading: 'Friendly Village Taxis & Airport Cars for Upper Caldecote',
+    heroSubtitle: 'Dependable countryside private hire for Upper & Lower Caldecote, Northill, Ickwell Green, Thorncote Green, Hatch & Old Warden. Five minutes to Biggleswade & Sandy Stations with confirmed doorstep airport transfers.',
     heroMetrics: [
       { value: 'SG18', label: 'Caldecote & Northill' },
       { value: '5 Min', label: 'To Biggleswade / Sandy' },
@@ -918,14 +1077,14 @@ export const SITES = [
     routesTitle: 'Upper Caldecote (SG18) Local & Airport Fixed Fares',
     routesSubtitle: 'Guaranteed door-to-door Saloon estimates from Upper & Lower Caldecote with flight monitoring.',
     routes: [
-      { from: 'Upper Caldecote (SG18)', to: 'Biggleswade Station / Market Square / Retail Park', miles: 3, duration: '6–9 min', fare: 15 },
-      { from: 'Upper Caldecote (SG18)', to: 'Sandy Railway Station / Town Centre (SG19)', miles: 3, duration: '6–10 min', fare: 15 },
-      { from: 'Upper Caldecote (SG18)', to: 'Northill / Ickwell / Old Warden / Shuttleworth', miles: 3, duration: '5–9 min', fare: 15 },
-      { from: 'Upper Caldecote (SG18)', to: 'Bedford Hospital & Midland Station (MK40)', miles: 9, duration: '16–22 min', fare: 22 },
-      { from: 'Upper / Lower Caldecote (SG18)', to: 'London Luton Airport (LTN)', miles: 20, duration: '28–38 min', fare: 55 },
-      { from: 'Upper Caldecote (SG18)', to: 'London Stansted Airport (STN)', miles: 39, duration: '48–58 min', fare: 100 },
-      { from: 'Upper Caldecote (SG18)', to: 'London Heathrow Airport (LHR)', miles: 53, duration: '65–80 min', fare: 135 },
-      { from: 'Upper Caldecote (SG18)', to: 'London Gatwick Airport (LGW)', miles: 86, duration: '95–115 min', fare: 220 }
+      { type: 'local', from: 'Upper Caldecote (SG18)', to: 'Biggleswade Station / Market Square / Retail Park', miles: 3, duration: '6–9 min', fare: 15 },
+      { type: 'local', from: 'Upper Caldecote (SG18)', to: 'Sandy Railway Station / Town Centre (SG19)', miles: 3, duration: '6–10 min', fare: 15 },
+      { type: 'local', from: 'Upper Caldecote (SG18)', to: 'Northill / Ickwell / Old Warden / Shuttleworth', miles: 3, duration: '5–9 min', fare: 15 },
+      { type: 'local', from: 'Upper Caldecote (SG18)', to: 'Bedford Hospital & Midland Station (MK40)', miles: 9, duration: '16–22 min', fare: 22 },
+      { type: 'airport', from: 'Upper / Lower Caldecote (SG18)', to: 'London Luton Airport (LTN)', miles: 20, duration: '28–38 min', fare: 55 },
+      { type: 'airport', from: 'Upper Caldecote (SG18)', to: 'London Stansted Airport (STN)', miles: 39, duration: '48–58 min', fare: 100 },
+      { type: 'airport', from: 'Upper Caldecote (SG18)', to: 'London Heathrow Airport (LHR)', miles: 53, duration: '65–80 min', fare: 135 },
+      { type: 'airport', from: 'Upper Caldecote (SG18)', to: 'London Gatwick Airport (LGW)', miles: 86, duration: '95–115 min', fare: 220 }
     ],
     areasTitle: 'Upper Caldecote & Surrounding Rural SG18 Hamlets Served',
     areasSubtitle: 'Guaranteed local village pickups across Northill parish and the A1 corridor.',

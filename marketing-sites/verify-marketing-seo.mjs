@@ -171,6 +171,16 @@ for (const site of SITES) {
     assert.equal(siteCfg.domain, expectedOrigin, 'site-config.json domain mismatch');
   });
 
+  check(`[${site.folder}] Environment-matched UX elements (quick chips, vehicle pills, filter tabs, 3 steps, mobile bar)`, () => {
+    assert.ok(html.includes('class="skip-link"'), 'Missing accessibility skip link');
+    assert.ok(html.includes('class="env-strip"'), 'Missing local town environment strip');
+    assert.ok(html.includes('id="how-it-works"'), 'Missing 3-step booking guide');
+    assert.ok((html.match(/class="quick-chip/g) || []).length >= 5, 'Missing 5 quick-tap destination chips');
+    assert.ok((html.match(/class="veh-pill/g) || []).length === 4, 'Missing 4 interactive vehicle selector buttons');
+    assert.ok((html.match(/class="filter-tab/g) || []).length === 3, 'Missing Local vs Airport route filter tabs');
+    assert.ok(html.includes('class="mobile-sticky-bar"'), 'Missing mobile sticky bottom quick-action bar');
+  });
+
   console.log(`✅ Verified standalone site: ${site.folder} (${expectedOrigin})`);
 }
 

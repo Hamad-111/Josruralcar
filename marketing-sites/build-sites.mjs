@@ -206,6 +206,7 @@ export function buildAllMarketingSites({ skipImageRebuild = false } = {}) {
   for (const site of SITES) {
     const siteDir = path.join(__dirname, site.folder);
     const imgDir = path.join(siteDir, 'assets', 'images');
+    fs.rmSync(imgDir, { recursive: true, force: true });
     fs.mkdirSync(imgDir, { recursive: true });
 
     const domainUrl = domainsConfig.sites[site.folder];

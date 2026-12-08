@@ -7,50 +7,113 @@
   const pickupEl = document.getElementById('quotePickup');
   const dropoffEl = document.getElementById('quoteDropoff');
   const passengersEl = document.getElementById('quotePassengers');
-  const vehicleEl = document.getElementById('quoteVehicle');
+  const vehicleHiddenEl = document.getElementById('quoteVehicle');
+  const routeLineEl = document.getElementById('fpRouteLine');
   const summaryEl = document.getElementById('fpRouteSummary');
   const priceEl = document.getElementById('fpEstimatedPrice');
   const form = document.getElementById('corridorQuoteForm');
+  const quickChips = document.querySelectorAll('.quick-chip');
+  const vehPills = document.querySelectorAll('.veh-pill');
+
+  let selectedVehicle = 'sedan';
+
+  function updateVehicleButtonPrices(baseFare) {
+    Object.keys(multipliers).forEach((vehKey) => {
+      const el = document.querySelector(`[data-veh-fare="${vehKey}"]`);
+      if (!el) return;
+      el.textContent = baseFare ? `£${Math.round(baseFare * multipliers[vehKey])}` : 'Map';
+    });
+  }
+
+  function setVehicle(vehKey) {
+    selectedVehicle = vehKey;
+    if (vehicleHiddenEl) vehicleHiddenEl.value = vehKey;
+    vehPills.forEach((btn) => {
+      const active = btn.getAttribute('data-vehicle') === vehKey;
+      btn.classList.toggle('active', active);
+      btn.setAttribute('aria-pressed', String(active));
+    });
+    updateEstimate();
+  }
+
+  function highlightQuickChip(routeIdx) {
+    quickChips.forEach((chip) => {
+      const idx = Number(chip.getAttribute('data-route-index'));
+      chip.classList.toggle('active', idx === Number(routeIdx));
+    });
+  }
+
+  function selectRouteIndex(idx) {
+    const r = routes[Number(idx)];
+    if (!r) return;
+    if (routeSelect) routeSelect.value = String(idx);
+    if (pickupEl) pickupEl.value = r.from;
+    if (dropoffEl) dropoffEl.value = r.to;
+    highlightQuickChip(idx);
+    updateEstimate();
+  }
 
   function updateEstimate() {
-    if (!routeSelect || !vehicleEl || !summaryEl || !priceEl) return;
+    if (!routeSelect || !summaryEl || !priceEl) return;
     const val = routeSelect.value;
-    const mult = multipliers[vehicleEl.value] || 1.0;
+    const mult = multipliers[selectedVehicle] || 1.0;
 
     if (val === 'custom') {
-      summaryEl.textContent = 'Live UK Route • £2.50 / mile out of area';
+      const p = (pickupEl && pickupEl.value.trim()) || 'Your Pickup';
+      const d = (dropoffEl && dropoffEl.value.trim()) || 'Your Destination';
+      if (routeLineEl) routeLineEl.textContent = `${p} → ${d}`;
+      summaryEl.textContent = 'Exact mileage calculated on map • £2.50/mi out of area';
       priceEl.textContent = 'Live Map';
+      updateVehicleButtonPrices(null);
       return;
     }
 
     const r = routes[Number(val)];
     if (!r) return;
     const est = Math.round(r.fare * mult);
-    summaryEl.textContent = `${r.miles} miles • ${r.duration}`;
+    if (routeLineEl) routeLineEl.textContent = `${r.from} → ${r.to}`;
+    summaryEl.textContent = `${r.miles} miles • ${r.duration} • Fixed Price`;
     priceEl.textContent = `£${est}`;
+    updateVehicleButtonPrices(r.fare);
   }
+
+  quickChips.forEach((chip) => {
+    chip.addEventListener('click', () => {
+      selectRouteIndex(chip.getAttribute('data-route-index'));
+    });
+  });
+
+  vehPills.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      setVehicle(btn.getAttribute('data-vehicle') || 'sedan');
+    });
+  });
 
   if (routeSelect) {
     routeSelect.addEventListener('change', () => {
       const val = routeSelect.value;
       if (val !== 'custom') {
-        const r = routes[Number(val)];
-        if (r && pickupEl && dropoffEl) {
-          pickupEl.value = r.from;
-          dropoffEl.value = r.to;
-        }
+        selectRouteIndex(val);
+      } else {
+        highlightQuickChip(-1);
+        updateEstimate();
       }
-      updateEstimate();
     });
   }
 
-  if (vehicleEl) vehicleEl.addEventListener('change', updateEstimate);
+  [pickupEl, dropoffEl].forEach((input) => {
+    if (!input) return;
+    input.addEventListener('input', () => {
+      if (routeLineEl && pickupEl && dropoffEl) {
+        routeLineEl.textContent = `${pickupEl.value.trim() || 'Pickup'} → ${dropoffEl.value.trim() || 'Destination'}`;
+      }
+    });
+  });
 
-  if (passengersEl && vehicleEl) {
+  if (passengersEl) {
     passengersEl.addEventListener('change', () => {
       if (passengersEl.value.includes('5-8')) {
-        vehicleEl.value = 'mpv';
-        updateEstimate();
+        setVehicle('mpv');
       }
     });
   }
@@ -63,13 +126,32 @@
       if (pickupEl && pickupEl.value.trim()) params.set('pickup', pickupEl.value.trim());
       if (dropoffEl && dropoffEl.value.trim()) params.set('dropoff', dropoffEl.value.trim());
       if (passengersEl && passengersEl.value) params.set('passengers', passengersEl.value);
-      if (vehicleEl && vehicleEl.value) params.set('vehicle', vehicleEl.value);
+      if (selectedVehicle) params.set('vehicle', selectedVehicle);
       if (data.slug) params.set('utm_source', data.slug);
-      params.set('utm_medium', 'uk-regional-site');
+      params.set('utm_medium', 'town-website');
       const targetUrl = `${base}/?${params.toString()}#select-vehicle`;
       window.open(targetUrl, '_blank', 'noopener,noreferrer');
     });
   }
+
+  // Local vs Airport Route Filter Tabs
+  const filterTabs = document.querySelectorAll('.filter-tab');
+  const routeRows = document.querySelectorAll('#faresTable tbody tr');
+  filterTabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const filter = tab.getAttribute('data-filter') || 'all';
+      filterTabs.forEach((t) => {
+        const active = t === tab;
+        t.classList.toggle('active', active);
+        t.setAttribute('aria-selected', String(active));
+      });
+      routeRows.forEach((row) => {
+        const type = row.getAttribute('data-route-type');
+        const show = filter === 'all' || type === filter;
+        row.classList.toggle('is-hidden', !show);
+      });
+    });
+  });
 
   // FAQ Accordion
   document.querySelectorAll('.faq-trigger').forEach((btn) => {
@@ -105,5 +187,5 @@
     });
   }
 
-  updateEstimate();
+  selectRouteIndex(0);
 })();

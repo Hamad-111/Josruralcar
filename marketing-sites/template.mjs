@@ -1,6 +1,7 @@
 /**
- * Renders complete, self-contained HTML, CSS, JS, robots.txt, sitemap.xml,
- * vercel.json, and site-config.json for each of the 7 standalone UK SEO microsites.
+ * Renders complete, self-contained, ultra-user-friendly, environment-matched
+ * HTML, CSS, JS, robots.txt, sitemap.xml, vercel.json, and site-config.json
+ * for each of the 7 standalone Central Bedfordshire town websites.
  */
 
 import { BRAND_CONTACT, FLEET_TIERS } from './sites-data.mjs';
@@ -24,7 +25,7 @@ export function buildBookingDeepLink(mainPrimaryUrl, { pickup, dropoff, passenge
   if (dropoff) params.set('dropoff', dropoff);
   if (passengers) params.set('passengers', passengers);
   if (sourceSlug) params.set('utm_source', sourceSlug);
-  params.set('utm_medium', 'uk-regional-site');
+  params.set('utm_medium', 'town-website');
   return `${base}/?${params.toString()}#select-vehicle`;
 }
 
@@ -44,7 +45,7 @@ export function renderJsonLd(site, domainUrl, domainsConfig) {
         logo: `${origin}/assets/images/logo.png`,
         image: `${origin}/${site.heroImage.replace(/^\.\//, '')}`,
         description: site.metaDescription,
-        telephone: '+44 1767 601-601',
+        telephone: site.environment.primaryPhone.href.replace('tel:', '').replace('+44', '+44 '),
         email: BRAND_CONTACT.email,
         priceRange: '££',
         currenciesAccepted: 'GBP',
@@ -63,6 +64,10 @@ export function renderJsonLd(site, domainUrl, domainsConfig) {
             addressCountry: 'GB'
           })),
           {
+            '@type': 'AdministrativeArea',
+            name: 'Central Bedfordshire'
+          },
+          {
             '@type': 'Country',
             name: 'United Kingdom'
           }
@@ -77,22 +82,21 @@ export function renderJsonLd(site, domainUrl, domainsConfig) {
           email: BRAND_CONTACT.email,
           address: {
             '@type': 'PostalAddress',
-            addressLocality: 'Biggleswade',
+            addressLocality: site.townName,
             addressRegion: 'Central Bedfordshire',
-            postalCode: 'SG18',
             addressCountry: 'GB'
           }
         },
         hasOfferCatalog: {
           '@type': 'OfferCatalog',
-          name: `${site.shortLabel} Fixed-Price Transfers`,
+          name: `${site.shortLabel} Fixed-Price Rides & Airport Transfers`,
           itemListElement: site.routes.map(r => ({
             '@type': 'Offer',
             priceCurrency: 'GBP',
             price: String(r.fare),
             itemOffered: {
               '@type': 'Service',
-              name: `${r.from} to ${r.to} Private Transfer`
+              name: `${r.from} to ${r.to} Private Taxi`
             }
           }))
         }
@@ -137,12 +141,23 @@ export function renderIndexHtml(site, allSites, domainsConfig) {
   const origin = normalizeOrigin(domainsConfig.sites[site.folder]);
   const mainPrimary = normalizeOrigin(domainsConfig.mainPrimaryUrl || BRAND_CONTACT.mainPrimaryUrl);
   const mainSecondary = normalizeOrigin(domainsConfig.mainSecondaryUrl || BRAND_CONTACT.mainSecondaryUrl);
+  const env = site.environment;
+  const primaryPhone = env.primaryPhone;
+  const secondaryPhone = env.secondaryPhone;
+
   const heroBookLink = buildBookingDeepLink(mainPrimary, {
     pickup: site.defaultPickup,
     dropoff: site.defaultDropoff,
     passengers: '2 Passengers',
     sourceSlug: site.slug
   });
+
+  const quickChipsHtml = env.quickChips
+    .map(
+      (chip, idx) =>
+        `<button type="button" class="quick-chip${idx === 0 ? ' active' : ''}" data-route-index="${chip.routeIndex}"><span>${chip.icon}</span> ${escapeHtml(chip.label)}</button>`
+    )
+    .join('\n                ');
 
   const routeOptionsHtml = site.routes
     .map(
@@ -151,12 +166,25 @@ export function renderIndexHtml(site, allSites, domainsConfig) {
     )
     .join('\n                ');
 
-  const metricsHtml = site.heroMetrics
+  const vehicleButtonsHtml = FLEET_TIERS.map((car, idx) => {
+    const startFare = Math.round(site.routes[0].fare * car.multiplier);
+    return `
+                <button type="button" class="veh-pill${idx === 0 ? ' active' : ''}" data-vehicle="${car.id}" aria-pressed="${idx === 0 ? 'true' : 'false'}">
+                  <span class="veh-name">${escapeHtml(car.shortName)}</span>
+                  <span class="veh-pax">${escapeHtml(car.paxShort)}</span>
+                  <strong class="veh-fare" data-veh-fare="${car.id}">£${startFare}</strong>
+                </button>`;
+  }).join('');
+
+  const localFactsHtml = env.localFacts
     .map(
-      m => `
-        <div class="metric-card">
-          <div class="metric-val">${escapeHtml(m.value)}</div>
-          <div class="metric-lbl">${escapeHtml(m.label)}</div>
+      f => `
+        <div class="env-fact-card">
+          <div class="env-fact-icon" aria-hidden="true">${f.icon}</div>
+          <div>
+            <span class="env-fact-label">${escapeHtml(f.label)}</span>
+            <strong class="env-fact-value">${escapeHtml(f.value)}</strong>
+          </div>
         </div>`
     )
     .join('');
@@ -174,8 +202,9 @@ export function renderIndexHtml(site, allSites, domainsConfig) {
 
   const routesRowsHtml = site.routes
     .map(r => {
-      const execFare = Math.round(r.fare * 1.25);
+      const estateFare = Math.round(r.fare * 1.15);
       const mpvFare = Math.round(r.fare * 1.55);
+      const badgeLabel = r.type === 'airport' ? '✈️ Airport' : '🚕 Local / Rail';
       const deepLink = buildBookingDeepLink(mainPrimary, {
         pickup: r.from,
         dropoff: r.to,
@@ -183,19 +212,22 @@ export function renderIndexHtml(site, allSites, domainsConfig) {
         sourceSlug: site.slug
       });
       return `
-        <tr>
-          <td>
-            <strong>${escapeHtml(r.from)}</strong>
-            <span class="route-arrow" aria-hidden="true">→</span>
-            <span>${escapeHtml(r.to)}</span>
+        <tr data-route-type="${r.type}">
+          <td data-label="Route">
+            <span class="route-type-tag route-type-${r.type}">${badgeLabel}</span>
+            <div class="route-title">
+              <strong>${escapeHtml(r.from)}</strong>
+              <span class="route-arrow" aria-hidden="true">→</span>
+              <span>${escapeHtml(r.to)}</span>
+            </div>
           </td>
-          <td>${r.miles} mi <small class="muted">(${escapeHtml(r.duration)})</small></td>
-          <td class="fare-cell">£${r.fare}</td>
-          <td class="fare-cell">£${execFare}</td>
-          <td class="fare-cell">£${mpvFare}</td>
-          <td>
-            <a class="btn btn-sm btn-navy" href="${escapeHtml(deepLink)}" target="_blank" rel="noopener noreferrer">
-              Book / Map →
+          <td data-label="Distance &amp; Time"><strong>${r.miles} mi</strong> <span class="muted">(${escapeHtml(r.duration)})</span></td>
+          <td data-label="Saloon" class="fare-cell">£${r.fare}</td>
+          <td data-label="Estate" class="fare-cell">£${estateFare}</td>
+          <td data-label="8-Seat MPV" class="fare-cell">£${mpvFare}</td>
+          <td data-label="Book">
+            <a class="btn btn-sm btn-primary" href="${escapeHtml(deepLink)}" target="_blank" rel="noopener noreferrer">
+              Book Now →
             </a>
           </td>
         </tr>`;
@@ -208,7 +240,7 @@ export function renderIndexHtml(site, allSites, domainsConfig) {
     return `
         <article class="fleet-card">
           <div class="fleet-img-wrap">
-            <img src="${car.image}" loading="lazy" alt="${escapeHtml(car.name)} (${escapeHtml(car.model)}) available for ${escapeHtml(site.shortLabel)} transfers" />
+            <img src="${car.image}" loading="lazy" alt="${escapeHtml(car.name)} (${escapeHtml(car.model)}) available in ${escapeHtml(site.townName)}" />
             <span class="fleet-badge">From £${sampleFare}</span>
           </div>
           <div class="fleet-body">
@@ -220,7 +252,7 @@ export function renderIndexHtml(site, allSites, domainsConfig) {
             </div>
             <ul class="fleet-perks">${perksHtml}</ul>
             <a class="btn btn-outline btn-block" href="${escapeHtml(heroBookLink)}" target="_blank" rel="noopener noreferrer">
-              Select ${escapeHtml(car.name)}
+              Book ${escapeHtml(car.shortName)} →
             </a>
           </div>
         </article>`;
@@ -242,7 +274,7 @@ export function renderIndexHtml(site, allSites, domainsConfig) {
               sourceSlug: site.slug
             })
           )}" target="_blank" rel="noopener noreferrer">
-            Calculate Route &amp; Fare →
+            Check Fare &amp; Map →
           </a>
         </article>`
     )
@@ -282,12 +314,13 @@ export function renderIndexHtml(site, allSites, domainsConfig) {
       const otherUrl = normalizeOrigin(domainsConfig.sites[other.folder]);
       const isCurrent = other.folder === site.folder;
       return isCurrent
-        ? `<li><span class="network-current">${escapeHtml(other.shortLabel)} (Current Hub)</span></li>`
+        ? `<li><span class="network-current">${escapeHtml(other.shortLabel)} (You are here)</span></li>`
         : `<li><a href="${escapeHtml(otherUrl)}/" target="_blank" rel="noopener noreferrer">${escapeHtml(other.shortLabel)}</a></li>`;
     })
     .join('\n            ');
 
   const jsonLd = renderJsonLd(site, origin, domainsConfig);
+  const firstRoute = site.routes[0];
 
   return `<!DOCTYPE html>
 <html lang="en-GB">
@@ -310,7 +343,7 @@ export function renderIndexHtml(site, allSites, domainsConfig) {
   <meta property="og:title" content="${escapeHtml(site.pageTitle)}" />
   <meta property="og:description" content="${escapeHtml(site.metaDescription)}" />
   <meta property="og:image" content="${escapeHtml(origin)}/${site.heroImage.replace(/^\.\//, '')}" />
-  <meta property="og:site_name" content="${escapeHtml(site.brandTitle)} — ${escapeHtml(BRAND_CONTACT.parentName)}" />
+  <meta property="og:site_name" content="${escapeHtml(site.brandTitle)}" />
   <meta property="og:locale" content="en_GB" />
 
   <!-- Twitter Cards -->
@@ -333,71 +366,79 @@ ${jsonLd}
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="preload" as="image" href="${site.heroImage}" />
   <link rel="icon" type="image/png" href="./assets/images/logo.png" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
-  <!-- Official Network Top Strip -->
+  <a href="#quoteCard" class="skip-link">Skip to quick booking calculator</a>
+
+  <!-- Friendly Local Authority Top Bar -->
   <div class="top-strip">
     <div class="container top-strip-inner">
-      <span>Official UK Corridor Hub powered by <a href="${escapeHtml(mainPrimary)}/" target="_blank" rel="noopener noreferrer"><strong>josruralcars.co.uk</strong></a> &amp; <a href="${escapeHtml(mainSecondary)}/" target="_blank" rel="noopener noreferrer"><strong>josruralcars.com</strong></a></span>
+      <span class="top-env-text">📍 ${escapeHtml(env.settingLabel)} &bull; Official local site by <a href="${escapeHtml(mainPrimary)}/" target="_blank" rel="noopener noreferrer"><strong>josruralcars.co.uk</strong></a> &amp; <a href="${escapeHtml(mainSecondary)}/" target="_blank" rel="noopener noreferrer"><strong>josruralcars.com</strong></a></span>
       <div class="top-strip-contacts">
-        <a href="${BRAND_CONTACT.landline1Href}">📞 ${BRAND_CONTACT.landline1Display}</a>
-        <a href="${BRAND_CONTACT.landline2Href}">📞 ${BRAND_CONTACT.landline2Display}</a>
+        <a href="${primaryPhone.href}" class="top-phone-primary">📞 ${primaryPhone.display}</a>
+        <a href="${secondaryPhone.href}">📞 ${secondaryPhone.display}</a>
         <a href="${BRAND_CONTACT.whatsappHref}" target="_blank" rel="noopener noreferrer">💬 WhatsApp</a>
       </div>
     </div>
   </div>
 
-  <!-- Header -->
+  <!-- Clean Sticky Header -->
   <header class="site-header">
     <div class="container header-inner">
       <a href="#top" class="brand">
         <img src="./assets/images/logo.png" alt="${escapeHtml(BRAND_CONTACT.parentName)} Official Crest" class="brand-logo" />
         <div>
-          <span class="brand-title">${escapeHtml(site.brandTitle.toUpperCase())}</span>
+          <span class="brand-title">${escapeHtml(site.brandTitle)}</span>
           <span class="brand-sub">${escapeHtml(site.brandSub)}</span>
         </div>
       </a>
 
-      <nav class="main-nav" aria-label="Regional Navigation">
-        <a href="#corridor-guide">Corridor Guide</a>
-        <a href="#fixed-fares">Fixed Fares</a>
-        <a href="#fleet">Fleet</a>
-        <a href="#areas">Areas Covered</a>
-        <a href="#faq">FAQs</a>
+      <nav class="main-nav" aria-label="Local Navigation">
+        <a href="#how-it-works">How It Works</a>
+        <a href="#fixed-fares">Fixed Prices</a>
+        <a href="#fleet">Vehicles</a>
+        <a href="#areas">Local Areas</a>
+        <a href="#faq">Help &amp; FAQs</a>
       </nav>
 
       <div class="header-cta">
-        <div class="header-phones">
-          <a href="${BRAND_CONTACT.landline1Href}" title="${escapeHtml(BRAND_CONTACT.landline1Label)}">📞 ${BRAND_CONTACT.landline1Display}</a>
-          <a href="${BRAND_CONTACT.landline2Href}" title="${escapeHtml(BRAND_CONTACT.landline2Label)}">📞 ${BRAND_CONTACT.landline2Display}</a>
-        </div>
-        <a href="${escapeHtml(heroBookLink)}" target="_blank" rel="noopener noreferrer" class="btn btn-gold">Book Online</a>
+        <a href="${primaryPhone.href}" class="header-call-pill" title="${escapeHtml(primaryPhone.tag)}">
+          <span class="call-dot" aria-hidden="true"></span>
+          <span>
+            <small>${escapeHtml(primaryPhone.tag)}</small>
+            <strong>${primaryPhone.display}</strong>
+          </span>
+        </a>
+        <a href="${escapeHtml(heroBookLink)}" target="_blank" rel="noopener noreferrer" class="btn btn-accent">Book Online</a>
       </div>
 
-      <button type="button" class="mobile-toggle" id="mobileToggle" aria-label="Toggle Menu" aria-expanded="false">
+      <button type="button" class="mobile-toggle" id="mobileToggle" aria-label="Open menu" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
     </div>
 
     <div class="mobile-drawer" id="mobileDrawer">
-      <a href="#corridor-guide">Corridor Guide</a>
-      <a href="#fixed-fares">Fixed Fares</a>
-      <a href="#fleet">Executive Fleet</a>
-      <a href="#areas">Areas Covered</a>
-      <a href="#faq">FAQs</a>
-      <a href="${BRAND_CONTACT.landline1Href}">📞 Landline 1: ${BRAND_CONTACT.landline1Display}</a>
-      <a href="${BRAND_CONTACT.landline2Href}">📞 Landline 2: ${BRAND_CONTACT.landline2Display}</a>
-      <a href="${escapeHtml(heroBookLink)}" target="_blank" rel="noopener noreferrer" class="btn btn-gold btn-block">Book Online at josruralcars.co.uk</a>
+      <a href="#quoteCard">🚕 Quick Fare Calculator</a>
+      <a href="#how-it-works">✨ How Booking Works</a>
+      <a href="#fixed-fares">💷 Local &amp; Airport Prices</a>
+      <a href="#fleet">🚗 Choose Your Vehicle</a>
+      <a href="#areas">📍 ${escapeHtml(site.townName)} Areas Covered</a>
+      <a href="#faq">❓ Helpful FAQs</a>
+      <div class="drawer-call-box">
+        <a href="${primaryPhone.href}" class="btn btn-primary btn-block">📞 Call ${primaryPhone.display}</a>
+        <a href="${secondaryPhone.href}" class="btn btn-outline btn-block">📞 Call ${secondaryPhone.display}</a>
+        <a href="${BRAND_CONTACT.whatsappHref}" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-block">💬 WhatsApp Booking</a>
+      </div>
     </div>
   </header>
 
   <main id="top">
-    <!-- Hero Section -->
-    <section class="hero" style="background-image: linear-gradient(110deg, rgba(8, 17, 36, 0.94) 0%, rgba(15, 33, 66, 0.84) 55%, rgba(15, 33, 66, 0.62) 100%), url('${site.heroImage}');">
+    <!-- Environment-Matched Hero Section -->
+    <section class="hero" style="background-image: ${site.theme.heroOverlay}, url('${site.heroImage}');">
       <div class="container hero-grid">
         <div class="hero-copy">
           <span class="hero-pill">
@@ -407,95 +448,154 @@ ${jsonLd}
           <h1>${escapeHtml(site.heroHeading)}</h1>
           <p class="hero-lead">${escapeHtml(site.heroSubtitle)}</p>
 
+          <div class="hero-reassurance">
+            <span>✓ Licensed Local Drivers</span>
+            <span>✓ Exact Fixed Price Upfront</span>
+            <span>✓ 24/7 Local Phone Desk</span>
+          </div>
+
           <div class="hero-actions">
-            <a href="${escapeHtml(heroBookLink)}" target="_blank" rel="noopener noreferrer" class="btn btn-gold btn-lg">
-              Calculate Route &amp; Book Online →
+            <a href="${primaryPhone.href}" class="btn btn-accent btn-lg">
+              📞 Call ${primaryPhone.display}
             </a>
-            <a href="${BRAND_CONTACT.landline1Href}" class="btn btn-glass btn-lg">
-              📞 Call ${BRAND_CONTACT.landline1Display}
+            <a href="#fixed-fares" class="btn btn-glass btn-lg">
+              See ${escapeHtml(site.townName)} Prices ↓
             </a>
           </div>
 
           <div class="hero-metrics">
-            ${metricsHtml}
+            ${site.heroMetrics
+              .map(
+                m => `
+            <div class="metric-card">
+              <div class="metric-val">${escapeHtml(m.value)}</div>
+              <div class="metric-lbl">${escapeHtml(m.label)}</div>
+            </div>`
+              )
+              .join('')}
           </div>
         </div>
 
-        <!-- Instant Corridor Quote & Booking Handoff Widget -->
-        <aside class="quote-card" aria-label="Instant Route &amp; Fare Estimator">
+        <!-- Super User-Friendly Instant Quote Card -->
+        <aside class="quote-card" id="quoteCard" aria-label="Quick Fare Estimator">
           <div class="quote-header">
-            <h2>Instant ${escapeHtml(site.shortLabel)} Quote</h2>
-            <p>Estimate your fixed fare, then inspect the live map &amp; book on <strong>josruralcars.co.uk</strong></p>
+            <span class="quote-kicker">1-TAP ${escapeHtml(site.townName.toUpperCase())} FARE CHECK</span>
+            <h2>Where would you like to go?</h2>
+            <p>Tap a popular destination below or type any postcode to see your fixed price immediately.</p>
+          </div>
+
+          <div class="quick-chips-wrap" role="group" aria-label="Popular destinations from ${escapeHtml(site.townName)}">
+            ${quickChipsHtml}
           </div>
 
           <form id="corridorQuoteForm" class="quote-form">
             <div class="field">
-              <label for="quickRouteSelect">Popular ${escapeHtml(site.shortLabel)} Route</label>
+              <label for="quickRouteSelect">Or choose from all popular ${escapeHtml(site.townName)} routes</label>
               <select id="quickRouteSelect">
                 ${routeOptionsHtml}
-                <option value="custom">Custom Pickup &amp; Drop-off (£2.50/mi UK-wide)</option>
+                <option value="custom">Other UK Town / Postcode (£2.50/mi out of area)</option>
               </select>
-            </div>
-
-            <div class="field">
-              <label for="quotePickup">Pickup Location / Postcode</label>
-              <input type="text" id="quotePickup" value="${escapeHtml(site.defaultPickup)}" required />
-            </div>
-
-            <div class="field">
-              <label for="quoteDropoff">Drop-off Destination / Terminal</label>
-              <input type="text" id="quoteDropoff" value="${escapeHtml(site.defaultDropoff)}" required />
             </div>
 
             <div class="field-row">
               <div class="field">
-                <label for="quotePassengers">Passengers</label>
-                <select id="quotePassengers">
-                  <option value="1 Passenger">1 Passenger</option>
-                  <option value="2 Passengers" selected>2 Passengers</option>
-                  <option value="3 Passengers">3 Passengers</option>
-                  <option value="4 Passengers">4 Passengers</option>
-                  <option value="5-8 Passengers">5–8 Passengers (MPV)</option>
-                </select>
+                <label for="quotePickup">📍 Pickup</label>
+                <input type="text" id="quotePickup" value="${escapeHtml(firstRoute.from)}" required />
               </div>
               <div class="field">
-                <label for="quoteVehicle">Vehicle Class</label>
-                <select id="quoteVehicle">
-                  <option value="sedan" selected>Executive Saloon</option>
-                  <option value="estate">Executive Estate</option>
-                  <option value="executive">First-Class Executive</option>
-                  <option value="mpv">8-Seater Luxury MPV</option>
-                </select>
+                <label for="quoteDropoff">🏁 Drop-off</label>
+                <input type="text" id="quoteDropoff" value="${escapeHtml(firstRoute.to)}" required />
               </div>
             </div>
 
-            <div class="fare-preview-box" id="farePreviewBox">
-              <div>
-                <span class="fp-label" id="fpRouteSummary">${escapeHtml(site.routes[0].miles)} miles • ${escapeHtml(site.routes[0].duration)}</span>
-                <strong class="fp-note">Fixed fare incl. flight tracking &amp; wait time</strong>
+            <div class="field">
+              <label>🚗 Tap to compare vehicle prices</label>
+              <div class="veh-grid" id="vehicleSelectorGrid">
+                ${vehicleButtonsHtml}
               </div>
-              <div class="fp-price" id="fpEstimatedPrice">£${site.routes[0].fare}</div>
+              <input type="hidden" id="quoteVehicle" value="sedan" />
             </div>
 
-            <button type="submit" class="btn btn-navy btn-block btn-lg">
-              Open Live Route Map &amp; Confirm Booking →
+            <div class="field">
+              <label for="quotePassengers">👤 Passengers</label>
+              <select id="quotePassengers">
+                <option value="1 Passenger">1 Passenger</option>
+                <option value="2 Passengers" selected>2 Passengers</option>
+                <option value="3 Passengers">3 Passengers</option>
+                <option value="4 Passengers">4 Passengers</option>
+                <option value="5-8 Passengers">5–8 Passengers (8-Seater MPV)</option>
+              </select>
+            </div>
+
+            <!-- Visual Route & Fixed Price Box -->
+            <div class="fare-preview-box" id="farePreviewBox" aria-live="polite">
+              <div class="fp-left">
+                <span class="fp-route-line" id="fpRouteLine">${escapeHtml(firstRoute.from)} → ${escapeHtml(firstRoute.to)}</span>
+                <span class="fp-label" id="fpRouteSummary">${firstRoute.miles} miles • ${escapeHtml(firstRoute.duration)} • Fixed Price</span>
+              </div>
+              <div class="fp-price" id="fpEstimatedPrice">£${firstRoute.fare}</div>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block btn-lg">
+              View Live Route Map &amp; Book Now →
             </button>
 
             <div class="quote-call-row">
-              <a href="${BRAND_CONTACT.landline1Href}">📞 ${BRAND_CONTACT.landline1Display}</a>
-              <a href="${BRAND_CONTACT.landline2Href}">📞 ${BRAND_CONTACT.landline2Display}</a>
-              <a href="${BRAND_CONTACT.whatsappHref}" target="_blank" rel="noopener noreferrer">💬 WhatsApp</a>
+              <span>Prefer to book by phone?</span>
+              <div class="quote-call-links">
+                <a href="${primaryPhone.href}">📞 ${primaryPhone.display}</a>
+                <a href="${secondaryPhone.href}">📞 ${secondaryPhone.display}</a>
+                <a href="${BRAND_CONTACT.whatsappHref}" target="_blank" rel="noopener noreferrer">💬 WhatsApp</a>
+              </div>
             </div>
           </form>
         </aside>
       </div>
     </section>
 
-    <!-- Corridor Guide Section -->
-    <section class="section" id="corridor-guide">
+    <!-- Local Town Environment Facts Band -->
+    <section class="env-strip" aria-label="${escapeHtml(site.townName)} Local Travel Overview">
+      <div class="container">
+        <div class="env-facts-grid">
+          ${localFactsHtml}
+        </div>
+      </div>
+    </section>
+
+    <!-- Plain-English 3-Step Booking Guide -->
+    <section class="section" id="how-it-works">
       <div class="container">
         <div class="section-head">
-          <span class="eyebrow">LOCAL UK INTELLIGENCE &amp; RELIABILITY</span>
+          <span class="eyebrow">SIMPLE &amp; STRESS-FREE</span>
+          <h2>How Booking in ${escapeHtml(site.townName)} Works in 3 Easy Steps</h2>
+          <p>${escapeHtml(env.welcomeNote)}</p>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <span class="step-num">1</span>
+            <h3>Choose Your Route</h3>
+            <p>Tap a quick ${escapeHtml(site.townName)} destination above, type your postcode, or simply ring <strong>${primaryPhone.display}</strong>.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">2</span>
+            <h3>See Your Exact Fixed Price</h3>
+            <p>Review the start-to-end map &amp; mileage upfront. Local rides start at £15; out-of-area is £2.50/mile — zero surge charges.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">3</span>
+            <h3>Relax — Your Driver Arrives Early</h3>
+            <p>We track trains &amp; flights automatically, help with every bag, and accept card, Apple Pay, Stripe, or cash.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Local Town Guide Section -->
+    <section class="section section-tint" id="corridor-guide">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">TAILORED FOR ${escapeHtml(site.townName.toUpperCase())}</span>
           <h2>${escapeHtml(site.corridorIntroTitle)}</h2>
           <p>${escapeHtml(site.corridorIntroText)}</p>
         </div>
@@ -505,25 +605,31 @@ ${jsonLd}
       </div>
     </section>
 
-    <!-- Fixed Fares Table -->
-    <section class="section section-alt" id="fixed-fares">
+    <!-- Filterable Fixed Fares Table (Auto-Converts to Friendly Cards on Mobile!) -->
+    <section class="section" id="fixed-fares">
       <div class="container">
         <div class="section-head">
-          <span class="eyebrow">TRANSPARENT UK PRICING • £2.50 / MILE OUT OF AREA</span>
+          <span class="eyebrow">NO METERS • NO SURGE • NO SURPRISES</span>
           <h2>${escapeHtml(site.routesTitle)}</h2>
           <p>${escapeHtml(site.routesSubtitle)}</p>
         </div>
 
+        <div class="route-filter-tabs" role="tablist" aria-label="Filter routes">
+          <button type="button" class="filter-tab active" data-filter="all" role="tab" aria-selected="true">All Routes</button>
+          <button type="button" class="filter-tab" data-filter="local" role="tab" aria-selected="false">🚕 Local &amp; Station Rides</button>
+          <button type="button" class="filter-tab" data-filter="airport" role="tab" aria-selected="false">✈️ UK Airport Transfers</button>
+        </div>
+
         <div class="table-wrap">
-          <table class="fares-table">
+          <table class="fares-table" id="faresTable">
             <thead>
               <tr>
-                <th>Transfer Corridor</th>
+                <th>Journey from ${escapeHtml(site.townName)}</th>
                 <th>Distance &amp; Time</th>
                 <th>Saloon</th>
-                <th>Executive</th>
+                <th>Estate</th>
                 <th>8-Seat MPV</th>
-                <th>Action</th>
+                <th>Book</th>
               </tr>
             </thead>
             <tbody>
@@ -533,18 +639,18 @@ ${jsonLd}
         </div>
 
         <div class="table-footnote">
-          Need another UK postcode? Our <a href="${escapeHtml(mainPrimary)}/" target="_blank" rel="noopener noreferrer">live map mileage calculator on josruralcars.co.uk</a> shows exact start-to-end mileage at £2.50/mile before you start your ride.
+          Travelling somewhere else? Check any UK postcode on our <a href="${escapeHtml(mainPrimary)}/" target="_blank" rel="noopener noreferrer">live start-to-end map calculator on josruralcars.co.uk</a> (£2.50/mile out of area).
         </div>
       </div>
     </section>
 
     <!-- Fleet Showcase -->
-    <section class="section" id="fleet">
+    <section class="section section-tint" id="fleet">
       <div class="container">
         <div class="section-head">
-          <span class="eyebrow">LICENSED &amp; VETTED EXECUTIVE VEHICLES</span>
-          <h2>Choose Your ${escapeHtml(site.shortLabel)} Chauffeur Vehicle</h2>
-          <p>Every vehicle is licensed, impeccably valeted, air-conditioned, and driven by a DBS-checked local UK professional.</p>
+          <span class="eyebrow">CLEAN, MODERN &amp; LICENSED VEHICLES</span>
+          <h2>Pick the Right Vehicle for Your Journey</h2>
+          <p>Spotless Mercedes-Benz saloons, roomy Estates, and 8-seater V-Class MPVs driven by courteous local DBS-checked drivers.</p>
         </div>
         <div class="fleet-grid">
           ${fleetHtml}
@@ -553,10 +659,10 @@ ${jsonLd}
     </section>
 
     <!-- Areas Covered -->
-    <section class="section section-alt" id="areas">
+    <section class="section" id="areas">
       <div class="container">
         <div class="section-head">
-          <span class="eyebrow">POSTCODES, STATIONS &amp; TOWNS SERVED</span>
+          <span class="eyebrow">EVERY STREET, STATION &amp; NEIGHBOURING VILLAGE</span>
           <h2>${escapeHtml(site.areasTitle)}</h2>
           <p>${escapeHtml(site.areasSubtitle)}</p>
         </div>
@@ -566,13 +672,13 @@ ${jsonLd}
       </div>
     </section>
 
-    <!-- Passenger Reviews -->
-    <section class="section">
+    <!-- Local Reviews -->
+    <section class="section section-tint">
       <div class="container">
         <div class="section-head">
-          <span class="eyebrow">VERIFIED UK PASSENGER FEEDBACK</span>
-          <h2>Trusted on the ${escapeHtml(site.shortLabel)} Corridor</h2>
-          <p>Over 5,000 fixed-price airport and executive transfers completed across England with a 99% on-time record.</p>
+          <span class="eyebrow">REAL LOCAL FEEDBACK</span>
+          <h2>Trusted by ${escapeHtml(site.townName)} Residents &amp; Visitors</h2>
+          <p>Over 5,000 local and airport transfers completed across Central Bedfordshire with a 99% on-time arrival record.</p>
         </div>
         <div class="reviews-grid">
           ${testimonialsHtml}
@@ -584,23 +690,23 @@ ${jsonLd}
     <section class="authority-band">
       <div class="container authority-inner">
         <div>
-          <span class="eyebrow eyebrow-gold">OFFICIAL JO'S RURAL CARS UK NETWORK</span>
-          <h2>Book Direct Through Our Two Main Booking Websites</h2>
+          <span class="eyebrow eyebrow-light">OFFICIAL JO'S RURAL CARS CENTRAL BEDFORDSHIRE</span>
+          <h2>Book Directly Through Our Two Main Websites</h2>
           <p>
-            This ${escapeHtml(site.shortLabel)} corridor hub is operated by <strong>${escapeHtml(BRAND_CONTACT.parentName)}</strong>.
-            For instant start-to-end map route calculation, Stripe secure online checkout, live driver tracking, and your booking dashboard, visit our main websites or call our 24/7 UK customer landlines.
+            This dedicated ${escapeHtml(site.townName)} website is operated directly by <strong>${escapeHtml(BRAND_CONTACT.parentName)}</strong>.
+            For live start-to-end map mileage, Stripe online checkout, live ride tracking, and your customer dashboard, visit either of our main websites or ring our local landlines anytime.
           </p>
           <div class="authority-links">
-            <a href="${escapeHtml(mainPrimary)}/" target="_blank" rel="noopener noreferrer" class="btn btn-gold">
-              🌐 Visit josruralcars.co.uk (UK Primary)
+            <a href="${escapeHtml(mainPrimary)}/" target="_blank" rel="noopener noreferrer" class="btn btn-accent btn-lg">
+              🌐 Visit josruralcars.co.uk
             </a>
-            <a href="${escapeHtml(mainSecondary)}/" target="_blank" rel="noopener noreferrer" class="btn btn-glass">
-              🌍 Visit josruralcars.com (Global Portal)
+            <a href="${escapeHtml(mainSecondary)}/" target="_blank" rel="noopener noreferrer" class="btn btn-glass btn-lg">
+              🌍 Visit josruralcars.com
             </a>
           </div>
         </div>
         <div class="authority-phones-card">
-          <h3>24/7 UK Landline Dispatch</h3>
+          <h3>24/7 Friendly Local Dispatch</h3>
           <a href="${BRAND_CONTACT.landline1Href}" class="big-phone">📞 ${BRAND_CONTACT.landline1Display}</a>
           <span class="big-phone-sub">${escapeHtml(BRAND_CONTACT.landline1Label)}</span>
           <a href="${BRAND_CONTACT.landline2Href}" class="big-phone">📞 ${BRAND_CONTACT.landline2Display}</a>
@@ -613,12 +719,12 @@ ${jsonLd}
     </section>
 
     <!-- FAQ Section -->
-    <section class="section section-alt" id="faq">
+    <section class="section" id="faq">
       <div class="container narrow">
         <div class="section-head">
-          <span class="eyebrow">${escapeHtml(site.shortLabel.toUpperCase())} TRAVEL QUESTIONS</span>
-          <h2>Frequently Asked Questions</h2>
-          <p>Answers tailored specifically to ${escapeHtml(site.shortLabel)} bookings, pickup logistics, and fixed fares.</p>
+          <span class="eyebrow">HELPFUL LOCAL ANSWERS</span>
+          <h2>${escapeHtml(site.townName)} Taxi &amp; Airport FAQs</h2>
+          <p>Clear answers about pickups, train stations, airport waiting times, and fixed fares around ${escapeHtml(site.townName)}.</p>
         </div>
         <div class="faq-list">
           ${faqsHtml}
@@ -647,7 +753,7 @@ ${jsonLd}
           <li><a href="${escapeHtml(mainPrimary)}/" target="_blank" rel="noopener noreferrer">josruralcars.co.uk — UK Booking Engine</a></li>
           <li><a href="${escapeHtml(mainSecondary)}/" target="_blank" rel="noopener noreferrer">josruralcars.com — Official Global Site</a></li>
           <li><a href="${escapeHtml(mainPrimary)}/#airports" target="_blank" rel="noopener noreferrer">All UK Airport Guides</a></li>
-          <li><a href="${escapeHtml(mainPrimary)}/#central-beds-corridors" target="_blank" rel="noopener noreferrer">Central Bedfordshire Local Taxis</a></li>
+          <li><a href="${escapeHtml(mainPrimary)}/#central-beds-corridors" target="_blank" rel="noopener noreferrer">Central Bedfordshire Coverage</a></li>
         </ul>
       </div>
 
@@ -659,7 +765,7 @@ ${jsonLd}
       </div>
 
       <div>
-        <h4>24/7 Dispatch Contact</h4>
+        <h4>24/7 Local Dispatch</h4>
         <ul>
           <li><a href="${BRAND_CONTACT.landline1Href}">📞 ${BRAND_CONTACT.landline1Display}</a></li>
           <li><a href="${BRAND_CONTACT.landline2Href}">📞 ${BRAND_CONTACT.landline2Display}</a></li>
@@ -670,10 +776,17 @@ ${jsonLd}
     </div>
 
     <div class="container footer-bottom">
-      <span>© 2026 ${escapeHtml(BRAND_CONTACT.parentName)}. Licensed UK Private Hire &amp; Airport Transfers.</span>
-      <span>£2.50/mile Out-of-Area • £15 Local Minimum • 24/7 UK Dispatch</span>
+      <span>© 2026 ${escapeHtml(BRAND_CONTACT.parentName)}. Licensed Central Bedfordshire Private Hire &amp; Airport Transfers.</span>
+      <span>£15 Local Minimum • £2.50/mile Out-of-Area • 24/7 UK Dispatch</span>
     </div>
   </footer>
+
+  <!-- Sticky Mobile Bottom Quick-Action Bar (Thumb-Friendly UX) -->
+  <nav class="mobile-sticky-bar" aria-label="Quick Contact Actions">
+    <a href="${primaryPhone.href}" class="msb-btn msb-call">📞 Call Now</a>
+    <a href="${BRAND_CONTACT.whatsappHref}" target="_blank" rel="noopener noreferrer" class="msb-btn msb-wa">💬 WhatsApp</a>
+    <a href="#quoteCard" class="msb-btn msb-quote">🚕 Get Quote</a>
+  </nav>
 
   <script>
     window.CORRIDOR_SITE_DATA = ${JSON.stringify({
@@ -690,65 +803,83 @@ ${jsonLd}
 }
 
 export function renderStylesCss(site) {
-  const { navy, navyLight, accent, accentSoft, badgeBg, highlight } = site.theme;
-  return `/* ${site.brandTitle} — Standalone Marketing & SEO Stylesheet */
+  const { primary, primaryLight, surface, surfaceTint, accent, accentText, highlight } = site.theme;
+  return `/* ${site.brandTitle} — Environment-Matched, User-Friendly Responsive Stylesheet */
 :root {
-  --navy: ${navy};
-  --navy-light: ${navyLight};
+  --primary: ${primary};
+  --primary-light: ${primaryLight};
+  --surface: ${surface};
+  --surface-tint: ${surfaceTint};
+  --card: #ffffff;
   --accent: ${accent};
-  --accent-soft: ${accentSoft};
-  --badge-bg: ${badgeBg};
+  --accent-text: ${accentText};
   --highlight: ${highlight};
-  --bg: #ffffff;
-  --bg-alt: #f5f7fb;
-  --text: #0f172a;
-  --muted: #475569;
-  --border: #e2e8f0;
-  --radius: 14px;
-  --shadow: 0 12px 32px rgba(10, 22, 44, 0.10);
+  --ink: #13202c;
+  --muted: #4a5b6c;
+  --border: rgba(19, 32, 44, 0.11);
+  --radius: 16px;
+  --shadow-sm: 0 4px 16px rgba(15, 28, 42, 0.06);
+  --shadow-md: 0 14px 36px rgba(15, 28, 42, 0.11);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; font-size: 16px; }
 body {
   margin: 0;
   font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-  color: var(--text);
-  background: var(--bg);
-  line-height: 1.6;
+  color: var(--ink);
+  background: var(--surface);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
 }
 img { max-width: 100%; display: block; }
 a { color: inherit; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+
+.skip-link {
+  position: absolute;
+  left: -999px;
+  top: 8px;
+  background: var(--primary);
+  color: #fff;
+  padding: 10px 16px;
+  border-radius: 8px;
+  z-index: 200;
+  font-weight: 700;
+  text-decoration: none;
+}
+.skip-link:focus { left: 12px; }
 
 .container { width: min(1200px, 92%); margin: 0 auto; }
 .container.narrow { width: min(860px, 92%); }
 
 /* Top Authority Strip */
 .top-strip {
-  background: #060d1c;
-  color: #cbd5e1;
-  font-size: 0.82rem;
-  border-bottom: 1px solid rgba(255,255,255,0.08);
+  background: var(--primary);
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 0.84rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
 }
 .top-strip-inner {
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 12px;
-  padding: 8px 0;
+  padding: 9px 0;
   flex-wrap: wrap;
 }
-.top-strip a { color: var(--accent-soft); text-decoration: none; }
+.top-strip a { color: #fde68a; text-decoration: none; }
 .top-strip a:hover { text-decoration: underline; }
-.top-strip-contacts { display: flex; gap: 16px; flex-wrap: wrap; font-weight: 600; }
+.top-strip-contacts { display: flex; gap: 16px; flex-wrap: wrap; font-weight: 700; }
+.top-phone-primary { color: #fff !important; }
 
-/* Header */
+/* Sticky Header */
 .site-header {
   position: sticky;
   top: 0;
-  z-index: 50;
+  z-index: 60;
   background: rgba(255, 255, 255, 0.96);
-  backdrop-filter: blur(10px);
+  backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border);
 }
 .header-inner {
@@ -758,449 +889,631 @@ a { color: inherit; }
   gap: 16px;
   padding: 12px 0;
 }
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  text-decoration: none;
-}
-.brand-logo { width: 44px; height: 44px; border-radius: 10px; object-fit: contain; }
+.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+.brand-logo { width: 46px; height: 46px; border-radius: 12px; object-fit: contain; }
 .brand-title {
   display: block;
-  font-family: 'Cinzel', serif;
+  font-family: 'Fraunces', Georgia, serif;
   font-weight: 700;
-  font-size: 1.02rem;
-  color: var(--navy);
-  letter-spacing: 0.02em;
+  font-size: 1.12rem;
+  color: var(--primary);
+  line-height: 1.15;
 }
 .brand-sub {
   display: block;
-  font-size: 0.68rem;
+  font-size: 0.69rem;
   font-weight: 700;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.08em;
   color: var(--muted);
 }
-.main-nav { display: flex; gap: 20px; }
+.main-nav { display: flex; gap: 22px; }
 .main-nav a {
   text-decoration: none;
   font-weight: 600;
-  font-size: 0.9rem;
-  color: var(--text);
+  font-size: 0.94rem;
+  color: var(--ink);
+  padding: 6px 2px;
 }
 .main-nav a:hover { color: var(--highlight); }
 
-.header-cta { display: flex; align-items: center; gap: 14px; }
-.header-phones {
+.header-cta { display: flex; align-items: center; gap: 12px; }
+.header-call-pill {
   display: flex;
-  flex-direction: column;
-  font-size: 0.8rem;
-  font-weight: 700;
-  line-height: 1.25;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 14px;
+  border-radius: 12px;
+  background: var(--surface-tint);
+  border: 1px solid var(--border);
+  text-decoration: none;
+  line-height: 1.18;
 }
-.header-phones a { text-decoration: none; color: var(--navy); }
-.header-phones a:hover { color: var(--highlight); }
+.header-call-pill small { display: block; font-size: 0.68rem; font-weight: 700; color: var(--muted); }
+.header-call-pill strong { display: block; font-size: 0.95rem; color: var(--primary); }
+.call-dot { width: 9px; height: 9px; border-radius: 50%; background: #16a34a; box-shadow: 0 0 0 4px rgba(22, 163, 74, 0.2); flex-shrink: 0; }
 
 .mobile-toggle {
   display: none;
-  background: none;
+  background: var(--surface-tint);
   border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 8px;
+  border-radius: 10px;
+  padding: 10px;
   cursor: pointer;
 }
-.mobile-toggle span {
-  display: block;
-  width: 22px;
-  height: 2px;
-  background: var(--navy);
-  margin: 4px 0;
-}
+.mobile-toggle span { display: block; width: 22px; height: 2.5px; background: var(--primary); margin: 4px 0; border-radius: 2px; }
 .mobile-drawer {
   display: none;
   flex-direction: column;
-  gap: 10px;
-  padding: 16px 4%;
+  gap: 6px;
+  padding: 16px 4% 20px;
   background: #fff;
   border-top: 1px solid var(--border);
 }
 .mobile-drawer.open { display: flex; }
-.mobile-drawer a { text-decoration: none; font-weight: 600; padding: 6px 0; }
+.mobile-drawer > a { text-decoration: none; font-weight: 700; font-size: 1rem; padding: 10px 6px; border-bottom: 1px solid var(--border); }
+.drawer-call-box { display: flex; flex-direction: column; gap: 8px; padding-top: 12px; }
 
-/* Buttons */
+/* Buttons — Big Comfortable Tap Targets */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 10px 18px;
-  border-radius: 10px;
-  font-family: 'Outfit', sans-serif;
+  min-height: 44px;
+  padding: 11px 20px;
+  border-radius: 12px;
+  font-family: inherit;
   font-weight: 700;
-  font-size: 0.92rem;
+  font-size: 0.95rem;
   text-decoration: none;
   border: none;
   cursor: pointer;
-  transition: transform 0.16s ease, box-shadow 0.16s ease, opacity 0.16s ease;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
 }
 .btn:hover { transform: translateY(-1px); }
-.btn-lg { padding: 13px 22px; font-size: 0.98rem; }
-.btn-sm { padding: 7px 12px; font-size: 0.82rem; }
+.btn-lg { min-height: 50px; padding: 13px 24px; font-size: 1rem; }
+.btn-sm { min-height: 38px; padding: 7px 14px; font-size: 0.85rem; border-radius: 9px; }
 .btn-block { width: 100%; }
-.btn-gold { background: var(--accent); color: #0a1426; box-shadow: 0 6px 18px rgba(212, 164, 55, 0.30); }
-.btn-navy { background: var(--navy); color: #fff; }
-.btn-outline { background: transparent; color: var(--navy); border: 1.5px solid var(--navy); }
-.btn-outline:hover { background: var(--navy); color: #fff; }
-.btn-glass { background: rgba(255,255,255,0.14); color: #fff; border: 1px solid rgba(255,255,255,0.3); }
-.btn-whatsapp { background: #16a34a; color: #fff; margin-top: 12px; }
+.btn-accent { background: var(--accent); color: var(--accent-text); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18); }
+.btn-primary { background: var(--primary); color: #fff; box-shadow: 0 6px 16px rgba(15, 28, 42, 0.18); }
+.btn-primary:hover { background: var(--primary-light); }
+.btn-outline { background: transparent; color: var(--primary); border: 1.5px solid var(--primary); }
+.btn-outline:hover { background: var(--primary); color: #fff; }
+.btn-glass { background: rgba(255, 255, 255, 0.16); color: #fff; border: 1.5px solid rgba(255, 255, 255, 0.36); backdrop-filter: blur(6px); }
+.btn-whatsapp { background: #15803d; color: #fff; }
 
 /* Hero */
 .hero {
   background-size: cover;
   background-position: center;
   color: #fff;
-  padding: 58px 0 68px;
+  padding: 52px 0 60px;
 }
 .hero-grid {
   display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
-  gap: 36px;
+  grid-template-columns: 1.08fr 0.92fr;
+  gap: 34px;
   align-items: center;
 }
 .hero-pill {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: var(--badge-bg);
-  border: 1px solid rgba(255,255,255,0.22);
-  color: var(--accent-soft);
-  padding: 6px 14px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #fef3c7;
+  padding: 7px 15px;
   border-radius: 999px;
-  font-size: 0.8rem;
+  font-size: 0.84rem;
   font-weight: 700;
   margin-bottom: 16px;
+  backdrop-filter: blur(8px);
 }
-.pulse-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #22c55e;
-  box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.25);
-}
+.pulse-dot { width: 8px; height: 8px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 0 4px rgba(74, 222, 128, 0.28); }
 .hero h1 {
-  font-family: 'Outfit', sans-serif;
-  font-size: clamp(2rem, 3.6vw, 3.05rem);
-  line-height: 1.12;
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: clamp(2.05rem, 3.6vw, 3.1rem);
+  line-height: 1.13;
   margin: 0 0 16px;
+  letter-spacing: -0.01em;
 }
-.hero-lead {
-  font-size: 1.04rem;
-  color: #e2e8f0;
-  margin: 0 0 24px;
-  max-width: 60ch;
+.hero-lead { font-size: 1.06rem; color: rgba(255, 255, 255, 0.92); margin: 0 0 20px; max-width: 58ch; }
+.hero-reassurance {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #fef3c7;
+  margin-bottom: 24px;
 }
-.hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 28px; }
-.hero-metrics {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 10px;
-}
+.hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 26px; }
+.hero-metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
 .metric-card {
-  background: rgba(255,255,255,0.09);
-  border: 1px solid rgba(255,255,255,0.16);
-  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(8px);
+  border-radius: 12px;
   padding: 12px 10px;
   text-align: center;
 }
-.metric-val { font-family: 'Outfit', sans-serif; font-size: 1.25rem; font-weight: 800; color: var(--accent-soft); }
-.metric-lbl { font-size: 0.74rem; color: #cbd5e1; }
+.metric-val { font-family: 'Fraunces', Georgia, serif; font-size: 1.25rem; font-weight: 700; color: #fef3c7; }
+.metric-lbl { font-size: 0.76rem; color: rgba(255, 255, 255, 0.86); }
 
-/* Quote Card */
+/* User-Friendly Instant Quote Card */
 .quote-card {
   background: #fff;
-  color: var(--text);
-  border-radius: 18px;
-  padding: 24px;
-  box-shadow: 0 24px 50px rgba(4, 10, 24, 0.35);
+  color: var(--ink);
+  border-radius: 22px;
+  padding: 26px;
+  box-shadow: 0 24px 56px rgba(8, 16, 28, 0.34);
+  border: 1px solid rgba(255, 255, 255, 0.6);
 }
-.quote-header h2 { margin: 0 0 4px; font-family: 'Outfit', sans-serif; font-size: 1.35rem; color: var(--navy); }
-.quote-header p { margin: 0 0 16px; font-size: 0.84rem; color: var(--muted); }
+.quote-kicker {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: var(--highlight);
+  margin-bottom: 4px;
+}
+.quote-header h2 { font-family: 'Fraunces', Georgia, serif; font-size: 1.45rem; margin: 0 0 4px; color: var(--primary); }
+.quote-header p { margin: 0 0 14px; font-size: 0.88rem; color: var(--muted); }
+
+/* 1-Tap Quick Chips */
+.quick-chips-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 14px;
+}
+.quick-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 11px;
+  border-radius: 999px;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.quick-chip:hover { border-color: var(--primary); background: var(--surface-tint); }
+.quick-chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
 .quote-form { display: flex; flex-direction: column; gap: 12px; }
-.field { display: flex; flex-direction: column; gap: 4px; }
-.field label { font-size: 0.78rem; font-weight: 700; color: var(--navy); }
+.field { display: flex; flex-direction: column; gap: 5px; }
+.field label { font-size: 0.82rem; font-weight: 700; color: var(--primary); }
 .field input, .field select {
+  min-height: 44px;
   padding: 10px 12px;
   border: 1.5px solid var(--border);
-  border-radius: 9px;
+  border-radius: 10px;
   font-family: inherit;
-  font-size: 0.9rem;
+  font-size: 0.93rem;
+  color: var(--ink);
+  background: #fff;
 }
-.field input:focus, .field select:focus { outline: none; border-color: var(--highlight); }
+.field input:focus, .field select:focus { outline: none; border-color: var(--highlight); box-shadow: 0 0 0 3px rgba(27, 94, 66, 0.12); }
 .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+/* Interactive 4-Vehicle Selector Buttons */
+.veh-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; }
+.veh-pill {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 9px 6px;
+  border-radius: 11px;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.veh-pill:hover { border-color: var(--primary); }
+.veh-pill.active {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+  box-shadow: 0 6px 14px rgba(15, 28, 42, 0.18);
+}
+.veh-name { font-size: 0.76rem; font-weight: 800; }
+.veh-pax { font-size: 0.68rem; opacity: 0.8; }
+.veh-fare { font-size: 0.96rem; font-weight: 800; color: var(--highlight); }
+.veh-pill.active .veh-fare { color: #fde68a; }
 
 .fare-preview-box {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background: var(--bg-alt);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 12px 14px;
+  gap: 12px;
+  background: var(--surface-tint);
+  border: 1.5px solid var(--border);
+  border-radius: 13px;
+  padding: 13px 15px;
 }
-.fp-label { display: block; font-size: 0.78rem; font-weight: 700; color: var(--highlight); }
-.fp-note { font-size: 0.75rem; color: var(--muted); font-weight: 500; }
-.fp-price { font-family: 'Outfit', sans-serif; font-size: 1.65rem; font-weight: 800; color: var(--navy); }
+.fp-left { min-width: 0; }
+.fp-route-line { display: block; font-size: 0.85rem; font-weight: 800; color: var(--primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fp-label { display: block; font-size: 0.78rem; font-weight: 600; color: var(--muted); }
+.fp-price { font-family: 'Fraunces', Georgia, serif; font-size: 1.85rem; font-weight: 700; color: var(--primary); flex-shrink: 0; }
 
 .quote-call-row {
   display: flex;
-  justify-content: space-between;
-  gap: 8px;
-  padding-top: 8px;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 10px;
   border-top: 1px solid var(--border);
-  font-size: 0.8rem;
-  font-weight: 700;
-  flex-wrap: wrap;
+  font-size: 0.82rem;
+  color: var(--muted);
+  text-align: center;
 }
-.quote-call-row a { text-decoration: none; color: var(--navy); }
-.quote-call-row a:hover { color: var(--highlight); }
+.quote-call-links { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; font-weight: 700; }
+.quote-call-links a { text-decoration: none; color: var(--primary); }
+.quote-call-links a:hover { color: var(--highlight); text-decoration: underline; }
+
+/* Environment Facts Strip */
+.env-strip {
+  background: #fff;
+  border-bottom: 1px solid var(--border);
+  padding: 20px 0;
+}
+.env-facts-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.env-fact-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 13px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+.env-fact-icon { font-size: 1.6rem; flex-shrink: 0; }
+.env-fact-label { display: block; font-size: 0.73rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+.env-fact-value { display: block; font-size: 0.92rem; color: var(--primary); }
 
 /* Sections */
 .section { padding: 68px 0; }
-.section-alt { background: var(--bg-alt); }
-.section-head { text-align: center; max-width: 740px; margin: 0 auto 40px; }
+.section-tint { background: var(--surface-tint); }
+.section-head { text-align: center; max-width: 740px; margin: 0 auto 38px; }
 .eyebrow {
   display: inline-block;
-  font-size: 0.74rem;
+  font-size: 0.76rem;
   font-weight: 800;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.11em;
   color: var(--highlight);
   margin-bottom: 8px;
 }
-.eyebrow-gold { color: var(--accent-soft); }
+.eyebrow-light { color: #fde68a; }
 .section-head h2 {
-  font-family: 'Outfit', sans-serif;
-  font-size: clamp(1.6rem, 2.8vw, 2.2rem);
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: clamp(1.7rem, 2.8vw, 2.3rem);
   margin: 0 0 10px;
-  color: var(--navy);
+  color: var(--primary);
+  line-height: 1.2;
 }
-.section-head p { margin: 0; color: var(--muted); }
+.section-head p { margin: 0; color: var(--muted); font-size: 1rem; }
 
-/* Highlights */
-.highlights-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 20px;
+/* 3 Easy Steps */
+.steps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.step-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 26px 24px;
+  box-shadow: var(--shadow-sm);
 }
+.step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--primary);
+  color: #fde68a;
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+.step-card h3 { margin: 0 0 8px; font-size: 1.12rem; color: var(--primary); }
+.step-card p { margin: 0; font-size: 0.94rem; color: var(--muted); }
+
+/* Local Highlights */
+.highlights-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
 .highlight-card {
-  background: #fff;
+  background: var(--card);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 22px;
-  box-shadow: var(--shadow);
+  padding: 24px;
+  box-shadow: var(--shadow-sm);
 }
-.highlight-icon { font-size: 1.8rem; margin-bottom: 10px; }
-.highlight-card h3 { margin: 0 0 8px; font-family: 'Outfit', sans-serif; font-size: 1.06rem; color: var(--navy); }
-.highlight-card p { margin: 0; font-size: 0.9rem; color: var(--muted); }
+.highlight-icon { font-size: 1.9rem; margin-bottom: 10px; }
+.highlight-card h3 { margin: 0 0 8px; font-size: 1.05rem; color: var(--primary); }
+.highlight-card p { margin: 0; font-size: 0.92rem; color: var(--muted); }
 
-/* Routes Table */
-.table-wrap {
-  overflow-x: auto;
+/* Route Filter Tabs & Responsive Fares Table */
+.route-filter-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+}
+.filter-tab {
+  min-height: 42px;
+  padding: 9px 18px;
+  border-radius: 999px;
+  border: 1.5px solid var(--border);
   background: #fff;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.filter-tab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+.table-wrap {
+  background: var(--card);
   border-radius: var(--radius);
   border: 1px solid var(--border);
-  box-shadow: var(--shadow);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
 }
-.fares-table { width: 100%; border-collapse: collapse; min-width: 720px; }
+.fares-table { width: 100%; border-collapse: collapse; }
 .fares-table th, .fares-table td {
-  padding: 14px 16px;
+  padding: 15px 18px;
   text-align: left;
   border-bottom: 1px solid var(--border);
-  font-size: 0.9rem;
+  font-size: 0.94rem;
 }
 .fares-table th {
-  background: var(--navy);
+  background: var(--primary);
   color: #fff;
-  font-family: 'Outfit', sans-serif;
-  font-size: 0.84rem;
+  font-size: 0.85rem;
   letter-spacing: 0.04em;
 }
+.fares-table tbody tr:hover { background: var(--surface); }
 .fares-table tr:last-child td { border-bottom: none; }
-.route-arrow { color: var(--accent); font-weight: 800; margin: 0 6px; }
-.fare-cell { font-family: 'Outfit', sans-serif; font-weight: 800; color: var(--navy); }
+.fares-table tr.is-hidden { display: none; }
+.route-type-tag {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 999px;
+  margin-bottom: 4px;
+}
+.route-type-local { background: #dcfce7; color: #166534; }
+.route-type-airport { background: #e0ecff; color: #1e40af; }
+.route-arrow { color: var(--accent); font-weight: 800; margin: 0 5px; }
+.fare-cell { font-family: 'Fraunces', Georgia, serif; font-size: 1.08rem; font-weight: 700; color: var(--primary); }
 .muted { color: var(--muted); }
-.table-footnote { text-align: center; margin-top: 18px; font-size: 0.9rem; color: var(--muted); }
+.table-footnote { text-align: center; margin-top: 18px; font-size: 0.94rem; color: var(--muted); }
 .table-footnote a { color: var(--highlight); font-weight: 700; }
 
-/* Fleet */
+/* Fleet Cards */
 .fleet-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
 .fleet-card {
-  background: #fff;
+  background: var(--card);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  box-shadow: var(--shadow);
+  box-shadow: var(--shadow-sm);
 }
-.fleet-img-wrap { position: relative; height: 170px; overflow: hidden; background: var(--navy); }
+.fleet-img-wrap { position: relative; height: 175px; overflow: hidden; background: var(--primary); }
 .fleet-img-wrap img { width: 100%; height: 100%; object-fit: cover; }
 .fleet-badge {
   position: absolute;
   top: 12px;
   right: 12px;
-  background: var(--navy);
-  color: var(--accent-soft);
-  padding: 4px 10px;
+  background: var(--primary);
+  color: #fde68a;
+  padding: 5px 12px;
   border-radius: 999px;
   font-weight: 800;
-  font-size: 0.78rem;
+  font-size: 0.8rem;
 }
-.fleet-body { padding: 18px; display: flex; flex-direction: column; flex: 1; }
-.fleet-body h3 { margin: 0 0 2px; font-family: 'Outfit', sans-serif; color: var(--navy); }
-.fleet-model { margin: 0 0 10px; font-size: 0.82rem; color: var(--muted); }
-.fleet-specs { display: flex; flex-direction: column; gap: 4px; font-size: 0.82rem; font-weight: 600; margin-bottom: 10px; }
-.fleet-perks { list-style: none; padding: 0; margin: 0 0 16px; font-size: 0.8rem; color: var(--muted); flex: 1; }
+.fleet-body { padding: 20px; display: flex; flex-direction: column; flex: 1; }
+.fleet-body h3 { margin: 0 0 2px; font-size: 1.1rem; color: var(--primary); }
+.fleet-model { margin: 0 0 10px; font-size: 0.84rem; color: var(--muted); }
+.fleet-specs { display: flex; flex-direction: column; gap: 4px; font-size: 0.85rem; font-weight: 600; margin-bottom: 10px; }
+.fleet-perks { list-style: none; padding: 0; margin: 0 0 16px; font-size: 0.84rem; color: var(--muted); flex: 1; }
 .fleet-perks li { margin-bottom: 4px; }
 
-/* Areas */
+/* Areas Covered */
 .areas-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
 .area-card {
-  background: #fff;
+  background: var(--card);
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: 14px;
   padding: 18px;
   display: flex;
   flex-direction: column;
   gap: 8px;
+  box-shadow: var(--shadow-sm);
 }
 .area-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
-.area-card h3 { margin: 0; font-family: 'Outfit', sans-serif; font-size: 1rem; color: var(--navy); }
+.area-card h3 { margin: 0; font-size: 1rem; color: var(--primary); }
 .postcode-pill {
-  background: var(--bg-alt);
+  background: var(--surface-tint);
   border: 1px solid var(--border);
-  color: var(--navy);
-  font-size: 0.72rem;
+  color: var(--primary);
+  font-size: 0.74rem;
   font-weight: 800;
-  padding: 2px 8px;
+  padding: 3px 9px;
   border-radius: 999px;
   white-space: nowrap;
 }
-.area-card p { margin: 0; font-size: 0.85rem; color: var(--muted); flex: 1; }
-.area-link { font-size: 0.84rem; font-weight: 700; color: var(--highlight); text-decoration: none; }
+.area-card p { margin: 0; font-size: 0.88rem; color: var(--muted); flex: 1; }
+.area-link { font-size: 0.88rem; font-weight: 700; color: var(--highlight); text-decoration: none; }
 .area-link:hover { text-decoration: underline; }
 
 /* Reviews */
 .reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
 .review-card {
-  background: var(--bg-alt);
+  background: var(--card);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 22px;
+  padding: 24px;
   display: flex;
   flex-direction: column;
   gap: 12px;
+  box-shadow: var(--shadow-sm);
 }
-.stars { color: var(--accent); letter-spacing: 2px; font-size: 1.05rem; }
-.review-quote { margin: 0; font-size: 0.92rem; color: var(--text); flex: 1; }
-.review-meta strong { display: block; color: var(--navy); font-size: 0.9rem; }
-.review-meta span { font-size: 0.8rem; color: var(--muted); }
+.stars { color: var(--accent); letter-spacing: 2px; font-size: 1.1rem; }
+.review-quote { margin: 0; font-size: 0.95rem; color: var(--ink); flex: 1; }
+.review-meta strong { display: block; color: var(--primary); font-size: 0.94rem; }
+.review-meta span { font-size: 0.82rem; color: var(--muted); }
 
 /* Dual-Domain Authority Band */
 .authority-band {
-  background: linear-gradient(125deg, var(--navy) 0%, var(--navy-light) 100%);
+  background: linear-gradient(125deg, var(--primary) 0%, var(--primary-light) 100%);
   color: #fff;
-  padding: 60px 0;
+  padding: 64px 0;
 }
-.authority-inner {
-  display: grid;
-  grid-template-columns: 1.3fr 0.7fr;
-  gap: 32px;
-  align-items: center;
-}
-.authority-band h2 { font-family: 'Outfit', sans-serif; font-size: 1.9rem; margin: 4px 0 12px; }
-.authority-band p { color: #cbd5e1; margin: 0 0 22px; }
+.authority-inner { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 32px; align-items: center; }
+.authority-band h2 { font-family: 'Fraunces', Georgia, serif; font-size: 2rem; margin: 4px 0 12px; }
+.authority-band p { color: rgba(255, 255, 255, 0.88); margin: 0 0 22px; }
 .authority-links { display: flex; gap: 12px; flex-wrap: wrap; }
 .authority-phones-card {
-  background: rgba(255,255,255,0.08);
-  border: 1px solid rgba(255,255,255,0.18);
-  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.10);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 18px;
   padding: 24px;
 }
-.authority-phones-card h3 { margin: 0 0 12px; font-family: 'Outfit', sans-serif; color: var(--accent-soft); }
-.big-phone {
-  display: block;
-  font-family: 'Outfit', sans-serif;
-  font-size: 1.35rem;
-  font-weight: 800;
-  color: #fff;
-  text-decoration: none;
-  margin-top: 8px;
-}
-.big-phone-sub { display: block; font-size: 0.78rem; color: #cbd5e1; margin-bottom: 6px; }
+.authority-phones-card h3 { margin: 0 0 12px; font-family: 'Fraunces', Georgia, serif; color: #fde68a; }
+.big-phone { display: block; font-size: 1.38rem; font-weight: 800; color: #fff; text-decoration: none; margin-top: 8px; }
+.big-phone-sub { display: block; font-size: 0.8rem; color: rgba(255, 255, 255, 0.8); margin-bottom: 6px; }
+.authority-phones-card .btn-whatsapp { margin-top: 12px; }
 
 /* FAQs */
 .faq-list { display: flex; flex-direction: column; gap: 12px; }
-.faq-item {
-  background: #fff;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  overflow: hidden;
-}
+.faq-item { background: var(--card); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; box-shadow: var(--shadow-sm); }
 .faq-trigger {
   width: 100%;
   background: none;
   border: none;
-  padding: 18px 20px;
+  padding: 19px 22px;
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 12px;
   text-align: left;
-  font-family: 'Outfit', sans-serif;
+  font-family: inherit;
   font-weight: 700;
-  font-size: 1rem;
-  color: var(--navy);
+  font-size: 1.02rem;
+  color: var(--primary);
   cursor: pointer;
 }
-.faq-panel { display: none; padding: 0 20px 18px; color: var(--muted); font-size: 0.93rem; }
+.faq-panel { display: none; padding: 0 22px 20px; color: var(--muted); font-size: 0.96rem; }
 .faq-panel p { margin: 0; }
 .faq-item.open .faq-panel { display: block; }
 .faq-item.open .faq-chevron { transform: rotate(180deg); }
 
 /* Footer */
-.site-footer { background: #071022; color: #cbd5e1; padding: 54px 0 24px; }
-.footer-grid { display: grid; grid-template-columns: 1.3fr 1fr 1.1fr 0.9fr; gap: 28px; padding-bottom: 36px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+.site-footer { background: var(--primary); color: rgba(255, 255, 255, 0.85); padding: 56px 0 28px; }
+.footer-grid { display: grid; grid-template-columns: 1.3fr 1fr 1.1fr 0.9fr; gap: 28px; padding-bottom: 36px; border-bottom: 1px solid rgba(255, 255, 255, 0.14); }
 .footer-brand { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
-.footer-brand img { width: 42px; height: 42px; border-radius: 8px; }
-.footer-brand strong { display: block; color: #fff; font-family: 'Outfit', sans-serif; }
-.footer-brand span { font-size: 0.78rem; color: var(--accent-soft); }
-.footer-desc { font-size: 0.85rem; margin: 0; color: #94a3b8; }
-.site-footer h4 { color: #fff; font-family: 'Outfit', sans-serif; margin: 0 0 12px; font-size: 0.95rem; }
-.site-footer ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; font-size: 0.86rem; }
-.site-footer a { color: #cbd5e1; text-decoration: none; }
-.site-footer a:hover { color: var(--accent-soft); }
-.network-current { color: var(--accent-soft); font-weight: 700; }
-.footer-bottom {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  flex-wrap: wrap;
-  padding-top: 20px;
-  font-size: 0.8rem;
-  color: #94a3b8;
-}
+.footer-brand img { width: 44px; height: 44px; border-radius: 10px; }
+.footer-brand strong { display: block; color: #fff; font-family: 'Fraunces', Georgia, serif; }
+.footer-brand span { font-size: 0.8rem; color: #fde68a; }
+.footer-desc { font-size: 0.88rem; margin: 0; color: rgba(255, 255, 255, 0.76); }
+.site-footer h4 { color: #fff; margin: 0 0 12px; font-size: 0.96rem; }
+.site-footer ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; font-size: 0.88rem; }
+.site-footer a { color: rgba(255, 255, 255, 0.86); text-decoration: none; }
+.site-footer a:hover { color: #fde68a; text-decoration: underline; }
+.network-current { color: #fde68a; font-weight: 700; }
+.footer-bottom { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding-top: 20px; font-size: 0.82rem; color: rgba(255, 255, 255, 0.72); }
 
-/* Responsive */
-@media (max-width: 1024px) {
+/* Sticky Mobile Bottom Bar */
+.mobile-sticky-bar {
+  display: none;
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 80;
+  background: rgba(255, 255, 255, 0.98);
+  border-top: 1px solid var(--border);
+  box-shadow: 0 -8px 24px rgba(15, 28, 42, 0.12);
+  padding: 8px 10px;
+  gap: 8px;
+}
+.msb-btn {
+  flex: 1;
+  min-height: 44px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 0.84rem;
+  text-decoration: none;
+}
+.msb-call { background: var(--primary); color: #fff; }
+.msb-wa { background: #15803d; color: #fff; }
+.msb-quote { background: var(--accent); color: var(--accent-text); }
+
+/* Responsive Breakpoints */
+@media (max-width: 1040px) {
   .hero-grid, .authority-inner { grid-template-columns: 1fr; }
-  .highlights-grid, .fleet-grid, .areas-grid { grid-template-columns: repeat(2, 1fr); }
-  .reviews-grid { grid-template-columns: 1fr; }
+  .env-facts-grid, .highlights-grid, .fleet-grid, .areas-grid { grid-template-columns: repeat(2, 1fr); }
+  .steps-grid, .reviews-grid { grid-template-columns: 1fr; }
   .footer-grid { grid-template-columns: repeat(2, 1fr); }
   .main-nav, .header-cta { display: none; }
   .mobile-toggle { display: block; }
 }
-@media (max-width: 640px) {
-  .hero-metrics { grid-template-columns: repeat(2, 1fr); }
-  .highlights-grid, .fleet-grid, .areas-grid, .footer-grid, .field-row { grid-template-columns: 1fr; }
+
+@media (max-width: 860px) {
+  body { padding-bottom: 66px; }
+  .mobile-sticky-bar { display: flex; }
+}
+
+/* Mobile Card Layout for Fares Table — Zero Awkward Horizontal Scroll! */
+@media (max-width: 760px) {
+  .fares-table thead { display: none; }
+  .fares-table, .fares-table tbody, .fares-table tr, .fares-table td { display: block; width: 100%; }
+  .fares-table tbody tr {
+    padding: 16px;
+    border-bottom: 6px solid var(--surface-tint);
+  }
+  .fares-table td {
+    padding: 6px 0;
+    border: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  .fares-table td::before {
+    content: attr(data-label);
+    font-weight: 700;
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+  .fares-table td:first-child { display: block; padding-bottom: 10px; border-bottom: 1px solid var(--border); margin-bottom: 6px; }
+  .fares-table td:first-child::before { display: none; }
+  .fares-table td:last-child { padding-top: 10px; }
+  .fares-table td:last-child::before { display: none; }
+  .fares-table td:last-child .btn { width: 100%; }
+}
+
+@media (max-width: 600px) {
+  .hero { padding: 34px 0 44px; }
+  .quote-card { padding: 20px 16px; }
+  .hero-metrics, .veh-grid { grid-template-columns: repeat(2, 1fr); }
+  .env-facts-grid, .highlights-grid, .fleet-grid, .areas-grid, .footer-grid, .field-row { grid-template-columns: 1fr; }
   .top-strip-inner { justify-content: center; text-align: center; }
 }
 `;
@@ -1216,50 +1529,113 @@ export function renderAppJs() {
   const pickupEl = document.getElementById('quotePickup');
   const dropoffEl = document.getElementById('quoteDropoff');
   const passengersEl = document.getElementById('quotePassengers');
-  const vehicleEl = document.getElementById('quoteVehicle');
+  const vehicleHiddenEl = document.getElementById('quoteVehicle');
+  const routeLineEl = document.getElementById('fpRouteLine');
   const summaryEl = document.getElementById('fpRouteSummary');
   const priceEl = document.getElementById('fpEstimatedPrice');
   const form = document.getElementById('corridorQuoteForm');
+  const quickChips = document.querySelectorAll('.quick-chip');
+  const vehPills = document.querySelectorAll('.veh-pill');
+
+  let selectedVehicle = 'sedan';
+
+  function updateVehicleButtonPrices(baseFare) {
+    Object.keys(multipliers).forEach((vehKey) => {
+      const el = document.querySelector(\`[data-veh-fare="\${vehKey}"]\`);
+      if (!el) return;
+      el.textContent = baseFare ? \`£\${Math.round(baseFare * multipliers[vehKey])}\` : 'Map';
+    });
+  }
+
+  function setVehicle(vehKey) {
+    selectedVehicle = vehKey;
+    if (vehicleHiddenEl) vehicleHiddenEl.value = vehKey;
+    vehPills.forEach((btn) => {
+      const active = btn.getAttribute('data-vehicle') === vehKey;
+      btn.classList.toggle('active', active);
+      btn.setAttribute('aria-pressed', String(active));
+    });
+    updateEstimate();
+  }
+
+  function highlightQuickChip(routeIdx) {
+    quickChips.forEach((chip) => {
+      const idx = Number(chip.getAttribute('data-route-index'));
+      chip.classList.toggle('active', idx === Number(routeIdx));
+    });
+  }
+
+  function selectRouteIndex(idx) {
+    const r = routes[Number(idx)];
+    if (!r) return;
+    if (routeSelect) routeSelect.value = String(idx);
+    if (pickupEl) pickupEl.value = r.from;
+    if (dropoffEl) dropoffEl.value = r.to;
+    highlightQuickChip(idx);
+    updateEstimate();
+  }
 
   function updateEstimate() {
-    if (!routeSelect || !vehicleEl || !summaryEl || !priceEl) return;
+    if (!routeSelect || !summaryEl || !priceEl) return;
     const val = routeSelect.value;
-    const mult = multipliers[vehicleEl.value] || 1.0;
+    const mult = multipliers[selectedVehicle] || 1.0;
 
     if (val === 'custom') {
-      summaryEl.textContent = 'Live UK Route • £2.50 / mile out of area';
+      const p = (pickupEl && pickupEl.value.trim()) || 'Your Pickup';
+      const d = (dropoffEl && dropoffEl.value.trim()) || 'Your Destination';
+      if (routeLineEl) routeLineEl.textContent = \`\${p} → \${d}\`;
+      summaryEl.textContent = 'Exact mileage calculated on map • £2.50/mi out of area';
       priceEl.textContent = 'Live Map';
+      updateVehicleButtonPrices(null);
       return;
     }
 
     const r = routes[Number(val)];
     if (!r) return;
     const est = Math.round(r.fare * mult);
-    summaryEl.textContent = \`\${r.miles} miles • \${r.duration}\`;
+    if (routeLineEl) routeLineEl.textContent = \`\${r.from} → \${r.to}\`;
+    summaryEl.textContent = \`\${r.miles} miles • \${r.duration} • Fixed Price\`;
     priceEl.textContent = \`£\${est}\`;
+    updateVehicleButtonPrices(r.fare);
   }
+
+  quickChips.forEach((chip) => {
+    chip.addEventListener('click', () => {
+      selectRouteIndex(chip.getAttribute('data-route-index'));
+    });
+  });
+
+  vehPills.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      setVehicle(btn.getAttribute('data-vehicle') || 'sedan');
+    });
+  });
 
   if (routeSelect) {
     routeSelect.addEventListener('change', () => {
       const val = routeSelect.value;
       if (val !== 'custom') {
-        const r = routes[Number(val)];
-        if (r && pickupEl && dropoffEl) {
-          pickupEl.value = r.from;
-          dropoffEl.value = r.to;
-        }
+        selectRouteIndex(val);
+      } else {
+        highlightQuickChip(-1);
+        updateEstimate();
       }
-      updateEstimate();
     });
   }
 
-  if (vehicleEl) vehicleEl.addEventListener('change', updateEstimate);
+  [pickupEl, dropoffEl].forEach((input) => {
+    if (!input) return;
+    input.addEventListener('input', () => {
+      if (routeLineEl && pickupEl && dropoffEl) {
+        routeLineEl.textContent = \`\${pickupEl.value.trim() || 'Pickup'} → \${dropoffEl.value.trim() || 'Destination'}\`;
+      }
+    });
+  });
 
-  if (passengersEl && vehicleEl) {
+  if (passengersEl) {
     passengersEl.addEventListener('change', () => {
       if (passengersEl.value.includes('5-8')) {
-        vehicleEl.value = 'mpv';
-        updateEstimate();
+        setVehicle('mpv');
       }
     });
   }
@@ -1272,13 +1648,32 @@ export function renderAppJs() {
       if (pickupEl && pickupEl.value.trim()) params.set('pickup', pickupEl.value.trim());
       if (dropoffEl && dropoffEl.value.trim()) params.set('dropoff', dropoffEl.value.trim());
       if (passengersEl && passengersEl.value) params.set('passengers', passengersEl.value);
-      if (vehicleEl && vehicleEl.value) params.set('vehicle', vehicleEl.value);
+      if (selectedVehicle) params.set('vehicle', selectedVehicle);
       if (data.slug) params.set('utm_source', data.slug);
-      params.set('utm_medium', 'uk-regional-site');
+      params.set('utm_medium', 'town-website');
       const targetUrl = \`\${base}/?\${params.toString()}#select-vehicle\`;
       window.open(targetUrl, '_blank', 'noopener,noreferrer');
     });
   }
+
+  // Local vs Airport Route Filter Tabs
+  const filterTabs = document.querySelectorAll('.filter-tab');
+  const routeRows = document.querySelectorAll('#faresTable tbody tr');
+  filterTabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const filter = tab.getAttribute('data-filter') || 'all';
+      filterTabs.forEach((t) => {
+        const active = t === tab;
+        t.classList.toggle('active', active);
+        t.setAttribute('aria-selected', String(active));
+      });
+      routeRows.forEach((row) => {
+        const type = row.getAttribute('data-route-type');
+        const show = filter === 'all' || type === filter;
+        row.classList.toggle('is-hidden', !show);
+      });
+    });
+  });
 
   // FAQ Accordion
   document.querySelectorAll('.faq-trigger').forEach((btn) => {
@@ -1314,7 +1709,7 @@ export function renderAppJs() {
     });
   }
 
-  updateEstimate();
+  selectRouteIndex(0);
 })();
 `;
 }
@@ -1333,6 +1728,7 @@ export function renderSitemapXml(site, domainUrl) {
   const today = new Date().toISOString().split('T')[0];
   const sections = [
     { loc: `${origin}/`, priority: '1.00', freq: 'weekly' },
+    { loc: `${origin}/#how-it-works`, priority: '0.80', freq: 'monthly' },
     { loc: `${origin}/#corridor-guide`, priority: '0.85', freq: 'monthly' },
     { loc: `${origin}/#fixed-fares`, priority: '0.90', freq: 'weekly' },
     { loc: `${origin}/#fleet`, priority: '0.80', freq: 'monthly' },
@@ -1413,7 +1809,8 @@ export function renderSiteConfigJson(site, domainUrl, domainsConfig) {
       folder: site.folder,
       slug: site.slug,
       name: site.brandTitle,
-      region: site.shortLabel,
+      town: site.townName,
+      environment: site.environment.settingLabel,
       domain: normalizeOrigin(domainUrl),
       mainPrimaryUrl: normalizeOrigin(domainsConfig.mainPrimaryUrl || BRAND_CONTACT.mainPrimaryUrl),
       mainSecondaryUrl: normalizeOrigin(domainsConfig.mainSecondaryUrl || BRAND_CONTACT.mainSecondaryUrl),
