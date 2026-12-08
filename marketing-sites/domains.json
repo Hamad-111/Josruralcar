@@ -1,0 +1,14 @@
+{
+  "_instructions": "Official 7 standalone town domains for Jo's Rural Cars Central Bedfordshire network. If any domain changes later, edit below and run: npm run marketing:domains",
+  "mainPrimaryUrl": "https://www.josruralcars.co.uk",
+  "mainSecondaryUrl": "https://www.josruralcars.com",
+  "sites": {
+    "01-sandy": "https://www.josruralcarssandy.com",
+    "02-biggleswade": "https://www.josruralcarsbiggleswade.com",
+    "03-shefford": "https://www.josruralcarsshefford.com",
+    "04-henlow": "https://www.josruralcarshenlow.com",
+    "05-chicksands": "https://www.josruralcarschicksands.com",
+    "06-arlesey": "https://www.josruralcarsarlesey.com",
+    "07-upper-caldecote": "https://www.josruralcarsuppercaldecote.com"
+  }
+}

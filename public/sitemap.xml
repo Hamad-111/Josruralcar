@@ -53,6 +53,12 @@
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
+  <url>
+    <loc>https://www.josruralcars.co.uk/#upper-caldecote-taxi</loc>
+    <lastmod>2026-12-08T00:00:00+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
 
   <!-- Shefford, Campton, Chicksands area -->
   <url>

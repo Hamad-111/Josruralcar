@@ -1125,6 +1125,7 @@ const App = (() => {
   // 1. Curated Popular Central Bedfordshire & Local Coverage Towns + UK Destinations
   const CENTRAL_BEDS_LOCAL_TOWNS = [
     { key: 'sandy', aliases: ['sandy', 'sg19 1', 'sg19 2', 'sg19 3'], name: 'Sandy, Central Bedfordshire, SG19', lat: 52.1306, lng: -0.2923 },
+    { key: 'upper_caldecote', aliases: ['upper caldecote', 'lower caldecote', 'caldecote', 'northill', 'ickwell', 'old warden'], name: 'Upper Caldecote, Central Bedfordshire, SG18', lat: 52.1046, lng: -0.2899 },
     { key: 'biggleswade', aliases: ['biggleswade', 'sg18'], name: 'Biggleswade Market Square, SG18', lat: 52.0853, lng: -0.2647 },
     { key: 'henlow', aliases: ['henlow', 'henlow camp'], name: 'Henlow & Henlow Camp, SG16', lat: 52.0315, lng: -0.2818 },
     { key: 'campton', aliases: ['campton'], name: 'Campton, Central Bedfordshire, SG17', lat: 52.0258, lng: -0.3435 },
@@ -1155,6 +1156,7 @@ const App = (() => {
     { name: 'Arlesey Railway Station, SG15', short: 'Arlesey', tag: 'Local Coverage Hub', icon: '📍' },
     { name: 'Chicksands, Central Bedfordshire, SG17', short: 'Chicksands', tag: 'Local Coverage Hub', icon: '📍' },
     { name: 'Lower Stondon, Central Bedfordshire, SG16', short: 'Lower Stondon', tag: 'Local Coverage Hub', icon: '📍' },
+    { name: 'Upper Caldecote, Central Bedfordshire, SG18', short: 'Upper Caldecote', tag: 'Local Coverage Hub', icon: '📍' },
     { name: 'Stotfold & Fairfield Park, SG5', short: 'Stotfold', tag: 'Central Bedfordshire', icon: '📍' },
     { name: 'Ampthill Town Centre, MK45', short: 'Ampthill', tag: 'Central Bedfordshire', icon: '📍' },
     { name: 'Flitwick Station (Thameslink), MK45', short: 'Flitwick', tag: 'Central Bedfordshire', icon: '📍' },
@@ -1177,6 +1179,7 @@ const App = (() => {
     { name: 'Arlesey Railway Station, SG15', short: 'Arlesey', tag: 'Local Taxi • Call Option', icon: '🚕', isLocal: true },
     { name: 'Chicksands, Central Bedfordshire, SG17', short: 'Chicksands', tag: 'Local Taxi • Call Option', icon: '🚕', isLocal: true },
     { name: 'Lower Stondon, Central Bedfordshire, SG16', short: 'Lower Stondon', tag: 'Local Taxi • Call Option', icon: '🚕', isLocal: true },
+    { name: 'Upper Caldecote, Central Bedfordshire, SG18', short: 'Upper Caldecote', tag: 'Local Taxi • Call Option', icon: '🚕', isLocal: true },
     { name: 'London Luton Airport (LTN)', short: 'Luton', tag: 'Bedfordshire Hub (20 mi)', icon: '✈️' },
     { name: 'London Stansted Airport (STN)', short: 'Stansted', tag: 'Essex Hub (38 mi)', icon: '✈️' },
     { name: 'London Heathrow Terminal 5 (LHR)', short: 'Heathrow T5', tag: 'British Airways Hub (52 mi)', icon: '✈️' },
@@ -1257,6 +1260,7 @@ const App = (() => {
       'central bedfordshire', 'bedfordshire', 'bedford',
       'biggleswade', 'sandy', 'henlow', 'campton', 'potton',
       'shefford', 'arlesey', 'chicksands', 'lower stondon', 'stondon',
+      'upper caldecote', 'lower caldecote', 'caldecote', 'northill', 'ickwell',
       'ampthill', 'flitwick', 'stotfold', 'dunstable', 'leighton buzzard',
       'houghton regis', 'cranfield', 'woburn', 'toddington', 'barton-le-clay',
       'clifton', 'langford', 'harlington', 'marston moretaine',
@@ -7506,6 +7510,41 @@ CREATE POLICY "Public Insert Payments" ON public.payments FOR INSERT WITH CHECK 
         }
       }, 400);
     }
+    // Apply inbound route prefill from any of the 7 UK regional marketing websites (?pickup=...&dropoff=...)
+    try {
+      if (typeof URLSearchParams !== 'undefined' && window.location && window.location.search) {
+        const inbound = new URLSearchParams(window.location.search);
+        const qPickup = inbound.get('pickup')?.trim();
+        const qDropoff = inbound.get('dropoff')?.trim();
+        const qPassengers = inbound.get('passengers')?.trim();
+        if (qPickup) {
+          state.booking.pickup = qPickup;
+          const wp = document.getElementById('widgetPickup');
+          const fp = document.getElementById('fleetPickupInput');
+          if (wp) wp.value = qPickup;
+          if (fp) fp.value = qPickup;
+        }
+        if (qDropoff) {
+          state.booking.dropoff = qDropoff;
+          const wd = document.getElementById('widgetDropoff');
+          const fd = document.getElementById('fleetDropoffInput');
+          if (wd) wd.value = qDropoff;
+          if (fd) fd.value = qDropoff;
+        }
+        if (qPassengers) {
+          state.booking.passengers = qPassengers;
+          const wPass = document.getElementById('widgetPassengers');
+          if (wPass) wPass.value = qPassengers;
+        }
+        if (qPickup || qDropoff) {
+          state.booking.confirmedRouteSignature = null;
+          state.booking.bookingType = isOutOfAreaOrAirportLocation(state.booking.dropoff) ? 'airport' : 'local';
+        }
+      }
+    } catch (_) {
+      // Ignore malformed inbound query strings
+    }
+
     navigateTo(initialHash);
 
     // Initialize authenticated user header & badges and dynamic fuel/region quotes

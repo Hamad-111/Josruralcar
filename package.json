@@ -10,7 +10,10 @@
     "start": "node server.js",
     "test:seo": "node scratch/verify_seo.js",
     "test:payment": "node scratch/test_payment_verification_comprehensive.js",
-    "test": "npm run test:payment && npm run test:seo"
+    "test": "npm run test:payment && npm run test:seo",
+    "marketing:build": "node marketing-sites/build-sites.mjs",
+    "marketing:domains": "node marketing-sites/configure-domains.mjs",
+    "marketing:verify": "node marketing-sites/verify-marketing-seo.mjs"
   },
   "devDependencies": {
     "vite": "^6.2.0"
