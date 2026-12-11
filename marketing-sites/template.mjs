@@ -4,7 +4,21 @@
  * for each of the 7 standalone Central Bedfordshire town websites.
  */
 
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { BRAND_CONTACT, FLEET_TIERS } from './sites-data.mjs';
+
+const __tplFile = fileURLToPath(import.meta.url);
+const __tplDir = path.dirname(__tplFile);
+const KEYWORDS_DB_PATH = path.resolve(__tplDir, '..', 'seo', '500-google-seo-keywords.json');
+const KEYWORDS_DB = fs.existsSync(KEYWORDS_DB_PATH)
+  ? JSON.parse(fs.readFileSync(KEYWORDS_DB_PATH, 'utf8')).keywords || []
+  : [];
+
+function getSiteKeywords(folder) {
+  return KEYWORDS_DB.filter(k => k.folder === folder).map(k => k.keyword);
+}
 
 function escapeHtml(str = '') {
   return String(str)
@@ -57,6 +71,7 @@ export function renderJsonLd(site, domainUrl, domainsConfig) {
           opens: '00:00',
           closes: '23:59'
         },
+        knowsAbout: getSiteKeywords(site.folder).slice(0, 25),
         areaServed: [
           ...site.areas.map(a => ({
             '@type': 'City',
@@ -329,6 +344,33 @@ export function renderIndexHtml(site, allSites, domainsConfig) {
 
   const jsonLd = renderJsonLd(site, origin, domainsConfig);
   const firstRoute = site.routes[0];
+  const siteKwList = getSiteKeywords(site.folder);
+  const metaKeywordsStr = siteKwList.length > 0 ? siteKwList.slice(0, 32).join(', ') : site.keywords;
+  const popularSearchPillsHtml = siteKwList
+    .slice(0, 18)
+    .map(kw => {
+      const dest = /luton/i.test(kw)
+        ? 'London Luton Airport (LTN)'
+        : /heathrow/i.test(kw)
+          ? 'London Heathrow Terminal 5 (LHR)'
+          : /stansted/i.test(kw)
+            ? 'London Stansted Airport (STN)'
+            : /gatwick/i.test(kw)
+              ? 'London Gatwick South Terminal (LGW)'
+              : /birmingham/i.test(kw)
+                ? 'Birmingham International Airport (BHX)'
+                : site.defaultDropoff;
+      const veh = /8 seater|7 seater|mpv|minibus/i.test(kw) ? 'mpv' : /estate/i.test(kw) ? 'estate' : undefined;
+      const link = buildBookingDeepLink(mainPrimary, {
+        pickup: site.defaultPickup,
+        dropoff: dest,
+        passengers: veh === 'mpv' ? '5-8 Passengers' : '2 Passengers',
+        vehicle: veh,
+        sourceSlug: site.slug
+      });
+      return `<a class="search-pill" href="${escapeHtml(link)}" target="_blank" rel="noopener noreferrer">🔎 ${escapeHtml(kw)}</a>`;
+    })
+    .join('\n            ');
 
   return `<!DOCTYPE html>
 <html lang="en-GB">
@@ -337,7 +379,7 @@ export function renderIndexHtml(site, allSites, domainsConfig) {
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>${escapeHtml(site.pageTitle)}</title>
   <meta name="description" content="${escapeHtml(site.metaDescription)}" />
-  <meta name="keywords" content="${escapeHtml(site.keywords)}" />
+  <meta name="keywords" content="${escapeHtml(metaKeywordsStr)}" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
   <meta name="author" content="${escapeHtml(BRAND_CONTACT.parentName)}" />
 
@@ -736,6 +778,20 @@ ${jsonLd}
         </div>
         <div class="faq-list">
           ${faqsHtml}
+        </div>
+      </div>
+    </section>
+
+    <!-- Popular Local Searches & Direct Booking Links -->
+    <section class="section section-tint" id="popular-searches">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">QUICK LOCAL SHORTCUTS</span>
+          <h2>Popular ${escapeHtml(site.townName)} Taxi &amp; Airport Searches</h2>
+          <p>Tap any popular local service below to jump straight into our live route calculator on josruralcars.co.uk.</p>
+        </div>
+        <div class="search-pills-wrap">
+            ${popularSearchPillsHtml}
         </div>
       </div>
     </section>
@@ -1428,6 +1484,35 @@ a { color: inherit; }
 .faq-panel p { margin: 0; }
 .faq-item.open .faq-panel { display: block; }
 .faq-item.open .faq-chevron { transform: rotate(180deg); }
+
+/* Popular Local Searches Pills */
+.search-pills-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+.search-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 15px;
+  border-radius: 999px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  color: var(--primary);
+  font-size: 0.86rem;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+}
+.search-pill:hover {
+  transform: translateY(-1px);
+  border-color: var(--primary);
+  background: var(--primary);
+  color: #fff;
+}
 
 /* Footer */
 .site-footer { background: var(--primary); color: rgba(255, 255, 255, 0.85); padding: 56px 0 28px; }

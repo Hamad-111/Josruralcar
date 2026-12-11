@@ -1,0 +1,4517 @@
+{
+  "generatedAt": "2026-12-11T01:52:27.462Z",
+  "totalKeywords": 500,
+  "domains": [
+    "www.josruralcars.co.uk",
+    "www.josruralcars.com",
+    "www.josruralcarssandy.com",
+    "www.josruralcarsbiggleswade.com",
+    "www.josruralcarsshefford.com",
+    "www.josruralcarshenlow.com",
+    "www.josruralcarschicksands.com",
+    "www.josruralcarsarlesey.com",
+    "www.josruralcarsuppercaldecote.com"
+  ],
+  "keywords": [
+    {
+      "id": 1,
+      "keyword": "taxi Sandy",
+      "cluster": "Sandy (SG19) Local & Station",
+      "targetDomain": "www.josruralcarssandy.com",
+      "folder": "01-sandy",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 2,
+      "keyword": "Sandy taxi",
+      "cluster": "Sandy (SG19) Local & Station",
+      "targetDomain": "www.josruralcarssandy.com",
+      "folder": "01-sandy",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 3,
+      "keyword": "Sandy taxis",
+      "cluster": "Sandy (SG19) Local & Station",
+      "targetDomain": "www.josruralcarssandy.com",
+      "folder": "01-sandy",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 4,
+      "keyword": "taxis in Sandy",
+      "cluster": "Sandy (SG19) Local & Station",
+      "targetDomain": "www.josruralcarssandy.com",
+      "folder": "01-sandy",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 5,
+      "keyword": "taxi near me Sandy",
+      "cluster": "Sandy (SG19) Local & Station",
+      "targetDomain": "www.josruralcarssandy.com",
+      "folder": "01-sandy",
+      "intent": "Transactional (High-Conversion)",
+      "priority": "High"
+    },
+    {
+      "id": 6,
+      "keyword": "Sandy taxi number",
+      "cluster": "Sandy (SG19) Local & Station",
+      "targetDomain": "www.josruralcarssandy.com",
+      "folder": "01-sandy",
+      "intent": "Transactional (High-Conversion)",
+      "priority": "High"
+    },
+    {
+      "id": 7,
+      "keyword": "Sandy cab",
+      "cluster": "Sandy (SG19) Local & Station",
+      "targetDomain": "www.josruralcarssandy.com",
+      "folder": "01-sandy",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 8,
+      "keyword": "Sandy cabs",
+      "cluster": "Sandy (SG19) Local & Station",
+      "targetDomain": "www.josruralcarssandy.com",
+      "folder": "01-sandy",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 9,
+      "keyword": "private hire Sandy",
+      "cluster": "Sandy (SG19) Local & Station",
+      "targetDomain": "www.josruralcarssandy.com",
+      "folder": "01-sandy",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 10,
+      "keyword": "minicab Sandy",
+      "cluster": "Sandy (SG19) Local & Station",
+      "targetDomain": "www.josruralcarssandy.com",
+      "folder": "01-sandy",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 11,
+      "keyword": "24 hour taxi Sandy",
+      "cluster": "Sandy (SG19) Local & Station",
+      "targetDomain": "www.josruralcarssandy.com",
+      "folder": "01-sandy",
+      "intent": "Transactional (High-Conversion)",
+      "priority": "High"
+    },
+    {
+      "id": 12,
+      "keyword": "cheap taxi Sandy",
+      "cluster": "Sandy (SG19) Local & Station",
+      "targetDomain": "www.josruralcarssandy.com",
+      "folder": "01-sandy",
+      "intent": "Transactional (High-Conversion)",
+      "priority": "High"
+    },
+    {
+      "id": 13,
+      "keyword": "reliable taxi Sandy",
+      "cluster": "Sandy (SG19) Local & Station",
+      "targetDomain": "www.josruralcarssandy.com",
+      "folder": "01-sandy",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 14,
+      "keyword": "executive car Sandy",
+      "cluster": "Sandy (SG19) Local & Station",
+      "targetDomain": "www.josruralcarssandy.com",
+      "folder": "01-sandy",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 15,
+      "keyword": "taxi Sandy SG19",
+      "cluster": "Sandy (SG19) Local & Station",
+      "targetDomain": "www.josruralcarssandy.com",
+      "folder": "01-sandy",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 16,
+      "keyword": "SG19 taxi",
+      "cluster": "Sandy (SG19) Local & Station",
+      "targetDomain": "www.josruralcarssandy.com",
+      "folder": "01-sandy",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 17,
+      "keyword": "Sandy Bedfordshire taxi",
+      "cluster": "Sandy (SG19) Local & Station",
+      "targetDomain": "www.josruralcarssandy.com",
+      "folder": "01-sandy",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 18,
+      "keyword": "Sandy Central Bedfordshire taxi",
+      "cluster": "Sandy (SG19) Local & Station",
+      "targetDomain": "www.josruralcarssandy.com",
+      "folder": "01-sandy",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 19,
+      "keyword": "Sandy railway station taxi",
+      "cluster": "Sandy (SG19) Local & Station",
+      "targetDomain": "www.josruralcarssandy.com",
+      "folder": "01-sandy",
+      "intent": "Commercial / Landmark",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 20,
+      "keyword": "taxi from Sandy station",
+      "cluster": "Sandy (SG19) Local & Station",
+      "targetDomain": "www.josruralcarssandy.com",
+      "folder": "01-sandy",
+      "intent": "Commercial / Landmark",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 21,
+      "keyword": "Sandy station cab",
+      "cluster": "Sandy (SG19) Local & Station",
+      "targetDomain": "www.josruralcarssandy.com",
+      "folder": "01-sandy",
+      "intent": "Commercial / Landmark",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 22,
+      "keyword": "Sandy station to Biggleswade taxi",
+      "cluster": "Sandy (SG19) Local & Station",
+      "targetDomain": "www.josruralcarssandy.com",
+      "folder": "01-sandy",
+      "intent": "Commercial / Landmark",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 23,
+      "keyword": "Sandy to Biggleswade taxi",
+      "cluster": "Sandy (SG19) Local & Station",
+      "targetDomain": "www.josruralcarssandy.com",
+      "folder": "01-sandy",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 24,
+      "keyword": "Sandy to Potton taxi",
+      "cluster": "Sandy (SG19) Local & Station",
+      "targetDomain": "www.josruralcarssandy.com",
+      "folder": "01-sandy",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 25,
+      "keyword": "Sandy to Bedford taxi",
+      "cluster": "Sandy (SG19) Local & Station",
+      "targetDomain": "www.josruralcarssandy.com",
+      "folder": "01-sandy",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 26,
+      "keyword": "Sandy to Bedford hospital taxi",
+      "cluster": "Sandy (SG19) Local & Station",
+      "targetDomain": "www.josruralcarssandy.com",
+      "folder": "01-sandy",
+      "intent": "Commercial / Landmark",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 27,
+      "keyword": "Sandy to Cambridge taxi",
+      "cluster": "Sandy (SG19) Local & Station",
+      "targetDomain": "www.josruralcarssandy.com",
+      "folder": "01-sandy",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 28,
+      "keyword": "Sandy to Addenbrookes hospital taxi",
+      "cluster": "Sandy (SG19) Local & Station",
+      "targetDomain": "www.josruralcarssandy.com",
+      "folder": "01-sandy",
+      "intent": "Commercial / Landmark",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 29,
+      "keyword": "Sandy to St Neots taxi",
+      "cluster": "Sandy (SG19) Local & Station",
+      "targetDomain": "www.josruralcarssandy.com",
+      "folder": "01-sandy",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 30,
+      "keyword": "Sandy to Hitchin taxi",
+      "cluster": "Sandy (SG19) Local & Station",
+      "targetDomain": "www.josruralcarssandy.com",
+      "folder": "01-sandy",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 31,
+      "keyword": "Beeston Sandy taxi",
+      "cluster": "Sandy (SG19) Local & Station",
+      "targetDomain": "www.josruralcarssandy.com",
+      "folder": "01-sandy",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 32,
+      "keyword": "Beeston SG19 taxi",
+      "cluster": "Sandy (SG19) Local & Station",
+      "targetDomain": "www.josruralcarssandy.com",
+      "folder": "01-sandy",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 33,
+      "keyword": "Seddington taxi",
+      "cluster": "Sandy (SG19) Local & Station",
+      "targetDomain": "www.josruralcarssandy.com",
+      "folder": "01-sandy",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 34,
+      "keyword": "Girtford taxi",
+      "cluster": "Sandy (SG19) Local & Station",
+      "targetDomain": "www.josruralcarssandy.com",
+      "folder": "01-sandy",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 35,
+      "keyword": "Blunham taxi",
+      "cluster": "Sandy (SG19) Local & Station",
+      "targetDomain": "www.josruralcarssandy.com",
+      "folder": "01-sandy",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 36,
+      "keyword": "Moggerhanger taxi",
+      "cluster": "Sandy (SG19) Local & Station",
+      "targetDomain": "www.josruralcarssandy.com",
+      "folder": "01-sandy",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 37,
+      "keyword": "Moggerhanger Park taxi",
+      "cluster": "Sandy (SG19) Local & Station",
+      "targetDomain": "www.josruralcarssandy.com",
+      "folder": "01-sandy",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 38,
+      "keyword": "Tempsford taxi",
+      "cluster": "Sandy (SG19) Local & Station",
+      "targetDomain": "www.josruralcarssandy.com",
+      "folder": "01-sandy",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 39,
+      "keyword": "Everton Bedfordshire taxi",
+      "cluster": "Sandy (SG19) Local & Station",
+      "targetDomain": "www.josruralcarssandy.com",
+      "folder": "01-sandy",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 40,
+      "keyword": "Gamlingay taxi",
+      "cluster": "Sandy (SG19) Local & Station",
+      "targetDomain": "www.josruralcarssandy.com",
+      "folder": "01-sandy",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 41,
+      "keyword": "RSPB The Lodge Sandy taxi",
+      "cluster": "Sandy (SG19) Local & Station",
+      "targetDomain": "www.josruralcarssandy.com",
+      "folder": "01-sandy",
+      "intent": "Commercial / Landmark",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 42,
+      "keyword": "Sandy Market Square taxi",
+      "cluster": "Sandy (SG19) Local & Station",
+      "targetDomain": "www.josruralcarssandy.com",
+      "folder": "01-sandy",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 43,
+      "keyword": "Sandye Place taxi",
+      "cluster": "Sandy (SG19) Local & Station",
+      "targetDomain": "www.josruralcarssandy.com",
+      "folder": "01-sandy",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 44,
+      "keyword": "Sandy to Luton airport taxi",
+      "cluster": "Sandy (SG19) Local & Station",
+      "targetDomain": "www.josruralcarssandy.com",
+      "folder": "01-sandy",
+      "intent": "Airport & Long-Distance",
+      "priority": "High"
+    },
+    {
+      "id": 45,
+      "keyword": "Sandy to Heathrow airport taxi",
+      "cluster": "Sandy (SG19) Local & Station",
+      "targetDomain": "www.josruralcarssandy.com",
+      "folder": "01-sandy",
+      "intent": "Airport & Long-Distance",
+      "priority": "High"
+    },
+    {
+      "id": 46,
+      "keyword": "Sandy to Stansted airport taxi",
+      "cluster": "Sandy (SG19) Local & Station",
+      "targetDomain": "www.josruralcarssandy.com",
+      "folder": "01-sandy",
+      "intent": "Airport & Long-Distance",
+      "priority": "High"
+    },
+    {
+      "id": 47,
+      "keyword": "Sandy to Gatwick airport taxi",
+      "cluster": "Sandy (SG19) Local & Station",
+      "targetDomain": "www.josruralcarssandy.com",
+      "folder": "01-sandy",
+      "intent": "Airport & Long-Distance",
+      "priority": "High"
+    },
+    {
+      "id": 48,
+      "keyword": "Sandy to Birmingham airport taxi",
+      "cluster": "Sandy (SG19) Local & Station",
+      "targetDomain": "www.josruralcarssandy.com",
+      "folder": "01-sandy",
+      "intent": "Airport & Long-Distance",
+      "priority": "High"
+    },
+    {
+      "id": 49,
+      "keyword": "Sandy airport transfer",
+      "cluster": "Sandy (SG19) Local & Station",
+      "targetDomain": "www.josruralcarssandy.com",
+      "folder": "01-sandy",
+      "intent": "Airport & Long-Distance",
+      "priority": "High"
+    },
+    {
+      "id": 50,
+      "keyword": "Sandy 8 seater taxi",
+      "cluster": "Sandy (SG19) Local & Station",
+      "targetDomain": "www.josruralcarssandy.com",
+      "folder": "01-sandy",
+      "intent": "Commercial / Landmark",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 51,
+      "keyword": "Sandy minibus hire with driver",
+      "cluster": "Sandy (SG19) Local & Station",
+      "targetDomain": "www.josruralcarssandy.com",
+      "folder": "01-sandy",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 52,
+      "keyword": "Sandy wedding car taxi",
+      "cluster": "Sandy (SG19) Local & Station",
+      "targetDomain": "www.josruralcarssandy.com",
+      "folder": "01-sandy",
+      "intent": "Commercial / Landmark",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 53,
+      "keyword": "Sandy chauffeur service",
+      "cluster": "Sandy (SG19) Local & Station",
+      "targetDomain": "www.josruralcarssandy.com",
+      "folder": "01-sandy",
+      "intent": "Commercial / Landmark",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 54,
+      "keyword": "Jos Rural Cars Sandy",
+      "cluster": "Sandy (SG19) Local & Station",
+      "targetDomain": "www.josruralcarssandy.com",
+      "folder": "01-sandy",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 55,
+      "keyword": "01767 601-601 Sandy taxi",
+      "cluster": "Sandy (SG19) Local & Station",
+      "targetDomain": "www.josruralcarssandy.com",
+      "folder": "01-sandy",
+      "intent": "Transactional (High-Conversion)",
+      "priority": "High"
+    },
+    {
+      "id": 56,
+      "keyword": "taxi Biggleswade",
+      "cluster": "Biggleswade (SG18) Local & Station",
+      "targetDomain": "www.josruralcarsbiggleswade.com",
+      "folder": "02-biggleswade",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 57,
+      "keyword": "Biggleswade taxi",
+      "cluster": "Biggleswade (SG18) Local & Station",
+      "targetDomain": "www.josruralcarsbiggleswade.com",
+      "folder": "02-biggleswade",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 58,
+      "keyword": "Biggleswade taxis",
+      "cluster": "Biggleswade (SG18) Local & Station",
+      "targetDomain": "www.josruralcarsbiggleswade.com",
+      "folder": "02-biggleswade",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 59,
+      "keyword": "taxis in Biggleswade",
+      "cluster": "Biggleswade (SG18) Local & Station",
+      "targetDomain": "www.josruralcarsbiggleswade.com",
+      "folder": "02-biggleswade",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 60,
+      "keyword": "taxi near me Biggleswade",
+      "cluster": "Biggleswade (SG18) Local & Station",
+      "targetDomain": "www.josruralcarsbiggleswade.com",
+      "folder": "02-biggleswade",
+      "intent": "Transactional (High-Conversion)",
+      "priority": "High"
+    },
+    {
+      "id": 61,
+      "keyword": "Biggleswade taxi number",
+      "cluster": "Biggleswade (SG18) Local & Station",
+      "targetDomain": "www.josruralcarsbiggleswade.com",
+      "folder": "02-biggleswade",
+      "intent": "Transactional (High-Conversion)",
+      "priority": "High"
+    },
+    {
+      "id": 62,
+      "keyword": "Biggleswade cab",
+      "cluster": "Biggleswade (SG18) Local & Station",
+      "targetDomain": "www.josruralcarsbiggleswade.com",
+      "folder": "02-biggleswade",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 63,
+      "keyword": "Biggleswade cabs",
+      "cluster": "Biggleswade (SG18) Local & Station",
+      "targetDomain": "www.josruralcarsbiggleswade.com",
+      "folder": "02-biggleswade",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 64,
+      "keyword": "private hire Biggleswade",
+      "cluster": "Biggleswade (SG18) Local & Station",
+      "targetDomain": "www.josruralcarsbiggleswade.com",
+      "folder": "02-biggleswade",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 65,
+      "keyword": "minicab Biggleswade",
+      "cluster": "Biggleswade (SG18) Local & Station",
+      "targetDomain": "www.josruralcarsbiggleswade.com",
+      "folder": "02-biggleswade",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 66,
+      "keyword": "24 hour taxi Biggleswade",
+      "cluster": "Biggleswade (SG18) Local & Station",
+      "targetDomain": "www.josruralcarsbiggleswade.com",
+      "folder": "02-biggleswade",
+      "intent": "Transactional (High-Conversion)",
+      "priority": "High"
+    },
+    {
+      "id": 67,
+      "keyword": "cheap taxi Biggleswade",
+      "cluster": "Biggleswade (SG18) Local & Station",
+      "targetDomain": "www.josruralcarsbiggleswade.com",
+      "folder": "02-biggleswade",
+      "intent": "Transactional (High-Conversion)",
+      "priority": "High"
+    },
+    {
+      "id": 68,
+      "keyword": "executive taxi Biggleswade",
+      "cluster": "Biggleswade (SG18) Local & Station",
+      "targetDomain": "www.josruralcarsbiggleswade.com",
+      "folder": "02-biggleswade",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 69,
+      "keyword": "chauffeur Biggleswade",
+      "cluster": "Biggleswade (SG18) Local & Station",
+      "targetDomain": "www.josruralcarsbiggleswade.com",
+      "folder": "02-biggleswade",
+      "intent": "Commercial / Landmark",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 70,
+      "keyword": "taxi Biggleswade SG18",
+      "cluster": "Biggleswade (SG18) Local & Station",
+      "targetDomain": "www.josruralcarsbiggleswade.com",
+      "folder": "02-biggleswade",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 71,
+      "keyword": "SG18 taxi",
+      "cluster": "Biggleswade (SG18) Local & Station",
+      "targetDomain": "www.josruralcarsbiggleswade.com",
+      "folder": "02-biggleswade",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 72,
+      "keyword": "Biggleswade Bedfordshire taxi",
+      "cluster": "Biggleswade (SG18) Local & Station",
+      "targetDomain": "www.josruralcarsbiggleswade.com",
+      "folder": "02-biggleswade",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 73,
+      "keyword": "Biggleswade railway station taxi",
+      "cluster": "Biggleswade (SG18) Local & Station",
+      "targetDomain": "www.josruralcarsbiggleswade.com",
+      "folder": "02-biggleswade",
+      "intent": "Commercial / Landmark",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 74,
+      "keyword": "taxi from Biggleswade station",
+      "cluster": "Biggleswade (SG18) Local & Station",
+      "targetDomain": "www.josruralcarsbiggleswade.com",
+      "folder": "02-biggleswade",
+      "intent": "Commercial / Landmark",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 75,
+      "keyword": "Biggleswade station cab",
+      "cluster": "Biggleswade (SG18) Local & Station",
+      "targetDomain": "www.josruralcarsbiggleswade.com",
+      "folder": "02-biggleswade",
+      "intent": "Commercial / Landmark",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 76,
+      "keyword": "Biggleswade Market Square taxi",
+      "cluster": "Biggleswade (SG18) Local & Station",
+      "targetDomain": "www.josruralcarsbiggleswade.com",
+      "folder": "02-biggleswade",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 77,
+      "keyword": "Kings Reach Biggleswade taxi",
+      "cluster": "Biggleswade (SG18) Local & Station",
+      "targetDomain": "www.josruralcarsbiggleswade.com",
+      "folder": "02-biggleswade",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 78,
+      "keyword": "A1 Retail Park Biggleswade taxi",
+      "cluster": "Biggleswade (SG18) Local & Station",
+      "targetDomain": "www.josruralcarsbiggleswade.com",
+      "folder": "02-biggleswade",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 79,
+      "keyword": "Stratton Business Park taxi",
+      "cluster": "Biggleswade (SG18) Local & Station",
+      "targetDomain": "www.josruralcarsbiggleswade.com",
+      "folder": "02-biggleswade",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 80,
+      "keyword": "Shortmead Street Biggleswade taxi",
+      "cluster": "Biggleswade (SG18) Local & Station",
+      "targetDomain": "www.josruralcarsbiggleswade.com",
+      "folder": "02-biggleswade",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 81,
+      "keyword": "London Road Biggleswade taxi",
+      "cluster": "Biggleswade (SG18) Local & Station",
+      "targetDomain": "www.josruralcarsbiggleswade.com",
+      "folder": "02-biggleswade",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 82,
+      "keyword": "Shuttleworth House taxi",
+      "cluster": "Biggleswade (SG18) Local & Station",
+      "targetDomain": "www.josruralcarsbiggleswade.com",
+      "folder": "02-biggleswade",
+      "intent": "Commercial / Landmark",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 83,
+      "keyword": "Shuttleworth airshow taxi",
+      "cluster": "Biggleswade (SG18) Local & Station",
+      "targetDomain": "www.josruralcarsbiggleswade.com",
+      "folder": "02-biggleswade",
+      "intent": "Commercial / Landmark",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 84,
+      "keyword": "Old Warden taxi",
+      "cluster": "Biggleswade (SG18) Local & Station",
+      "targetDomain": "www.josruralcarsbiggleswade.com",
+      "folder": "02-biggleswade",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 85,
+      "keyword": "Jordans Mill taxi",
+      "cluster": "Biggleswade (SG18) Local & Station",
+      "targetDomain": "www.josruralcarsbiggleswade.com",
+      "folder": "02-biggleswade",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 86,
+      "keyword": "Langford Bedfordshire taxi",
+      "cluster": "Biggleswade (SG18) Local & Station",
+      "targetDomain": "www.josruralcarsbiggleswade.com",
+      "folder": "02-biggleswade",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 87,
+      "keyword": "Dunton Bedfordshire taxi",
+      "cluster": "Biggleswade (SG18) Local & Station",
+      "targetDomain": "www.josruralcarsbiggleswade.com",
+      "folder": "02-biggleswade",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 88,
+      "keyword": "Sutton Bedfordshire taxi",
+      "cluster": "Biggleswade (SG18) Local & Station",
+      "targetDomain": "www.josruralcarsbiggleswade.com",
+      "folder": "02-biggleswade",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 89,
+      "keyword": "Eyeworth taxi",
+      "cluster": "Biggleswade (SG18) Local & Station",
+      "targetDomain": "www.josruralcarsbiggleswade.com",
+      "folder": "02-biggleswade",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 90,
+      "keyword": "Wrestlingworth taxi",
+      "cluster": "Biggleswade (SG18) Local & Station",
+      "targetDomain": "www.josruralcarsbiggleswade.com",
+      "folder": "02-biggleswade",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 91,
+      "keyword": "Biggleswade to Sandy taxi",
+      "cluster": "Biggleswade (SG18) Local & Station",
+      "targetDomain": "www.josruralcarsbiggleswade.com",
+      "folder": "02-biggleswade",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 92,
+      "keyword": "Biggleswade to Potton taxi",
+      "cluster": "Biggleswade (SG18) Local & Station",
+      "targetDomain": "www.josruralcarsbiggleswade.com",
+      "folder": "02-biggleswade",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 93,
+      "keyword": "Biggleswade to Shefford taxi",
+      "cluster": "Biggleswade (SG18) Local & Station",
+      "targetDomain": "www.josruralcarsbiggleswade.com",
+      "folder": "02-biggleswade",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 94,
+      "keyword": "Biggleswade to Hitchin taxi",
+      "cluster": "Biggleswade (SG18) Local & Station",
+      "targetDomain": "www.josruralcarsbiggleswade.com",
+      "folder": "02-biggleswade",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 95,
+      "keyword": "Biggleswade to Bedford taxi",
+      "cluster": "Biggleswade (SG18) Local & Station",
+      "targetDomain": "www.josruralcarsbiggleswade.com",
+      "folder": "02-biggleswade",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 96,
+      "keyword": "Biggleswade to Cambridge taxi",
+      "cluster": "Biggleswade (SG18) Local & Station",
+      "targetDomain": "www.josruralcarsbiggleswade.com",
+      "folder": "02-biggleswade",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 97,
+      "keyword": "Biggleswade to Lister Hospital taxi",
+      "cluster": "Biggleswade (SG18) Local & Station",
+      "targetDomain": "www.josruralcarsbiggleswade.com",
+      "folder": "02-biggleswade",
+      "intent": "Commercial / Landmark",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 98,
+      "keyword": "Biggleswade to Luton airport taxi",
+      "cluster": "Biggleswade (SG18) Local & Station",
+      "targetDomain": "www.josruralcarsbiggleswade.com",
+      "folder": "02-biggleswade",
+      "intent": "Airport & Long-Distance",
+      "priority": "High"
+    },
+    {
+      "id": 99,
+      "keyword": "Biggleswade to Heathrow airport taxi",
+      "cluster": "Biggleswade (SG18) Local & Station",
+      "targetDomain": "www.josruralcarsbiggleswade.com",
+      "folder": "02-biggleswade",
+      "intent": "Airport & Long-Distance",
+      "priority": "High"
+    },
+    {
+      "id": 100,
+      "keyword": "Biggleswade to Stansted airport taxi",
+      "cluster": "Biggleswade (SG18) Local & Station",
+      "targetDomain": "www.josruralcarsbiggleswade.com",
+      "folder": "02-biggleswade",
+      "intent": "Airport & Long-Distance",
+      "priority": "High"
+    },
+    {
+      "id": 101,
+      "keyword": "Biggleswade to Gatwick airport taxi",
+      "cluster": "Biggleswade (SG18) Local & Station",
+      "targetDomain": "www.josruralcarsbiggleswade.com",
+      "folder": "02-biggleswade",
+      "intent": "Airport & Long-Distance",
+      "priority": "High"
+    },
+    {
+      "id": 102,
+      "keyword": "Biggleswade to Birmingham airport taxi",
+      "cluster": "Biggleswade (SG18) Local & Station",
+      "targetDomain": "www.josruralcarsbiggleswade.com",
+      "folder": "02-biggleswade",
+      "intent": "Airport & Long-Distance",
+      "priority": "High"
+    },
+    {
+      "id": 103,
+      "keyword": "Biggleswade to London City airport taxi",
+      "cluster": "Biggleswade (SG18) Local & Station",
+      "targetDomain": "www.josruralcarsbiggleswade.com",
+      "folder": "02-biggleswade",
+      "intent": "Airport & Long-Distance",
+      "priority": "High"
+    },
+    {
+      "id": 104,
+      "keyword": "Biggleswade airport transfers",
+      "cluster": "Biggleswade (SG18) Local & Station",
+      "targetDomain": "www.josruralcarsbiggleswade.com",
+      "folder": "02-biggleswade",
+      "intent": "Airport & Long-Distance",
+      "priority": "High"
+    },
+    {
+      "id": 105,
+      "keyword": "Biggleswade 8 seater taxi",
+      "cluster": "Biggleswade (SG18) Local & Station",
+      "targetDomain": "www.josruralcarsbiggleswade.com",
+      "folder": "02-biggleswade",
+      "intent": "Commercial / Landmark",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 106,
+      "keyword": "Biggleswade 7 seater taxi",
+      "cluster": "Biggleswade (SG18) Local & Station",
+      "targetDomain": "www.josruralcarsbiggleswade.com",
+      "folder": "02-biggleswade",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 107,
+      "keyword": "Biggleswade minibus taxi",
+      "cluster": "Biggleswade (SG18) Local & Station",
+      "targetDomain": "www.josruralcarsbiggleswade.com",
+      "folder": "02-biggleswade",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 108,
+      "keyword": "Biggleswade corporate taxi",
+      "cluster": "Biggleswade (SG18) Local & Station",
+      "targetDomain": "www.josruralcarsbiggleswade.com",
+      "folder": "02-biggleswade",
+      "intent": "Commercial / Landmark",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 109,
+      "keyword": "Jos Rural Cars Biggleswade",
+      "cluster": "Biggleswade (SG18) Local & Station",
+      "targetDomain": "www.josruralcarsbiggleswade.com",
+      "folder": "02-biggleswade",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 110,
+      "keyword": "01767 601-601 Biggleswade taxi",
+      "cluster": "Biggleswade (SG18) Local & Station",
+      "targetDomain": "www.josruralcarsbiggleswade.com",
+      "folder": "02-biggleswade",
+      "intent": "Transactional (High-Conversion)",
+      "priority": "High"
+    },
+    {
+      "id": 111,
+      "keyword": "taxi Shefford",
+      "cluster": "Shefford (SG17) Local & Villages",
+      "targetDomain": "www.josruralcarsshefford.com",
+      "folder": "03-shefford",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 112,
+      "keyword": "Shefford taxi",
+      "cluster": "Shefford (SG17) Local & Villages",
+      "targetDomain": "www.josruralcarsshefford.com",
+      "folder": "03-shefford",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 113,
+      "keyword": "Shefford taxis",
+      "cluster": "Shefford (SG17) Local & Villages",
+      "targetDomain": "www.josruralcarsshefford.com",
+      "folder": "03-shefford",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 114,
+      "keyword": "taxis in Shefford",
+      "cluster": "Shefford (SG17) Local & Villages",
+      "targetDomain": "www.josruralcarsshefford.com",
+      "folder": "03-shefford",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 115,
+      "keyword": "taxi near me Shefford",
+      "cluster": "Shefford (SG17) Local & Villages",
+      "targetDomain": "www.josruralcarsshefford.com",
+      "folder": "03-shefford",
+      "intent": "Transactional (High-Conversion)",
+      "priority": "High"
+    },
+    {
+      "id": 116,
+      "keyword": "Shefford taxi number",
+      "cluster": "Shefford (SG17) Local & Villages",
+      "targetDomain": "www.josruralcarsshefford.com",
+      "folder": "03-shefford",
+      "intent": "Transactional (High-Conversion)",
+      "priority": "High"
+    },
+    {
+      "id": 117,
+      "keyword": "Shefford cab",
+      "cluster": "Shefford (SG17) Local & Villages",
+      "targetDomain": "www.josruralcarsshefford.com",
+      "folder": "03-shefford",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 118,
+      "keyword": "Shefford cabs",
+      "cluster": "Shefford (SG17) Local & Villages",
+      "targetDomain": "www.josruralcarsshefford.com",
+      "folder": "03-shefford",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 119,
+      "keyword": "private hire Shefford",
+      "cluster": "Shefford (SG17) Local & Villages",
+      "targetDomain": "www.josruralcarsshefford.com",
+      "folder": "03-shefford",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 120,
+      "keyword": "minicab Shefford",
+      "cluster": "Shefford (SG17) Local & Villages",
+      "targetDomain": "www.josruralcarsshefford.com",
+      "folder": "03-shefford",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 121,
+      "keyword": "24 hour taxi Shefford",
+      "cluster": "Shefford (SG17) Local & Villages",
+      "targetDomain": "www.josruralcarsshefford.com",
+      "folder": "03-shefford",
+      "intent": "Transactional (High-Conversion)",
+      "priority": "High"
+    },
+    {
+      "id": 122,
+      "keyword": "local taxi Shefford",
+      "cluster": "Shefford (SG17) Local & Villages",
+      "targetDomain": "www.josruralcarsshefford.com",
+      "folder": "03-shefford",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 123,
+      "keyword": "taxi Shefford SG17",
+      "cluster": "Shefford (SG17) Local & Villages",
+      "targetDomain": "www.josruralcarsshefford.com",
+      "folder": "03-shefford",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 124,
+      "keyword": "SG17 taxi",
+      "cluster": "Shefford (SG17) Local & Villages",
+      "targetDomain": "www.josruralcarsshefford.com",
+      "folder": "03-shefford",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 125,
+      "keyword": "Shefford Bedfordshire taxi",
+      "cluster": "Shefford (SG17) Local & Villages",
+      "targetDomain": "www.josruralcarsshefford.com",
+      "folder": "03-shefford",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 126,
+      "keyword": "Shefford High Street taxi",
+      "cluster": "Shefford (SG17) Local & Villages",
+      "targetDomain": "www.josruralcarsshefford.com",
+      "folder": "03-shefford",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 127,
+      "keyword": "Campton taxi",
+      "cluster": "Shefford (SG17) Local & Villages",
+      "targetDomain": "www.josruralcarsshefford.com",
+      "folder": "03-shefford",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 128,
+      "keyword": "Campton SG17 taxi",
+      "cluster": "Shefford (SG17) Local & Villages",
+      "targetDomain": "www.josruralcarsshefford.com",
+      "folder": "03-shefford",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 129,
+      "keyword": "Clifton Bedfordshire taxi",
+      "cluster": "Shefford (SG17) Local & Villages",
+      "targetDomain": "www.josruralcarsshefford.com",
+      "folder": "03-shefford",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 130,
+      "keyword": "Meppershall taxi",
+      "cluster": "Shefford (SG17) Local & Villages",
+      "targetDomain": "www.josruralcarsshefford.com",
+      "folder": "03-shefford",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 131,
+      "keyword": "Stanford Bedfordshire taxi",
+      "cluster": "Shefford (SG17) Local & Villages",
+      "targetDomain": "www.josruralcarsshefford.com",
+      "folder": "03-shefford",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 132,
+      "keyword": "Southill taxi",
+      "cluster": "Shefford (SG17) Local & Villages",
+      "targetDomain": "www.josruralcarsshefford.com",
+      "folder": "03-shefford",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 133,
+      "keyword": "Southill Park wedding taxi",
+      "cluster": "Shefford (SG17) Local & Villages",
+      "targetDomain": "www.josruralcarsshefford.com",
+      "folder": "03-shefford",
+      "intent": "Commercial / Landmark",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 134,
+      "keyword": "Broom SG18 taxi",
+      "cluster": "Shefford (SG17) Local & Villages",
+      "targetDomain": "www.josruralcarsshefford.com",
+      "folder": "03-shefford",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 135,
+      "keyword": "Haynes Bedfordshire taxi",
+      "cluster": "Shefford (SG17) Local & Villages",
+      "targetDomain": "www.josruralcarsshefford.com",
+      "folder": "03-shefford",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 136,
+      "keyword": "Haynes Park wedding taxi",
+      "cluster": "Shefford (SG17) Local & Villages",
+      "targetDomain": "www.josruralcarsshefford.com",
+      "folder": "03-shefford",
+      "intent": "Commercial / Landmark",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 137,
+      "keyword": "Deadmans Cross taxi",
+      "cluster": "Shefford (SG17) Local & Villages",
+      "targetDomain": "www.josruralcarsshefford.com",
+      "folder": "03-shefford",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 138,
+      "keyword": "Shefford to Arlesey station taxi",
+      "cluster": "Shefford (SG17) Local & Villages",
+      "targetDomain": "www.josruralcarsshefford.com",
+      "folder": "03-shefford",
+      "intent": "Commercial / Landmark",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 139,
+      "keyword": "Shefford to Biggleswade station taxi",
+      "cluster": "Shefford (SG17) Local & Villages",
+      "targetDomain": "www.josruralcarsshefford.com",
+      "folder": "03-shefford",
+      "intent": "Commercial / Landmark",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 140,
+      "keyword": "Shefford to Flitwick station taxi",
+      "cluster": "Shefford (SG17) Local & Villages",
+      "targetDomain": "www.josruralcarsshefford.com",
+      "folder": "03-shefford",
+      "intent": "Commercial / Landmark",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 141,
+      "keyword": "Shefford to Hitchin taxi",
+      "cluster": "Shefford (SG17) Local & Villages",
+      "targetDomain": "www.josruralcarsshefford.com",
+      "folder": "03-shefford",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 142,
+      "keyword": "Shefford to Bedford taxi",
+      "cluster": "Shefford (SG17) Local & Villages",
+      "targetDomain": "www.josruralcarsshefford.com",
+      "folder": "03-shefford",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 143,
+      "keyword": "Shefford to Lister Hospital taxi",
+      "cluster": "Shefford (SG17) Local & Villages",
+      "targetDomain": "www.josruralcarsshefford.com",
+      "folder": "03-shefford",
+      "intent": "Commercial / Landmark",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 144,
+      "keyword": "Shefford to Bedford Hospital taxi",
+      "cluster": "Shefford (SG17) Local & Villages",
+      "targetDomain": "www.josruralcarsshefford.com",
+      "folder": "03-shefford",
+      "intent": "Commercial / Landmark",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 145,
+      "keyword": "Shefford to Luton airport taxi",
+      "cluster": "Shefford (SG17) Local & Villages",
+      "targetDomain": "www.josruralcarsshefford.com",
+      "folder": "03-shefford",
+      "intent": "Airport & Long-Distance",
+      "priority": "High"
+    },
+    {
+      "id": 146,
+      "keyword": "Shefford to Heathrow airport taxi",
+      "cluster": "Shefford (SG17) Local & Villages",
+      "targetDomain": "www.josruralcarsshefford.com",
+      "folder": "03-shefford",
+      "intent": "Airport & Long-Distance",
+      "priority": "High"
+    },
+    {
+      "id": 147,
+      "keyword": "Shefford to Stansted airport taxi",
+      "cluster": "Shefford (SG17) Local & Villages",
+      "targetDomain": "www.josruralcarsshefford.com",
+      "folder": "03-shefford",
+      "intent": "Airport & Long-Distance",
+      "priority": "High"
+    },
+    {
+      "id": 148,
+      "keyword": "Shefford to Gatwick airport taxi",
+      "cluster": "Shefford (SG17) Local & Villages",
+      "targetDomain": "www.josruralcarsshefford.com",
+      "folder": "03-shefford",
+      "intent": "Airport & Long-Distance",
+      "priority": "High"
+    },
+    {
+      "id": 149,
+      "keyword": "Shefford to Birmingham airport taxi",
+      "cluster": "Shefford (SG17) Local & Villages",
+      "targetDomain": "www.josruralcarsshefford.com",
+      "folder": "03-shefford",
+      "intent": "Airport & Long-Distance",
+      "priority": "High"
+    },
+    {
+      "id": 150,
+      "keyword": "Shefford airport transfers",
+      "cluster": "Shefford (SG17) Local & Villages",
+      "targetDomain": "www.josruralcarsshefford.com",
+      "folder": "03-shefford",
+      "intent": "Airport & Long-Distance",
+      "priority": "High"
+    },
+    {
+      "id": 151,
+      "keyword": "Campton to Luton airport taxi",
+      "cluster": "Shefford (SG17) Local & Villages",
+      "targetDomain": "www.josruralcarsshefford.com",
+      "folder": "03-shefford",
+      "intent": "Airport & Long-Distance",
+      "priority": "High"
+    },
+    {
+      "id": 152,
+      "keyword": "Clifton to Luton airport taxi",
+      "cluster": "Shefford (SG17) Local & Villages",
+      "targetDomain": "www.josruralcarsshefford.com",
+      "folder": "03-shefford",
+      "intent": "Airport & Long-Distance",
+      "priority": "High"
+    },
+    {
+      "id": 153,
+      "keyword": "Meppershall to Luton airport taxi",
+      "cluster": "Shefford (SG17) Local & Villages",
+      "targetDomain": "www.josruralcarsshefford.com",
+      "folder": "03-shefford",
+      "intent": "Airport & Long-Distance",
+      "priority": "High"
+    },
+    {
+      "id": 154,
+      "keyword": "Shefford 8 seater taxi",
+      "cluster": "Shefford (SG17) Local & Villages",
+      "targetDomain": "www.josruralcarsshefford.com",
+      "folder": "03-shefford",
+      "intent": "Commercial / Landmark",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 155,
+      "keyword": "Shefford MPV taxi",
+      "cluster": "Shefford (SG17) Local & Villages",
+      "targetDomain": "www.josruralcarsshefford.com",
+      "folder": "03-shefford",
+      "intent": "Commercial / Landmark",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 156,
+      "keyword": "Shefford executive car",
+      "cluster": "Shefford (SG17) Local & Villages",
+      "targetDomain": "www.josruralcarsshefford.com",
+      "folder": "03-shefford",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 157,
+      "keyword": "Shefford chauffeur",
+      "cluster": "Shefford (SG17) Local & Villages",
+      "targetDomain": "www.josruralcarsshefford.com",
+      "folder": "03-shefford",
+      "intent": "Commercial / Landmark",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 158,
+      "keyword": "Shefford school run taxi",
+      "cluster": "Shefford (SG17) Local & Villages",
+      "targetDomain": "www.josruralcarsshefford.com",
+      "folder": "03-shefford",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 159,
+      "keyword": "Jos Rural Cars Shefford",
+      "cluster": "Shefford (SG17) Local & Villages",
+      "targetDomain": "www.josruralcarsshefford.com",
+      "folder": "03-shefford",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 160,
+      "keyword": "01462 667-667 Shefford taxi",
+      "cluster": "Shefford (SG17) Local & Villages",
+      "targetDomain": "www.josruralcarsshefford.com",
+      "folder": "03-shefford",
+      "intent": "Transactional (High-Conversion)",
+      "priority": "High"
+    },
+    {
+      "id": 161,
+      "keyword": "taxi Henlow",
+      "cluster": "Henlow (SG16) & Champneys Spa",
+      "targetDomain": "www.josruralcarshenlow.com",
+      "folder": "04-henlow",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 162,
+      "keyword": "Henlow taxi",
+      "cluster": "Henlow (SG16) & Champneys Spa",
+      "targetDomain": "www.josruralcarshenlow.com",
+      "folder": "04-henlow",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 163,
+      "keyword": "Henlow taxis",
+      "cluster": "Henlow (SG16) & Champneys Spa",
+      "targetDomain": "www.josruralcarshenlow.com",
+      "folder": "04-henlow",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 164,
+      "keyword": "taxis in Henlow",
+      "cluster": "Henlow (SG16) & Champneys Spa",
+      "targetDomain": "www.josruralcarshenlow.com",
+      "folder": "04-henlow",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 165,
+      "keyword": "taxi near me Henlow",
+      "cluster": "Henlow (SG16) & Champneys Spa",
+      "targetDomain": "www.josruralcarshenlow.com",
+      "folder": "04-henlow",
+      "intent": "Transactional (High-Conversion)",
+      "priority": "High"
+    },
+    {
+      "id": 166,
+      "keyword": "Henlow taxi number",
+      "cluster": "Henlow (SG16) & Champneys Spa",
+      "targetDomain": "www.josruralcarshenlow.com",
+      "folder": "04-henlow",
+      "intent": "Transactional (High-Conversion)",
+      "priority": "High"
+    },
+    {
+      "id": 167,
+      "keyword": "Henlow cab",
+      "cluster": "Henlow (SG16) & Champneys Spa",
+      "targetDomain": "www.josruralcarshenlow.com",
+      "folder": "04-henlow",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 168,
+      "keyword": "Henlow cabs",
+      "cluster": "Henlow (SG16) & Champneys Spa",
+      "targetDomain": "www.josruralcarshenlow.com",
+      "folder": "04-henlow",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 169,
+      "keyword": "private hire Henlow",
+      "cluster": "Henlow (SG16) & Champneys Spa",
+      "targetDomain": "www.josruralcarshenlow.com",
+      "folder": "04-henlow",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 170,
+      "keyword": "minicab Henlow",
+      "cluster": "Henlow (SG16) & Champneys Spa",
+      "targetDomain": "www.josruralcarshenlow.com",
+      "folder": "04-henlow",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 171,
+      "keyword": "24 hour taxi Henlow",
+      "cluster": "Henlow (SG16) & Champneys Spa",
+      "targetDomain": "www.josruralcarshenlow.com",
+      "folder": "04-henlow",
+      "intent": "Transactional (High-Conversion)",
+      "priority": "High"
+    },
+    {
+      "id": 172,
+      "keyword": "taxi Henlow SG16",
+      "cluster": "Henlow (SG16) & Champneys Spa",
+      "targetDomain": "www.josruralcarshenlow.com",
+      "folder": "04-henlow",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 173,
+      "keyword": "SG16 taxi",
+      "cluster": "Henlow (SG16) & Champneys Spa",
+      "targetDomain": "www.josruralcarshenlow.com",
+      "folder": "04-henlow",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 174,
+      "keyword": "Henlow Bedfordshire taxi",
+      "cluster": "Henlow (SG16) & Champneys Spa",
+      "targetDomain": "www.josruralcarshenlow.com",
+      "folder": "04-henlow",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 175,
+      "keyword": "Henlow Camp taxi",
+      "cluster": "Henlow (SG16) & Champneys Spa",
+      "targetDomain": "www.josruralcarshenlow.com",
+      "folder": "04-henlow",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 176,
+      "keyword": "RAF Henlow taxi",
+      "cluster": "Henlow (SG16) & Champneys Spa",
+      "targetDomain": "www.josruralcarshenlow.com",
+      "folder": "04-henlow",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 177,
+      "keyword": "Henlow Village taxi",
+      "cluster": "Henlow (SG16) & Champneys Spa",
+      "targetDomain": "www.josruralcarshenlow.com",
+      "folder": "04-henlow",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 178,
+      "keyword": "Champneys Henlow taxi",
+      "cluster": "Henlow (SG16) & Champneys Spa",
+      "targetDomain": "www.josruralcarshenlow.com",
+      "folder": "04-henlow",
+      "intent": "Commercial / Landmark",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 179,
+      "keyword": "taxi to Champneys Henlow",
+      "cluster": "Henlow (SG16) & Champneys Spa",
+      "targetDomain": "www.josruralcarshenlow.com",
+      "folder": "04-henlow",
+      "intent": "Commercial / Landmark",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 180,
+      "keyword": "Champneys Henlow chauffeur",
+      "cluster": "Henlow (SG16) & Champneys Spa",
+      "targetDomain": "www.josruralcarshenlow.com",
+      "folder": "04-henlow",
+      "intent": "Commercial / Landmark",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 181,
+      "keyword": "Champneys Henlow to Arlesey station",
+      "cluster": "Henlow (SG16) & Champneys Spa",
+      "targetDomain": "www.josruralcarshenlow.com",
+      "folder": "04-henlow",
+      "intent": "Commercial / Landmark",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 182,
+      "keyword": "Champneys Henlow to Hitchin station",
+      "cluster": "Henlow (SG16) & Champneys Spa",
+      "targetDomain": "www.josruralcarshenlow.com",
+      "folder": "04-henlow",
+      "intent": "Commercial / Landmark",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 183,
+      "keyword": "Champneys Henlow to Heathrow taxi",
+      "cluster": "Henlow (SG16) & Champneys Spa",
+      "targetDomain": "www.josruralcarshenlow.com",
+      "folder": "04-henlow",
+      "intent": "Airport & Long-Distance",
+      "priority": "High"
+    },
+    {
+      "id": 184,
+      "keyword": "Champneys Henlow to Luton airport",
+      "cluster": "Henlow (SG16) & Champneys Spa",
+      "targetDomain": "www.josruralcarshenlow.com",
+      "folder": "04-henlow",
+      "intent": "Airport & Long-Distance",
+      "priority": "High"
+    },
+    {
+      "id": 185,
+      "keyword": "Champneys Henlow to London taxi",
+      "cluster": "Henlow (SG16) & Champneys Spa",
+      "targetDomain": "www.josruralcarshenlow.com",
+      "folder": "04-henlow",
+      "intent": "Commercial / Landmark",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 186,
+      "keyword": "Champneys Henlow 8 seater MPV",
+      "cluster": "Henlow (SG16) & Champneys Spa",
+      "targetDomain": "www.josruralcarshenlow.com",
+      "folder": "04-henlow",
+      "intent": "Commercial / Landmark",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 187,
+      "keyword": "Lower Stondon taxi",
+      "cluster": "Henlow (SG16) & Champneys Spa",
+      "targetDomain": "www.josruralcarshenlow.com",
+      "folder": "04-henlow",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 188,
+      "keyword": "Lower Stondon SG16 taxi",
+      "cluster": "Henlow (SG16) & Champneys Spa",
+      "targetDomain": "www.josruralcarshenlow.com",
+      "folder": "04-henlow",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 189,
+      "keyword": "Upper Stondon taxi",
+      "cluster": "Henlow (SG16) & Champneys Spa",
+      "targetDomain": "www.josruralcarshenlow.com",
+      "folder": "04-henlow",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 190,
+      "keyword": "Stondon taxi",
+      "cluster": "Henlow (SG16) & Champneys Spa",
+      "targetDomain": "www.josruralcarshenlow.com",
+      "folder": "04-henlow",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 191,
+      "keyword": "Mount Pleasant Golf Club taxi",
+      "cluster": "Henlow (SG16) & Champneys Spa",
+      "targetDomain": "www.josruralcarshenlow.com",
+      "folder": "04-henlow",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 192,
+      "keyword": "Shillington taxi",
+      "cluster": "Henlow (SG16) & Champneys Spa",
+      "targetDomain": "www.josruralcarshenlow.com",
+      "folder": "04-henlow",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 193,
+      "keyword": "Pirton taxi",
+      "cluster": "Henlow (SG16) & Champneys Spa",
+      "targetDomain": "www.josruralcarshenlow.com",
+      "folder": "04-henlow",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 194,
+      "keyword": "Henlow to Arlesey station taxi",
+      "cluster": "Henlow (SG16) & Champneys Spa",
+      "targetDomain": "www.josruralcarshenlow.com",
+      "folder": "04-henlow",
+      "intent": "Commercial / Landmark",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 195,
+      "keyword": "Henlow to Hitchin taxi",
+      "cluster": "Henlow (SG16) & Champneys Spa",
+      "targetDomain": "www.josruralcarshenlow.com",
+      "folder": "04-henlow",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 196,
+      "keyword": "Henlow to Letchworth taxi",
+      "cluster": "Henlow (SG16) & Champneys Spa",
+      "targetDomain": "www.josruralcarshenlow.com",
+      "folder": "04-henlow",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 197,
+      "keyword": "Henlow to Biggleswade taxi",
+      "cluster": "Henlow (SG16) & Champneys Spa",
+      "targetDomain": "www.josruralcarshenlow.com",
+      "folder": "04-henlow",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 198,
+      "keyword": "Henlow to Shefford taxi",
+      "cluster": "Henlow (SG16) & Champneys Spa",
+      "targetDomain": "www.josruralcarshenlow.com",
+      "folder": "04-henlow",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 199,
+      "keyword": "Henlow to Lister Hospital taxi",
+      "cluster": "Henlow (SG16) & Champneys Spa",
+      "targetDomain": "www.josruralcarshenlow.com",
+      "folder": "04-henlow",
+      "intent": "Commercial / Landmark",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 200,
+      "keyword": "Henlow to Luton airport taxi",
+      "cluster": "Henlow (SG16) & Champneys Spa",
+      "targetDomain": "www.josruralcarshenlow.com",
+      "folder": "04-henlow",
+      "intent": "Airport & Long-Distance",
+      "priority": "High"
+    },
+    {
+      "id": 201,
+      "keyword": "Henlow to Stansted airport taxi",
+      "cluster": "Henlow (SG16) & Champneys Spa",
+      "targetDomain": "www.josruralcarshenlow.com",
+      "folder": "04-henlow",
+      "intent": "Airport & Long-Distance",
+      "priority": "High"
+    },
+    {
+      "id": 202,
+      "keyword": "Henlow to Heathrow airport taxi",
+      "cluster": "Henlow (SG16) & Champneys Spa",
+      "targetDomain": "www.josruralcarshenlow.com",
+      "folder": "04-henlow",
+      "intent": "Airport & Long-Distance",
+      "priority": "High"
+    },
+    {
+      "id": 203,
+      "keyword": "Henlow to Gatwick airport taxi",
+      "cluster": "Henlow (SG16) & Champneys Spa",
+      "targetDomain": "www.josruralcarshenlow.com",
+      "folder": "04-henlow",
+      "intent": "Airport & Long-Distance",
+      "priority": "High"
+    },
+    {
+      "id": 204,
+      "keyword": "Henlow to Birmingham airport taxi",
+      "cluster": "Henlow (SG16) & Champneys Spa",
+      "targetDomain": "www.josruralcarshenlow.com",
+      "folder": "04-henlow",
+      "intent": "Airport & Long-Distance",
+      "priority": "High"
+    },
+    {
+      "id": 205,
+      "keyword": "Lower Stondon to Luton airport taxi",
+      "cluster": "Henlow (SG16) & Champneys Spa",
+      "targetDomain": "www.josruralcarshenlow.com",
+      "folder": "04-henlow",
+      "intent": "Airport & Long-Distance",
+      "priority": "High"
+    },
+    {
+      "id": 206,
+      "keyword": "Lower Stondon to Arlesey station taxi",
+      "cluster": "Henlow (SG16) & Champneys Spa",
+      "targetDomain": "www.josruralcarshenlow.com",
+      "folder": "04-henlow",
+      "intent": "Commercial / Landmark",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 207,
+      "keyword": "Lower Stondon to Heathrow taxi",
+      "cluster": "Henlow (SG16) & Champneys Spa",
+      "targetDomain": "www.josruralcarshenlow.com",
+      "folder": "04-henlow",
+      "intent": "Airport & Long-Distance",
+      "priority": "High"
+    },
+    {
+      "id": 208,
+      "keyword": "Henlow airport transfers",
+      "cluster": "Henlow (SG16) & Champneys Spa",
+      "targetDomain": "www.josruralcarshenlow.com",
+      "folder": "04-henlow",
+      "intent": "Airport & Long-Distance",
+      "priority": "High"
+    },
+    {
+      "id": 209,
+      "keyword": "Henlow 8 seater taxi",
+      "cluster": "Henlow (SG16) & Champneys Spa",
+      "targetDomain": "www.josruralcarshenlow.com",
+      "folder": "04-henlow",
+      "intent": "Commercial / Landmark",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 210,
+      "keyword": "Henlow executive car",
+      "cluster": "Henlow (SG16) & Champneys Spa",
+      "targetDomain": "www.josruralcarshenlow.com",
+      "folder": "04-henlow",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 211,
+      "keyword": "Henlow luxury Mercedes taxi",
+      "cluster": "Henlow (SG16) & Champneys Spa",
+      "targetDomain": "www.josruralcarshenlow.com",
+      "folder": "04-henlow",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 212,
+      "keyword": "Jos Rural Cars Henlow",
+      "cluster": "Henlow (SG16) & Champneys Spa",
+      "targetDomain": "www.josruralcarshenlow.com",
+      "folder": "04-henlow",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 213,
+      "keyword": "01462 667-667 Henlow taxi",
+      "cluster": "Henlow (SG16) & Champneys Spa",
+      "targetDomain": "www.josruralcarshenlow.com",
+      "folder": "04-henlow",
+      "intent": "Transactional (High-Conversion)",
+      "priority": "High"
+    },
+    {
+      "id": 214,
+      "keyword": "taxi Chicksands",
+      "cluster": "Chicksands (SG17) & MOD Hub",
+      "targetDomain": "www.josruralcarschicksands.com",
+      "folder": "05-chicksands",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 215,
+      "keyword": "Chicksands taxi",
+      "cluster": "Chicksands (SG17) & MOD Hub",
+      "targetDomain": "www.josruralcarschicksands.com",
+      "folder": "05-chicksands",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 216,
+      "keyword": "Chicksands taxis",
+      "cluster": "Chicksands (SG17) & MOD Hub",
+      "targetDomain": "www.josruralcarschicksands.com",
+      "folder": "05-chicksands",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 217,
+      "keyword": "taxis in Chicksands",
+      "cluster": "Chicksands (SG17) & MOD Hub",
+      "targetDomain": "www.josruralcarschicksands.com",
+      "folder": "05-chicksands",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 218,
+      "keyword": "taxi near me Chicksands",
+      "cluster": "Chicksands (SG17) & MOD Hub",
+      "targetDomain": "www.josruralcarschicksands.com",
+      "folder": "05-chicksands",
+      "intent": "Transactional (High-Conversion)",
+      "priority": "High"
+    },
+    {
+      "id": 219,
+      "keyword": "Chicksands taxi number",
+      "cluster": "Chicksands (SG17) & MOD Hub",
+      "targetDomain": "www.josruralcarschicksands.com",
+      "folder": "05-chicksands",
+      "intent": "Transactional (High-Conversion)",
+      "priority": "High"
+    },
+    {
+      "id": 220,
+      "keyword": "Chicksands cab",
+      "cluster": "Chicksands (SG17) & MOD Hub",
+      "targetDomain": "www.josruralcarschicksands.com",
+      "folder": "05-chicksands",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 221,
+      "keyword": "private hire Chicksands",
+      "cluster": "Chicksands (SG17) & MOD Hub",
+      "targetDomain": "www.josruralcarschicksands.com",
+      "folder": "05-chicksands",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 222,
+      "keyword": "24 hour taxi Chicksands",
+      "cluster": "Chicksands (SG17) & MOD Hub",
+      "targetDomain": "www.josruralcarschicksands.com",
+      "folder": "05-chicksands",
+      "intent": "Transactional (High-Conversion)",
+      "priority": "High"
+    },
+    {
+      "id": 223,
+      "keyword": "Chicksands SG17 taxi",
+      "cluster": "Chicksands (SG17) & MOD Hub",
+      "targetDomain": "www.josruralcarschicksands.com",
+      "folder": "05-chicksands",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 224,
+      "keyword": "MOD Chicksands taxi",
+      "cluster": "Chicksands (SG17) & MOD Hub",
+      "targetDomain": "www.josruralcarschicksands.com",
+      "folder": "05-chicksands",
+      "intent": "Commercial / Landmark",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 225,
+      "keyword": "taxi to MOD Chicksands",
+      "cluster": "Chicksands (SG17) & MOD Hub",
+      "targetDomain": "www.josruralcarschicksands.com",
+      "folder": "05-chicksands",
+      "intent": "Commercial / Landmark",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 226,
+      "keyword": "MOD Chicksands airport transfer",
+      "cluster": "Chicksands (SG17) & MOD Hub",
+      "targetDomain": "www.josruralcarschicksands.com",
+      "folder": "05-chicksands",
+      "intent": "Airport & Long-Distance",
+      "priority": "High"
+    },
+    {
+      "id": 227,
+      "keyword": "MOD Chicksands to Heathrow taxi",
+      "cluster": "Chicksands (SG17) & MOD Hub",
+      "targetDomain": "www.josruralcarschicksands.com",
+      "folder": "05-chicksands",
+      "intent": "Airport & Long-Distance",
+      "priority": "High"
+    },
+    {
+      "id": 228,
+      "keyword": "MOD Chicksands to Luton airport taxi",
+      "cluster": "Chicksands (SG17) & MOD Hub",
+      "targetDomain": "www.josruralcarschicksands.com",
+      "folder": "05-chicksands",
+      "intent": "Airport & Long-Distance",
+      "priority": "High"
+    },
+    {
+      "id": 229,
+      "keyword": "MOD Chicksands to Flitwick station",
+      "cluster": "Chicksands (SG17) & MOD Hub",
+      "targetDomain": "www.josruralcarschicksands.com",
+      "folder": "05-chicksands",
+      "intent": "Commercial / Landmark",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 230,
+      "keyword": "MOD Chicksands to Arlesey station",
+      "cluster": "Chicksands (SG17) & MOD Hub",
+      "targetDomain": "www.josruralcarschicksands.com",
+      "folder": "05-chicksands",
+      "intent": "Commercial / Landmark",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 231,
+      "keyword": "MOD Chicksands to Bedford station",
+      "cluster": "Chicksands (SG17) & MOD Hub",
+      "targetDomain": "www.josruralcarschicksands.com",
+      "folder": "05-chicksands",
+      "intent": "Commercial / Landmark",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 232,
+      "keyword": "Priory House Chicksands taxi",
+      "cluster": "Chicksands (SG17) & MOD Hub",
+      "targetDomain": "www.josruralcarschicksands.com",
+      "folder": "05-chicksands",
+      "intent": "Commercial / Landmark",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 233,
+      "keyword": "Central Bedfordshire Council Chicksands taxi",
+      "cluster": "Chicksands (SG17) & MOD Hub",
+      "targetDomain": "www.josruralcarschicksands.com",
+      "folder": "05-chicksands",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 234,
+      "keyword": "Chicksands Priory taxi",
+      "cluster": "Chicksands (SG17) & MOD Hub",
+      "targetDomain": "www.josruralcarschicksands.com",
+      "folder": "05-chicksands",
+      "intent": "Commercial / Landmark",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 235,
+      "keyword": "Chicksands Bike Park taxi",
+      "cluster": "Chicksands (SG17) & MOD Hub",
+      "targetDomain": "www.josruralcarschicksands.com",
+      "folder": "05-chicksands",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 236,
+      "keyword": "Rowney Warren taxi",
+      "cluster": "Chicksands (SG17) & MOD Hub",
+      "targetDomain": "www.josruralcarschicksands.com",
+      "folder": "05-chicksands",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 237,
+      "keyword": "Beadlow taxi",
+      "cluster": "Chicksands (SG17) & MOD Hub",
+      "targetDomain": "www.josruralcarschicksands.com",
+      "folder": "05-chicksands",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 238,
+      "keyword": "Clophill taxi",
+      "cluster": "Chicksands (SG17) & MOD Hub",
+      "targetDomain": "www.josruralcarschicksands.com",
+      "folder": "05-chicksands",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 239,
+      "keyword": "Clophill MK45 taxi",
+      "cluster": "Chicksands (SG17) & MOD Hub",
+      "targetDomain": "www.josruralcarschicksands.com",
+      "folder": "05-chicksands",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 240,
+      "keyword": "Silsoe taxi",
+      "cluster": "Chicksands (SG17) & MOD Hub",
+      "targetDomain": "www.josruralcarschicksands.com",
+      "folder": "05-chicksands",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 241,
+      "keyword": "Wrest Park Silsoe taxi",
+      "cluster": "Chicksands (SG17) & MOD Hub",
+      "targetDomain": "www.josruralcarschicksands.com",
+      "folder": "05-chicksands",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 242,
+      "keyword": "Wrest Park wedding taxi",
+      "cluster": "Chicksands (SG17) & MOD Hub",
+      "targetDomain": "www.josruralcarschicksands.com",
+      "folder": "05-chicksands",
+      "intent": "Commercial / Landmark",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 243,
+      "keyword": "Chicksands to Shefford taxi",
+      "cluster": "Chicksands (SG17) & MOD Hub",
+      "targetDomain": "www.josruralcarschicksands.com",
+      "folder": "05-chicksands",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 244,
+      "keyword": "Chicksands to Ampthill taxi",
+      "cluster": "Chicksands (SG17) & MOD Hub",
+      "targetDomain": "www.josruralcarschicksands.com",
+      "folder": "05-chicksands",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 245,
+      "keyword": "Chicksands to Hitchin taxi",
+      "cluster": "Chicksands (SG17) & MOD Hub",
+      "targetDomain": "www.josruralcarschicksands.com",
+      "folder": "05-chicksands",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 246,
+      "keyword": "Chicksands to Stansted airport taxi",
+      "cluster": "Chicksands (SG17) & MOD Hub",
+      "targetDomain": "www.josruralcarschicksands.com",
+      "folder": "05-chicksands",
+      "intent": "Airport & Long-Distance",
+      "priority": "High"
+    },
+    {
+      "id": 247,
+      "keyword": "Chicksands to Gatwick airport taxi",
+      "cluster": "Chicksands (SG17) & MOD Hub",
+      "targetDomain": "www.josruralcarschicksands.com",
+      "folder": "05-chicksands",
+      "intent": "Airport & Long-Distance",
+      "priority": "High"
+    },
+    {
+      "id": 248,
+      "keyword": "Chicksands to Birmingham airport taxi",
+      "cluster": "Chicksands (SG17) & MOD Hub",
+      "targetDomain": "www.josruralcarschicksands.com",
+      "folder": "05-chicksands",
+      "intent": "Airport & Long-Distance",
+      "priority": "High"
+    },
+    {
+      "id": 249,
+      "keyword": "Chicksands airport transfers",
+      "cluster": "Chicksands (SG17) & MOD Hub",
+      "targetDomain": "www.josruralcarschicksands.com",
+      "folder": "05-chicksands",
+      "intent": "Airport & Long-Distance",
+      "priority": "High"
+    },
+    {
+      "id": 250,
+      "keyword": "Chicksands executive car",
+      "cluster": "Chicksands (SG17) & MOD Hub",
+      "targetDomain": "www.josruralcarschicksands.com",
+      "folder": "05-chicksands",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 251,
+      "keyword": "Chicksands corporate taxi",
+      "cluster": "Chicksands (SG17) & MOD Hub",
+      "targetDomain": "www.josruralcarschicksands.com",
+      "folder": "05-chicksands",
+      "intent": "Commercial / Landmark",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 252,
+      "keyword": "Chicksands 8 seater MPV",
+      "cluster": "Chicksands (SG17) & MOD Hub",
+      "targetDomain": "www.josruralcarschicksands.com",
+      "folder": "05-chicksands",
+      "intent": "Commercial / Landmark",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 253,
+      "keyword": "Chicksands estate car taxi",
+      "cluster": "Chicksands (SG17) & MOD Hub",
+      "targetDomain": "www.josruralcarschicksands.com",
+      "folder": "05-chicksands",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 254,
+      "keyword": "DBS vetted taxi Chicksands",
+      "cluster": "Chicksands (SG17) & MOD Hub",
+      "targetDomain": "www.josruralcarschicksands.com",
+      "folder": "05-chicksands",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 255,
+      "keyword": "Jos Rural Cars Chicksands",
+      "cluster": "Chicksands (SG17) & MOD Hub",
+      "targetDomain": "www.josruralcarschicksands.com",
+      "folder": "05-chicksands",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 256,
+      "keyword": "01462 667-667 Chicksands taxi",
+      "cluster": "Chicksands (SG17) & MOD Hub",
+      "targetDomain": "www.josruralcarschicksands.com",
+      "folder": "05-chicksands",
+      "intent": "Transactional (High-Conversion)",
+      "priority": "High"
+    },
+    {
+      "id": 257,
+      "keyword": "taxi Arlesey",
+      "cluster": "Arlesey (SG15) Station & Fairfield",
+      "targetDomain": "www.josruralcarsarlesey.com",
+      "folder": "06-arlesey",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 258,
+      "keyword": "Arlesey taxi",
+      "cluster": "Arlesey (SG15) Station & Fairfield",
+      "targetDomain": "www.josruralcarsarlesey.com",
+      "folder": "06-arlesey",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 259,
+      "keyword": "Arlesey taxis",
+      "cluster": "Arlesey (SG15) Station & Fairfield",
+      "targetDomain": "www.josruralcarsarlesey.com",
+      "folder": "06-arlesey",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 260,
+      "keyword": "taxis in Arlesey",
+      "cluster": "Arlesey (SG15) Station & Fairfield",
+      "targetDomain": "www.josruralcarsarlesey.com",
+      "folder": "06-arlesey",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 261,
+      "keyword": "taxi near me Arlesey",
+      "cluster": "Arlesey (SG15) Station & Fairfield",
+      "targetDomain": "www.josruralcarsarlesey.com",
+      "folder": "06-arlesey",
+      "intent": "Transactional (High-Conversion)",
+      "priority": "High"
+    },
+    {
+      "id": 262,
+      "keyword": "Arlesey taxi number",
+      "cluster": "Arlesey (SG15) Station & Fairfield",
+      "targetDomain": "www.josruralcarsarlesey.com",
+      "folder": "06-arlesey",
+      "intent": "Transactional (High-Conversion)",
+      "priority": "High"
+    },
+    {
+      "id": 263,
+      "keyword": "Arlesey cab",
+      "cluster": "Arlesey (SG15) Station & Fairfield",
+      "targetDomain": "www.josruralcarsarlesey.com",
+      "folder": "06-arlesey",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 264,
+      "keyword": "Arlesey cabs",
+      "cluster": "Arlesey (SG15) Station & Fairfield",
+      "targetDomain": "www.josruralcarsarlesey.com",
+      "folder": "06-arlesey",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 265,
+      "keyword": "private hire Arlesey",
+      "cluster": "Arlesey (SG15) Station & Fairfield",
+      "targetDomain": "www.josruralcarsarlesey.com",
+      "folder": "06-arlesey",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 266,
+      "keyword": "minicab Arlesey",
+      "cluster": "Arlesey (SG15) Station & Fairfield",
+      "targetDomain": "www.josruralcarsarlesey.com",
+      "folder": "06-arlesey",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 267,
+      "keyword": "24 hour taxi Arlesey",
+      "cluster": "Arlesey (SG15) Station & Fairfield",
+      "targetDomain": "www.josruralcarsarlesey.com",
+      "folder": "06-arlesey",
+      "intent": "Transactional (High-Conversion)",
+      "priority": "High"
+    },
+    {
+      "id": 268,
+      "keyword": "taxi Arlesey SG15",
+      "cluster": "Arlesey (SG15) Station & Fairfield",
+      "targetDomain": "www.josruralcarsarlesey.com",
+      "folder": "06-arlesey",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 269,
+      "keyword": "SG15 taxi",
+      "cluster": "Arlesey (SG15) Station & Fairfield",
+      "targetDomain": "www.josruralcarsarlesey.com",
+      "folder": "06-arlesey",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 270,
+      "keyword": "Arlesey Bedfordshire taxi",
+      "cluster": "Arlesey (SG15) Station & Fairfield",
+      "targetDomain": "www.josruralcarsarlesey.com",
+      "folder": "06-arlesey",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 271,
+      "keyword": "Arlesey railway station taxi",
+      "cluster": "Arlesey (SG15) Station & Fairfield",
+      "targetDomain": "www.josruralcarsarlesey.com",
+      "folder": "06-arlesey",
+      "intent": "Commercial / Landmark",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 272,
+      "keyword": "taxi from Arlesey station",
+      "cluster": "Arlesey (SG15) Station & Fairfield",
+      "targetDomain": "www.josruralcarsarlesey.com",
+      "folder": "06-arlesey",
+      "intent": "Commercial / Landmark",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 273,
+      "keyword": "Arlesey station cab",
+      "cluster": "Arlesey (SG15) Station & Fairfield",
+      "targetDomain": "www.josruralcarsarlesey.com",
+      "folder": "06-arlesey",
+      "intent": "Commercial / Landmark",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 274,
+      "keyword": "Arlesey station late night taxi",
+      "cluster": "Arlesey (SG15) Station & Fairfield",
+      "targetDomain": "www.josruralcarsarlesey.com",
+      "folder": "06-arlesey",
+      "intent": "Commercial / Landmark",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 275,
+      "keyword": "Arlesey High Street taxi",
+      "cluster": "Arlesey (SG15) Station & Fairfield",
+      "targetDomain": "www.josruralcarsarlesey.com",
+      "folder": "06-arlesey",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 276,
+      "keyword": "Church End Arlesey taxi",
+      "cluster": "Arlesey (SG15) Station & Fairfield",
+      "targetDomain": "www.josruralcarsarlesey.com",
+      "folder": "06-arlesey",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 277,
+      "keyword": "Fairfield Park taxi",
+      "cluster": "Arlesey (SG15) Station & Fairfield",
+      "targetDomain": "www.josruralcarsarlesey.com",
+      "folder": "06-arlesey",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 278,
+      "keyword": "Fairfield Park SG5 taxi",
+      "cluster": "Arlesey (SG15) Station & Fairfield",
+      "targetDomain": "www.josruralcarsarlesey.com",
+      "folder": "06-arlesey",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 279,
+      "keyword": "Fairfield Hall Arlesey taxi",
+      "cluster": "Arlesey (SG15) Station & Fairfield",
+      "targetDomain": "www.josruralcarsarlesey.com",
+      "folder": "06-arlesey",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 280,
+      "keyword": "Bannatyne Fairfield taxi",
+      "cluster": "Arlesey (SG15) Station & Fairfield",
+      "targetDomain": "www.josruralcarsarlesey.com",
+      "folder": "06-arlesey",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 281,
+      "keyword": "Stotfold taxi",
+      "cluster": "Arlesey (SG15) Station & Fairfield",
+      "targetDomain": "www.josruralcarsarlesey.com",
+      "folder": "06-arlesey",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 282,
+      "keyword": "Stotfold SG5 taxi",
+      "cluster": "Arlesey (SG15) Station & Fairfield",
+      "targetDomain": "www.josruralcarsarlesey.com",
+      "folder": "06-arlesey",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 283,
+      "keyword": "Astwick taxi",
+      "cluster": "Arlesey (SG15) Station & Fairfield",
+      "targetDomain": "www.josruralcarsarlesey.com",
+      "folder": "06-arlesey",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 284,
+      "keyword": "Arlesey to Fairfield Park taxi",
+      "cluster": "Arlesey (SG15) Station & Fairfield",
+      "targetDomain": "www.josruralcarsarlesey.com",
+      "folder": "06-arlesey",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 285,
+      "keyword": "Arlesey to Stotfold taxi",
+      "cluster": "Arlesey (SG15) Station & Fairfield",
+      "targetDomain": "www.josruralcarsarlesey.com",
+      "folder": "06-arlesey",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 286,
+      "keyword": "Arlesey to Henlow taxi",
+      "cluster": "Arlesey (SG15) Station & Fairfield",
+      "targetDomain": "www.josruralcarsarlesey.com",
+      "folder": "06-arlesey",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 287,
+      "keyword": "Arlesey to Lower Stondon taxi",
+      "cluster": "Arlesey (SG15) Station & Fairfield",
+      "targetDomain": "www.josruralcarsarlesey.com",
+      "folder": "06-arlesey",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 288,
+      "keyword": "Arlesey to Hitchin taxi",
+      "cluster": "Arlesey (SG15) Station & Fairfield",
+      "targetDomain": "www.josruralcarsarlesey.com",
+      "folder": "06-arlesey",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 289,
+      "keyword": "Arlesey to Letchworth taxi",
+      "cluster": "Arlesey (SG15) Station & Fairfield",
+      "targetDomain": "www.josruralcarsarlesey.com",
+      "folder": "06-arlesey",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 290,
+      "keyword": "Arlesey to Baldock taxi",
+      "cluster": "Arlesey (SG15) Station & Fairfield",
+      "targetDomain": "www.josruralcarsarlesey.com",
+      "folder": "06-arlesey",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 291,
+      "keyword": "Arlesey to Shefford taxi",
+      "cluster": "Arlesey (SG15) Station & Fairfield",
+      "targetDomain": "www.josruralcarsarlesey.com",
+      "folder": "06-arlesey",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 292,
+      "keyword": "Arlesey to Biggleswade taxi",
+      "cluster": "Arlesey (SG15) Station & Fairfield",
+      "targetDomain": "www.josruralcarsarlesey.com",
+      "folder": "06-arlesey",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 293,
+      "keyword": "Arlesey to Lister Hospital taxi",
+      "cluster": "Arlesey (SG15) Station & Fairfield",
+      "targetDomain": "www.josruralcarsarlesey.com",
+      "folder": "06-arlesey",
+      "intent": "Commercial / Landmark",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 294,
+      "keyword": "Arlesey to Luton airport taxi",
+      "cluster": "Arlesey (SG15) Station & Fairfield",
+      "targetDomain": "www.josruralcarsarlesey.com",
+      "folder": "06-arlesey",
+      "intent": "Airport & Long-Distance",
+      "priority": "High"
+    },
+    {
+      "id": 295,
+      "keyword": "Arlesey to Stansted airport taxi",
+      "cluster": "Arlesey (SG15) Station & Fairfield",
+      "targetDomain": "www.josruralcarsarlesey.com",
+      "folder": "06-arlesey",
+      "intent": "Airport & Long-Distance",
+      "priority": "High"
+    },
+    {
+      "id": 296,
+      "keyword": "Arlesey to Heathrow airport taxi",
+      "cluster": "Arlesey (SG15) Station & Fairfield",
+      "targetDomain": "www.josruralcarsarlesey.com",
+      "folder": "06-arlesey",
+      "intent": "Airport & Long-Distance",
+      "priority": "High"
+    },
+    {
+      "id": 297,
+      "keyword": "Arlesey to Gatwick airport taxi",
+      "cluster": "Arlesey (SG15) Station & Fairfield",
+      "targetDomain": "www.josruralcarsarlesey.com",
+      "folder": "06-arlesey",
+      "intent": "Airport & Long-Distance",
+      "priority": "High"
+    },
+    {
+      "id": 298,
+      "keyword": "Arlesey to Birmingham airport taxi",
+      "cluster": "Arlesey (SG15) Station & Fairfield",
+      "targetDomain": "www.josruralcarsarlesey.com",
+      "folder": "06-arlesey",
+      "intent": "Airport & Long-Distance",
+      "priority": "High"
+    },
+    {
+      "id": 299,
+      "keyword": "Fairfield Park to Luton airport taxi",
+      "cluster": "Arlesey (SG15) Station & Fairfield",
+      "targetDomain": "www.josruralcarsarlesey.com",
+      "folder": "06-arlesey",
+      "intent": "Airport & Long-Distance",
+      "priority": "High"
+    },
+    {
+      "id": 300,
+      "keyword": "Stotfold to Luton airport taxi",
+      "cluster": "Arlesey (SG15) Station & Fairfield",
+      "targetDomain": "www.josruralcarsarlesey.com",
+      "folder": "06-arlesey",
+      "intent": "Airport & Long-Distance",
+      "priority": "High"
+    },
+    {
+      "id": 301,
+      "keyword": "Stotfold to Stansted airport taxi",
+      "cluster": "Arlesey (SG15) Station & Fairfield",
+      "targetDomain": "www.josruralcarsarlesey.com",
+      "folder": "06-arlesey",
+      "intent": "Airport & Long-Distance",
+      "priority": "High"
+    },
+    {
+      "id": 302,
+      "keyword": "Arlesey airport transfers",
+      "cluster": "Arlesey (SG15) Station & Fairfield",
+      "targetDomain": "www.josruralcarsarlesey.com",
+      "folder": "06-arlesey",
+      "intent": "Airport & Long-Distance",
+      "priority": "High"
+    },
+    {
+      "id": 303,
+      "keyword": "Arlesey 8 seater taxi",
+      "cluster": "Arlesey (SG15) Station & Fairfield",
+      "targetDomain": "www.josruralcarsarlesey.com",
+      "folder": "06-arlesey",
+      "intent": "Commercial / Landmark",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 304,
+      "keyword": "Arlesey executive chauffeur",
+      "cluster": "Arlesey (SG15) Station & Fairfield",
+      "targetDomain": "www.josruralcarsarlesey.com",
+      "folder": "06-arlesey",
+      "intent": "Commercial / Landmark",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 305,
+      "keyword": "Jos Rural Cars Arlesey",
+      "cluster": "Arlesey (SG15) Station & Fairfield",
+      "targetDomain": "www.josruralcarsarlesey.com",
+      "folder": "06-arlesey",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 306,
+      "keyword": "01462 667-667 Arlesey taxi",
+      "cluster": "Arlesey (SG15) Station & Fairfield",
+      "targetDomain": "www.josruralcarsarlesey.com",
+      "folder": "06-arlesey",
+      "intent": "Transactional (High-Conversion)",
+      "priority": "High"
+    },
+    {
+      "id": 307,
+      "keyword": "taxi Upper Caldecote",
+      "cluster": "Upper Caldecote (SG18) & Northill",
+      "targetDomain": "www.josruralcarsuppercaldecote.com",
+      "folder": "07-upper-caldecote",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 308,
+      "keyword": "Upper Caldecote taxi",
+      "cluster": "Upper Caldecote (SG18) & Northill",
+      "targetDomain": "www.josruralcarsuppercaldecote.com",
+      "folder": "07-upper-caldecote",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 309,
+      "keyword": "Upper Caldecote taxis",
+      "cluster": "Upper Caldecote (SG18) & Northill",
+      "targetDomain": "www.josruralcarsuppercaldecote.com",
+      "folder": "07-upper-caldecote",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 310,
+      "keyword": "taxis in Upper Caldecote",
+      "cluster": "Upper Caldecote (SG18) & Northill",
+      "targetDomain": "www.josruralcarsuppercaldecote.com",
+      "folder": "07-upper-caldecote",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 311,
+      "keyword": "taxi near me Upper Caldecote",
+      "cluster": "Upper Caldecote (SG18) & Northill",
+      "targetDomain": "www.josruralcarsuppercaldecote.com",
+      "folder": "07-upper-caldecote",
+      "intent": "Transactional (High-Conversion)",
+      "priority": "High"
+    },
+    {
+      "id": 312,
+      "keyword": "Upper Caldecote taxi number",
+      "cluster": "Upper Caldecote (SG18) & Northill",
+      "targetDomain": "www.josruralcarsuppercaldecote.com",
+      "folder": "07-upper-caldecote",
+      "intent": "Transactional (High-Conversion)",
+      "priority": "High"
+    },
+    {
+      "id": 313,
+      "keyword": "Upper Caldecote cab",
+      "cluster": "Upper Caldecote (SG18) & Northill",
+      "targetDomain": "www.josruralcarsuppercaldecote.com",
+      "folder": "07-upper-caldecote",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 314,
+      "keyword": "private hire Upper Caldecote",
+      "cluster": "Upper Caldecote (SG18) & Northill",
+      "targetDomain": "www.josruralcarsuppercaldecote.com",
+      "folder": "07-upper-caldecote",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 315,
+      "keyword": "24 hour taxi Upper Caldecote",
+      "cluster": "Upper Caldecote (SG18) & Northill",
+      "targetDomain": "www.josruralcarsuppercaldecote.com",
+      "folder": "07-upper-caldecote",
+      "intent": "Transactional (High-Conversion)",
+      "priority": "High"
+    },
+    {
+      "id": 316,
+      "keyword": "Upper Caldecote SG18 taxi",
+      "cluster": "Upper Caldecote (SG18) & Northill",
+      "targetDomain": "www.josruralcarsuppercaldecote.com",
+      "folder": "07-upper-caldecote",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 317,
+      "keyword": "Lower Caldecote taxi",
+      "cluster": "Upper Caldecote (SG18) & Northill",
+      "targetDomain": "www.josruralcarsuppercaldecote.com",
+      "folder": "07-upper-caldecote",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 318,
+      "keyword": "Caldecote Bedfordshire taxi",
+      "cluster": "Upper Caldecote (SG18) & Northill",
+      "targetDomain": "www.josruralcarsuppercaldecote.com",
+      "folder": "07-upper-caldecote",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 319,
+      "keyword": "Northill taxi",
+      "cluster": "Upper Caldecote (SG18) & Northill",
+      "targetDomain": "www.josruralcarsuppercaldecote.com",
+      "folder": "07-upper-caldecote",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 320,
+      "keyword": "Northill SG18 taxi",
+      "cluster": "Upper Caldecote (SG18) & Northill",
+      "targetDomain": "www.josruralcarsuppercaldecote.com",
+      "folder": "07-upper-caldecote",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 321,
+      "keyword": "The Crown Northill taxi",
+      "cluster": "Upper Caldecote (SG18) & Northill",
+      "targetDomain": "www.josruralcarsuppercaldecote.com",
+      "folder": "07-upper-caldecote",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 322,
+      "keyword": "Ickwell taxi",
+      "cluster": "Upper Caldecote (SG18) & Northill",
+      "targetDomain": "www.josruralcarsuppercaldecote.com",
+      "folder": "07-upper-caldecote",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 323,
+      "keyword": "Ickwell Green taxi",
+      "cluster": "Upper Caldecote (SG18) & Northill",
+      "targetDomain": "www.josruralcarsuppercaldecote.com",
+      "folder": "07-upper-caldecote",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 324,
+      "keyword": "Ickwell May Day taxi",
+      "cluster": "Upper Caldecote (SG18) & Northill",
+      "targetDomain": "www.josruralcarsuppercaldecote.com",
+      "folder": "07-upper-caldecote",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 325,
+      "keyword": "Thorncote Green taxi",
+      "cluster": "Upper Caldecote (SG18) & Northill",
+      "targetDomain": "www.josruralcarsuppercaldecote.com",
+      "folder": "07-upper-caldecote",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 326,
+      "keyword": "Hatch Bedfordshire taxi",
+      "cluster": "Upper Caldecote (SG18) & Northill",
+      "targetDomain": "www.josruralcarsuppercaldecote.com",
+      "folder": "07-upper-caldecote",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 327,
+      "keyword": "Old Warden SG18 taxi",
+      "cluster": "Upper Caldecote (SG18) & Northill",
+      "targetDomain": "www.josruralcarsuppercaldecote.com",
+      "folder": "07-upper-caldecote",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 328,
+      "keyword": "Hare and Hounds Old Warden taxi",
+      "cluster": "Upper Caldecote (SG18) & Northill",
+      "targetDomain": "www.josruralcarsuppercaldecote.com",
+      "folder": "07-upper-caldecote",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 329,
+      "keyword": "Upper Caldecote to Biggleswade station taxi",
+      "cluster": "Upper Caldecote (SG18) & Northill",
+      "targetDomain": "www.josruralcarsuppercaldecote.com",
+      "folder": "07-upper-caldecote",
+      "intent": "Commercial / Landmark",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 330,
+      "keyword": "Upper Caldecote to Biggleswade taxi",
+      "cluster": "Upper Caldecote (SG18) & Northill",
+      "targetDomain": "www.josruralcarsuppercaldecote.com",
+      "folder": "07-upper-caldecote",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 331,
+      "keyword": "Upper Caldecote to Sandy station taxi",
+      "cluster": "Upper Caldecote (SG18) & Northill",
+      "targetDomain": "www.josruralcarsuppercaldecote.com",
+      "folder": "07-upper-caldecote",
+      "intent": "Commercial / Landmark",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 332,
+      "keyword": "Upper Caldecote to Sandy taxi",
+      "cluster": "Upper Caldecote (SG18) & Northill",
+      "targetDomain": "www.josruralcarsuppercaldecote.com",
+      "folder": "07-upper-caldecote",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 333,
+      "keyword": "Upper Caldecote to Bedford taxi",
+      "cluster": "Upper Caldecote (SG18) & Northill",
+      "targetDomain": "www.josruralcarsuppercaldecote.com",
+      "folder": "07-upper-caldecote",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 334,
+      "keyword": "Upper Caldecote to Bedford Hospital taxi",
+      "cluster": "Upper Caldecote (SG18) & Northill",
+      "targetDomain": "www.josruralcarsuppercaldecote.com",
+      "folder": "07-upper-caldecote",
+      "intent": "Commercial / Landmark",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 335,
+      "keyword": "Upper Caldecote to Hitchin taxi",
+      "cluster": "Upper Caldecote (SG18) & Northill",
+      "targetDomain": "www.josruralcarsuppercaldecote.com",
+      "folder": "07-upper-caldecote",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 336,
+      "keyword": "Upper Caldecote to Cambridge taxi",
+      "cluster": "Upper Caldecote (SG18) & Northill",
+      "targetDomain": "www.josruralcarsuppercaldecote.com",
+      "folder": "07-upper-caldecote",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 337,
+      "keyword": "Upper Caldecote to Shuttleworth taxi",
+      "cluster": "Upper Caldecote (SG18) & Northill",
+      "targetDomain": "www.josruralcarsuppercaldecote.com",
+      "folder": "07-upper-caldecote",
+      "intent": "Commercial / Landmark",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 338,
+      "keyword": "Upper Caldecote to Luton airport taxi",
+      "cluster": "Upper Caldecote (SG18) & Northill",
+      "targetDomain": "www.josruralcarsuppercaldecote.com",
+      "folder": "07-upper-caldecote",
+      "intent": "Airport & Long-Distance",
+      "priority": "High"
+    },
+    {
+      "id": 339,
+      "keyword": "Upper Caldecote to Stansted airport taxi",
+      "cluster": "Upper Caldecote (SG18) & Northill",
+      "targetDomain": "www.josruralcarsuppercaldecote.com",
+      "folder": "07-upper-caldecote",
+      "intent": "Airport & Long-Distance",
+      "priority": "High"
+    },
+    {
+      "id": 340,
+      "keyword": "Upper Caldecote to Heathrow airport taxi",
+      "cluster": "Upper Caldecote (SG18) & Northill",
+      "targetDomain": "www.josruralcarsuppercaldecote.com",
+      "folder": "07-upper-caldecote",
+      "intent": "Airport & Long-Distance",
+      "priority": "High"
+    },
+    {
+      "id": 341,
+      "keyword": "Upper Caldecote to Gatwick airport taxi",
+      "cluster": "Upper Caldecote (SG18) & Northill",
+      "targetDomain": "www.josruralcarsuppercaldecote.com",
+      "folder": "07-upper-caldecote",
+      "intent": "Airport & Long-Distance",
+      "priority": "High"
+    },
+    {
+      "id": 342,
+      "keyword": "Upper Caldecote to Birmingham airport taxi",
+      "cluster": "Upper Caldecote (SG18) & Northill",
+      "targetDomain": "www.josruralcarsuppercaldecote.com",
+      "folder": "07-upper-caldecote",
+      "intent": "Airport & Long-Distance",
+      "priority": "High"
+    },
+    {
+      "id": 343,
+      "keyword": "Lower Caldecote to Luton airport taxi",
+      "cluster": "Upper Caldecote (SG18) & Northill",
+      "targetDomain": "www.josruralcarsuppercaldecote.com",
+      "folder": "07-upper-caldecote",
+      "intent": "Airport & Long-Distance",
+      "priority": "High"
+    },
+    {
+      "id": 344,
+      "keyword": "Northill to Luton airport taxi",
+      "cluster": "Upper Caldecote (SG18) & Northill",
+      "targetDomain": "www.josruralcarsuppercaldecote.com",
+      "folder": "07-upper-caldecote",
+      "intent": "Airport & Long-Distance",
+      "priority": "High"
+    },
+    {
+      "id": 345,
+      "keyword": "Ickwell to Heathrow airport taxi",
+      "cluster": "Upper Caldecote (SG18) & Northill",
+      "targetDomain": "www.josruralcarsuppercaldecote.com",
+      "folder": "07-upper-caldecote",
+      "intent": "Airport & Long-Distance",
+      "priority": "High"
+    },
+    {
+      "id": 346,
+      "keyword": "Upper Caldecote airport transfers",
+      "cluster": "Upper Caldecote (SG18) & Northill",
+      "targetDomain": "www.josruralcarsuppercaldecote.com",
+      "folder": "07-upper-caldecote",
+      "intent": "Airport & Long-Distance",
+      "priority": "High"
+    },
+    {
+      "id": 347,
+      "keyword": "Upper Caldecote 8 seater taxi",
+      "cluster": "Upper Caldecote (SG18) & Northill",
+      "targetDomain": "www.josruralcarsuppercaldecote.com",
+      "folder": "07-upper-caldecote",
+      "intent": "Commercial / Landmark",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 348,
+      "keyword": "Upper Caldecote village taxi",
+      "cluster": "Upper Caldecote (SG18) & Northill",
+      "targetDomain": "www.josruralcarsuppercaldecote.com",
+      "folder": "07-upper-caldecote",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 349,
+      "keyword": "rural taxi Upper Caldecote",
+      "cluster": "Upper Caldecote (SG18) & Northill",
+      "targetDomain": "www.josruralcarsuppercaldecote.com",
+      "folder": "07-upper-caldecote",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 350,
+      "keyword": "Jos Rural Cars Upper Caldecote",
+      "cluster": "Upper Caldecote (SG18) & Northill",
+      "targetDomain": "www.josruralcarsuppercaldecote.com",
+      "folder": "07-upper-caldecote",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 351,
+      "keyword": "01767 601-601 Upper Caldecote taxi",
+      "cluster": "Upper Caldecote (SG18) & Northill",
+      "targetDomain": "www.josruralcarsuppercaldecote.com",
+      "folder": "07-upper-caldecote",
+      "intent": "Transactional (High-Conversion)",
+      "priority": "High"
+    },
+    {
+      "id": 352,
+      "keyword": "Central Bedfordshire airport transfers",
+      "cluster": "UK Airport Transfers (Central Beds Hub)",
+      "targetDomain": "www.josruralcars.co.uk",
+      "folder": "main",
+      "intent": "Airport & Long-Distance",
+      "priority": "High"
+    },
+    {
+      "id": 353,
+      "keyword": "Bedfordshire airport taxi",
+      "cluster": "UK Airport Transfers (Central Beds Hub)",
+      "targetDomain": "www.josruralcars.co.uk",
+      "folder": "main",
+      "intent": "Airport & Long-Distance",
+      "priority": "High"
+    },
+    {
+      "id": 354,
+      "keyword": "fixed price airport taxi Bedfordshire",
+      "cluster": "UK Airport Transfers (Central Beds Hub)",
+      "targetDomain": "www.josruralcars.co.uk",
+      "folder": "main",
+      "intent": "Airport & Long-Distance",
+      "priority": "High"
+    },
+    {
+      "id": 355,
+      "keyword": "Central Bedfordshire to Luton airport taxi",
+      "cluster": "UK Airport Transfers (Central Beds Hub)",
+      "targetDomain": "www.josruralcars.co.uk",
+      "folder": "main",
+      "intent": "Airport & Long-Distance",
+      "priority": "High"
+    },
+    {
+      "id": 356,
+      "keyword": "Central Bedfordshire to Heathrow taxi",
+      "cluster": "UK Airport Transfers (Central Beds Hub)",
+      "targetDomain": "www.josruralcars.co.uk",
+      "folder": "main",
+      "intent": "Airport & Long-Distance",
+      "priority": "High"
+    },
+    {
+      "id": 357,
+      "keyword": "Central Bedfordshire to Stansted taxi",
+      "cluster": "UK Airport Transfers (Central Beds Hub)",
+      "targetDomain": "www.josruralcars.co.uk",
+      "folder": "main",
+      "intent": "Airport & Long-Distance",
+      "priority": "High"
+    },
+    {
+      "id": 358,
+      "keyword": "Central Bedfordshire to Gatwick taxi",
+      "cluster": "UK Airport Transfers (Central Beds Hub)",
+      "targetDomain": "www.josruralcars.co.uk",
+      "folder": "main",
+      "intent": "Airport & Long-Distance",
+      "priority": "High"
+    },
+    {
+      "id": 359,
+      "keyword": "Central Bedfordshire to Birmingham airport taxi",
+      "cluster": "UK Airport Transfers (Central Beds Hub)",
+      "targetDomain": "www.josruralcars.co.uk",
+      "folder": "main",
+      "intent": "Airport & Long-Distance",
+      "priority": "High"
+    },
+    {
+      "id": 360,
+      "keyword": "Central Bedfordshire to London City airport",
+      "cluster": "UK Airport Transfers (Central Beds Hub)",
+      "targetDomain": "www.josruralcars.co.uk",
+      "folder": "main",
+      "intent": "Airport & Long-Distance",
+      "priority": "High"
+    },
+    {
+      "id": 361,
+      "keyword": "Central Bedfordshire to Bristol airport taxi",
+      "cluster": "UK Airport Transfers (Central Beds Hub)",
+      "targetDomain": "www.josruralcars.co.uk",
+      "folder": "main",
+      "intent": "Airport & Long-Distance",
+      "priority": "High"
+    },
+    {
+      "id": 362,
+      "keyword": "Luton airport transfer SG18",
+      "cluster": "UK Airport Transfers (Central Beds Hub)",
+      "targetDomain": "www.josruralcars.co.uk",
+      "folder": "main",
+      "intent": "Airport & Long-Distance",
+      "priority": "High"
+    },
+    {
+      "id": 363,
+      "keyword": "Luton airport transfer SG19",
+      "cluster": "UK Airport Transfers (Central Beds Hub)",
+      "targetDomain": "www.josruralcars.co.uk",
+      "folder": "main",
+      "intent": "Airport & Long-Distance",
+      "priority": "High"
+    },
+    {
+      "id": 364,
+      "keyword": "Luton airport transfer SG17",
+      "cluster": "UK Airport Transfers (Central Beds Hub)",
+      "targetDomain": "www.josruralcars.co.uk",
+      "folder": "main",
+      "intent": "Airport & Long-Distance",
+      "priority": "High"
+    },
+    {
+      "id": 365,
+      "keyword": "Luton airport transfer SG16",
+      "cluster": "UK Airport Transfers (Central Beds Hub)",
+      "targetDomain": "www.josruralcars.co.uk",
+      "folder": "main",
+      "intent": "Airport & Long-Distance",
+      "priority": "High"
+    },
+    {
+      "id": 366,
+      "keyword": "Luton airport transfer SG15",
+      "cluster": "UK Airport Transfers (Central Beds Hub)",
+      "targetDomain": "www.josruralcars.co.uk",
+      "folder": "main",
+      "intent": "Airport & Long-Distance",
+      "priority": "High"
+    },
+    {
+      "id": 367,
+      "keyword": "Heathrow Terminal 5 taxi Bedfordshire",
+      "cluster": "UK Airport Transfers (Central Beds Hub)",
+      "targetDomain": "www.josruralcars.co.uk",
+      "folder": "main",
+      "intent": "Airport & Long-Distance",
+      "priority": "High"
+    },
+    {
+      "id": 368,
+      "keyword": "Heathrow Terminal 2 taxi Bedfordshire",
+      "cluster": "UK Airport Transfers (Central Beds Hub)",
+      "targetDomain": "www.josruralcars.co.uk",
+      "folder": "main",
+      "intent": "Airport & Long-Distance",
+      "priority": "High"
+    },
+    {
+      "id": 369,
+      "keyword": "Heathrow Terminal 3 taxi Bedfordshire",
+      "cluster": "UK Airport Transfers (Central Beds Hub)",
+      "targetDomain": "www.josruralcars.co.uk",
+      "folder": "main",
+      "intent": "Airport & Long-Distance",
+      "priority": "High"
+    },
+    {
+      "id": 370,
+      "keyword": "Heathrow Terminal 4 taxi Bedfordshire",
+      "cluster": "UK Airport Transfers (Central Beds Hub)",
+      "targetDomain": "www.josruralcars.co.uk",
+      "folder": "main",
+      "intent": "Airport & Long-Distance",
+      "priority": "High"
+    },
+    {
+      "id": 371,
+      "keyword": "Heathrow meet and greet Bedfordshire",
+      "cluster": "UK Airport Transfers (Central Beds Hub)",
+      "targetDomain": "www.josruralcars.co.uk",
+      "folder": "main",
+      "intent": "Airport & Long-Distance",
+      "priority": "High"
+    },
+    {
+      "id": 372,
+      "keyword": "Gatwick North Terminal taxi Bedfordshire",
+      "cluster": "UK Airport Transfers (Central Beds Hub)",
+      "targetDomain": "www.josruralcars.co.uk",
+      "folder": "main",
+      "intent": "Airport & Long-Distance",
+      "priority": "High"
+    },
+    {
+      "id": 373,
+      "keyword": "Gatwick South Terminal taxi Bedfordshire",
+      "cluster": "UK Airport Transfers (Central Beds Hub)",
+      "targetDomain": "www.josruralcars.co.uk",
+      "folder": "main",
+      "intent": "Airport & Long-Distance",
+      "priority": "High"
+    },
+    {
+      "id": 374,
+      "keyword": "Stansted Express drop off taxi Bedfordshire",
+      "cluster": "UK Airport Transfers (Central Beds Hub)",
+      "targetDomain": "www.josruralcars.co.uk",
+      "folder": "main",
+      "intent": "Airport & Long-Distance",
+      "priority": "High"
+    },
+    {
+      "id": 375,
+      "keyword": "Luton private jet FBO transfer",
+      "cluster": "UK Airport Transfers (Central Beds Hub)",
+      "targetDomain": "www.josruralcars.co.uk",
+      "folder": "main",
+      "intent": "Airport & Long-Distance",
+      "priority": "High"
+    },
+    {
+      "id": 376,
+      "keyword": "Signature Aviation Luton chauffeur",
+      "cluster": "UK Airport Transfers (Central Beds Hub)",
+      "targetDomain": "www.josruralcars.co.uk",
+      "folder": "main",
+      "intent": "Airport & Long-Distance",
+      "priority": "High"
+    },
+    {
+      "id": 377,
+      "keyword": "Harrods Aviation Luton taxi",
+      "cluster": "UK Airport Transfers (Central Beds Hub)",
+      "targetDomain": "www.josruralcars.co.uk",
+      "folder": "main",
+      "intent": "Airport & Long-Distance",
+      "priority": "High"
+    },
+    {
+      "id": 378,
+      "keyword": "airport taxi with flight tracking UK",
+      "cluster": "UK Airport Transfers (Central Beds Hub)",
+      "targetDomain": "www.josruralcars.co.uk",
+      "folder": "main",
+      "intent": "Airport & Long-Distance",
+      "priority": "High"
+    },
+    {
+      "id": 379,
+      "keyword": "airport taxi 60 minutes free wait",
+      "cluster": "UK Airport Transfers (Central Beds Hub)",
+      "targetDomain": "www.josruralcars.co.uk",
+      "folder": "main",
+      "intent": "Airport & Long-Distance",
+      "priority": "High"
+    },
+    {
+      "id": 380,
+      "keyword": "fixed fare airport transfer no surge",
+      "cluster": "UK Airport Transfers (Central Beds Hub)",
+      "targetDomain": "www.josruralcars.co.uk",
+      "folder": "main",
+      "intent": "Airport & Long-Distance",
+      "priority": "High"
+    },
+    {
+      "id": 381,
+      "keyword": "early morning airport taxi Bedfordshire",
+      "cluster": "UK Airport Transfers (Central Beds Hub)",
+      "targetDomain": "www.josruralcars.co.uk",
+      "folder": "main",
+      "intent": "Airport & Long-Distance",
+      "priority": "High"
+    },
+    {
+      "id": 382,
+      "keyword": "3am airport taxi Central Bedfordshire",
+      "cluster": "UK Airport Transfers (Central Beds Hub)",
+      "targetDomain": "www.josruralcars.co.uk",
+      "folder": "main",
+      "intent": "Airport & Long-Distance",
+      "priority": "High"
+    },
+    {
+      "id": 383,
+      "keyword": "4am airport taxi Biggleswade Sandy",
+      "cluster": "UK Airport Transfers (Central Beds Hub)",
+      "targetDomain": "www.josruralcars.co.uk",
+      "folder": "main",
+      "intent": "Airport & Long-Distance",
+      "priority": "High"
+    },
+    {
+      "id": 384,
+      "keyword": "family holiday airport taxi 8 seater",
+      "cluster": "UK Airport Transfers (Central Beds Hub)",
+      "targetDomain": "www.josruralcars.co.uk",
+      "folder": "main",
+      "intent": "Airport & Long-Distance",
+      "priority": "High"
+    },
+    {
+      "id": 385,
+      "keyword": "airport taxi with child seat Bedfordshire",
+      "cluster": "UK Airport Transfers (Central Beds Hub)",
+      "targetDomain": "www.josruralcars.co.uk",
+      "folder": "main",
+      "intent": "Airport & Long-Distance",
+      "priority": "High"
+    },
+    {
+      "id": 386,
+      "keyword": "airport taxi with booster seat UK",
+      "cluster": "UK Airport Transfers (Central Beds Hub)",
+      "targetDomain": "www.josruralcars.co.uk",
+      "folder": "main",
+      "intent": "Airport & Long-Distance",
+      "priority": "High"
+    },
+    {
+      "id": 387,
+      "keyword": "return airport transfer Bedfordshire",
+      "cluster": "UK Airport Transfers (Central Beds Hub)",
+      "targetDomain": "www.josruralcars.co.uk",
+      "folder": "main",
+      "intent": "Airport & Long-Distance",
+      "priority": "High"
+    },
+    {
+      "id": 388,
+      "keyword": "group airport minibus Central Bedfordshire",
+      "cluster": "UK Airport Transfers (Central Beds Hub)",
+      "targetDomain": "www.josruralcars.co.uk",
+      "folder": "main",
+      "intent": "Airport & Long-Distance",
+      "priority": "High"
+    },
+    {
+      "id": 389,
+      "keyword": "8 seater airport transfer Luton",
+      "cluster": "UK Airport Transfers (Central Beds Hub)",
+      "targetDomain": "www.josruralcars.co.uk",
+      "folder": "main",
+      "intent": "Airport & Long-Distance",
+      "priority": "High"
+    },
+    {
+      "id": 390,
+      "keyword": "8 seater airport transfer Heathrow",
+      "cluster": "UK Airport Transfers (Central Beds Hub)",
+      "targetDomain": "www.josruralcars.co.uk",
+      "folder": "main",
+      "intent": "Airport & Long-Distance",
+      "priority": "High"
+    },
+    {
+      "id": 391,
+      "keyword": "8 seater airport transfer Gatwick",
+      "cluster": "UK Airport Transfers (Central Beds Hub)",
+      "targetDomain": "www.josruralcars.co.uk",
+      "folder": "main",
+      "intent": "Airport & Long-Distance",
+      "priority": "High"
+    },
+    {
+      "id": 392,
+      "keyword": "8 seater airport transfer Stansted",
+      "cluster": "UK Airport Transfers (Central Beds Hub)",
+      "targetDomain": "www.josruralcars.co.uk",
+      "folder": "main",
+      "intent": "Airport & Long-Distance",
+      "priority": "High"
+    },
+    {
+      "id": 393,
+      "keyword": "7 seater airport taxi Bedfordshire",
+      "cluster": "UK Airport Transfers (Central Beds Hub)",
+      "targetDomain": "www.josruralcars.co.uk",
+      "folder": "main",
+      "intent": "Airport & Long-Distance",
+      "priority": "High"
+    },
+    {
+      "id": 394,
+      "keyword": "6 seater airport taxi Bedfordshire",
+      "cluster": "UK Airport Transfers (Central Beds Hub)",
+      "targetDomain": "www.josruralcars.co.uk",
+      "folder": "main",
+      "intent": "Airport & Long-Distance",
+      "priority": "High"
+    },
+    {
+      "id": 395,
+      "keyword": "executive Mercedes airport transfer UK",
+      "cluster": "UK Airport Transfers (Central Beds Hub)",
+      "targetDomain": "www.josruralcars.co.uk",
+      "folder": "main",
+      "intent": "Airport & Long-Distance",
+      "priority": "High"
+    },
+    {
+      "id": 396,
+      "keyword": "Mercedes E Class chauffeur Bedfordshire",
+      "cluster": "UK Airport Transfers (Central Beds Hub)",
+      "targetDomain": "www.josruralcars.co.uk",
+      "folder": "main",
+      "intent": "Commercial / Landmark",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 397,
+      "keyword": "Mercedes V Class airport transfer UK",
+      "cluster": "UK Airport Transfers (Central Beds Hub)",
+      "targetDomain": "www.josruralcars.co.uk",
+      "folder": "main",
+      "intent": "Airport & Long-Distance",
+      "priority": "High"
+    },
+    {
+      "id": 398,
+      "keyword": "luxury airport chauffeur Bedfordshire",
+      "cluster": "UK Airport Transfers (Central Beds Hub)",
+      "targetDomain": "www.josruralcars.co.uk",
+      "folder": "main",
+      "intent": "Airport & Long-Distance",
+      "priority": "High"
+    },
+    {
+      "id": 399,
+      "keyword": "business airport transfer Central Beds",
+      "cluster": "UK Airport Transfers (Central Beds Hub)",
+      "targetDomain": "www.josruralcars.co.uk",
+      "folder": "main",
+      "intent": "Airport & Long-Distance",
+      "priority": "High"
+    },
+    {
+      "id": 400,
+      "keyword": "corporate account airport taxi Bedfordshire",
+      "cluster": "UK Airport Transfers (Central Beds Hub)",
+      "targetDomain": "www.josruralcars.co.uk",
+      "folder": "main",
+      "intent": "Airport & Long-Distance",
+      "priority": "High"
+    },
+    {
+      "id": 401,
+      "keyword": "VAT receipt airport taxi UK",
+      "cluster": "UK Airport Transfers (Central Beds Hub)",
+      "targetDomain": "www.josruralcars.co.uk",
+      "folder": "main",
+      "intent": "Airport & Long-Distance",
+      "priority": "High"
+    },
+    {
+      "id": 402,
+      "keyword": "out of area taxi 2.50 per mile UK",
+      "cluster": "UK Airport Transfers (Central Beds Hub)",
+      "targetDomain": "www.josruralcars.co.uk",
+      "folder": "main",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 403,
+      "keyword": "fixed per mile taxi UK",
+      "cluster": "UK Airport Transfers (Central Beds Hub)",
+      "targetDomain": "www.josruralcars.co.uk",
+      "folder": "main",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 404,
+      "keyword": "long distance taxi Central Bedfordshire",
+      "cluster": "UK Airport Transfers (Central Beds Hub)",
+      "targetDomain": "www.josruralcars.co.uk",
+      "folder": "main",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 405,
+      "keyword": "Bedfordshire to Central London taxi",
+      "cluster": "UK Airport Transfers (Central Beds Hub)",
+      "targetDomain": "www.josruralcars.co.uk",
+      "folder": "main",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 406,
+      "keyword": "Bedfordshire to Mayfair chauffeur",
+      "cluster": "UK Airport Transfers (Central Beds Hub)",
+      "targetDomain": "www.josruralcars.co.uk",
+      "folder": "main",
+      "intent": "Commercial / Landmark",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 407,
+      "keyword": "Bedfordshire to Canary Wharf taxi",
+      "cluster": "UK Airport Transfers (Central Beds Hub)",
+      "targetDomain": "www.josruralcars.co.uk",
+      "folder": "main",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 408,
+      "keyword": "Bedfordshire to St Pancras Eurostar taxi",
+      "cluster": "UK Airport Transfers (Central Beds Hub)",
+      "targetDomain": "www.josruralcars.co.uk",
+      "folder": "main",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 409,
+      "keyword": "Bedfordshire to Southampton cruise port taxi",
+      "cluster": "UK Airport Transfers (Central Beds Hub)",
+      "targetDomain": "www.josruralcars.co.uk",
+      "folder": "main",
+      "intent": "Airport & Long-Distance",
+      "priority": "High"
+    },
+    {
+      "id": 410,
+      "keyword": "Bedfordshire to Dover cruise port taxi",
+      "cluster": "UK Airport Transfers (Central Beds Hub)",
+      "targetDomain": "www.josruralcars.co.uk",
+      "folder": "main",
+      "intent": "Airport & Long-Distance",
+      "priority": "High"
+    },
+    {
+      "id": 411,
+      "keyword": "Bedfordshire to Silverstone taxi",
+      "cluster": "UK Airport Transfers (Central Beds Hub)",
+      "targetDomain": "www.josruralcars.co.uk",
+      "folder": "main",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 412,
+      "keyword": "Bedfordshire to Bicester Village chauffeur",
+      "cluster": "UK Airport Transfers (Central Beds Hub)",
+      "targetDomain": "www.josruralcars.co.uk",
+      "folder": "main",
+      "intent": "Commercial / Landmark",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 413,
+      "keyword": "Bedfordshire to Cotswolds private driver",
+      "cluster": "UK Airport Transfers (Central Beds Hub)",
+      "targetDomain": "www.josruralcars.co.uk",
+      "folder": "main",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 414,
+      "keyword": "Jos Rural Cars",
+      "cluster": "UK Airport Transfers (Central Beds Hub)",
+      "targetDomain": "www.josruralcars.co.uk",
+      "folder": "main",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 415,
+      "keyword": "Jos Rural Cars UK",
+      "cluster": "UK Airport Transfers (Central Beds Hub)",
+      "targetDomain": "www.josruralcars.co.uk",
+      "folder": "main",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 416,
+      "keyword": "josruralcars.co.uk",
+      "cluster": "UK Airport Transfers (Central Beds Hub)",
+      "targetDomain": "www.josruralcars.co.uk",
+      "folder": "main",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 417,
+      "keyword": "josruralcars.com",
+      "cluster": "UK Airport Transfers (Central Beds Hub)",
+      "targetDomain": "www.josruralcars.co.uk",
+      "folder": "main",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 418,
+      "keyword": "Central Bedfordshire taxi",
+      "cluster": "Wider Central Bedfordshire & Border Towns",
+      "targetDomain": "www.josruralcars.co.uk",
+      "folder": "main",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 419,
+      "keyword": "Central Beds taxi service",
+      "cluster": "Wider Central Bedfordshire & Border Towns",
+      "targetDomain": "www.josruralcars.co.uk",
+      "folder": "main",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 420,
+      "keyword": "Bedfordshire rural taxi",
+      "cluster": "Wider Central Bedfordshire & Border Towns",
+      "targetDomain": "www.josruralcars.co.uk",
+      "folder": "main",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 421,
+      "keyword": "rural taxi near me Bedfordshire",
+      "cluster": "Wider Central Bedfordshire & Border Towns",
+      "targetDomain": "www.josruralcars.co.uk",
+      "folder": "main",
+      "intent": "Transactional (High-Conversion)",
+      "priority": "High"
+    },
+    {
+      "id": 422,
+      "keyword": "Potton taxi SG19",
+      "cluster": "Wider Central Bedfordshire & Border Towns",
+      "targetDomain": "www.josruralcars.co.uk",
+      "folder": "main",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 423,
+      "keyword": "Potton to Luton airport taxi",
+      "cluster": "Wider Central Bedfordshire & Border Towns",
+      "targetDomain": "www.josruralcars.co.uk",
+      "folder": "main",
+      "intent": "Airport & Long-Distance",
+      "priority": "High"
+    },
+    {
+      "id": 424,
+      "keyword": "Potton to Heathrow taxi",
+      "cluster": "Wider Central Bedfordshire & Border Towns",
+      "targetDomain": "www.josruralcars.co.uk",
+      "folder": "main",
+      "intent": "Airport & Long-Distance",
+      "priority": "High"
+    },
+    {
+      "id": 425,
+      "keyword": "Potton to Biggleswade taxi",
+      "cluster": "Wider Central Bedfordshire & Border Towns",
+      "targetDomain": "www.josruralcars.co.uk",
+      "folder": "main",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 426,
+      "keyword": "Ampthill taxi MK45",
+      "cluster": "Wider Central Bedfordshire & Border Towns",
+      "targetDomain": "www.josruralcars.co.uk",
+      "folder": "main",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 427,
+      "keyword": "Ampthill to Luton airport taxi",
+      "cluster": "Wider Central Bedfordshire & Border Towns",
+      "targetDomain": "www.josruralcars.co.uk",
+      "folder": "main",
+      "intent": "Airport & Long-Distance",
+      "priority": "High"
+    },
+    {
+      "id": 428,
+      "keyword": "Ampthill to Heathrow taxi",
+      "cluster": "Wider Central Bedfordshire & Border Towns",
+      "targetDomain": "www.josruralcars.co.uk",
+      "folder": "main",
+      "intent": "Airport & Long-Distance",
+      "priority": "High"
+    },
+    {
+      "id": 429,
+      "keyword": "Flitwick taxi MK45",
+      "cluster": "Wider Central Bedfordshire & Border Towns",
+      "targetDomain": "www.josruralcars.co.uk",
+      "folder": "main",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 430,
+      "keyword": "Flitwick station taxi",
+      "cluster": "Wider Central Bedfordshire & Border Towns",
+      "targetDomain": "www.josruralcars.co.uk",
+      "folder": "main",
+      "intent": "Commercial / Landmark",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 431,
+      "keyword": "Flitwick to Luton airport taxi",
+      "cluster": "Wider Central Bedfordshire & Border Towns",
+      "targetDomain": "www.josruralcars.co.uk",
+      "folder": "main",
+      "intent": "Airport & Long-Distance",
+      "priority": "High"
+    },
+    {
+      "id": 432,
+      "keyword": "Flitwick to Heathrow taxi",
+      "cluster": "Wider Central Bedfordshire & Border Towns",
+      "targetDomain": "www.josruralcars.co.uk",
+      "folder": "main",
+      "intent": "Airport & Long-Distance",
+      "priority": "High"
+    },
+    {
+      "id": 433,
+      "keyword": "Flitwick to Gatwick taxi",
+      "cluster": "Wider Central Bedfordshire & Border Towns",
+      "targetDomain": "www.josruralcars.co.uk",
+      "folder": "main",
+      "intent": "Airport & Long-Distance",
+      "priority": "High"
+    },
+    {
+      "id": 434,
+      "keyword": "Dunstable taxi LU6",
+      "cluster": "Wider Central Bedfordshire & Border Towns",
+      "targetDomain": "www.josruralcars.co.uk",
+      "folder": "main",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 435,
+      "keyword": "Dunstable to Luton airport taxi",
+      "cluster": "Wider Central Bedfordshire & Border Towns",
+      "targetDomain": "www.josruralcars.co.uk",
+      "folder": "main",
+      "intent": "Airport & Long-Distance",
+      "priority": "High"
+    },
+    {
+      "id": 436,
+      "keyword": "Houghton Regis taxi",
+      "cluster": "Wider Central Bedfordshire & Border Towns",
+      "targetDomain": "www.josruralcars.co.uk",
+      "folder": "main",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 437,
+      "keyword": "Leighton Buzzard taxi LU7",
+      "cluster": "Wider Central Bedfordshire & Border Towns",
+      "targetDomain": "www.josruralcars.co.uk",
+      "folder": "main",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 438,
+      "keyword": "Leighton Buzzard to Heathrow taxi",
+      "cluster": "Wider Central Bedfordshire & Border Towns",
+      "targetDomain": "www.josruralcars.co.uk",
+      "folder": "main",
+      "intent": "Airport & Long-Distance",
+      "priority": "High"
+    },
+    {
+      "id": 439,
+      "keyword": "Cranfield taxi MK43",
+      "cluster": "Wider Central Bedfordshire & Border Towns",
+      "targetDomain": "www.josruralcars.co.uk",
+      "folder": "main",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 440,
+      "keyword": "Cranfield University airport transfer",
+      "cluster": "Wider Central Bedfordshire & Border Towns",
+      "targetDomain": "www.josruralcars.co.uk",
+      "folder": "main",
+      "intent": "Airport & Long-Distance",
+      "priority": "High"
+    },
+    {
+      "id": 441,
+      "keyword": "Cranfield Technology Park chauffeur",
+      "cluster": "Wider Central Bedfordshire & Border Towns",
+      "targetDomain": "www.josruralcars.co.uk",
+      "folder": "main",
+      "intent": "Commercial / Landmark",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 442,
+      "keyword": "Cranfield to Birmingham airport taxi",
+      "cluster": "Wider Central Bedfordshire & Border Towns",
+      "targetDomain": "www.josruralcars.co.uk",
+      "folder": "main",
+      "intent": "Airport & Long-Distance",
+      "priority": "High"
+    },
+    {
+      "id": 443,
+      "keyword": "Woburn taxi MK17",
+      "cluster": "Wider Central Bedfordshire & Border Towns",
+      "targetDomain": "www.josruralcars.co.uk",
+      "folder": "main",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 444,
+      "keyword": "Center Parcs Woburn Forest taxi",
+      "cluster": "Wider Central Bedfordshire & Border Towns",
+      "targetDomain": "www.josruralcars.co.uk",
+      "folder": "main",
+      "intent": "Commercial / Landmark",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 445,
+      "keyword": "Woburn Abbey chauffeur",
+      "cluster": "Wider Central Bedfordshire & Border Towns",
+      "targetDomain": "www.josruralcars.co.uk",
+      "folder": "main",
+      "intent": "Commercial / Landmark",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 446,
+      "keyword": "Bedford taxi MK40",
+      "cluster": "Wider Central Bedfordshire & Border Towns",
+      "targetDomain": "www.josruralcars.co.uk",
+      "folder": "main",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 447,
+      "keyword": "Bedford to Luton airport taxi",
+      "cluster": "Wider Central Bedfordshire & Border Towns",
+      "targetDomain": "www.josruralcars.co.uk",
+      "folder": "main",
+      "intent": "Airport & Long-Distance",
+      "priority": "High"
+    },
+    {
+      "id": 448,
+      "keyword": "Bedford to Heathrow taxi",
+      "cluster": "Wider Central Bedfordshire & Border Towns",
+      "targetDomain": "www.josruralcars.co.uk",
+      "folder": "main",
+      "intent": "Airport & Long-Distance",
+      "priority": "High"
+    },
+    {
+      "id": 449,
+      "keyword": "Hitchin taxi 01462",
+      "cluster": "Wider Central Bedfordshire & Border Towns",
+      "targetDomain": "www.josruralcars.co.uk",
+      "folder": "main",
+      "intent": "Transactional (High-Conversion)",
+      "priority": "High"
+    },
+    {
+      "id": 450,
+      "keyword": "Letchworth Garden City airport taxi",
+      "cluster": "Wider Central Bedfordshire & Border Towns",
+      "targetDomain": "www.josruralcars.co.uk",
+      "folder": "main",
+      "intent": "Airport & Long-Distance",
+      "priority": "High"
+    },
+    {
+      "id": 451,
+      "keyword": "Baldock airport taxi",
+      "cluster": "Wider Central Bedfordshire & Border Towns",
+      "targetDomain": "www.josruralcars.co.uk",
+      "folder": "main",
+      "intent": "Airport & Long-Distance",
+      "priority": "High"
+    },
+    {
+      "id": 452,
+      "keyword": "Stevenage to Luton airport taxi",
+      "cluster": "Wider Central Bedfordshire & Border Towns",
+      "targetDomain": "www.josruralcars.co.uk",
+      "folder": "main",
+      "intent": "Airport & Long-Distance",
+      "priority": "High"
+    },
+    {
+      "id": 453,
+      "keyword": "St Albans to Heathrow chauffeur",
+      "cluster": "Wider Central Bedfordshire & Border Towns",
+      "targetDomain": "www.josruralcars.co.uk",
+      "folder": "main",
+      "intent": "Airport & Long-Distance",
+      "priority": "High"
+    },
+    {
+      "id": 454,
+      "keyword": "Cambridge Science Park airport taxi",
+      "cluster": "Wider Central Bedfordshire & Border Towns",
+      "targetDomain": "www.josruralcars.co.uk",
+      "folder": "main",
+      "intent": "Airport & Long-Distance",
+      "priority": "High"
+    },
+    {
+      "id": 455,
+      "keyword": "Milton Keynes to Heathrow taxi",
+      "cluster": "Wider Central Bedfordshire & Border Towns",
+      "targetDomain": "www.josruralcars.co.uk",
+      "folder": "main",
+      "intent": "Airport & Long-Distance",
+      "priority": "High"
+    },
+    {
+      "id": 456,
+      "keyword": "taxi near me now Central Bedfordshire",
+      "cluster": "High-Intent Local, Medical, Wedding & Corporate",
+      "targetDomain": "www.josruralcars.co.uk",
+      "folder": "main",
+      "intent": "Transactional (High-Conversion)",
+      "priority": "High"
+    },
+    {
+      "id": 457,
+      "keyword": "book taxi online Bedfordshire",
+      "cluster": "High-Intent Local, Medical, Wedding & Corporate",
+      "targetDomain": "www.josruralcars.co.uk",
+      "folder": "main",
+      "intent": "Transactional (High-Conversion)",
+      "priority": "High"
+    },
+    {
+      "id": 458,
+      "keyword": "instant taxi quote map Bedfordshire",
+      "cluster": "High-Intent Local, Medical, Wedding & Corporate",
+      "targetDomain": "www.josruralcars.co.uk",
+      "folder": "main",
+      "intent": "Transactional (High-Conversion)",
+      "priority": "High"
+    },
+    {
+      "id": 459,
+      "keyword": "taxi fare calculator per mile UK",
+      "cluster": "High-Intent Local, Medical, Wedding & Corporate",
+      "targetDomain": "www.josruralcars.co.uk",
+      "folder": "main",
+      "intent": "Transactional (High-Conversion)",
+      "priority": "High"
+    },
+    {
+      "id": 460,
+      "keyword": "pre book taxi Central Bedfordshire",
+      "cluster": "High-Intent Local, Medical, Wedding & Corporate",
+      "targetDomain": "www.josruralcars.co.uk",
+      "folder": "main",
+      "intent": "Transactional (High-Conversion)",
+      "priority": "High"
+    },
+    {
+      "id": 461,
+      "keyword": "reliable rural taxi Bedfordshire",
+      "cluster": "High-Intent Local, Medical, Wedding & Corporate",
+      "targetDomain": "www.josruralcars.co.uk",
+      "folder": "main",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 462,
+      "keyword": "licensed private hire Central Bedfordshire",
+      "cluster": "High-Intent Local, Medical, Wedding & Corporate",
+      "targetDomain": "www.josruralcars.co.uk",
+      "folder": "main",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 463,
+      "keyword": "DBS checked taxi driver Bedfordshire",
+      "cluster": "High-Intent Local, Medical, Wedding & Corporate",
+      "targetDomain": "www.josruralcars.co.uk",
+      "folder": "main",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 464,
+      "keyword": "safe female friendly taxi Bedfordshire",
+      "cluster": "High-Intent Local, Medical, Wedding & Corporate",
+      "targetDomain": "www.josruralcars.co.uk",
+      "folder": "main",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 465,
+      "keyword": "elderly friendly local taxi Bedfordshire",
+      "cluster": "High-Intent Local, Medical, Wedding & Corporate",
+      "targetDomain": "www.josruralcars.co.uk",
+      "folder": "main",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 466,
+      "keyword": "hospital appointment taxi Bedfordshire",
+      "cluster": "High-Intent Local, Medical, Wedding & Corporate",
+      "targetDomain": "www.josruralcars.co.uk",
+      "folder": "main",
+      "intent": "Commercial / Landmark",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 467,
+      "keyword": "Bedford Hospital taxi service",
+      "cluster": "High-Intent Local, Medical, Wedding & Corporate",
+      "targetDomain": "www.josruralcars.co.uk",
+      "folder": "main",
+      "intent": "Commercial / Landmark",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 468,
+      "keyword": "Lister Hospital Stevenage taxi",
+      "cluster": "High-Intent Local, Medical, Wedding & Corporate",
+      "targetDomain": "www.josruralcars.co.uk",
+      "folder": "main",
+      "intent": "Commercial / Landmark",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 469,
+      "keyword": "Addenbrookes Hospital taxi from Beds",
+      "cluster": "High-Intent Local, Medical, Wedding & Corporate",
+      "targetDomain": "www.josruralcars.co.uk",
+      "folder": "main",
+      "intent": "Commercial / Landmark",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 470,
+      "keyword": "wedding guest taxi Central Bedfordshire",
+      "cluster": "High-Intent Local, Medical, Wedding & Corporate",
+      "targetDomain": "www.josruralcars.co.uk",
+      "folder": "main",
+      "intent": "Commercial / Landmark",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 471,
+      "keyword": "wedding chauffeur Mercedes Bedfordshire",
+      "cluster": "High-Intent Local, Medical, Wedding & Corporate",
+      "targetDomain": "www.josruralcars.co.uk",
+      "folder": "main",
+      "intent": "Commercial / Landmark",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 472,
+      "keyword": "prom car Mercedes Bedfordshire",
+      "cluster": "High-Intent Local, Medical, Wedding & Corporate",
+      "targetDomain": "www.josruralcars.co.uk",
+      "folder": "main",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 473,
+      "keyword": "race day chauffeur Newmarket Ascot",
+      "cluster": "High-Intent Local, Medical, Wedding & Corporate",
+      "targetDomain": "www.josruralcars.co.uk",
+      "folder": "main",
+      "intent": "Commercial / Landmark",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 474,
+      "keyword": "corporate roadshow chauffeur UK",
+      "cluster": "High-Intent Local, Medical, Wedding & Corporate",
+      "targetDomain": "www.josruralcars.co.uk",
+      "folder": "main",
+      "intent": "Commercial / Landmark",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 475,
+      "keyword": "executive business travel Bedfordshire",
+      "cluster": "High-Intent Local, Medical, Wedding & Corporate",
+      "targetDomain": "www.josruralcars.co.uk",
+      "folder": "main",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 476,
+      "keyword": "train station taxi Central Bedfordshire",
+      "cluster": "High-Intent Local, Medical, Wedding & Corporate",
+      "targetDomain": "www.josruralcars.co.uk",
+      "folder": "main",
+      "intent": "Commercial / Landmark",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 477,
+      "keyword": "late night station pickup Bedfordshire",
+      "cluster": "High-Intent Local, Medical, Wedding & Corporate",
+      "targetDomain": "www.josruralcars.co.uk",
+      "folder": "main",
+      "intent": "Commercial / Landmark",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 478,
+      "keyword": "WhatsApp taxi booking Bedfordshire",
+      "cluster": "High-Intent Local, Medical, Wedding & Corporate",
+      "targetDomain": "www.josruralcars.co.uk",
+      "folder": "main",
+      "intent": "Transactional (High-Conversion)",
+      "priority": "High"
+    },
+    {
+      "id": 479,
+      "keyword": "card payment taxi Central Bedfordshire",
+      "cluster": "High-Intent Local, Medical, Wedding & Corporate",
+      "targetDomain": "www.josruralcars.co.uk",
+      "folder": "main",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 480,
+      "keyword": "Apple Pay taxi booking UK",
+      "cluster": "High-Intent Local, Medical, Wedding & Corporate",
+      "targetDomain": "www.josruralcars.co.uk",
+      "folder": "main",
+      "intent": "Transactional (High-Conversion)",
+      "priority": "High"
+    },
+    {
+      "id": 481,
+      "keyword": "Stripe online taxi booking UK",
+      "cluster": "High-Intent Local, Medical, Wedding & Corporate",
+      "targetDomain": "www.josruralcars.co.uk",
+      "folder": "main",
+      "intent": "Transactional (High-Conversion)",
+      "priority": "High"
+    },
+    {
+      "id": 482,
+      "keyword": "01767 601-601 taxi",
+      "cluster": "High-Intent Local, Medical, Wedding & Corporate",
+      "targetDomain": "www.josruralcars.co.uk",
+      "folder": "main",
+      "intent": "Transactional (High-Conversion)",
+      "priority": "High"
+    },
+    {
+      "id": 483,
+      "keyword": "01462 667-667 taxi",
+      "cluster": "High-Intent Local, Medical, Wedding & Corporate",
+      "targetDomain": "www.josruralcars.co.uk",
+      "folder": "main",
+      "intent": "Transactional (High-Conversion)",
+      "priority": "High"
+    },
+    {
+      "id": 484,
+      "keyword": "call local taxi Central Bedfordshire",
+      "cluster": "High-Intent Local, Medical, Wedding & Corporate",
+      "targetDomain": "www.josruralcars.co.uk",
+      "folder": "main",
+      "intent": "Transactional (High-Conversion)",
+      "priority": "High"
+    },
+    {
+      "id": 485,
+      "keyword": "24/7 taxi dispatch Bedfordshire",
+      "cluster": "High-Intent Local, Medical, Wedding & Corporate",
+      "targetDomain": "www.josruralcars.co.uk",
+      "folder": "main",
+      "intent": "Transactional (High-Conversion)",
+      "priority": "High"
+    },
+    {
+      "id": 486,
+      "keyword": "no surge taxi Bedfordshire",
+      "cluster": "High-Intent Local, Medical, Wedding & Corporate",
+      "targetDomain": "www.josruralcars.co.uk",
+      "folder": "main",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 487,
+      "keyword": "Uber alternative Central Bedfordshire",
+      "cluster": "High-Intent Local, Medical, Wedding & Corporate",
+      "targetDomain": "www.josruralcars.co.uk",
+      "folder": "main",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 488,
+      "keyword": "best rated taxi Biggleswade Sandy",
+      "cluster": "High-Intent Local, Medical, Wedding & Corporate",
+      "targetDomain": "www.josruralcars.co.uk",
+      "folder": "main",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 489,
+      "keyword": "airport taxi quotes Central Bedfordshire",
+      "cluster": "High-Intent Local, Medical, Wedding & Corporate",
+      "targetDomain": "www.josruralcars.co.uk",
+      "folder": "main",
+      "intent": "Transactional (High-Conversion)",
+      "priority": "High"
+    },
+    {
+      "id": 490,
+      "keyword": "door to door UK private hire",
+      "cluster": "High-Intent Local, Medical, Wedding & Corporate",
+      "targetDomain": "www.josruralcars.co.uk",
+      "folder": "main",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 491,
+      "keyword": "executive estate car airport transfer",
+      "cluster": "High-Intent Local, Medical, Wedding & Corporate",
+      "targetDomain": "www.josruralcars.co.uk",
+      "folder": "main",
+      "intent": "Airport & Long-Distance",
+      "priority": "High"
+    },
+    {
+      "id": 492,
+      "keyword": "golf trip taxi Central Bedfordshire",
+      "cluster": "High-Intent Local, Medical, Wedding & Corporate",
+      "targetDomain": "www.josruralcars.co.uk",
+      "folder": "main",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 493,
+      "keyword": "ski luggage airport transfer Bedfordshire",
+      "cluster": "High-Intent Local, Medical, Wedding & Corporate",
+      "targetDomain": "www.josruralcars.co.uk",
+      "folder": "main",
+      "intent": "Airport & Long-Distance",
+      "priority": "High"
+    },
+    {
+      "id": 494,
+      "keyword": "cruise terminal transfer from Bedfordshire",
+      "cluster": "High-Intent Local, Medical, Wedding & Corporate",
+      "targetDomain": "www.josruralcars.co.uk",
+      "folder": "main",
+      "intent": "Airport & Long-Distance",
+      "priority": "High"
+    },
+    {
+      "id": 495,
+      "keyword": "group party bus alternative 8 seater MPV",
+      "cluster": "High-Intent Local, Medical, Wedding & Corporate",
+      "targetDomain": "www.josruralcars.co.uk",
+      "folder": "main",
+      "intent": "Commercial / Landmark",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 496,
+      "keyword": "university student airport transfer Beds",
+      "cluster": "High-Intent Local, Medical, Wedding & Corporate",
+      "targetDomain": "www.josruralcars.co.uk",
+      "folder": "main",
+      "intent": "Airport & Long-Distance",
+      "priority": "High"
+    },
+    {
+      "id": 497,
+      "keyword": "VIP executive car hire with driver Beds",
+      "cluster": "High-Intent Local, Medical, Wedding & Corporate",
+      "targetDomain": "www.josruralcars.co.uk",
+      "folder": "main",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 498,
+      "keyword": "private hire taxi SG15 SG16 SG17 SG18 SG19",
+      "cluster": "High-Intent Local, Medical, Wedding & Corporate",
+      "targetDomain": "www.josruralcars.co.uk",
+      "folder": "main",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 499,
+      "keyword": "Central Beds out of area chauffeur",
+      "cluster": "High-Intent Local, Medical, Wedding & Corporate",
+      "targetDomain": "www.josruralcars.co.uk",
+      "folder": "main",
+      "intent": "Commercial / Landmark",
+      "priority": "Medium-High"
+    },
+    {
+      "id": 500,
+      "keyword": "Bedfordshire fixed fare private hire",
+      "cluster": "High-Intent Local, Medical, Wedding & Corporate",
+      "targetDomain": "www.josruralcars.co.uk",
+      "folder": "main",
+      "intent": "Local Pack / Geo-SEO",
+      "priority": "Medium-High"
+    }
+  ]
+}

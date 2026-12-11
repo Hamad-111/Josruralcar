@@ -14,7 +14,8 @@
     "marketing:build": "node marketing-sites/build-sites.mjs",
     "marketing:domains": "node marketing-sites/configure-domains.mjs",
     "marketing:verify": "node marketing-sites/verify-marketing-seo.mjs",
-    "marketing:e2e": "node marketing-sites/verify-browser-buttons.mjs"
+    "marketing:e2e": "node marketing-sites/verify-browser-buttons.mjs",
+    "seo:keywords": "node seo/generate-500-keywords.mjs"
   },
   "devDependencies": {
     "vite": "^6.2.0"
