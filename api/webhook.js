@@ -9,6 +9,7 @@ import {
   insertPayment,
   updateBooking
 } from '../supabase.js';
+import { sendBookingConfirmationEmail } from './email-helpers.js';
 
 export const config = {
   api: {
@@ -34,7 +35,8 @@ export function createWebhookHandler(deps = {}) {
   const db = {
     updateBooking: deps.updateBooking || updateBooking,
     fetchPayments: deps.fetchPayments || fetchPayments,
-    insertPayment: deps.insertPayment || insertPayment
+    insertPayment: deps.insertPayment || insertPayment,
+    sendBookingConfirmationEmail: deps.sendBookingConfirmationEmail || sendBookingConfirmationEmail
   };
 
   return async function handler(req, res) {
@@ -86,6 +88,7 @@ export function createWebhookHandler(deps = {}) {
 
         let bookingUpdated = false;
         let paymentRecorded = false;
+        let emailNotified = false;
 
         if (bookingRef) {
           const updateRes = await db.updateBooking(bookingRef, {
@@ -107,6 +110,31 @@ export function createWebhookHandler(deps = {}) {
               payment_method: 'Stripe Checkout'
             });
             paymentRecorded = Boolean(paymentRes?.success);
+
+            // Send booking confirmation email to admin@josruralcars.com
+            try {
+              const updatedRow = Array.isArray(updateRes?.data) && updateRes.data[0] ? updateRes.data[0] : {};
+              const emailRes = await db.sendBookingConfirmationEmail({
+                ...updatedRow,
+                ref: bookingRef,
+                customer_name: updatedRow.customer_name || session.customer_details?.name || session.metadata?.customer_name || 'Online Passenger',
+                customer_email: updatedRow.customer_email || session.customer_details?.email || session.customer_email || '',
+                customer_phone: updatedRow.customer_phone || session.customer_details?.phone || 'Not provided',
+                pickup: updatedRow.pickup || session.metadata?.pickup || 'See Dispatch Dashboard',
+                dropoff: updatedRow.dropoff || session.metadata?.dropoff || 'See Dispatch Dashboard',
+                date: updatedRow.date || session.metadata?.date || 'Confirmed',
+                time: updatedRow.time || session.metadata?.time || '',
+                vehicle: updatedRow.vehicle || session.metadata?.vehicle || 'Executive Transfer',
+                amount: amountGbp || updatedRow.amount || 0,
+                status: 'Confirmed',
+                payment_status: 'Paid',
+                payment_method: 'Stripe Checkout (Webhook)',
+                source: 'Stripe Webhook'
+              });
+              emailNotified = Boolean(emailRes?.sent);
+            } catch (emailErr) {
+              console.warn('Webhook admin email confirmation failed (non-blocking):', emailErr.message);
+            }
           }
         }
 
@@ -118,7 +146,8 @@ export function createWebhookHandler(deps = {}) {
           bookingRef,
           fulfilled: true,
           bookingUpdated,
-          paymentRecorded
+          paymentRecorded,
+          emailNotified
         });
       }
 

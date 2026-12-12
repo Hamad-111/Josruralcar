@@ -2745,6 +2745,30 @@ const App = (() => {
     };
   }
 
+  // Send Gmail booking confirmation to admin@josruralcars.com (non-blocking)
+  async function notifyAdminBookingEmail(bookingRecord, sourceLabel = 'Website Booking') {
+    if (!bookingRecord || bookingRecord._adminEmailSent) return null;
+    bookingRecord._adminEmailSent = true;
+    try {
+      const resp = await fetch('/api/send-booking-email', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          booking: {
+            ...bookingRecord,
+            source: sourceLabel
+          }
+        })
+      });
+      if (resp && resp.ok) {
+        return await resp.json().catch(() => null);
+      }
+    } catch (err) {
+      console.warn('Admin booking confirmation email request skipped/failed:', err?.message || err);
+    }
+    return null;
+  }
+
   // Shared confirmation pipeline executed after Stripe payment verification
   async function finalizeConfirmedBooking(bookingRecord, paymentMethodLabel = 'Stripe Checkout') {
     if (!bookingRecord || !bookingRecord.ref) return null;
@@ -2755,6 +2779,7 @@ const App = (() => {
 
     const alreadyRecorded = (state.admin.bookings || []).some(b => b.ref === bookingRecord.ref);
     const insertResult = await insertBooking(bookingRecord);
+    notifyAdminBookingEmail(bookingRecord, `Online Booking (${paymentMethodLabel})`);
 
     try {
       await insertPayment({
@@ -6499,6 +6524,7 @@ const App = (() => {
     } catch (e) {
       console.warn('Failed to insert manual booking to Supabase:', e);
     }
+    notifyAdminBookingEmail(bookingRecord, 'Admin Dispatch Direct');
 
     // Add to local admin list at front and persist
     state.admin.bookings.unshift(bookingRecord);

@@ -1,0 +1,302 @@
+/**
+ * Booking Email Confirmation Helpers for Jo's Rural Cars.
+ * Sends formatted booking confirmation emails to admin@josruralcars.com via Gmail SMTP
+ * (Google Workspace / Gmail App Password) with optional Resend API fallback.
+ */
+import nodemailer from 'nodemailer';
+
+export const DEFAULT_ADMIN_BOOKING_EMAIL = 'admin@josruralcars.com';
+
+const sentRefsCache = new Set();
+
+export function escapeHtml(value) {
+  return String(value ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+export function getAdminBookingEmail(env = process.env) {
+  const configured = String(env.ADMIN_BOOKING_EMAIL || '').trim();
+  return configured || DEFAULT_ADMIN_BOOKING_EMAIL;
+}
+
+export function getEmailConfig(env = process.env) {
+  const adminTo = getAdminBookingEmail(env);
+  const gmailUser = String(env.GMAIL_USER || env.SMTP_USER || '').trim();
+  const gmailPassRaw = String(env.GMAIL_APP_PASSWORD || env.SMTP_PASS || '').trim();
+  // Strip spaces that Google displays in 16-char App Passwords (e.g. "abcd efgh ijkl mnop")
+  const gmailPass = gmailPassRaw.replace(/\s+/g, '');
+  const smtpHost = String(env.SMTP_HOST || 'smtp.gmail.com').trim();
+  const smtpPort = Number(env.SMTP_PORT || 465);
+  const resendApiKey = String(env.RESEND_API_KEY || '').trim();
+  const fromEmail = String(env.EMAIL_FROM || gmailUser || adminTo).trim();
+
+  const isPlaceholder = (v) =>
+    !v || v.includes('your_') || v.includes('app_password_here') || v.includes('example.com');
+
+  if (!isPlaceholder(gmailUser) && !isPlaceholder(gmailPass)) {
+    return {
+      provider: 'gmail_smtp',
+      configured: true,
+      adminTo,
+      fromEmail,
+      gmailUser,
+      gmailPass,
+      smtpHost,
+      smtpPort
+    };
+  }
+
+  if (!isPlaceholder(resendApiKey) && resendApiKey.startsWith('re_')) {
+    return {
+      provider: 'resend',
+      configured: true,
+      adminTo,
+      fromEmail,
+      resendApiKey
+    };
+  }
+
+  return {
+    provider: 'unconfigured',
+    configured: false,
+    adminTo,
+    fromEmail
+  };
+}
+
+export function normalizeBookingPayload(raw = {}) {
+  const amountNum = Number(raw.amount ?? raw.amountGbp ?? 0);
+  const specialRequests = Array.isArray(raw.special_requests)
+    ? raw.special_requests.filter(Boolean).join(', ')
+    : String(raw.special_requests || '').trim();
+
+  return {
+    ref: String(raw.ref || raw.bookingRef || raw.booking_ref || 'N/A').trim(),
+    customer_name: String(raw.customer_name || raw.customerName || 'Guest Passenger').trim(),
+    customer_email: String(raw.customer_email || raw.customerEmail || '').trim(),
+    customer_phone: String(raw.customer_phone || raw.customerPhone || 'Not provided').trim(),
+    pickup: String(raw.pickup || 'Not specified').trim(),
+    dropoff: String(raw.dropoff || 'Not specified').trim(),
+    date: String(raw.date || 'Not specified').trim(),
+    time: String(raw.time || 'Not specified').trim(),
+    passengers: raw.passengers || 2,
+    luggage: raw.luggage ?? 2,
+    vehicle: String(raw.vehicle || raw.vehicleName || 'Executive Saloon').trim(),
+    amount: Number.isFinite(amountNum) ? amountNum : 0,
+    status: String(raw.status || 'Confirmed').trim(),
+    payment_status: String(raw.payment_status || raw.paymentStatus || 'Confirmed').trim(),
+    payment_method: String(raw.payment_method || raw.paymentMethod || 'Online Booking').trim(),
+    assigned_driver: String(raw.assigned_driver || raw.assignedDriver || 'Pending Dispatch').trim(),
+    flight_number: String(raw.flight_number || raw.flightNumber || '').trim(),
+    special_requests: specialRequests,
+    admin_notes: String(raw.admin_notes || raw.notes || '').trim(),
+    source: String(raw.source || 'josruralcars.co.uk').trim()
+  };
+}
+
+export function buildBookingEmailContent(rawBooking) {
+  const b = normalizeBookingPayload(rawBooking);
+  const amountFormatted = `£${b.amount.toFixed(2)}`;
+  const subject = `🚕 Booking Confirmation ${b.ref} — ${b.pickup} → ${b.dropoff} (${amountFormatted})`;
+
+  const textLines = [
+    "JO'S RURAL CARS — NEW BOOKING CONFIRMATION",
+    '==================================================',
+    `Booking Ref:      ${b.ref}`,
+    `Status:           ${b.status}`,
+    `Payment:          ${b.payment_status} (${b.payment_method})`,
+    `Total Fare:       ${amountFormatted}`,
+    '',
+    'JOURNEY DETAILS',
+    `Pickup:           ${b.pickup}`,
+    `Drop-off:         ${b.dropoff}`,
+    `Date & Time:      ${b.date} at ${b.time}`,
+    `Vehicle:          ${b.vehicle}`,
+    `Passengers:       ${b.passengers} | Luggage: ${b.luggage}`,
+    `Assigned Driver:  ${b.assigned_driver}`,
+    b.flight_number ? `Flight Number:    ${b.flight_number}` : null,
+    b.special_requests ? `Special Requests: ${b.special_requests}` : null,
+    b.admin_notes ? `Passenger Notes:  ${b.admin_notes}` : null,
+    '',
+    'PASSENGER CONTACT',
+    `Name:             ${b.customer_name}`,
+    `Phone:            ${b.customer_phone}`,
+    `Email:            ${b.customer_email || 'Not provided'}`,
+    `Source:           ${b.source}`,
+    '',
+    'Open Dispatch Control Center: https://www.josruralcars.co.uk/#admin',
+    'Customer Landlines: 01767 601-601 | 01462 677-677'
+  ].filter(Boolean);
+
+  const telClean = b.customer_phone.replace(/[^+\d]/g, '');
+  const html = `<!DOCTYPE html>
+<html lang="en-GB">
+<head><meta charset="UTF-8" /></head>
+<body style="margin:0;padding:24px;background:#f4f6fa;font-family:Arial,Helvetica,sans-serif;color:#0f172a;">
+  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:640px;margin:0 auto;background:#ffffff;border-radius:14px;overflow:hidden;border:1px solid #e2e8f0;">
+    <tr>
+      <td style="background:#0b162c;padding:24px 28px;color:#ffffff;">
+        <div style="font-size:12px;letter-spacing:1.4px;text-transform:uppercase;color:#fde68a;font-weight:700;">Jo's Rural Cars — Dispatch Confirmation</div>
+        <h1 style="margin:6px 0 0;font-size:22px;color:#ffffff;">New Booking Confirmed: ${escapeHtml(b.ref)}</h1>
+      </td>
+    </tr>
+    <tr>
+      <td style="padding:24px 28px;">
+        <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:16px;margin-bottom:20px;">
+          <tr>
+            <td style="padding:4px 0;font-size:13px;color:#475569;">Total Fare</td>
+            <td align="right" style="padding:4px 0;font-size:20px;font-weight:800;color:#0b162c;">${escapeHtml(amountFormatted)}</td>
+          </tr>
+          <tr>
+            <td style="padding:4px 0;font-size:13px;color:#475569;">Payment Status</td>
+            <td align="right" style="padding:4px 0;font-size:14px;font-weight:700;color:#15803d;">${escapeHtml(b.payment_status)} (${escapeHtml(b.payment_method)})</td>
+          </tr>
+        </table>
+
+        <h2 style="margin:0 0 10px;font-size:15px;color:#0b162c;text-transform:uppercase;letter-spacing:0.6px;">Journey Details</h2>
+        <table role="presentation" width="100%" cellspacing="0" cellpadding="6" style="border-collapse:collapse;font-size:14px;margin-bottom:20px;">
+          <tr style="border-bottom:1px solid #e2e8f0;"><td style="color:#475569;width:36%;">Pickup</td><td style="font-weight:700;">${escapeHtml(b.pickup)}</td></tr>
+          <tr style="border-bottom:1px solid #e2e8f0;"><td style="color:#475569;">Drop-off</td><td style="font-weight:700;">${escapeHtml(b.dropoff)}</td></tr>
+          <tr style="border-bottom:1px solid #e2e8f0;"><td style="color:#475569;">Date &amp; Time</td><td style="font-weight:700;">${escapeHtml(b.date)} at ${escapeHtml(b.time)}</td></tr>
+          <tr style="border-bottom:1px solid #e2e8f0;"><td style="color:#475569;">Vehicle</td><td>${escapeHtml(b.vehicle)}</td></tr>
+          <tr style="border-bottom:1px solid #e2e8f0;"><td style="color:#475569;">Passengers / Bags</td><td>${escapeHtml(b.passengers)} passengers &bull; ${escapeHtml(b.luggage)} luggage</td></tr>
+          <tr style="border-bottom:1px solid #e2e8f0;"><td style="color:#475569;">Assigned Driver</td><td>${escapeHtml(b.assigned_driver)}</td></tr>
+          ${b.flight_number ? `<tr style="border-bottom:1px solid #e2e8f0;"><td style="color:#475569;">Flight Number</td><td style="font-weight:700;">${escapeHtml(b.flight_number)}</td></tr>` : ''}
+          ${b.special_requests ? `<tr style="border-bottom:1px solid #e2e8f0;"><td style="color:#475569;">Special Requests</td><td>${escapeHtml(b.special_requests)}</td></tr>` : ''}
+          ${b.admin_notes ? `<tr style="border-bottom:1px solid #e2e8f0;"><td style="color:#475569;">Notes</td><td>${escapeHtml(b.admin_notes)}</td></tr>` : ''}
+        </table>
+
+        <h2 style="margin:0 0 10px;font-size:15px;color:#0b162c;text-transform:uppercase;letter-spacing:0.6px;">Passenger Details</h2>
+        <table role="presentation" width="100%" cellspacing="0" cellpadding="6" style="border-collapse:collapse;font-size:14px;margin-bottom:22px;">
+          <tr style="border-bottom:1px solid #e2e8f0;"><td style="color:#475569;width:36%;">Name</td><td style="font-weight:700;">${escapeHtml(b.customer_name)}</td></tr>
+          <tr style="border-bottom:1px solid #e2e8f0;"><td style="color:#475569;">Phone</td><td>${telClean ? `<a href="tel:${escapeHtml(telClean)}" style="color:#1d4ed8;font-weight:700;text-decoration:none;">${escapeHtml(b.customer_phone)}</a>` : escapeHtml(b.customer_phone)}</td></tr>
+          <tr style="border-bottom:1px solid #e2e8f0;"><td style="color:#475569;">Email</td><td>${b.customer_email ? `<a href="mailto:${escapeHtml(b.customer_email)}" style="color:#1d4ed8;text-decoration:none;">${escapeHtml(b.customer_email)}</a>` : 'Not provided'}</td></tr>
+          <tr><td style="color:#475569;">Booking Source</td><td>${escapeHtml(b.source)}</td></tr>
+        </table>
+
+        <div style="text-align:center;">
+          <a href="https://www.josruralcars.co.uk/#admin" style="display:inline-block;background:#d4a437;color:#0b162c;font-weight:800;text-decoration:none;padding:12px 24px;border-radius:10px;font-size:14px;">Open Dispatch Control Center</a>
+        </div>
+      </td>
+    </tr>
+    <tr>
+      <td style="background:#f8fafc;padding:14px 28px;border-top:1px solid #e2e8f0;font-size:12px;color:#64748b;text-align:center;">
+        Jo's Rural Cars &bull; Central Bedfordshire &bull; 01767 601-601 | 01462 677-677
+      </td>
+    </tr>
+  </table>
+</body>
+</html>`;
+
+  return {
+    booking: b,
+    subject,
+    text: textLines.join('\n'),
+    html
+  };
+}
+
+export async function sendBookingConfirmationEmail(rawBooking, deps = {}) {
+  const env = deps.env || process.env;
+  const cfg = getEmailConfig(env);
+  const { booking, subject, text, html } = buildBookingEmailContent(rawBooking);
+
+  const dedupeKey = `${booking.ref}:${booking.payment_status}`;
+  if (!deps.skipDedupe && booking.ref && booking.ref !== 'N/A' && sentRefsCache.has(dedupeKey)) {
+    return {
+      ok: true,
+      sent: false,
+      deduplicated: true,
+      configured: cfg.configured,
+      provider: cfg.provider,
+      recipient: cfg.adminTo,
+      bookingRef: booking.ref
+    };
+  }
+
+  if (!cfg.configured) {
+    return {
+      ok: true,
+      sent: false,
+      configured: false,
+      provider: 'unconfigured',
+      recipient: cfg.adminTo,
+      bookingRef: booking.ref,
+      reason: 'Set GMAIL_USER and GMAIL_APP_PASSWORD (or RESEND_API_KEY) in Vercel Environment Variables to enable live Gmail delivery.'
+    };
+  }
+
+  const replyTo = booking.customer_email && booking.customer_email.includes('@')
+    ? booking.customer_email
+    : undefined;
+
+  if (cfg.provider === 'gmail_smtp') {
+    const createTransport = deps.createTransport || nodemailer.createTransport;
+    const transporter = createTransport({
+      host: cfg.smtpHost,
+      port: cfg.smtpPort,
+      secure: cfg.smtpPort === 465,
+      auth: {
+        user: cfg.gmailUser,
+        pass: cfg.gmailPass
+      }
+    });
+
+    const info = await transporter.sendMail({
+      from: `"Jo's Rural Cars Bookings" <${cfg.fromEmail}>`,
+      to: cfg.adminTo,
+      replyTo,
+      subject,
+      text,
+      html
+    });
+
+    if (booking.ref && booking.ref !== 'N/A') sentRefsCache.add(dedupeKey);
+    return {
+      ok: true,
+      sent: true,
+      configured: true,
+      provider: 'gmail_smtp',
+      recipient: cfg.adminTo,
+      bookingRef: booking.ref,
+      messageId: info?.messageId || null
+    };
+  }
+
+  // Resend API fallback
+  const fetchImpl = deps.fetch || globalThis.fetch;
+  const resp = await fetchImpl('https://api.resend.com/emails', {
+    method: 'POST',
+    headers: {
+      Authorization: `Bearer ${cfg.resendApiKey}`,
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify({
+      from: `Jo's Rural Cars Bookings <${cfg.fromEmail}>`,
+      to: [cfg.adminTo],
+      reply_to: replyTo,
+      subject,
+      text,
+      html
+    })
+  });
+  const payload = await resp.json().catch(() => ({}));
+  if (!resp.ok) {
+    throw new Error(payload?.message || `Resend API error (${resp.status})`);
+  }
+
+  if (booking.ref && booking.ref !== 'N/A') sentRefsCache.add(dedupeKey);
+  return {
+    ok: true,
+    sent: true,
+    configured: true,
+    provider: 'resend',
+    recipient: cfg.adminTo,
+    bookingRef: booking.ref,
+    messageId: payload?.id || null
+  };
+}
