@@ -1,6 +1,6 @@
 # Jo's Rural Cars — 7 Standalone Town Websites (Ready to Connect Domains)
 
-This folder contains **7 complete, self-contained standalone marketing & SEO websites** pre-configured for your exact 7 `.com` domains and linked to both main websites (**`josruralcars.co.uk`** & **`josruralcars.com`**) and both customer landlines (**`01767 601-601`** & **`01462 667-667`**).
+This folder contains **7 complete, self-contained standalone marketing & SEO websites** pre-configured for your exact 7 `.com` domains and linked to both main websites (**`josruralcars.co.uk`** & **`josruralcars.com`**) and both customer landlines (**`01767 601-601`** & **`01462 677-677`**).
 
 ## The 7 Standalone Websites & Exact Domains
 
@@ -48,7 +48,7 @@ Upload all files inside each `marketing-sites/0X-<town>/` folder directly to tha
 ## After Connecting Domains — Google Ranking Checklist
 
 1. **Google Search Console**: Add all 7 `www.josruralcars*.com` properties and submit each domain's `https://www.josruralcars<town>.com/sitemap.xml`.
-2. **Google Business Profile**: Ensure **Jo's Rural Cars** lists Sandy, Biggleswade, Shefford, Henlow, Chicksands, Arlesey, and Upper Caldecote in Service Areas with matching landlines `01767 601-601` & `01462 667-667`.
+2. **Google Business Profile**: Ensure **Jo's Rural Cars** lists Sandy, Biggleswade, Shefford, Henlow, Chicksands, Arlesey, and Upper Caldecote in Service Areas with matching landlines `01767 601-601` & `01462 677-677`.
 3. **Need to edit content or domains later?**
    - Edit `marketing-sites/domains.json` or `marketing-sites/sites-data.mjs`
    - Run `npm run marketing:build`

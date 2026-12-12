@@ -113,7 +113,7 @@ for (const site of SITES) {
 
     assert.ok(service.provider?.sameAs?.includes('https://www.josruralcars.co.uk/'), 'Missing .co.uk in sameAs');
     assert.ok(service.provider?.sameAs?.includes('https://www.josruralcars.com/'), 'Missing .com in sameAs');
-    assert.deepEqual(service.provider?.telephone, ['+44 1767 601-601', '+44 1462 667-667']);
+    assert.deepEqual(service.provider?.telephone, ['+44 1767 601-601', '+44 1462 677-677']);
 
     for (const q of faq.mainEntity) {
       assert.ok(!seenFaqQuestions.has(q.name), `Duplicate FAQ across sites: "${q.name}"`);
@@ -138,7 +138,7 @@ for (const site of SITES) {
     assert.ok(html.includes('https://www.josruralcars.co.uk/'), 'Missing josruralcars.co.uk link');
     assert.ok(html.includes('https://www.josruralcars.com/'), 'Missing josruralcars.com link');
     assert.ok(html.includes('tel:+441767601601'), 'Missing 01767 601-601 tel link');
-    assert.ok(html.includes('tel:+441462667667'), 'Missing 01462 667-667 tel link');
+    assert.ok(html.includes('tel:+441462677677'), 'Missing 01462 677-677 tel link');
     assert.ok(html.includes('https://wa.me/447426885604'), 'Missing WhatsApp link');
   });
 

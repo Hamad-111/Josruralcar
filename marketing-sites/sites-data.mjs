@@ -17,8 +17,8 @@ export const BRAND_CONTACT = {
   landline1Display: '01767 601-601',
   landline1Href: 'tel:+441767601601',
   landline1Label: 'Biggleswade, Sandy & Upper Caldecote Line',
-  landline2Display: '01462 667-667',
-  landline2Href: 'tel:+441462667667',
+  landline2Display: '01462 677-677',
+  landline2Href: 'tel:+441462677677',
   landline2Label: 'Shefford, Henlow, Chicksands & Arlesey Line',
   whatsappDisplay: '+44 7426 885604',
   whatsappHref: 'https://wa.me/447426885604',
@@ -102,7 +102,7 @@ export const SITES = [
       settingLabel: 'Greensand Pine Ridge • RSPB Heathland • East Coast Rail',
       welcomeNote: 'Friendly local private hire serving Sandy Town, Sandy Station, Beeston, Blunham & Potton — designed for effortless 1-tap booking on mobile or by phone.',
       primaryPhone: { display: '01767 601-601', href: 'tel:+441767601601', tag: 'Native 01767 Sandy Line' },
-      secondaryPhone: { display: '01462 667-667', href: 'tel:+441462667667', tag: 'Bedfordshire Regional Line' },
+      secondaryPhone: { display: '01462 677-677', href: 'tel:+441462677677', tag: 'Bedfordshire Regional Line' },
       localFacts: [
         { icon: '🌲', label: 'Local Setting', value: 'Greensand Ridge & RSPB Lodge' },
         { icon: '🚆', label: 'Rail Gateway', value: 'Sandy Station (45m King\'s Cross)' },
@@ -159,7 +159,7 @@ export const SITES = [
       {
         icon: '📞',
         title: 'Instant Local 01767 Landline Dispatch',
-        text: 'Speak directly with our local Bedfordshire dispatchers on 01767 601-601 (or 01462 667-667) or check exact start-to-end mileage online at josruralcars.co.uk before confirming.'
+        text: 'Speak directly with our local Bedfordshire dispatchers on 01767 601-601 (or 01462 677-677) or check exact start-to-end mileage online at josruralcars.co.uk before confirming.'
       }
     ],
     routesTitle: 'Popular Sandy (SG19) Local & Airport Fixed Fares',
@@ -254,7 +254,7 @@ export const SITES = [
       settingLabel: 'Georgian Market Square • River Ivel • Shuttleworth Heritage',
       welcomeNote: 'Our Central Bedfordshire home base — serving Biggleswade Market Square, Kings Reach, A1 Retail Park, Station & Shuttleworth with clear fixed fares.',
       primaryPhone: { display: '01767 601-601', href: 'tel:+441767601601', tag: 'Native 01767 Biggleswade Line' },
-      secondaryPhone: { display: '01462 667-667', href: 'tel:+441462667667', tag: 'Secondary Local Line' },
+      secondaryPhone: { display: '01462 677-677', href: 'tel:+441462677677', tag: 'Secondary Local Line' },
       localFacts: [
         { icon: '🏛️', label: 'Town Centre', value: 'Market Square & Kings Reach' },
         { icon: '🚆', label: 'Main Station', value: 'Biggleswade (Great Northern)' },
@@ -358,7 +358,7 @@ export const SITES = [
     faqs: [
       {
         q: 'What is the direct local phone number for a taxi in Biggleswade?',
-        a: 'Call our native Biggleswade landline on 01767 601-601 anytime 24/7, or call 01462 667-667. You can also calculate exact per-mile fares and book online instantly at josruralcars.co.uk.'
+        a: 'Call our native Biggleswade landline on 01767 601-601 anytime 24/7, or call 01462 677-677. You can also calculate exact per-mile fares and book online instantly at josruralcars.co.uk.'
       },
       {
         q: 'Do you cover Kings Reach, A1 Retail Park, and Stratton Business Park in Biggleswade?',
@@ -394,8 +394,8 @@ export const SITES = [
     brandTitle: "Jo's Rural Cars Shefford",
     brandSub: 'SHEFFORD SG17 • RIVER FLIT & LOCAL TAXIS',
     pageTitle: "Shefford Taxi SG17 & Luton Airport Cars | Jo's Rural Cars",
-    metaDescription: "Reliable 24/7 taxi in Shefford (SG17), Campton, Clifton, Meppershall & Southill. Fast Luton Airport runs from £50 & rail station links. Call 01462 667-667.",
-    keywords: "Shefford taxi, taxi Shefford SG17, Shefford to Luton airport taxi, Campton taxi, Clifton Bedfordshire taxi, Meppershall taxi, Southill taxi, Shefford to Arlesey station taxi, Shefford to Heathrow taxi, Jo's Rural Cars Shefford, 01462 667-667",
+    metaDescription: "Reliable 24/7 taxi in Shefford (SG17), Campton, Clifton, Meppershall & Southill. Fast Luton Airport runs from £50 & rail station links. Call 01462 677-677.",
+    keywords: "Shefford taxi, taxi Shefford SG17, Shefford to Luton airport taxi, Campton taxi, Clifton Bedfordshire taxi, Meppershall taxi, Southill taxi, Shefford to Arlesey station taxi, Shefford to Heathrow taxi, Jo's Rural Cars Shefford, 01462 677-677",
     geoRegion: 'GB-BDF',
     geoPlacename: 'Shefford, Central Bedfordshire, SG17, United Kingdom',
     geoLat: '52.0378',
@@ -405,7 +405,7 @@ export const SITES = [
     environment: {
       settingLabel: 'River Flit Bridges • Historic High Street • Rolling SG17 Meadows',
       welcomeNote: 'Door-to-door village & town taxis bridging Shefford, Campton, Clifton, Meppershall & Southill directly to Arlesey/Flitwick trains and Luton Airport.',
-      primaryPhone: { display: '01462 667-667', href: 'tel:+441462667667', tag: 'Shefford Local Dispatch' },
+      primaryPhone: { display: '01462 677-677', href: 'tel:+441462677677', tag: 'Shefford Local Dispatch' },
       secondaryPhone: { display: '01767 601-601', href: 'tel:+441767601601', tag: 'Central Beds Backup Line' },
       localFacts: [
         { icon: '🌉', label: 'Town Setting', value: 'River Flit & Cozy High Street' },
@@ -438,7 +438,7 @@ export const SITES = [
       { value: 'SG17', label: 'Shefford & Villages' },
       { value: '£50', label: 'Shefford → Luton (LTN)' },
       { value: '£15', label: 'Station & Local Rides' },
-      { value: '24/7', label: '01462 667-667 Line' }
+      { value: '24/7', label: '01462 677-677 Line' }
     ],
     defaultPickup: 'Shefford High Street, SG17',
     defaultDropoff: 'London Luton Airport (LTN)',
@@ -463,7 +463,7 @@ export const SITES = [
       {
         icon: '📞',
         title: 'Two Direct Local Landlines — Zero Call Centres',
-        text: 'Ring 01462 667-667 or 01767 601-601 anytime to speak to local dispatch, or get an instant per-mile map quote online at josruralcars.co.uk.'
+        text: 'Ring 01462 677-677 or 01767 601-601 anytime to speak to local dispatch, or get an instant per-mile map quote online at josruralcars.co.uk.'
       }
     ],
     routesTitle: 'Shefford (SG17) Local, Station & Airport Fixed Fares',
@@ -510,7 +510,7 @@ export const SITES = [
     faqs: [
       {
         q: 'Which taxi number serves Shefford, Campton, Clifton, and Meppershall (SG17)?',
-        a: 'Call our local dispatch lines on 01462 667-667 or 01767 601-601, message WhatsApp +44 7426 885604, or book online with live map mileage at josruralcars.co.uk.'
+        a: 'Call our local dispatch lines on 01462 677-677 or 01767 601-601, message WhatsApp +44 7426 885604, or book online with live map mileage at josruralcars.co.uk.'
       },
       {
         q: 'How much is a fixed taxi from Shefford SG17 to London Luton Airport?',
@@ -546,8 +546,8 @@ export const SITES = [
     brandTitle: "Jo's Rural Cars Henlow",
     brandSub: 'HENLOW SG16 • CHAMPNEYS SPA & ESTATE CARS',
     pageTitle: "Henlow Taxi SG16, Henlow Camp & Champneys | Jo's Rural Cars",
-    metaDescription: "24/7 taxis in Henlow, Henlow Camp, Champneys Health Spa & Lower Stondon (SG16). Arlesey Station in 5 min, Luton from £50, Heathrow £135. Call 01462 667-667.",
-    keywords: "Henlow taxi, taxi Henlow SG16, Henlow Camp taxi, Champneys Henlow taxi, Lower Stondon taxi, Shillington taxi, Henlow to Arlesey station taxi, Henlow to Luton airport, Henlow to Heathrow chauffeur, Henlow to Hitchin taxi, Jo's Rural Cars Henlow, 01462 667-667",
+    metaDescription: "24/7 taxis in Henlow, Henlow Camp, Champneys Health Spa & Lower Stondon (SG16). Arlesey Station in 5 min, Luton from £50, Heathrow £135. Call 01462 677-677.",
+    keywords: "Henlow taxi, taxi Henlow SG16, Henlow Camp taxi, Champneys Henlow taxi, Lower Stondon taxi, Shillington taxi, Henlow to Arlesey station taxi, Henlow to Luton airport, Henlow to Heathrow chauffeur, Henlow to Hitchin taxi, Jo's Rural Cars Henlow, 01462 677-677",
     geoRegion: 'GB-BDF',
     geoPlacename: 'Henlow, Central Bedfordshire, SG16, United Kingdom',
     geoLat: '52.0320',
@@ -557,7 +557,7 @@ export const SITES = [
     environment: {
       settingLabel: 'Champneys Stately Spa Gardens • Henlow Village • RAF Heritage',
       welcomeNote: 'Boutique five-star hospitality for Champneys Henlow guests alongside warm, dependable everyday cabs for Henlow Village, Henlow Camp & Lower Stondon.',
-      primaryPhone: { display: '01462 667-667', href: 'tel:+441462667667', tag: 'Native 01462 Henlow Line' },
+      primaryPhone: { display: '01462 677-677', href: 'tel:+441462677677', tag: 'Native 01462 Henlow Line' },
       secondaryPhone: { display: '01767 601-601', href: 'tel:+441767601601', tag: 'Bedfordshire 24/7 Desk' },
       localFacts: [
         { icon: '✨', label: 'Spa Resort', value: 'Champneys Henlow Specialists' },
@@ -590,7 +590,7 @@ export const SITES = [
       { value: 'SG16', label: 'Henlow & Stondon Base' },
       { value: '5 Min', label: 'Henlow ↔ Arlesey Rail' },
       { value: 'VIP', label: 'Champneys Spa Cars' },
-      { value: '01462', label: '667-667 Local Line' }
+      { value: '01462', label: '677-677 Local Line' }
     ],
     defaultPickup: 'Henlow & Henlow Camp, SG16',
     defaultDropoff: 'London Luton Airport (LTN)',
@@ -649,7 +649,7 @@ export const SITES = [
         route: 'Champneys Henlow SG16 → Heathrow (LHR)'
       },
       {
-        quote: 'Super reliable for morning runs from Henlow Camp to Arlesey Station. Always answer 01462 667-667 quickly and never cancel last minute.',
+        quote: 'Super reliable for morning runs from Henlow Camp to Arlesey Station. Always answer 01462 677-677 quickly and never cancel last minute.',
         author: 'Craig Peterson',
         route: 'Henlow Camp SG16 → Arlesey Station'
       },
@@ -666,7 +666,7 @@ export const SITES = [
       },
       {
         q: 'What phone number should I call for a taxi in Henlow or Lower Stondon?',
-        a: 'Call our local 01462 667-667 dispatch line (or 01767 601-601) 24 hours a day, message WhatsApp +44 7426 885604, or pre-book online at josruralcars.co.uk.'
+        a: 'Call our local 01462 677-677 dispatch line (or 01767 601-601) 24 hours a day, message WhatsApp +44 7426 885604, or pre-book online at josruralcars.co.uk.'
       },
       {
         q: 'How quickly can a taxi get from Henlow or Henlow Camp to Arlesey Railway Station?',
@@ -698,7 +698,7 @@ export const SITES = [
     brandTitle: "Jo's Rural Cars Chicksands",
     brandSub: 'CHICKSANDS SG17 • PRIORY, MOD & WOODLAND TAXIS',
     pageTitle: "Chicksands Taxi SG17, MOD & Priory House | Jo's Rural Cars",
-    metaDescription: "Vetted 24/7 taxis for MOD Chicksands, Central Beds Council Priory House, Bike Park & SG17 villages. Luton £50, Flitwick/Arlesey rail links. 01462 667-667.",
+    metaDescription: "Vetted 24/7 taxis for MOD Chicksands, Central Beds Council Priory House, Bike Park & SG17 villages. Luton £50, Flitwick/Arlesey rail links. 01462 677-677.",
     keywords: "Chicksands taxi, MOD Chicksands taxi, Priory House Chicksands taxi, Chicksands Bike Park taxi, Chicksands to Luton airport, Chicksands to Flitwick station, Chicksands to Arlesey station, Chicksands to Heathrow taxi, Haynes taxi, Clophill taxi, Jo's Rural Cars Chicksands",
     geoRegion: 'GB-BDF',
     geoPlacename: 'Chicksands, Central Bedfordshire, SG17, United Kingdom',
@@ -709,7 +709,7 @@ export const SITES = [
     environment: {
       settingLabel: 'Chicksands Priory Stone • Rowney Warren Pines • Civic & MOD Hub',
       welcomeNote: 'Disciplined, DBS-vetted private hire for MOD Chicksands, Priory House Council HQ, Rowney Warren Woods & neighbouring Clophill/Silsoe — with instant digital receipts.',
-      primaryPhone: { display: '01462 667-667', href: 'tel:+441462667667', tag: 'Chicksands 24/7 Desk' },
+      primaryPhone: { display: '01462 677-677', href: 'tel:+441462677677', tag: 'Chicksands 24/7 Desk' },
       secondaryPhone: { display: '01767 601-601', href: 'tel:+441767601601', tag: 'Bedfordshire Line' },
       localFacts: [
         { icon: '🛡️', label: 'Driver Standard', value: 'DBS-Vetted & Council Licensed' },
@@ -834,7 +834,7 @@ export const SITES = [
       },
       {
         q: 'Which landline connects fastest for Chicksands, Clophill, Haynes, and Silsoe?',
-        a: 'Call 01462 667-667 or 01767 601-601 anytime 24/7, or book directly on the interactive route map at josruralcars.co.uk.'
+        a: 'Call 01462 677-677 or 01767 601-601 anytime 24/7, or book directly on the interactive route map at josruralcars.co.uk.'
       }
     ]
   },
@@ -850,8 +850,8 @@ export const SITES = [
     brandTitle: "Jo's Rural Cars Arlesey",
     brandSub: 'ARLESEY SG15 • STATION & FAIRFIELD PARK TAXIS',
     pageTitle: "Arlesey Taxi SG15, Station & Fairfield Park | Jo's Rural Cars",
-    metaDescription: "24/7 taxi in Arlesey (SG15), Arlesey Railway Station, Fairfield Park & Stotfold. Luton Airport from £45, Stansted £90, Heathrow £132. Call 01462 667-667.",
-    keywords: "Arlesey taxi, taxi Arlesey SG15, Arlesey railway station taxi, Fairfield Park taxi, Stotfold taxi, Arlesey to Luton airport taxi, Arlesey to Stansted taxi, Arlesey to Heathrow taxi, Arlesey to Hitchin taxi, Jo's Rural Cars Arlesey, 01462 667-667",
+    metaDescription: "24/7 taxi in Arlesey (SG15), Arlesey Railway Station, Fairfield Park & Stotfold. Luton Airport from £45, Stansted £90, Heathrow £132. Call 01462 677-677.",
+    keywords: "Arlesey taxi, taxi Arlesey SG15, Arlesey railway station taxi, Fairfield Park taxi, Stotfold taxi, Arlesey to Luton airport taxi, Arlesey to Stansted taxi, Arlesey to Heathrow taxi, Arlesey to Hitchin taxi, Jo's Rural Cars Arlesey, 01462 677-677",
     geoRegion: 'GB-BDF',
     geoPlacename: 'Arlesey, Central Bedfordshire, SG15, United Kingdom',
     geoLat: '52.0125',
@@ -861,7 +861,7 @@ export const SITES = [
     environment: {
       settingLabel: 'Arlesey Mainline Station • Victorian Fairfield Park • A1(M) J10',
       welcomeNote: 'Fast, commuter-friendly taxis serving Arlesey Railway Station, High Street, Fairfield Park & Stotfold — built for effortless train & airport connections.',
-      primaryPhone: { display: '01462 667-667', href: 'tel:+441462667667', tag: 'Native 01462 Arlesey Line' },
+      primaryPhone: { display: '01462 677-677', href: 'tel:+441462677677', tag: 'Native 01462 Arlesey Line' },
       secondaryPhone: { display: '01767 601-601', href: 'tel:+441767601601', tag: 'Central Beds Line' },
       localFacts: [
         { icon: '🚆', label: 'Mainline Rail', value: 'Arlesey Station (37m King\'s Cross)' },
@@ -889,7 +889,7 @@ export const SITES = [
     },
     heroBadge: 'Arlesey SG15 • Arlesey Station, Fairfield Park, Stotfold & A1(M) J10',
     heroHeading: 'Fast Station Taxis & Airport Cars for Arlesey & Fairfield',
-    heroSubtitle: 'Your native 01462 667-667 taxi team covering Arlesey Railway Station, High Street, Fairfield Park, Stotfold & Hitchin. Guaranteed forecourt pickups for late trains, £45 fixed to Luton Airport, and £90 to Stansted.',
+    heroSubtitle: 'Your native 01462 677-677 taxi team covering Arlesey Railway Station, High Street, Fairfield Park, Stotfold & Hitchin. Guaranteed forecourt pickups for late trains, £45 fixed to Luton Airport, and £90 to Stansted.',
     heroMetrics: [
       { value: 'SG15', label: 'Arlesey Station Hub' },
       { value: '£45', label: 'Arlesey → Luton (LTN)' },
@@ -918,7 +918,7 @@ export const SITES = [
       },
       {
         icon: '📞',
-        title: 'Native 01462 667-667 Local Dispatch',
+        title: 'Native 01462 677-677 Local Dispatch',
         text: 'Call our local 01462 number anytime 24/7 or book online via josruralcars.co.uk with transparent route-map mileage and instant confirmation.'
       }
     ],
@@ -948,7 +948,7 @@ export const SITES = [
     ],
     testimonials: [
       {
-        quote: 'Live in Fairfield Park and commute from Arlesey Station. Jo\'s Rural Cars are always my first call on 01462 667-667—especially for late trains and early Luton flights (£45 fixed!).',
+        quote: 'Live in Fairfield Park and commute from Arlesey Station. Jo\'s Rural Cars are always my first call on 01462 677-677—especially for late trains and early Luton flights (£45 fixed!).',
         author: 'James & Kelly Barker',
         route: 'Fairfield Park / Arlesey → Luton Airport'
       },
@@ -966,7 +966,7 @@ export const SITES = [
     faqs: [
       {
         q: 'What is the local 01462 telephone number for a taxi at Arlesey Station?',
-        a: 'Call 01462 667-667 (or 01767 601-601) 24/7 for immediate dispatch to Arlesey Railway Station, Arlesey High Street, Fairfield Park, and Stotfold, or book online at josruralcars.co.uk.'
+        a: 'Call 01462 677-677 (or 01767 601-601) 24/7 for immediate dispatch to Arlesey Railway Station, Arlesey High Street, Fairfield Park, and Stotfold, or book online at josruralcars.co.uk.'
       },
       {
         q: 'Do you cover Fairfield Park and Stotfold right next to Arlesey?',
@@ -1014,7 +1014,7 @@ export const SITES = [
       settingLabel: 'English Village Green • Northill & Ickwell Lanes • Golden Farmland',
       welcomeNote: 'Warm countryside private hire for Upper & Lower Caldecote, Northill, Ickwell Green & Old Warden — guaranteed rural pickups where app-only cabs fail.',
       primaryPhone: { display: '01767 601-601', href: 'tel:+441767601601', tag: 'Native 01767 Caldecote Line' },
-      secondaryPhone: { display: '01462 667-667', href: 'tel:+441462667667', tag: 'Bedfordshire 24/7 Desk' },
+      secondaryPhone: { display: '01462 677-677', href: 'tel:+441462677677', tag: 'Bedfordshire 24/7 Desk' },
       localFacts: [
         { icon: '🌾', label: 'Village Setting', value: 'Caldecote, Northill & Ickwell' },
         { icon: '🚆', label: '5-Min Stations', value: 'Biggleswade & Sandy Rail' },
@@ -1122,7 +1122,7 @@ export const SITES = [
       },
       {
         q: 'Which phone number is best for Upper Caldecote and Lower Caldecote taxis?',
-        a: 'Call our local 01767 601-601 landline (or 01462 667-667), message WhatsApp +44 7426 885604, or use our online route calculator at josruralcars.co.uk.'
+        a: 'Call our local 01767 601-601 landline (or 01462 677-677), message WhatsApp +44 7426 885604, or use our online route calculator at josruralcars.co.uk.'
       },
       {
         q: 'How far are Biggleswade and Sandy Railway Stations from Upper Caldecote?',

@@ -94,7 +94,7 @@ export function renderJsonLd(site, domainUrl, domainsConfig) {
           name: BRAND_CONTACT.parentName,
           url: `${mainPrimary}/`,
           sameAs: [`${mainPrimary}/`, `${mainSecondary}/`],
-          telephone: ['+44 1767 601-601', '+44 1462 667-667'],
+          telephone: ['+44 1767 601-601', '+44 1462 677-677'],
           email: BRAND_CONTACT.email,
           address: {
             '@type': 'PostalAddress',

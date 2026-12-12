@@ -193,7 +193,7 @@ Instead of stuffing 500 keywords into one page (which triggers Google spam filte
 | 157 | Shefford chauffeur | Commercial / Landmark | Medium-High |
 | 158 | Shefford school run taxi | Local Pack / Geo-SEO | Medium-High |
 | 159 | Jos Rural Cars Shefford | Local Pack / Geo-SEO | Medium-High |
-| 160 | 01462 667-667 Shefford taxi | Transactional (High-Conversion) | High |
+| 160 | 01462 677-677 Shefford taxi | Transactional (High-Conversion) | High |
 
 ## Henlow (SG16) & Champneys Spa (`www.josruralcarshenlow.com` — 53 Keywords)
 
@@ -251,7 +251,7 @@ Instead of stuffing 500 keywords into one page (which triggers Google spam filte
 | 210 | Henlow executive car | Local Pack / Geo-SEO | Medium-High |
 | 211 | Henlow luxury Mercedes taxi | Local Pack / Geo-SEO | Medium-High |
 | 212 | Jos Rural Cars Henlow | Local Pack / Geo-SEO | Medium-High |
-| 213 | 01462 667-667 Henlow taxi | Transactional (High-Conversion) | High |
+| 213 | 01462 677-677 Henlow taxi | Transactional (High-Conversion) | High |
 
 ## Chicksands (SG17) & MOD Hub (`www.josruralcarschicksands.com` — 43 Keywords)
 
@@ -299,7 +299,7 @@ Instead of stuffing 500 keywords into one page (which triggers Google spam filte
 | 253 | Chicksands estate car taxi | Local Pack / Geo-SEO | Medium-High |
 | 254 | DBS vetted taxi Chicksands | Local Pack / Geo-SEO | Medium-High |
 | 255 | Jos Rural Cars Chicksands | Local Pack / Geo-SEO | Medium-High |
-| 256 | 01462 667-667 Chicksands taxi | Transactional (High-Conversion) | High |
+| 256 | 01462 677-677 Chicksands taxi | Transactional (High-Conversion) | High |
 
 ## Arlesey (SG15) Station & Fairfield (`www.josruralcarsarlesey.com` — 50 Keywords)
 
@@ -354,7 +354,7 @@ Instead of stuffing 500 keywords into one page (which triggers Google spam filte
 | 303 | Arlesey 8 seater taxi | Commercial / Landmark | Medium-High |
 | 304 | Arlesey executive chauffeur | Commercial / Landmark | Medium-High |
 | 305 | Jos Rural Cars Arlesey | Local Pack / Geo-SEO | Medium-High |
-| 306 | 01462 667-667 Arlesey taxi | Transactional (High-Conversion) | High |
+| 306 | 01462 677-677 Arlesey taxi | Transactional (High-Conversion) | High |
 
 ## Upper Caldecote (SG18) & Northill (`www.josruralcarsuppercaldecote.com` — 45 Keywords)
 
@@ -551,7 +551,7 @@ Instead of stuffing 500 keywords into one page (which triggers Google spam filte
 | 480 | Apple Pay taxi booking UK | Transactional (High-Conversion) | High |
 | 481 | Stripe online taxi booking UK | Transactional (High-Conversion) | High |
 | 482 | 01767 601-601 taxi | Transactional (High-Conversion) | High |
-| 483 | 01462 667-667 taxi | Transactional (High-Conversion) | High |
+| 483 | 01462 677-677 taxi | Transactional (High-Conversion) | High |
 | 484 | call local taxi Central Bedfordshire | Transactional (High-Conversion) | High |
 | 485 | 24/7 taxi dispatch Bedfordshire | Transactional (High-Conversion) | High |
 | 486 | no surge taxi Bedfordshire | Local Pack / Geo-SEO | Medium-High |

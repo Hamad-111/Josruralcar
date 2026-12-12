@@ -85,7 +85,7 @@ const TOWN_CLUSTERS = [
     domain: 'www.josruralcarsshefford.com',
     town: 'Shefford',
     postcode: 'SG17',
-    landline: '01462 667-667',
+    landline: '01462 677-677',
     baseTerms: [
       'taxi Shefford', 'Shefford taxi', 'Shefford taxis', 'taxis in Shefford',
       'taxi near me Shefford', 'Shefford taxi number', 'Shefford cab', 'Shefford cabs',
@@ -103,7 +103,7 @@ const TOWN_CLUSTERS = [
       'Campton to Luton airport taxi', 'Clifton to Luton airport taxi',
       'Meppershall to Luton airport taxi', 'Shefford 8 seater taxi', 'Shefford MPV taxi',
       'Shefford executive car', 'Shefford chauffeur', 'Shefford school run taxi',
-      'Jos Rural Cars Shefford', '01462 667-667 Shefford taxi'
+      'Jos Rural Cars Shefford', '01462 677-677 Shefford taxi'
     ]
   },
   {
@@ -112,7 +112,7 @@ const TOWN_CLUSTERS = [
     domain: 'www.josruralcarshenlow.com',
     town: 'Henlow',
     postcode: 'SG16',
-    landline: '01462 667-667',
+    landline: '01462 677-677',
     baseTerms: [
       'taxi Henlow', 'Henlow taxi', 'Henlow taxis', 'taxis in Henlow', 'taxi near me Henlow',
       'Henlow taxi number', 'Henlow cab', 'Henlow cabs', 'private hire Henlow', 'minicab Henlow',
@@ -131,7 +131,7 @@ const TOWN_CLUSTERS = [
       'Lower Stondon to Luton airport taxi', 'Lower Stondon to Arlesey station taxi',
       'Lower Stondon to Heathrow taxi', 'Henlow airport transfers', 'Henlow 8 seater taxi',
       'Henlow executive car', 'Henlow luxury Mercedes taxi', 'Jos Rural Cars Henlow',
-      '01462 667-667 Henlow taxi'
+      '01462 677-677 Henlow taxi'
     ]
   },
   {
@@ -140,7 +140,7 @@ const TOWN_CLUSTERS = [
     domain: 'www.josruralcarschicksands.com',
     town: 'Chicksands',
     postcode: 'SG17',
-    landline: '01462 667-667',
+    landline: '01462 677-677',
     baseTerms: [
       'taxi Chicksands', 'Chicksands taxi', 'Chicksands taxis', 'taxis in Chicksands',
       'taxi near me Chicksands', 'Chicksands taxi number', 'Chicksands cab',
@@ -157,7 +157,7 @@ const TOWN_CLUSTERS = [
       'Chicksands to Birmingham airport taxi', 'Chicksands airport transfers',
       'Chicksands executive car', 'Chicksands corporate taxi', 'Chicksands 8 seater MPV',
       'Chicksands estate car taxi', 'DBS vetted taxi Chicksands', 'Jos Rural Cars Chicksands',
-      '01462 667-667 Chicksands taxi'
+      '01462 677-677 Chicksands taxi'
     ]
   },
   {
@@ -166,7 +166,7 @@ const TOWN_CLUSTERS = [
     domain: 'www.josruralcarsarlesey.com',
     town: 'Arlesey',
     postcode: 'SG15',
-    landline: '01462 667-667',
+    landline: '01462 677-677',
     baseTerms: [
       'taxi Arlesey', 'Arlesey taxi', 'Arlesey taxis', 'taxis in Arlesey', 'taxi near me Arlesey',
       'Arlesey taxi number', 'Arlesey cab', 'Arlesey cabs', 'private hire Arlesey',
@@ -184,7 +184,7 @@ const TOWN_CLUSTERS = [
       'Arlesey to Birmingham airport taxi', 'Fairfield Park to Luton airport taxi',
       'Stotfold to Luton airport taxi', 'Stotfold to Stansted airport taxi',
       'Arlesey airport transfers', 'Arlesey 8 seater taxi', 'Arlesey executive chauffeur',
-      'Jos Rural Cars Arlesey', '01462 667-667 Arlesey taxi'
+      'Jos Rural Cars Arlesey', '01462 677-677 Arlesey taxi'
     ]
   },
   {
@@ -296,7 +296,7 @@ const MAIN_SITE_CLUSTERS = [
       'train station taxi Central Bedfordshire', 'late night station pickup Bedfordshire',
       'WhatsApp taxi booking Bedfordshire', 'card payment taxi Central Bedfordshire',
       'Apple Pay taxi booking UK', 'Stripe online taxi booking UK',
-      '01767 601-601 taxi', '01462 667-667 taxi', 'call local taxi Central Bedfordshire',
+      '01767 601-601 taxi', '01462 677-677 taxi', 'call local taxi Central Bedfordshire',
       '24/7 taxi dispatch Bedfordshire', 'no surge taxi Bedfordshire',
       'Uber alternative Central Bedfordshire', 'best rated taxi Biggleswade Sandy',
       'airport taxi quotes Central Bedfordshire', 'door to door UK private hire',
