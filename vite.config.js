@@ -17,6 +17,10 @@ function createStripeDevMiddlewarePlugin() {
         'ADMIN_BOOKING_EMAIL',
         'GMAIL_USER',
         'GMAIL_APP_PASSWORD',
+        'SMTP_HOST',
+        'SMTP_PORT',
+        'SMTP_USER',
+        'SMTP_PASS',
         'RESEND_API_KEY',
         'EMAIL_FROM'
       ]) {

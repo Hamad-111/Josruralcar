@@ -26,11 +26,11 @@ export function getAdminBookingEmail(env = process.env) {
 export function getEmailConfig(env = process.env) {
   const adminTo = getAdminBookingEmail(env);
   const gmailUser = String(env.GMAIL_USER || env.SMTP_USER || '').trim();
-  const gmailPassRaw = String(env.GMAIL_APP_PASSWORD || env.SMTP_PASS || '').trim();
-  // Strip spaces that Google displays in 16-char App Passwords (e.g. "abcd efgh ijkl mnop")
-  const gmailPass = gmailPassRaw.replace(/\s+/g, '');
   const smtpHost = String(env.SMTP_HOST || 'smtp.gmail.com').trim();
   const smtpPort = Number(env.SMTP_PORT || 465);
+  const rawPass = String(env.GMAIL_APP_PASSWORD || env.SMTP_PASS || '').trim();
+  // Strip spaces only for Google's 16-char App Password format on smtp.gmail.com
+  const gmailPass = smtpHost.toLowerCase().includes('gmail.com') ? rawPass.replace(/\s+/g, '') : rawPass;
   const resendApiKey = String(env.RESEND_API_KEY || '').trim();
   const fromEmail = String(env.EMAIL_FROM || gmailUser || adminTo).trim();
 
