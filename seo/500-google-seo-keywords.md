@@ -12,9 +12,9 @@ Instead of stuffing 500 keywords into one page (which triggers Google spam filte
 | Sandy (SG19) Local & Station | `www.josruralcarssandy.com` | 55 |
 | Biggleswade (SG18) Local & Station | `www.josruralcarsbiggleswade.com` | 55 |
 | Shefford (SG17) Local & Villages | `www.josruralcarsshefford.com` | 50 |
-| Henlow (SG16) & Champneys Spa | `www.josruralcarshenlow.com` | 53 |
+| Henlow (SG16) & Champneys Spa | `www.josruralcarhenlow.com` | 53 |
 | Chicksands (SG17) & MOD Hub | `www.josruralcarschicksands.com` | 43 |
-| Arlesey (SG15) Station & Fairfield | `www.josruralcarsarlesey.com` | 50 |
+| Arlesey (SG15) Station & Fairfield | `www.josruralcarsarseley.com` | 50 |
 | Upper Caldecote (SG18) & Northill | `www.josruralcarsuppercaldecote.com` | 45 |
 | UK Airport Transfers (Central Beds Hub) | `www.josruralcars.co.uk` | 66 |
 | Wider Central Bedfordshire & Border Towns | `www.josruralcars.co.uk` | 38 |
@@ -195,7 +195,7 @@ Instead of stuffing 500 keywords into one page (which triggers Google spam filte
 | 159 | Jos Rural Cars Shefford | Local Pack / Geo-SEO | Medium-High |
 | 160 | 01462 677-677 Shefford taxi | Transactional (High-Conversion) | High |
 
-## Henlow (SG16) & Champneys Spa (`www.josruralcarshenlow.com` — 53 Keywords)
+## Henlow (SG16) & Champneys Spa (`www.josruralcarhenlow.com` — 53 Keywords)
 
 | # | Target Search Keyword | Search Intent | Priority |
 |---:|---|---|---|
@@ -301,7 +301,7 @@ Instead of stuffing 500 keywords into one page (which triggers Google spam filte
 | 255 | Jos Rural Cars Chicksands | Local Pack / Geo-SEO | Medium-High |
 | 256 | 01462 677-677 Chicksands taxi | Transactional (High-Conversion) | High |
 
-## Arlesey (SG15) Station & Fairfield (`www.josruralcarsarlesey.com` — 50 Keywords)
+## Arlesey (SG15) Station & Fairfield (`www.josruralcarsarseley.com` — 50 Keywords)
 
 | # | Target Search Keyword | Search Intent | Priority |
 |---:|---|---|---|

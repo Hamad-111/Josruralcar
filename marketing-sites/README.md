@@ -9,9 +9,9 @@ This folder contains **7 complete, self-contained standalone marketing & SEO web
 | 1 | `marketing-sites/01-sandy/` | **Sandy (SG19)** | `https://www.josruralcarssandy.com` |
 | 2 | `marketing-sites/02-biggleswade/` | **Biggleswade (SG18)** | `https://www.josruralcarsbiggleswade.com` |
 | 3 | `marketing-sites/03-shefford/` | **Shefford (SG17)** | `https://www.josruralcarsshefford.com` |
-| 4 | `marketing-sites/04-henlow/` | **Henlow & Henlow Camp (SG16)** | `https://www.josruralcarshenlow.com` |
+| 4 | `marketing-sites/04-henlow/` | **Henlow & Henlow Camp (SG16)** | `https://www.josruralcarhenlow.com` |
 | 5 | `marketing-sites/05-chicksands/` | **Chicksands & MOD (SG17)** | `https://www.josruralcarschicksands.com` |
-| 6 | `marketing-sites/06-arlesey/` | **Arlesey & Station (SG15)** | `https://www.josruralcarsarlesey.com` |
+| 6 | `marketing-sites/06-arlesey/` | **Arlesey & Station (SG15)** | `https://www.josruralcarsarseley.com` |
 | 7 | `marketing-sites/07-upper-caldecote/` | **Upper Caldecote (SG18)** | `https://www.josruralcarsuppercaldecote.com` |
 
 Each folder is 100% standalone (~300–525 KB total with web-optimized images) and contains:
@@ -31,9 +31,9 @@ Create 7 separate projects in Vercel pointing to this GitHub repository, setting
 1. Root Directory: `marketing-sites/01-sandy` → Connect `www.josruralcarssandy.com` (+ `josruralcarssandy.com`)
 2. Root Directory: `marketing-sites/02-biggleswade` → Connect `www.josruralcarsbiggleswade.com` (+ `josruralcarsbiggleswade.com`)
 3. Root Directory: `marketing-sites/03-shefford` → Connect `www.josruralcarsshefford.com` (+ `josruralcarsshefford.com`)
-4. Root Directory: `marketing-sites/04-henlow` → Connect `www.josruralcarshenlow.com` (+ `josruralcarshenlow.com`)
+4. Root Directory: `marketing-sites/04-henlow` → Connect `www.josruralcarhenlow.com` (+ `josruralcarhenlow.com`)
 5. Root Directory: `marketing-sites/05-chicksands` → Connect `www.josruralcarschicksands.com` (+ `josruralcarschicksands.com`)
-6. Root Directory: `marketing-sites/06-arlesey` → Connect `www.josruralcarsarlesey.com` (+ `josruralcarsarlesey.com`)
+6. Root Directory: `marketing-sites/06-arlesey` → Connect `www.josruralcarsarseley.com` (+ `josruralcarsarseley.com`)
 7. Root Directory: `marketing-sites/07-upper-caldecote` → Connect `www.josruralcarsuppercaldecote.com` (+ `josruralcarsuppercaldecote.com`)
 
 At your domain registrar (GoDaddy / Namecheap / 123-reg / Cloudflare), add Vercel's DNS records for each domain:

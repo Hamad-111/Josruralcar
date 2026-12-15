@@ -5,9 +5,9 @@
  *   - www.josruralcarssandy.com          (Sandy, SG19)
  *   - www.josruralcarsbiggleswade.com    (Biggleswade, SG18)
  *   - www.josruralcarsshefford.com       (Shefford, SG17)
- *   - www.josruralcarshenlow.com         (Henlow & Champneys, SG16)
+ *   - www.josruralcarhenlow.com          (Henlow & Champneys, SG16)
  *   - www.josruralcarschicksands.com     (Chicksands & MOD, SG17)
- *   - www.josruralcarsarlesey.com        (Arlesey & Fairfield, SG15)
+ *   - www.josruralcarsarseley.com        (Arlesey & Fairfield, SG15)
  *   - www.josruralcarsuppercaldecote.com (Upper Caldecote & Northill, SG18)
  *
  * Outputs:
@@ -109,7 +109,7 @@ const TOWN_CLUSTERS = [
   {
     cluster: 'Henlow (SG16) & Champneys Spa',
     folder: '04-henlow',
-    domain: 'www.josruralcarshenlow.com',
+    domain: 'www.josruralcarhenlow.com',
     town: 'Henlow',
     postcode: 'SG16',
     landline: '01462 677-677',
@@ -163,7 +163,7 @@ const TOWN_CLUSTERS = [
   {
     cluster: 'Arlesey (SG15) Station & Fairfield',
     folder: '06-arlesey',
-    domain: 'www.josruralcarsarlesey.com',
+    domain: 'www.josruralcarsarseley.com',
     town: 'Arlesey',
     postcode: 'SG15',
     landline: '01462 677-677',
@@ -364,9 +364,9 @@ fs.writeFileSync(
         'www.josruralcarssandy.com',
         'www.josruralcarsbiggleswade.com',
         'www.josruralcarsshefford.com',
-        'www.josruralcarshenlow.com',
+        'www.josruralcarhenlow.com',
         'www.josruralcarschicksands.com',
-        'www.josruralcarsarlesey.com',
+        'www.josruralcarsarseley.com',
         'www.josruralcarsuppercaldecote.com'
       ],
       keywords: final500

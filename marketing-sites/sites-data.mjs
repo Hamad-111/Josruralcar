@@ -4,9 +4,9 @@
  *   1. www.josruralcarssandy.com          (Sandy, SG19 — Greensand Pine Ridge & Rail)
  *   2. www.josruralcarsbiggleswade.com    (Biggleswade, SG18 — Georgian Market Town & River Ivel)
  *   3. www.josruralcarsshefford.com       (Shefford, SG17 — River Flit & Countryside Crossroads)
- *   4. www.josruralcarshenlow.com         (Henlow, SG16 — Champneys Spa Estate & Village)
+ *   4. www.josruralcarhenlow.com          (Henlow, SG16 — Champneys Spa Estate & Village)
  *   5. www.josruralcarschicksands.com     (Chicksands, SG17 — Historic Priory, Pine Woods & Civic Hub)
- *   6. www.josruralcarsarlesey.com        (Arlesey, SG15 — Fast Commuter Rail & Fairfield Parkland)
+ *   6. www.josruralcarsarseley.com        (Arlesey, SG15 — Fast Commuter Rail & Fairfield Parkland)
  *   7. www.josruralcarsuppercaldecote.com (Upper Caldecote, SG18 — Rural Village Green & Hedgerows)
  */
 
@@ -536,7 +536,7 @@ export const SITES = [
   },
 
   // =========================================================================
-  // 4. HENLOW — www.josruralcarshenlow.com (Champneys Spa Estate & Village)
+  // 4. HENLOW — www.josruralcarhenlow.com (Champneys Spa Estate & Village)
   // =========================================================================
   {
     folder: '04-henlow',
@@ -840,7 +840,7 @@ export const SITES = [
   },
 
   // =========================================================================
-  // 6. ARLESEY — www.josruralcarsarlesey.com (Fast Commuter Rail & Parkland)
+  // 6. ARLESEY — www.josruralcarsarseley.com (Fast Commuter Rail & Parkland)
   // =========================================================================
   {
     folder: '06-arlesey',
