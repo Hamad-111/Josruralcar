@@ -852,6 +852,18 @@ ${jsonLd}
     <a href="#quoteCard" class="msb-btn msb-quote">🚕 Get Quote</a>
   </nav>
 
+  <!-- SEO-Safe Main Website Redirect Banner (Human Visitors Only) -->
+  <div id="mainSiteRedirectBanner" class="redirect-toast" role="status" aria-live="polite" hidden>
+    <div class="redirect-toast-copy">
+      <strong>Jo's Rural Cars Main Hub</strong>
+      <span>Redirecting to www.josruralcars.co.uk in <b id="redirectCountdown">5</b>s…</span>
+    </div>
+    <div class="redirect-toast-actions">
+      <a id="redirectGoNow" href="${mainPrimary}/?utm_source=${encodeURIComponent(site.slug)}&amp;utm_medium=auto-redirect" class="btn btn-accent btn-sm">Go Now →</a>
+      <button type="button" id="redirectStayBtn" class="redirect-stay-btn">Stay Here</button>
+    </div>
+  </div>
+
   <script>
     window.CORRIDOR_SITE_DATA = ${JSON.stringify({
       slug: site.slug,
@@ -1558,6 +1570,65 @@ a { color: inherit; }
 .msb-wa { background: #15803d; color: #fff; }
 .msb-quote { background: var(--accent); color: var(--accent-text); }
 
+/* SEO-Safe Main Website Auto-Redirect Toast */
+.redirect-toast {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 160;
+  max-width: 410px;
+  background: var(--primary);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 14px;
+  padding: 14px 16px;
+  box-shadow: 0 18px 42px rgba(10, 20, 34, 0.34);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.redirect-toast[hidden] { display: none !important; }
+.redirect-toast-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 0.88rem;
+  line-height: 1.4;
+}
+.redirect-toast-copy strong {
+  font-size: 0.94rem;
+  color: #fff;
+}
+.redirect-toast-copy span {
+  color: rgba(255, 255, 255, 0.88);
+}
+.redirect-toast-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.redirect-stay-btn {
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.redirect-stay-btn:hover {
+  background: rgba(255, 255, 255, 0.24);
+}
+@media (max-width: 860px) {
+  .redirect-toast {
+    left: 12px;
+    right: 12px;
+    bottom: 74px;
+    max-width: none;
+  }
+}
+
 /* Responsive Breakpoints */
 @media (max-width: 1040px) {
   .hero-grid, .authority-inner { grid-template-columns: 1fr; }
@@ -1814,6 +1885,56 @@ export function renderAppJs() {
   }
 
   selectRouteIndex(0);
+
+  // SEO-Safe Auto-Redirect to Main Website (https://www.josruralcars.co.uk)
+  // Skips search-engine crawlers and automated browsers so Google indexes full town SEO pages.
+  const redirectBanner = document.getElementById('mainSiteRedirectBanner');
+  const redirectCountEl = document.getElementById('redirectCountdown');
+  const redirectStayBtn = document.getElementById('redirectStayBtn');
+  const ua = (navigator.userAgent || '').toLowerCase();
+  const isCrawlerOrAutomation =
+    navigator.webdriver === true ||
+    /bot|crawl|spider|slurp|googlebot|bingbot|yandex|duckduckbot|baiduspider|facebookexternalhit|lighthouse|pagespeed|gtmetrix|headless/i.test(ua);
+  const urlParams = new URLSearchParams(window.location.search);
+  const stayRequested = urlParams.get('stay') === '1' || urlParams.get('noredirect') === '1';
+
+  if (redirectBanner && !isCrawlerOrAutomation && !stayRequested) {
+    const baseMain = (data.mainPrimaryUrl || 'https://www.josruralcars.co.uk').replace(/\\/+$/, '');
+    const redirectUrl = \`\${baseMain}/?utm_source=\${encodeURIComponent(data.slug || 'town-site')}&utm_medium=auto-redirect\`;
+    let secondsLeft = 5;
+    let redirectTimer = null;
+
+    const cancelAutoRedirect = () => {
+      if (redirectTimer) {
+        clearInterval(redirectTimer);
+        redirectTimer = null;
+      }
+      redirectBanner.hidden = true;
+    };
+
+    if (redirectStayBtn) {
+      redirectStayBtn.addEventListener('click', cancelAutoRedirect);
+    }
+
+    // Pause redirect if visitor starts interacting with the quote form
+    [pickupEl, dropoffEl, routeSelect, passengersEl].forEach((el) => {
+      if (el) el.addEventListener('focus', cancelAutoRedirect, { once: true });
+    });
+
+    redirectBanner.hidden = false;
+    if (redirectCountEl) redirectCountEl.textContent = String(secondsLeft);
+
+    redirectTimer = setInterval(() => {
+      secondsLeft -= 1;
+      if (secondsLeft <= 0) {
+        clearInterval(redirectTimer);
+        redirectTimer = null;
+        window.location.href = redirectUrl;
+      } else if (redirectCountEl) {
+        redirectCountEl.textContent = String(secondsLeft);
+      }
+    }, 1000);
+  }
 })();
 `;
 }
