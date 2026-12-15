@@ -852,15 +852,15 @@ ${jsonLd}
     <a href="#quoteCard" class="msb-btn msb-quote">🚕 Get Quote</a>
   </nav>
 
-  <!-- SEO-Safe Main Website Redirect Banner (Human Visitors Only) -->
-  <div id="mainSiteRedirectBanner" class="redirect-toast" role="status" aria-live="polite" hidden>
+  <!-- Google-Safe Main Website Booking Hub Banner -->
+  <div id="mainSiteRedirectBanner" class="redirect-toast" role="region" aria-label="Main Booking Website">
     <div class="redirect-toast-copy">
-      <strong>Jo's Rural Cars Main Hub</strong>
-      <span>Redirecting to www.josruralcars.co.uk in <b id="redirectCountdown">5</b>s…</span>
+      <strong>Jo's Rural Cars Main Booking Hub</strong>
+      <span>Book online with live map &amp; instant confirmation at www.josruralcars.co.uk</span>
     </div>
     <div class="redirect-toast-actions">
-      <a id="redirectGoNow" href="${mainPrimary}/?utm_source=${encodeURIComponent(site.slug)}&amp;utm_medium=auto-redirect" class="btn btn-accent btn-sm">Go Now →</a>
-      <button type="button" id="redirectStayBtn" class="redirect-stay-btn">Stay Here</button>
+      <a id="redirectGoNow" href="${mainPrimary}/?utm_source=${encodeURIComponent(site.slug)}&amp;utm_medium=town-banner" class="btn btn-accent btn-sm">Book on Main Site →</a>
+      <button type="button" id="redirectStayBtn" class="redirect-stay-btn" aria-label="Dismiss banner">Dismiss</button>
     </div>
   </div>
 
@@ -1886,54 +1886,13 @@ export function renderAppJs() {
 
   selectRouteIndex(0);
 
-  // SEO-Safe Auto-Redirect to Main Website (https://www.josruralcars.co.uk)
-  // Skips search-engine crawlers and automated browsers so Google indexes full town SEO pages.
-  const redirectBanner = document.getElementById('mainSiteRedirectBanner');
-  const redirectCountEl = document.getElementById('redirectCountdown');
-  const redirectStayBtn = document.getElementById('redirectStayBtn');
-  const ua = (navigator.userAgent || '').toLowerCase();
-  const isCrawlerOrAutomation =
-    navigator.webdriver === true ||
-    /bot|crawl|spider|slurp|googlebot|bingbot|yandex|duckduckbot|baiduspider|facebookexternalhit|lighthouse|pagespeed|gtmetrix|headless/i.test(ua);
-  const urlParams = new URLSearchParams(window.location.search);
-  const stayRequested = urlParams.get('stay') === '1' || urlParams.get('noredirect') === '1';
-
-  if (redirectBanner && !isCrawlerOrAutomation && !stayRequested) {
-    const baseMain = (data.mainPrimaryUrl || 'https://www.josruralcars.co.uk').replace(/\\/+$/, '');
-    const redirectUrl = \`\${baseMain}/?utm_source=\${encodeURIComponent(data.slug || 'town-site')}&utm_medium=auto-redirect\`;
-    let secondsLeft = 5;
-    let redirectTimer = null;
-
-    const cancelAutoRedirect = () => {
-      if (redirectTimer) {
-        clearInterval(redirectTimer);
-        redirectTimer = null;
-      }
-      redirectBanner.hidden = true;
-    };
-
-    if (redirectStayBtn) {
-      redirectStayBtn.addEventListener('click', cancelAutoRedirect);
-    }
-
-    // Pause redirect if visitor starts interacting with the quote form
-    [pickupEl, dropoffEl, routeSelect, passengersEl].forEach((el) => {
-      if (el) el.addEventListener('focus', cancelAutoRedirect, { once: true });
+  // Google-Safe Main Website Hub Banner (user-controlled, no forced auto-redirect)
+  const mainHubBanner = document.getElementById('mainSiteRedirectBanner');
+  const dismissBannerBtn = document.getElementById('redirectStayBtn');
+  if (mainHubBanner && dismissBannerBtn) {
+    dismissBannerBtn.addEventListener('click', () => {
+      mainHubBanner.hidden = true;
     });
-
-    redirectBanner.hidden = false;
-    if (redirectCountEl) redirectCountEl.textContent = String(secondsLeft);
-
-    redirectTimer = setInterval(() => {
-      secondsLeft -= 1;
-      if (secondsLeft <= 0) {
-        clearInterval(redirectTimer);
-        redirectTimer = null;
-        window.location.href = redirectUrl;
-      } else if (redirectCountEl) {
-        redirectCountEl.textContent = String(secondsLeft);
-      }
-    }, 1000);
   }
 })();
 `;
