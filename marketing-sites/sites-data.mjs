@@ -154,7 +154,7 @@ export const SITES = [
       {
         icon: '✈️',
         title: 'Fixed Airport Transfers from Sandy SG19',
-        text: 'Direct door-to-terminal saloons, estates, and 8-seater MPVs from Sandy to Luton (£65), Stansted (£110), Heathrow (£120), Birmingham (£150), and Gatwick (£160) with flight monitoring included.'
+        text: 'Direct door-to-terminal 4-seaters, Terrain cars, 6-seaters, and 8-seater MPVs from Sandy to Luton (£65), Stansted (£110), Heathrow (£120), Gatwick (£160), and Manchester (£250) with flight monitoring included.'
       },
       {
         icon: '📞',
@@ -311,7 +311,7 @@ export const SITES = [
       {
         icon: '💷',
         title: 'All 5 Major UK Airports on Fixed Tariffs',
-        text: 'Luton (£60), Stansted (£110), Heathrow (£120), Birmingham (£150), and Gatwick (£160)—every quote includes terminal drop-off charges, live flight monitoring, and 60 min arrivals wait.'
+        text: 'Luton (£60), Stansted (£110), Heathrow (£120), Gatwick (£160), and Manchester (£250)—every quote includes terminal drop-off charges, live flight monitoring, and 60 min arrivals wait.'
       }
     ],
     routesTitle: 'Popular Biggleswade (SG18) Local & Airport Fares',
@@ -323,8 +323,8 @@ export const SITES = [
       { type: 'airport', from: 'Biggleswade (SG18)', to: 'London Luton Airport (LTN)', miles: 19, duration: '28–38 min', fare: 60, fares: { sedan: 60, estate: 65, executive: 85, mpv: 90 } },
       { type: 'airport', from: 'Biggleswade (SG18)', to: 'London Stansted Airport (STN)', miles: 38, duration: '48–58 min', fare: 110, fares: { sedan: 110, estate: 120, executive: 130, mpv: 160 } },
       { type: 'airport', from: 'Biggleswade (SG18)', to: 'London Heathrow Airport (LHR)', miles: 52, duration: '65–80 min', fare: 120, fares: { sedan: 120, estate: 125, executive: 145, mpv: 170 } },
-      { type: 'airport', from: 'Biggleswade (SG18)', to: 'Birmingham Airport (BHX)', miles: 76, duration: '85–100 min', fare: 150, fares: { sedan: 150, estate: 160, executive: 180, mpv: 200 } },
-      { type: 'airport', from: 'Biggleswade (SG18)', to: 'London Gatwick Airport (LGW)', miles: 86, duration: '95–115 min', fare: 160, fares: { sedan: 160, estate: 165, executive: 190, mpv: 230 } }
+      { type: 'airport', from: 'Biggleswade (SG18)', to: 'London Gatwick Airport (LGW)', miles: 86, duration: '95–115 min', fare: 160, fares: { sedan: 160, estate: 165, executive: 190, mpv: 230 } },
+      { type: 'airport', from: 'Biggleswade (SG18)', to: 'Manchester Airport (MAN)', miles: 155, duration: '2h 45m', fare: 250, fares: { sedan: 250, estate: 265, executive: 285, mpv: 310 } }
     ],
     areasTitle: 'Biggleswade Estates, Business Parks & SG18 Villages Covered',
     areasSubtitle: 'Local dispatch across all Biggleswade neighbourhoods and surrounding rural parishes.',
@@ -366,7 +366,7 @@ export const SITES = [
       },
       {
         q: 'How much is a fixed taxi from Biggleswade SG18 to Heathrow, Luton, or Stansted?',
-        a: 'Fixed Saloon airport transfers from Biggleswade start at £55 for Luton (LTN), £100 for Stansted (STN), £135 for Heathrow (LHR), £190 for Birmingham (BHX), and £220 for Gatwick (LGW).'
+        a: 'Fixed 4-Seater airport transfers from Biggleswade start at £60 for Luton (LTN), £110 for Stansted (STN), £120 for Heathrow (LHR), £160 for Gatwick (LGW), and £250 for Manchester (MAN).'
       },
       {
         q: 'Can I pre-book wedding or airshow taxis to Shuttleworth House & Old Warden?',
@@ -767,7 +767,7 @@ export const SITES = [
       {
         icon: '✈️',
         title: 'Fixed-Price UK Airports & Expense Receipts',
-        text: 'Luton (£55), Stansted (£110), Heathrow (£120), Birmingham (£150), and Gatwick (£160)—all with instant electronic receipts suitable for military or corporate travel claims.'
+        text: 'Luton (£55), Stansted (£110), Heathrow (£120), Gatwick (£160), and Manchester (£250)—all with instant electronic receipts suitable for military or corporate travel claims.'
       }
     ],
     routesTitle: 'Chicksands (SG17) Rail, Local & Airport Fixed Fares',
@@ -780,7 +780,7 @@ export const SITES = [
       { type: 'airport', from: 'Chicksands / Haynes (SG17)', to: 'London Luton Airport (LTN)', miles: 15, duration: '24–32 min', fare: 55, fares: { sedan: 55, estate: 60, executive: 75, mpv: 90 } },
       { type: 'airport', from: 'Chicksands (SG17)', to: 'London Stansted Airport (STN)', miles: 38, duration: '48–58 min', fare: 110, fares: { sedan: 110, estate: 120, executive: 130, mpv: 160 } },
       { type: 'airport', from: 'Chicksands (SG17)', to: 'London Heathrow Airport (LHR)', miles: 52, duration: '64–80 min', fare: 120, fares: { sedan: 120, estate: 125, executive: 145, mpv: 170 } },
-      { type: 'airport', from: 'Chicksands (SG17)', to: 'Birmingham Airport (BHX)', miles: 74, duration: '82–96 min', fare: 150, fares: { sedan: 150, estate: 160, executive: 180, mpv: 200 } }
+      { type: 'airport', from: 'Chicksands (SG17)', to: 'London Gatwick Airport (LGW)', miles: 85, duration: '95–115 min', fare: 160, fares: { sedan: 160, estate: 165, executive: 190, mpv: 230 } }
     ],
     areasTitle: 'Chicksands Landmarks & Neighbouring Villages Served',
     areasSubtitle: 'Pre-booked taxis covering every SG17 & MK45 destination around Chicksands.',
@@ -826,7 +826,7 @@ export const SITES = [
       },
       {
         q: 'How much is a fixed taxi from Chicksands SG17 to Luton or Heathrow Airport?',
-        a: 'Fixed Saloon quotes start from £55 to London Luton Airport (LTN), £110 to Stansted (STN), £120 to Heathrow (LHR), and £150 to Birmingham (BHX).'
+        a: 'Fixed 4-Seater quotes start from £55 to London Luton Airport (LTN), £110 to Stansted (STN), £120 to Heathrow (LHR), and £160 to Gatwick (LGW).'
       },
       {
         q: 'Can I book an Estate car or MPV for heavy kit bags or visits to Chicksands Bike Park?',
@@ -1071,7 +1071,7 @@ export const SITES = [
       {
         icon: '✈️',
         title: 'Fixed Airport Transfers Straight from Your Door',
-        text: 'Direct fixed Saloon, Estate, and 8-Seater MPV fares from Upper Caldecote to Luton (£60), Stansted (£110), Heathrow (£120), Birmingham (£150), and Gatwick (£160).'
+        text: 'Direct fixed 4-Seater, Terrain Car, 6-Seater, and 8-Seater MPV fares from Upper Caldecote to Luton (£60), Stansted (£110), Heathrow (£120), Gatwick (£160), and Manchester (£250).'
       }
     ],
     routesTitle: 'Upper Caldecote (SG18) Local & Airport Fixed Fares',

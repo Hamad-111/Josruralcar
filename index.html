@@ -86,7 +86,7 @@
           "Chicksands SG17, MOD Chicksands and Priory House vetted taxis",
           "Arlesey SG15 railway station, Fairfield Park and Stotfold cabs",
           "Upper Caldecote SG18, Lower Caldecote, Northill and Ickwell rural taxis",
-          "Fixed price Luton, Heathrow, Stansted, Gatwick and Birmingham airport transfers",
+          "Fixed price Luton, Heathrow, Stansted, Gatwick and Manchester airport transfers",
           "8 seater Mercedes V-Class MPV airport transfers",
           "Corporate, hospital, wedding and long-distance £2.50 per mile UK private hire"
         ],
@@ -169,14 +169,7 @@
               "@type": "Offer",
               "itemOffered": {
                 "@type": "Service",
-                "name": "Birmingham Airport (BHX) Airport Transfer"
-              }
-            },
-            {
-              "@type": "Offer",
-              "itemOffered": {
-                "@type": "Service",
-                "name": "Bristol Airport (BRS) Airport Transfer"
+                "name": "Manchester Airport (MAN) Airport Transfer"
               }
             }
           ]
@@ -611,22 +604,6 @@
               </div>
             </div>
 
-            <!-- Birmingham -->
-            <div class="airport-card" onclick="App.quickSelectAirport('Birmingham International Airport (BHX)', 150)">
-              <div class="airport-img-wrap">
-                <img src="./assets/images/airport_birmingham.jpg" loading="lazy" alt="Birmingham International Airport Taxi Transfer" />
-                <span class="airport-code-badge">BHX</span>
-              </div>
-              <div class="airport-content">
-                <h3 class="airport-name">Birmingham</h3>
-                <p class="airport-dest">4-Seater £150 • Terrain £160 • 6-Seater £180 • 8-Seater £200</p>
-                <div class="airport-footer">
-                  <span class="price-from">From <strong>£150</strong></span>
-                  <span class="arrow-circle">→</span>
-                </div>
-              </div>
-            </div>
-
             <!-- Gatwick -->
             <div class="airport-card" onclick="App.quickSelectAirport('London Gatwick South Terminal (LGW)', 160)">
               <div class="airport-img-wrap">
@@ -646,7 +623,7 @@
             <!-- Manchester -->
             <div class="airport-card" onclick="App.quickSelectAirport('Manchester Airport (MAN)', 250)">
               <div class="airport-img-wrap">
-                <img src="./assets/images/airport_birmingham.jpg" loading="lazy" alt="Manchester Airport Taxi & Executive Transfer from Central Bedfordshire" />
+                <img src="./assets/images/airport_stansted.jpg" loading="lazy" alt="Manchester Airport Taxi & Executive Transfer from Central Bedfordshire" />
                 <span class="airport-code-badge">MAN</span>
               </div>
               <div class="airport-content">
@@ -921,9 +898,9 @@
                   <span>Leighton Buzzard &rarr; Heathrow</span>
                   <strong>From £120</strong>
                 </button>
-                <button type="button" onclick="App.bookAirportTransfer('Birmingham Airport (BHX)', 'Cranfield, MK43', 150)">
-                  <span>Cranfield &rarr; Birmingham (BHX)</span>
-                  <strong>From £150</strong>
+                <button type="button" onclick="App.bookAirportTransfer('Manchester Airport (MAN)', 'Central Bedfordshire', 250)">
+                  <span>Central Beds &rarr; Manchester (MAN)</span>
+                  <strong>From £250</strong>
                 </button>
               </div>
             </div>
@@ -1323,60 +1300,10 @@
               </div>
             </div>
 
-            <!-- Airport 5: Birmingham -->
+            <!-- Airport 5: Manchester Airport -->
             <div class="airport-detail-card" data-category="regional">
               <div class="airport-card-media">
-                <img src="./assets/images/airport_birmingham.jpg" alt="Birmingham International Airport" />
-                <span class="airport-badge-code">BHX</span>
-                <span class="airport-tag-location">Midlands &amp; Central Beds</span>
-              </div>
-              <div class="airport-card-body">
-                <div class="airport-title-header">
-                  <div>
-                    <h3 class="airport-title-text">Birmingham Airport</h3>
-                    <span class="airport-subtitle-text">Terminals 1 &amp; 2 &bull; Solihull, West Midlands</span>
-                  </div>
-                  <div class="airport-fare-pill">
-                    <small>FROM</small>
-                    <strong>&pound;150</strong>
-                  </div>
-                </div>
-
-                <div class="airport-perks-strip">
-                  <span>&check; Terminals 1 &amp; 2</span>
-                  <span>&check; 60m Free Wait</span>
-                  <span>&check; Direct M42 Access</span>
-                </div>
-
-                <div class="airport-info-block">
-                  <h5 class="info-block-heading">Terminal Meeting Points:</h5>
-                  <ul class="terminal-meeting-list">
-                    <li><strong>Terminals 1 &amp; 2:</strong> Main ground level arrivals hall directly opposite the baggage exit barrier.</li>
-                  </ul>
-                </div>
-
-                <div class="airport-info-block">
-                  <h5 class="info-block-heading">Official Fixed Fares (All Central Beds Areas):</h5>
-                  <div class="route-price-tags">
-                    <span>4 Seater Normal Car &bull; <strong>&pound;150</strong></span>
-                    <span>Terrain Car &bull; <strong>&pound;160</strong></span>
-                    <span>6 Seater &bull; <strong>&pound;180</strong></span>
-                    <span>8 Seater &bull; <strong>&pound;200</strong></span>
-                  </div>
-                </div>
-
-                <div class="airport-card-actions">
-                  <button class="btn btn-navy btn-block" onclick="App.bookAirportTransfer('Birmingham Airport (BHX)', 'Biggleswade, Central Bedfordshire, SG18', 150)">
-                    Book Birmingham Transfer &rarr;
-                  </button>
-                </div>
-              </div>
-            </div>
-
-            <!-- Airport 6: Manchester Airport -->
-            <div class="airport-detail-card" data-category="regional">
-              <div class="airport-card-media">
-                <img src="./assets/images/airport_birmingham.jpg" alt="Manchester Airport Executive Transfer" />
+                <img src="./assets/images/airport_stansted.jpg" alt="Manchester Airport Executive Transfer" />
                 <span class="airport-badge-code">MAN</span>
                 <span class="airport-tag-location">North West UK Hub</span>
               </div>
@@ -1881,10 +1808,9 @@
                       <button type="button" class="route-chip-btn chip-airport" onclick="App.setFleetDropoffAirport('London Heathrow Terminal 5 (LHR)')">✈️ Heathrow T5</button>
                       <button type="button" class="route-chip-btn chip-airport" onclick="App.setFleetDropoffAirport('London Heathrow Terminal 2 & 3 (LHR)')">✈️ Heathrow T2/3</button>
                       <button type="button" class="route-chip-btn chip-airport" onclick="App.setFleetDropoffAirport('London Gatwick South Terminal (LGW)')">✈️ Gatwick</button>
-                      <button type="button" class="route-chip-btn chip-airport" onclick="App.setFleetDropoffAirport('Birmingham Airport (BHX)')">✈️ Birmingham</button>
                       <button type="button" class="route-chip-btn chip-airport" onclick="App.setFleetDropoffAirport('London Luton Airport (LTN)')">✈️ Luton</button>
                       <button type="button" class="route-chip-btn chip-airport" onclick="App.setFleetDropoffAirport('London Stansted Airport (STN)')">✈️ Stansted</button>
-                      <button type="button" class="route-chip-btn chip-airport" onclick="App.setFleetDropoffAirport('Bristol Airport (BRS)')">✈️ Bristol</button>
+                      <button type="button" class="route-chip-btn chip-airport" onclick="App.setFleetDropoffAirport('Manchester Airport (MAN)')">✈️ Manchester</button>
                     </div>
 
                     <!-- Quick Local Taxi Destinations -->
@@ -3931,8 +3857,8 @@
               <small>LTN International</small>
             </div>
             <div class="term-badge">
-              <span>✈️ Birmingham</span>
-              <small>BHX Terminals</small>
+              <span>✈️ Manchester</span>
+              <small>MAN Terminals 1–3</small>
             </div>
           </div>
         </div>
@@ -5752,7 +5678,7 @@
           <li><a href="#airports" onclick="App.navigateTo('airports')">Gatwick (LGW)</a></li>
           <li><a href="#airports" onclick="App.navigateTo('airports')">Stansted (STN)</a></li>
           <li><a href="#airports" onclick="App.navigateTo('airports')">Luton (LTN)</a></li>
-          <li><a href="#airports" onclick="App.navigateTo('airports')">Birmingham (BHX)</a></li>
+          <li><a href="#airports" onclick="App.navigateTo('airports')">Manchester (MAN)</a></li>
         </ul>
       </div>
 
