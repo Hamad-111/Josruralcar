@@ -282,42 +282,42 @@ const App = (() => {
     },
     vehicles: {
       sedan: {
-        name: 'Mercedes E-Class (Polar White)',
-        model: 'Mercedes-Benz E-Class Saloon AMG Line (LO70 JSV)',
+        name: '4 Seater Normal Car (E-Class White)',
+        model: '4 Seater Normal Car • Mercedes-Benz E-Class Saloon (LO70 JSV)',
         plate: 'LO70 JSV',
         img: './assets/images/car_mercedes_eclass_white.jpg',
         sideImg: './assets/images/car_mercedes_white_side.jpg',
-        basePrice: 184,
+        basePrice: 114,
         tax: 6,
-        total: 190,
+        total: 120,
         mpg: 42,
         fuelCost: 23,
         applianceFee: 0,
         appliances: 'Dual-Zone Climate • Panoramic Roof • AMG Heated Leather',
-        specs: '👤 3 Max • 🧳 2 Large • ❄️ Dual Climate • ⏱️ 60m Free Wait'
+        specs: '👤 4 Max • 🧳 2 Large • ❄️ Dual Climate • ⏱️ 60m Free Wait'
       },
       executive: {
-        name: 'Mercedes E-Class (Iridium Silver)',
-        model: 'Mercedes-Benz E-Class Saloon AMG Line (J26 LMK)',
+        name: '6 Seater (Executive MPV)',
+        model: '6 Seater Executive MPV • Mercedes-Benz (J26 LMK)',
         plate: 'J26 LMK',
         img: './assets/images/car_mercedes_eclass_silver.jpg',
-        basePrice: 204,
+        basePrice: 139,
         tax: 6,
-        total: 210,
-        mpg: 40,
-        fuelCost: 24,
+        total: 145,
+        mpg: 34,
+        fuelCost: 26,
         applianceFee: 10,
-        appliances: 'Acoustic Glass Cabin • Onboard Wi-Fi & USB-C Hub',
-        specs: '👤 3 Max • 🧳 2 Large • ❄️ Dual Climate • ⏱️ 60m Free Wait'
+        appliances: '6 Passenger Comfort Cabin • Onboard Wi-Fi & USB-C Hub',
+        specs: '👤 6 Max • 🧳 4 Large • ❄️ Dual Climate • ⏱️ 60m Free Wait'
       },
       estate: {
-        name: 'Estate All-Terrain',
-        model: 'Mercedes-Benz E-Class Estate',
+        name: 'Terrain Car (All-Terrain Estate)',
+        model: 'Terrain Car • Mercedes-Benz E-Class All-Terrain Estate',
         plate: 'GL25 EST',
         img: './assets/images/car_estate.jpg',
-        basePrice: 229,
+        basePrice: 119,
         tax: 6,
-        total: 235,
+        total: 125,
         mpg: 36,
         fuelCost: 27,
         applianceFee: 15,
@@ -325,8 +325,8 @@ const App = (() => {
         specs: '👤 4 Max • 🧳 4 Large • 👶 Child Seat Avail. • ❄️ Dual Climate'
       },
       mpv: {
-        name: 'Luxury MPV',
-        model: 'Mercedes-Benz V-Class MPV',
+        name: '8 Seater (Luxury MPV)',
+        model: '8 Seater Luxury MPV • Mercedes-Benz V-Class',
         plate: 'GL74 LUX',
         img: './assets/images/car_mpv.jpg',
         basePrice: 279,
@@ -682,12 +682,13 @@ const App = (() => {
       })(),
       rates: (() => {
         const defaultRates = {
-          rateVersion: 3,
-          heathrow: 135,
-          gatwick: 220,
+          rateVersion: 4,
+          heathrow: 120,
+          gatwick: 160,
           luton: 55,
-          stansted: 100,
-          birmingham: 190,
+          stansted: 110,
+          birmingham: 150,
+          manchester: 250,
           bristol: 300,
           petrolPrice: 1.45,
           perMileRate: 2.50
@@ -696,7 +697,7 @@ const App = (() => {
           const saved = localStorage.getItem('jos_admin_rates');
           if (saved) {
             const parsed = JSON.parse(saved);
-            if (parsed && parsed.rateVersion >= 3) {
+            if (parsed && parsed.rateVersion >= 4) {
               return { ...defaultRates, ...parsed };
             }
           }
@@ -894,6 +895,28 @@ const App = (() => {
     state.booking.confirmedRouteSignature = null;
 
     const metrics = calculateRouteMetrics(state.booking.pickup, state.booking.dropoff);
+    const officialFixedFare =
+      metrics.airportKey && (metrics.airportKey === 'manchester' || isCentralBedsCoreLocation(pickup) || isCentralBedsCoreLocation(dropoff))
+        ? getOfficialAirportFare(metrics.airportKey, pickup, dropoff, vehicleKey)
+        : null;
+
+    if (officialFixedFare !== null) {
+      const gross = officialFixedFare;
+      const basePrice = Math.max(35, gross - terminalFee);
+      return {
+        vehicleKey,
+        metrics,
+        basePrice,
+        tax: terminalFee,
+        total: gross,
+        fuelCost,
+        applianceFee: profile.applianceFee,
+        mpg: profile.mpg,
+        appliances: profile.appliances,
+        fuelLabel: profile.fuelLabel
+      };
+    }
+
     if (metrics.isLocalTaxi) {
       state.booking.bookingType = 'local';
     } else if (isOutOfAreaOrAirportLocation(state.booking.dropoff) || isOutOfAreaOrAirportLocation(state.booking.pickup)) {
@@ -1232,12 +1255,44 @@ const App = (() => {
 
   const CENTRAL_BEDS_ANCHOR_TOTALS = {
     luton: 55,
-    stansted: 100,
-    heathrow: 135,
-    birmingham: 190,
-    gatwick: 220,
+    stansted: 110,
+    heathrow: 120,
+    birmingham: 150,
+    gatwick: 160,
+    manchester: 250,
     bristol: 300
   };
+
+  // Official State to State Travel Price List (GBP £)
+  // sedan = 4 Seater Normal Car | estate = Terrain Car | executive = 6 Seater | mpv = 8 Seater
+  const OFFICIAL_AIRPORT_TARIFFS = {
+    luton: {
+      sandyPotton: { sedan: 65, estate: 70, executive: 85, mpv: 110 },
+      biggleswade: { sedan: 60, estate: 65, executive: 85, mpv: 90 },
+      southEast: { sedan: 55, estate: 60, executive: 75, mpv: 90 }
+    },
+    heathrow: { sedan: 120, estate: 125, executive: 145, mpv: 170 },
+    gatwick: { sedan: 160, estate: 165, executive: 190, mpv: 230 },
+    stansted: { sedan: 110, estate: 120, executive: 130, mpv: 160 },
+    birmingham: { sedan: 150, estate: 160, executive: 180, mpv: 200 },
+    manchester: { sedan: 250, estate: 265, executive: 285, mpv: 310 }
+  };
+
+  function getOfficialAirportFare(airportKey, pickup, dropoff, vehicleKey) {
+    if (!airportKey || !OFFICIAL_AIRPORT_TARIFFS[airportKey]) return null;
+    const vKey = ['sedan', 'estate', 'executive', 'mpv'].includes(vehicleKey) ? vehicleKey : 'sedan';
+    if (airportKey === 'luton') {
+      const corridor = `${pickup || ''} ${dropoff || ''}`.toLowerCase();
+      if (['sandy', 'potton', 'sg19'].some(k => corridor.includes(k))) {
+        return OFFICIAL_AIRPORT_TARIFFS.luton.sandyPotton[vKey];
+      }
+      if (['shefford', 'henlow', 'clifton', 'meppershall', 'lower stondon', 'stondon', 'arlesey', 'stotfold', 'clophill', 'chicksands', 'campton', 'fairfield', 'sg15', 'sg16', 'sg17', 'sg5'].some(k => corridor.includes(k))) {
+        return OFFICIAL_AIRPORT_TARIFFS.luton.southEast[vKey];
+      }
+      return OFFICIAL_AIRPORT_TARIFFS.luton.biggleswade[vKey];
+    }
+    return OFFICIAL_AIRPORT_TARIFFS[airportKey][vKey];
+  }
 
   // Backwards compatibility alias for any lingering reference
   const COTSWOLDS_ANCHOR_TOTALS = CENTRAL_BEDS_ANCHOR_TOTALS;
@@ -1390,7 +1445,7 @@ const App = (() => {
     if (pair.includes('cambridge')) return wrap(24, '~32 min', 'via A603 / A505', 'Central Beds to Cambridge Corridor', 0, null);
     if (pair.includes('oxford')) return wrap(54, '~1h 10m', 'via A421 & A34', 'Central Beds to Oxford Corridor', 0, null);
     if (pair.includes('milton keynes')) return wrap(22, '~28 min', 'via A421 Expressway', 'Central Beds to Milton Keynes', 0, null);
-    if (pair.includes('manchester')) return wrap(155, '~2h 45m', 'via M1 & M6', 'Midlands to North West', 7, null);
+    if (pair.includes('manchester')) return wrap(155, '~2h 45m', 'via M1 & M6', 'Midlands to North West', 7, 'manchester');
     if (pair.includes('edinburgh')) return wrap(360, '~6h 10m', 'via A1(M)', 'Cross-Country UK Express', 8, null);
     if (pair.includes('southampton')) return wrap(104, '~1h 55m', 'via M25 & M3', 'Hampshire Cruise Port', 5, null);
 
@@ -1423,6 +1478,28 @@ const App = (() => {
     const terminalFee = metrics.terminalFee || 0;
     let preFeeFare;
     let minFare = 45;
+
+    const officialFixedFare =
+      metrics.airportKey && (metrics.airportKey === 'manchester' || isCentralBedsCoreLocation(pickup) || isCentralBedsCoreLocation(dropoff))
+        ? getOfficialAirportFare(metrics.airportKey, pickup, dropoff, vehicleKey)
+        : null;
+
+    if (officialFixedFare !== null) {
+      const gross = officialFixedFare;
+      const basePrice = Math.max(35, gross - terminalFee);
+      return {
+        vehicleKey,
+        metrics,
+        basePrice,
+        tax: terminalFee,
+        total: gross,
+        fuelCost,
+        applianceFee: profile.applianceFee,
+        mpg: profile.mpg,
+        appliances: profile.appliances,
+        fuelLabel: profile.fuelLabel
+      };
+    }
 
     if (metrics.isLocalTaxi) {
       // Local Central Bedfordshire taxi tariff (fair local minimum £15, scaled cleanly by vehicle class)
@@ -1997,6 +2074,28 @@ const App = (() => {
 
     // Calculate dynamic route metrics
     const metrics = calculateRouteMetrics(state.booking.pickup, state.booking.dropoff);
+    const officialFixedFare =
+      metrics.airportKey && (metrics.airportKey === 'manchester' || isCentralBedsCoreLocation(pickup) || isCentralBedsCoreLocation(dropoff))
+        ? getOfficialAirportFare(metrics.airportKey, pickup, dropoff, vehicleKey)
+        : null;
+
+    if (officialFixedFare !== null) {
+      const gross = officialFixedFare;
+      const basePrice = Math.max(35, gross - terminalFee);
+      return {
+        vehicleKey,
+        metrics,
+        basePrice,
+        tax: terminalFee,
+        total: gross,
+        fuelCost,
+        applianceFee: profile.applianceFee,
+        mpg: profile.mpg,
+        appliances: profile.appliances,
+        fuelLabel: profile.fuelLabel
+      };
+    }
+
     if (metrics.isLocalTaxi) {
       state.booking.bookingType = 'local';
     } else if (isOutOfAreaOrAirportLocation(state.booking.dropoff) || isOutOfAreaOrAirportLocation(state.booking.pickup)) {
@@ -4945,11 +5044,11 @@ const App = (() => {
 
       // Sync System Rates Inputs
       const r = state.admin.rates;
-      if (document.getElementById('sysRateHeathrow')) document.getElementById('sysRateHeathrow').value = r.heathrow || 135;
-      if (document.getElementById('sysRateGatwick')) document.getElementById('sysRateGatwick').value = r.gatwick || 220;
+      if (document.getElementById('sysRateHeathrow')) document.getElementById('sysRateHeathrow').value = r.heathrow || 120;
+      if (document.getElementById('sysRateGatwick')) document.getElementById('sysRateGatwick').value = r.gatwick || 160;
       if (document.getElementById('sysRateLuton')) document.getElementById('sysRateLuton').value = r.luton || 55;
-      if (document.getElementById('sysRateStansted')) document.getElementById('sysRateStansted').value = r.stansted || 100;
-      if (document.getElementById('sysRateBirmingham')) document.getElementById('sysRateBirmingham').value = r.birmingham || 190;
+      if (document.getElementById('sysRateStansted')) document.getElementById('sysRateStansted').value = r.stansted || 110;
+      if (document.getElementById('sysRateBirmingham')) document.getElementById('sysRateBirmingham').value = r.birmingham || 150;
       if (document.getElementById('sysRateBristol')) document.getElementById('sysRateBristol').value = r.bristol || 300;
       if (document.getElementById('sysRatePetrol')) document.getElementById('sysRatePetrol').value = Number(r.petrolPrice || 1.45).toFixed(2);
       if (document.getElementById('sysRatePerMile')) document.getElementById('sysRatePerMile').value = Number(r.perMileRate || 2.50).toFixed(2);
@@ -6577,22 +6676,23 @@ const App = (() => {
   // Save System Rates
   async function saveSystemRates() {
     if (!requireAdminAccess()) return;
-    const heathrow = Number(document.getElementById('sysRateHeathrow')?.value) || 135;
-    const gatwick = Number(document.getElementById('sysRateGatwick')?.value) || 220;
+    const heathrow = Number(document.getElementById('sysRateHeathrow')?.value) || 120;
+    const gatwick = Number(document.getElementById('sysRateGatwick')?.value) || 160;
     const luton = Number(document.getElementById('sysRateLuton')?.value) || 55;
-    const stansted = Number(document.getElementById('sysRateStansted')?.value) || 100;
-    const birmingham = Number(document.getElementById('sysRateBirmingham')?.value) || 190;
+    const stansted = Number(document.getElementById('sysRateStansted')?.value) || 110;
+    const birmingham = Number(document.getElementById('sysRateBirmingham')?.value) || 150;
     const bristol = Number(document.getElementById('sysRateBristol')?.value) || 300;
     const petrolPrice = parseFloat(document.getElementById('sysRatePetrol')?.value) || 1.45;
     const perMileRate = parseFloat(document.getElementById('sysRatePerMile')?.value) || 2.50;
 
     state.admin.rates = {
-      rateVersion: 3,
+      rateVersion: 4,
       heathrow,
       gatwick,
       luton,
       stansted,
       birmingham,
+      manchester: 250,
       bristol,
       petrolPrice,
       perMileRate

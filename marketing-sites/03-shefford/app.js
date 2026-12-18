@@ -17,11 +17,21 @@
 
   let selectedVehicle = 'sedan';
 
-  function updateVehicleButtonPrices(baseFare) {
+  function getRouteFare(routeObj, vehKey) {
+    if (!routeObj) return null;
+    if (routeObj.fares && typeof routeObj.fares[vehKey] === 'number') {
+      return routeObj.fares[vehKey];
+    }
+    const mult = multipliers[vehKey] || 1.0;
+    return Math.round(routeObj.fare * mult);
+  }
+
+  function updateVehicleButtonPrices(routeObj) {
     Object.keys(multipliers).forEach((vehKey) => {
       const el = document.querySelector(`[data-veh-fare="${vehKey}"]`);
       if (!el) return;
-      el.textContent = baseFare ? `£${Math.round(baseFare * multipliers[vehKey])}` : 'Map';
+      const fare = getRouteFare(routeObj, vehKey);
+      el.textContent = fare !== null ? `£${fare}` : 'Map';
     });
   }
 
@@ -70,11 +80,11 @@
 
     const r = routes[Number(val)];
     if (!r) return;
-    const est = Math.round(r.fare * mult);
+    const est = getRouteFare(r, selectedVehicle);
     if (routeLineEl) routeLineEl.textContent = `${r.from} → ${r.to}`;
     summaryEl.textContent = `${r.miles} miles • ${r.duration} • Fixed Price`;
     priceEl.textContent = `£${est}`;
-    updateVehicleButtonPrices(r.fare);
+    updateVehicleButtonPrices(r);
   }
 
   quickChips.forEach((chip) => {

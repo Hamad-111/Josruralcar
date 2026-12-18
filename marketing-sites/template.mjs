@@ -218,8 +218,10 @@ export function renderIndexHtml(site, allSites, domainsConfig) {
 
   const routesRowsHtml = site.routes
     .map(r => {
-      const estateFare = Math.round(r.fare * 1.15);
-      const mpvFare = Math.round(r.fare * 1.55);
+      const sedanFare = r.fares?.sedan ?? r.fare;
+      const estateFare = r.fares?.estate ?? Math.round(r.fare * 1.15);
+      const execFare = r.fares?.executive ?? Math.round(r.fare * 1.25);
+      const mpvFare = r.fares?.mpv ?? Math.round(r.fare * 1.55);
       const badgeLabel = r.type === 'airport' ? '✈️ Airport' : '🚕 Local / Rail';
       const deepLink = buildBookingDeepLink(mainPrimary, {
         pickup: r.from,
@@ -238,9 +240,10 @@ export function renderIndexHtml(site, allSites, domainsConfig) {
             </div>
           </td>
           <td data-label="Distance &amp; Time"><strong>${r.miles} mi</strong> <span class="muted">(${escapeHtml(r.duration)})</span></td>
-          <td data-label="Saloon" class="fare-cell">£${r.fare}</td>
-          <td data-label="Estate" class="fare-cell">£${estateFare}</td>
-          <td data-label="8-Seat MPV" class="fare-cell">£${mpvFare}</td>
+          <td data-label="4-Seater" class="fare-cell">£${sedanFare}</td>
+          <td data-label="Terrain Car" class="fare-cell">£${estateFare}</td>
+          <td data-label="6-Seater" class="fare-cell">£${execFare}</td>
+          <td data-label="8-Seater" class="fare-cell">£${mpvFare}</td>
           <td data-label="Book">
             <a class="btn btn-sm btn-primary" href="${escapeHtml(deepLink)}" target="_blank" rel="noopener noreferrer">
               Book Now →
@@ -676,9 +679,10 @@ ${jsonLd}
               <tr>
                 <th>Journey from ${escapeHtml(site.townName)}</th>
                 <th>Distance &amp; Time</th>
-                <th>Saloon</th>
-                <th>Estate</th>
-                <th>8-Seat MPV</th>
+                <th>4-Seater</th>
+                <th>Terrain Car</th>
+                <th>6-Seater</th>
+                <th>8-Seater</th>
                 <th>Book</th>
               </tr>
             </thead>
@@ -1703,11 +1707,21 @@ export function renderAppJs() {
 
   let selectedVehicle = 'sedan';
 
-  function updateVehicleButtonPrices(baseFare) {
+  function getRouteFare(routeObj, vehKey) {
+    if (!routeObj) return null;
+    if (routeObj.fares && typeof routeObj.fares[vehKey] === 'number') {
+      return routeObj.fares[vehKey];
+    }
+    const mult = multipliers[vehKey] || 1.0;
+    return Math.round(routeObj.fare * mult);
+  }
+
+  function updateVehicleButtonPrices(routeObj) {
     Object.keys(multipliers).forEach((vehKey) => {
       const el = document.querySelector(\`[data-veh-fare="\${vehKey}"]\`);
       if (!el) return;
-      el.textContent = baseFare ? \`£\${Math.round(baseFare * multipliers[vehKey])}\` : 'Map';
+      const fare = getRouteFare(routeObj, vehKey);
+      el.textContent = fare !== null ? \`£\${fare}\` : 'Map';
     });
   }
 
@@ -1756,11 +1770,11 @@ export function renderAppJs() {
 
     const r = routes[Number(val)];
     if (!r) return;
-    const est = Math.round(r.fare * mult);
+    const est = getRouteFare(r, selectedVehicle);
     if (routeLineEl) routeLineEl.textContent = \`\${r.from} → \${r.to}\`;
     summaryEl.textContent = \`\${r.miles} miles • \${r.duration} • Fixed Price\`;
     priceEl.textContent = \`£\${est}\`;
-    updateVehicleButtonPrices(r.fare);
+    updateVehicleButtonPrices(r);
   }
 
   quickChips.forEach((chip) => {
