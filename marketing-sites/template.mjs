@@ -93,7 +93,11 @@ export function renderJsonLd(site, domainUrl, domainsConfig) {
           '@id': `${mainPrimary}/#organization`,
           name: BRAND_CONTACT.parentName,
           url: `${mainPrimary}/`,
-          sameAs: [`${mainPrimary}/`, `${mainSecondary}/`],
+          sameAs: [
+            `${mainPrimary}/`,
+            `${mainSecondary}/`,
+            ...(BRAND_CONTACT.socials ? [BRAND_CONTACT.socials.instagram, BRAND_CONTACT.socials.facebook, BRAND_CONTACT.socials.tiktok] : [])
+          ],
           telephone: ['+44 1767 601-601', '+44 1462 677-677'],
           email: BRAND_CONTACT.email,
           address: {
@@ -375,6 +379,21 @@ export function renderIndexHtml(site, allSites, domainsConfig) {
     })
     .join('\n            ');
 
+  const socialLinksHtml = BRAND_CONTACT.socials
+    ? `
+        <div class="social-border-links" aria-label="Follow Jo's Rural Cars on social media">
+          <a href="${escapeHtml(BRAND_CONTACT.socials.instagram)}" target="_blank" rel="noopener noreferrer" class="social-icon-btn social-ig" aria-label="Follow Jo's Rural Cars on Instagram" title="Instagram">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2Zm0 1.8A3.95 3.95 0 0 0 3.8 7.75v8.5a3.95 3.95 0 0 0 3.95 3.95h8.5a3.95 3.95 0 0 0 3.95-3.95v-8.5a3.95 3.95 0 0 0-3.95-3.95h-8.5Zm9.65 1.55a1.15 1.15 0 1 1 0 2.3 1.15 1.15 0 0 1 0-2.3ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 1.8A3.2 3.2 0 1 0 12 15.2 3.2 3.2 0 0 0 12 8.8Z"/></svg>
+          </a>
+          <a href="${escapeHtml(BRAND_CONTACT.socials.facebook)}" target="_blank" rel="noopener noreferrer" class="social-icon-btn social-fb" aria-label="Follow Jo's Rural Cars on Facebook" title="Facebook">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M13.5 22v-8.2h2.75l.41-3.2H13.5V8.55c0-.93.26-1.56 1.59-1.56h1.7V4.12A22.7 22.7 0 0 0 14.32 4c-2.45 0-4.12 1.5-4.12 4.24v2.36H7.45v3.2h2.75V22h3.3Z"/></svg>
+          </a>
+          <a href="${escapeHtml(BRAND_CONTACT.socials.tiktok)}" target="_blank" rel="noopener noreferrer" class="social-icon-btn social-tt" aria-label="Follow Jo's Rural Cars on TikTok" title="TikTok">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64c.3 0 .59.04.88.13V9.4a6.33 6.33 0 0 0-.88-.06A6.34 6.34 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43V8.76a8.16 8.16 0 0 0 4.77 1.52V6.84a4.85 4.85 0 0 1-1.04-.15Z"/></svg>
+          </a>
+        </div>`
+    : '';
+
   return `<!DOCTYPE html>
 <html lang="en-GB">
 <head>
@@ -435,6 +454,7 @@ ${jsonLd}
         <a href="${primaryPhone.href}" class="top-phone-primary">📞 ${primaryPhone.display}</a>
         <a href="${secondaryPhone.href}">📞 ${secondaryPhone.display}</a>
         <a href="${BRAND_CONTACT.whatsappHref}" target="_blank" rel="noopener noreferrer">💬 WhatsApp</a>
+        ${socialLinksHtml}
       </div>
     </div>
   </div>
@@ -845,7 +865,10 @@ ${jsonLd}
 
     <div class="container footer-bottom">
       <span>© 2026 ${escapeHtml(BRAND_CONTACT.parentName)}. Licensed Central Bedfordshire Private Hire &amp; Airport Transfers.</span>
-      <span>£15 Local Minimum • £2.50/mile Out-of-Area • 24/7 UK Dispatch</span>
+      <div class="footer-bottom-right">
+        <span>£15 Local Minimum • £2.50/mile Out-of-Area • 24/7 UK Dispatch</span>
+        ${socialLinksHtml}
+      </div>
     </div>
   </footer>
 
@@ -950,8 +973,33 @@ a { color: inherit; }
 }
 .top-strip a { color: #fde68a; text-decoration: none; }
 .top-strip a:hover { text-decoration: underline; }
-.top-strip-contacts { display: flex; gap: 16px; flex-wrap: wrap; font-weight: 700; }
+.top-strip-contacts { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; font-weight: 700; }
 .top-phone-primary { color: #fff !important; }
+.social-border-links {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.social-icon-btn {
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  color: #fff !important;
+  text-decoration: none !important;
+  transition: transform 0.16s ease, background 0.16s ease, border-color 0.16s ease;
+}
+.social-icon-btn:hover {
+  transform: translateY(-1px);
+  border-color: rgba(255, 255, 255, 0.55);
+}
+.social-ig:hover { background: #e1306c; }
+.social-fb:hover { background: #1877f2; }
+.social-tt:hover { background: #010101; }
 
 /* Sticky Header */
 .site-header {
@@ -1543,7 +1591,8 @@ a { color: inherit; }
 .site-footer a { color: rgba(255, 255, 255, 0.86); text-decoration: none; }
 .site-footer a:hover { color: #fde68a; text-decoration: underline; }
 .network-current { color: #fde68a; font-weight: 700; }
-.footer-bottom { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding-top: 20px; font-size: 0.82rem; color: rgba(255, 255, 255, 0.72); }
+.footer-bottom { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding-top: 20px; font-size: 0.82rem; color: rgba(255, 255, 255, 0.72); }
+.footer-bottom-right { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
 
 /* Sticky Mobile Bottom Bar */
 .mobile-sticky-bar {

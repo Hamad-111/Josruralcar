@@ -23,6 +23,11 @@ export const BRAND_CONTACT = {
   whatsappDisplay: '+44 7426 885604',
   whatsappHref: 'https://wa.me/447426885604',
   email: 'bookings@josruralcars.co.uk',
+  socials: {
+    instagram: 'https://www.instagram.com/josruralcars?utm_source=qr&hvrq=M2QxdW55ZXV2Z3Q2',
+    facebook: 'https://www.facebook.com/share/1JHS5WYEWs/',
+    tiktok: 'https://www.tiktok.com/@jos.rural.cars?_r=1&_t=ZS-9BnEJ3CUkk9'
+  },
   outOfAreaRatePerMile: 2.50,
   localMinimumFare: 15
 };
