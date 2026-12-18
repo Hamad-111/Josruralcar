@@ -981,25 +981,25 @@ a { color: inherit; }
   gap: 7px;
 }
 .social-icon-btn {
-  width: 26px;
-  height: 26px;
+  width: 28px;
+  height: 28px;
   border-radius: 999px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: rgba(255, 255, 255, 0.14);
-  border: 1px solid rgba(255, 255, 255, 0.24);
+  border: 1px solid rgba(255, 255, 255, 0.38);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
   color: #fff !important;
   text-decoration: none !important;
-  transition: transform 0.16s ease, background 0.16s ease, border-color 0.16s ease;
+  transition: transform 0.16s ease, filter 0.16s ease;
 }
 .social-icon-btn:hover {
-  transform: translateY(-1px);
-  border-color: rgba(255, 255, 255, 0.55);
+  transform: translateY(-1px) scale(1.06);
+  filter: brightness(1.1);
 }
-.social-ig:hover { background: #e1306c; }
-.social-fb:hover { background: #1877f2; }
-.social-tt:hover { background: #010101; }
+.social-ig { background: linear-gradient(135deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); }
+.social-fb { background: #1877f2; }
+.social-tt { background: #010101; }
 
 /* Sticky Header */
 .site-header {
