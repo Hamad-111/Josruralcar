@@ -276,15 +276,15 @@ const App = (() => {
         name: 'Dave M.',
         rating: '4.98 ★ (520+ Transfers)',
         vehicle: 'Executive Mercedes-Benz E-Class',
-        reg: 'YS24 OKL',
+        reg: 'JosRuralCars',
         phone: '01767 601-601'
       }
     },
     vehicles: {
       sedan: {
         name: '4 Seater Normal Car (E-Class White)',
-        model: '4 Seater Normal Car • Mercedes-Benz E-Class Saloon (LO70 JSV)',
-        plate: 'LO70 JSV',
+        model: '4 Seater Normal Car • Mercedes-Benz E-Class Saloon (JosRuralCars)',
+        plate: 'JosRuralCars',
         img: './assets/images/car_mercedes_eclass_white.jpg',
         sideImg: './assets/images/car_mercedes_white_side.jpg',
         basePrice: 114,
@@ -298,8 +298,8 @@ const App = (() => {
       },
       executive: {
         name: '6 Seater (Executive MPV)',
-        model: '6 Seater Executive MPV • Mercedes-Benz (J26 LMK)',
-        plate: 'J26 LMK',
+        model: '6 Seater Executive MPV • Mercedes-Benz (JosRuralCars)',
+        plate: 'JosRuralCars',
         img: './assets/images/car_mercedes_eclass_silver.jpg',
         basePrice: 139,
         tax: 6,
@@ -313,7 +313,7 @@ const App = (() => {
       estate: {
         name: 'Terrain Car (All-Terrain Estate)',
         model: 'Terrain Car • Mercedes-Benz E-Class All-Terrain Estate',
-        plate: 'GL25 EST',
+        plate: 'JosRuralCars',
         img: './assets/images/car_estate.jpg',
         basePrice: 119,
         tax: 6,
@@ -327,7 +327,7 @@ const App = (() => {
       mpv: {
         name: '8 Seater (Luxury MPV)',
         model: '8 Seater Luxury MPV • Mercedes-Benz V-Class',
-        plate: 'GL74 LUX',
+        plate: 'JosRuralCars',
         img: './assets/images/car_mpv.jpg',
         basePrice: 279,
         tax: 6,
@@ -512,11 +512,11 @@ const App = (() => {
           {
             id: 'car-1',
             name: 'Mercedes-Benz E-Class Saloon AMG Line (Polar White)',
-            plate: 'LO70 JSV',
+            plate: 'JosRuralCars',
             category: 'Sedan',
-            passengers: 3,
+            passengers: 4,
             luggage: 2,
-            basePrice: 184,
+            basePrice: 114,
             mpg: 42,
             fuelType: '2.0L Petrol Mild-Hybrid',
             appliances: 'Dual-Zone Climate, Panoramic Roof, AMG Leather',
@@ -527,11 +527,11 @@ const App = (() => {
           {
             id: 'car-2',
             name: 'Mercedes-Benz E-Class Saloon AMG Line (Iridium Silver)',
-            plate: 'J26 LMK',
+            plate: 'JosRuralCars',
             category: 'Executive',
-            passengers: 3,
-            luggage: 2,
-            basePrice: 209,
+            passengers: 6,
+            luggage: 4,
+            basePrice: 139,
             mpg: 40,
             fuelType: '2.0L Petrol Executive',
             appliances: 'Acoustic Cabin Glass, Onboard Wi-Fi, Dual USB-C Hub',
@@ -542,11 +542,11 @@ const App = (() => {
           {
             id: 'car-3',
             name: 'Mercedes-Benz E-Class Estate All-Terrain',
-            plate: 'GL25 EST',
+            plate: 'JosRuralCars',
             category: 'Estate',
             passengers: 4,
             luggage: 4,
-            basePrice: 234,
+            basePrice: 119,
             mpg: 36,
             fuelType: '2.0L AWD Estate',
             appliances: 'AWD Air Suspension, 4-Suitcase Bay, ISOFIX Seat',
@@ -557,11 +557,11 @@ const App = (() => {
           {
             id: 'car-4',
             name: 'Mercedes-Benz V-Class Extra-Long MPV',
-            plate: 'GL74 LUX',
+            plate: 'JosRuralCars',
             category: 'MPV',
             passengers: 8,
             luggage: 8,
-            basePrice: 294,
+            basePrice: 164,
             mpg: 30,
             fuelType: '2.0d Long-Wheelbase MPV',
             appliances: '8 Captain Chairs, Tri-Zone Rear A/C, 240V/USB Power',
@@ -570,27 +570,12 @@ const App = (() => {
             img: './assets/images/car_mpv.jpg'
           }
         ];
-        const baseByPlate = {
-          'LO70 JSV': { basePrice: 184, mpg: 42, fuelType: '2.0L Petrol Mild-Hybrid', appliances: 'Dual-Zone Climate, Panoramic Roof, AMG Leather' },
-          'J26 LMK': { basePrice: 209, mpg: 40, fuelType: '2.0L Petrol Executive', appliances: 'Acoustic Cabin Glass, Onboard Wi-Fi, Dual USB-C Hub' },
-          'GL25 EST': { basePrice: 234, mpg: 36, fuelType: '2.0L AWD Estate', appliances: 'AWD Air Suspension, 4-Suitcase Bay, ISOFIX Seat' },
-          'GL74 LUX': { basePrice: 294, mpg: 30, fuelType: '2.0d Long-Wheelbase MPV', appliances: '8 Captain Chairs, Tri-Zone Rear A/C, 240V/USB Power' }
-        };
         try {
           const saved = localStorage.getItem('jos_admin_cars');
           if (saved) {
             const parsed = JSON.parse(saved);
-            if (Array.isArray(parsed) && parsed.some(c => c.plate === 'LO70 JSV')) {
-              return parsed.map(c => {
-                let updated = { ...c };
-                if (c.plate === 'LO70 JSV' && (!c.driver || c.driver === 'Sarah Jenkins')) updated.driver = 'Zahor Ahmed';
-                if (c.plate === 'J26 LMK' && (!c.driver || c.driver === 'Arthur Pendelton')) updated.driver = 'Ibrar Ali';
-                const defaultsForPlate = baseByPlate[c.plate];
-                if (defaultsForPlate && !c.mpg && Number(c.basePrice || 0) <= 95) {
-                  updated = { ...updated, ...defaultsForPlate };
-                }
-                return updated;
-              });
+            if (Array.isArray(parsed) && parsed.some(c => c.plate === 'JosRuralCars')) {
+              return parsed;
             }
           }
         } catch (e) {}
@@ -610,7 +595,7 @@ const App = (() => {
             licenceExpiry: '22/10/2033',
             address: '89 Eldon Road, Luton, LU4 0AY',
             dob: '07.01.1971',
-            car: 'LO70 JSV (Polar White E-Class)',
+            car: 'JosRuralCars (Polar White E-Class)',
             status: 'On Duty',
             rating: 4.99,
             rides: 540,
@@ -634,7 +619,7 @@ const App = (() => {
             licenceExpiry: '18/03/2035',
             address: '18 Maple Road East, Luton, LU4 8BG',
             dob: '12.01.1974',
-            car: 'J26 LMK (Iridium Silver E-Class)',
+            car: 'JosRuralCars (Iridium Silver E-Class)',
             status: 'On Duty',
             rating: 4.98,
             rides: 490,
@@ -2270,7 +2255,7 @@ const App = (() => {
       name: driverName,
       rating: '4.98 ★ (520+ Transfers)',
       vehicle: v.model || 'Executive Mercedes-Benz E-Class',
-      reg: 'YS24 OKL',
+      reg: 'JosRuralCars',
       phone: '01767 601-601'
     };
 
@@ -2294,7 +2279,7 @@ const App = (() => {
 
       if (nameTxt) nameTxt.textContent = driverName;
       if (fullTxt) fullTxt.textContent = driverName;
-      if (specsTxt) specsTxt.innerHTML = `${v.name} (${v.model}) &bull; Reg: <strong>YS24 OKL</strong>`;
+      if (specsTxt) specsTxt.innerHTML = `${v.name} (${v.model}) &bull; Plate: <strong>JosRuralCars</strong>`;
 
       waitingState.style.display = 'none';
       acceptedState.style.display = 'block';
@@ -2348,7 +2333,7 @@ const App = (() => {
       name: 'Dave M.',
       rating: '4.98 ★ (520+ Transfers)',
       vehicle: 'Executive Mercedes-Benz E-Class',
-      reg: 'YS24 OKL'
+      reg: 'JosRuralCars'
     };
 
     const passDriverName = document.getElementById('passAllocatedDriverName');
@@ -6931,7 +6916,7 @@ CREATE POLICY "Public Insert Payments" ON public.payments FOR INSERT WITH CHECK 
           customer_name: (state.currentUser && state.currentUser.name) || 'James Doe',
           assigned_driver: 'Dave M. (Mercedes E-Class)',
           vehicle: 'Executive Mercedes-Benz E-Class',
-          vehicleReg: 'YS24 OKL',
+          vehicleReg: 'JosRuralCars',
           flight_number: 'BA184'
         });
       }
@@ -6966,7 +6951,7 @@ CREATE POLICY "Public Insert Payments" ON public.payments FOR INSERT WITH CHECK 
     const flightDisplay = document.getElementById('trackFlightCard');
 
     if (driverDisplay) driverDisplay.textContent = ride.driverName || 'Dave M.';
-    if (vehicleDisplay) vehicleDisplay.textContent = `${ride.vehicle || 'Executive Mercedes-Benz E-Class'} • ${ride.vehicleReg || 'YS24 OKL'}`;
+    if (vehicleDisplay) vehicleDisplay.textContent = `${ride.vehicle || 'Executive Mercedes-Benz E-Class'} • ${ride.vehicleReg || 'JosRuralCars'}`;
     if (flightDisplay) flightDisplay.textContent = ride.flight_number || 'BA184';
 
     // Update Status Pill
