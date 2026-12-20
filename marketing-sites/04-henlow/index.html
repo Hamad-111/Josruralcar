@@ -525,7 +525,11 @@
             </div>
 
             <div class="field">
-              <label>🚗 Tap to compare vehicle prices</label>
+              <label>🚗 Service Class &amp; Vehicle</label>
+              <div class="class-toggle-row" role="group" aria-label="Service class">
+                <button type="button" class="class-toggle-btn active" data-service-class="standard" aria-pressed="true">Standard Cars</button>
+                <button type="button" class="class-toggle-btn" data-service-class="executive" aria-pressed="false">★ Executive Class (+£20 / +£30)</button>
+              </div>
               <div class="veh-grid" id="vehicleSelectorGrid">
                 
                 <button type="button" class="veh-pill active" data-vehicle="sedan" aria-pressed="true">
@@ -683,7 +687,7 @@
         <article class="highlight-card">
           <div class="highlight-icon" aria-hidden="true">✈️</div>
           <h3>Fixed Fares to Luton (£55), Stansted (£110) &amp; Heathrow (£120)</h3>
-          <p>All London airports covered on transparent fixed tariffs with terminal drop-off charges, live flight monitoring, and 60 minutes free return waiting.</p>
+          <p>All London airports covered on transparent fixed tariffs with terminal drop-off charges, live flight monitoring, and 45 minutes airport waiting time (waiting charges apply after 45 mins).</p>
         </article>
         </div>
       </div>
@@ -886,6 +890,11 @@
         <div class="table-footnote">
           Travelling somewhere else? Check any UK postcode on our <a href="https://www.josruralcars.co.uk/" target="_blank" rel="noopener noreferrer">live start-to-end map calculator on josruralcars.co.uk</a> (£2.50/mile out of area).
         </div>
+
+        <div class="policy-notice-box" role="note" aria-label="Airport Waiting and Cancellation Policy">
+          <div><strong>⏱️ Airport Waiting Policy:</strong> Drivers wait up to <strong>45 minutes</strong> at the airport after landing. After 45 minutes, waiting charges apply.</div>
+          <div><strong>🚫 Cancellation Policy:</strong> <strong>No cancellation is allowed after 24 hours of booking.</strong></div>
+        </div>
       </div>
     </section>
 
@@ -894,7 +903,7 @@
       <div class="container">
         <div class="section-head">
           <span class="eyebrow">CLEAN, MODERN &amp; LICENSED VEHICLES</span>
-          <h2>Pick the Right Vehicle for Your Journey</h2>
+          <h2>Standard Cars</h2>
           <p>Clean, reliable 4 Seater, Terrain Car, 6 Seater, and 8 Seater cars driven by licensed local drivers.</p>
         </div>
         <div class="fleet-grid">
@@ -960,6 +969,79 @@
             </div>
             <a class="btn btn-outline btn-block" href="https://www.josruralcars.co.uk/?pickup=Henlow+%26+Henlow+Camp%2C+SG16&amp;dropoff=London+Luton+Airport+%28LTN%29&amp;passengers=5-8+Passengers&amp;vehicle=mpv&amp;utm_source=henlow-sg16&amp;utm_medium=town-website#select-vehicle" target="_blank" rel="noopener noreferrer">
               Select 8 Seater →
+            </a>
+          </div>
+        </article>
+        </div>
+
+        <div class="exec-fleet-banner" id="executive-class">
+          <span class="exec-kicker">★ EXECUTIVE CLASS PORTION</span>
+          <h2>Executive Class Cars</h2>
+          <p>Upgraded executive class cars &bull; <strong>+£20</strong> for 4 Seater, Terrain Car &amp; 6 Seater &bull; <strong>+£30</strong> for 8 Seater</p>
+        </div>
+        <div class="fleet-grid">
+          
+        <article class="fleet-card fleet-card-exec">
+          <div class="fleet-img-wrap fleet-img-exec">
+            <img src="./assets/images/car_exec_4seater.jpg" loading="lazy" alt="Executive 4 Seater available in Henlow" />
+            <span class="fleet-badge fleet-badge-exec">+£20 • From £35</span>
+          </div>
+          <div class="fleet-body">
+            <h3>Executive 4 Seater</h3>
+            <div class="fleet-specs">
+              <span>👤 Up to 4 Passengers</span>
+              <span>🧳 2–3 Suitcases</span>
+            </div>
+            <a class="btn btn-accent btn-block" href="https://www.josruralcars.co.uk/?pickup=Henlow+%26+Henlow+Camp%2C+SG16&amp;dropoff=London+Luton+Airport+%28LTN%29&amp;passengers=2+Passengers&amp;vehicle=exec_sedan&amp;utm_source=henlow-sg16&amp;utm_medium=town-website#select-vehicle" target="_blank" rel="noopener noreferrer">
+              Select Executive 4 Seater →
+            </a>
+          </div>
+        </article>
+        <article class="fleet-card fleet-card-exec">
+          <div class="fleet-img-wrap fleet-img-exec">
+            <img src="./assets/images/car_exec_terrain.jpg" loading="lazy" alt="Executive Terrain Car available in Henlow" />
+            <span class="fleet-badge fleet-badge-exec">+£20 • From £37</span>
+          </div>
+          <div class="fleet-body">
+            <h3>Executive Terrain Car</h3>
+            <div class="fleet-specs">
+              <span>👤 Up to 4 Passengers</span>
+              <span>🧳 4 Suitcases</span>
+            </div>
+            <a class="btn btn-accent btn-block" href="https://www.josruralcars.co.uk/?pickup=Henlow+%26+Henlow+Camp%2C+SG16&amp;dropoff=London+Luton+Airport+%28LTN%29&amp;passengers=4+Passengers&amp;vehicle=exec_estate&amp;utm_source=henlow-sg16&amp;utm_medium=town-website#select-vehicle" target="_blank" rel="noopener noreferrer">
+              Select Executive Terrain Car →
+            </a>
+          </div>
+        </article>
+        <article class="fleet-card fleet-card-exec">
+          <div class="fleet-img-wrap fleet-img-exec">
+            <img src="./assets/images/car_exec_6seater.jpg" loading="lazy" alt="Executive 6 Seater available in Henlow" />
+            <span class="fleet-badge fleet-badge-exec">+£20 • From £39</span>
+          </div>
+          <div class="fleet-body">
+            <h3>Executive 6 Seater</h3>
+            <div class="fleet-specs">
+              <span>👤 Up to 6 Passengers</span>
+              <span>🧳 4–5 Suitcases</span>
+            </div>
+            <a class="btn btn-accent btn-block" href="https://www.josruralcars.co.uk/?pickup=Henlow+%26+Henlow+Camp%2C+SG16&amp;dropoff=London+Luton+Airport+%28LTN%29&amp;passengers=5-8+Passengers&amp;vehicle=exec_6seater&amp;utm_source=henlow-sg16&amp;utm_medium=town-website#select-vehicle" target="_blank" rel="noopener noreferrer">
+              Select Executive 6 Seater →
+            </a>
+          </div>
+        </article>
+        <article class="fleet-card fleet-card-exec">
+          <div class="fleet-img-wrap fleet-img-exec">
+            <img src="./assets/images/car_exec_8seater.jpg" loading="lazy" alt="Executive 8 Seater available in Henlow" />
+            <span class="fleet-badge fleet-badge-exec">+£30 • From £53</span>
+          </div>
+          <div class="fleet-body">
+            <h3>Executive 8 Seater</h3>
+            <div class="fleet-specs">
+              <span>👤 Up to 8 Passengers</span>
+              <span>🧳 8 Suitcases</span>
+            </div>
+            <a class="btn btn-accent btn-block" href="https://www.josruralcars.co.uk/?pickup=Henlow+%26+Henlow+Camp%2C+SG16&amp;dropoff=London+Luton+Airport+%28LTN%29&amp;passengers=5-8+Passengers&amp;vehicle=exec_mpv&amp;utm_source=henlow-sg16&amp;utm_medium=town-website#select-vehicle" target="_blank" rel="noopener noreferrer">
+              Select Executive 8 Seater →
             </a>
           </div>
         </article>

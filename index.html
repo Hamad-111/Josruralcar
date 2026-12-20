@@ -244,6 +244,14 @@
           },
           {
             "@type": "Question",
+            "name": "What are your airport waiting time and cancellation policies?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "At airports, our driver waits up to 45 minutes complimentary after flight landing; waiting time charges apply after 45 minutes. Bookings cannot be cancelled after 24 hours of booking."
+            }
+          },
+          {
+            "@type": "Question",
             "name": "Are your prices fixed?",
             "acceptedAnswer": {
               "@type": "Answer",
@@ -1075,7 +1083,7 @@
             </span>
             <h1 class="airports-hero-title">UK Major Airport Transfers &amp; Terminals</h1>
             <p class="airports-hero-sub">
-              Fixed-rate executive airport transfers serving all London terminals, Midlands and regional airports. Experience complimentary flight tracking, 60 minutes included waiting time, and personalized inside-terminal meet-and-greet.
+              Fixed-rate airport transfers serving London terminals and Manchester Airport. Experience complimentary flight tracking, 45 minutes included airport waiting time (waiting charges apply after 45 mins), and meet-and-greet service.
             </p>
 
             <!-- Airport Filter Navigation Pills -->
@@ -1111,8 +1119,8 @@
             <div class="guarantee-tile">
               <div class="guarantee-icon">⏱️</div>
               <div class="guarantee-info">
-                <h4>60 Mins Free Waiting Time</h4>
-                <p>Enjoy 60 minutes complimentary wait after your flight touches down to clear passport control &amp; customs.</p>
+                <h4>45 Mins Airport Waiting Time</h4>
+                <p>Drivers wait up to 45 minutes at the airport after landing. After 45 minutes, waiting charges apply.</p>
               </div>
             </div>
 
@@ -1157,7 +1165,7 @@
 
                 <div class="airport-perks-strip">
                   <span>&check; All Terminals Covered</span>
-                  <span>&check; 60m Free Wait</span>
+                  <span>&check; 45m Airport Wait</span>
                   <span>&check; Meet &amp; Greet Inside</span>
                 </div>
 
@@ -1209,7 +1217,7 @@
 
                 <div class="airport-perks-strip">
                   <span>&check; North &amp; South Terminals</span>
-                  <span>&check; 60m Free Wait</span>
+                  <span>&check; 45m Airport Wait</span>
                   <span>&check; Express Chauffeur Lane</span>
                 </div>
 
@@ -1260,7 +1268,7 @@
 
                 <div class="airport-perks-strip">
                   <span>&check; Main Terminal Concierge</span>
-                  <span>&check; 60m Free Wait</span>
+                  <span>&check; 45m Airport Wait</span>
                   <span>&check; Flight Tracking</span>
                 </div>
 
@@ -1310,7 +1318,7 @@
 
                 <div class="airport-perks-strip">
                   <span>&check; Terminal 1 &amp; Signature FBO</span>
-                  <span>&check; 60m Free Wait</span>
+                  <span>&check; 45m Airport Wait</span>
                   <span>&check; Priority Drop-off</span>
                 </div>
 
@@ -1361,7 +1369,7 @@
 
                 <div class="airport-perks-strip">
                   <span>&check; Terminals 1, 2 &amp; 3</span>
-                  <span>&check; 60m Free Wait</span>
+                  <span>&check; 45m Airport Wait</span>
                   <span>&check; Meet &amp; Greet Inside</span>
                 </div>
 
@@ -1410,7 +1418,7 @@
             <div class="step-card">
               <div class="step-badge">2</div>
               <h3 class="step-title">Luggage &amp; Customs</h3>
-              <p class="step-desc">You receive 60 minutes of complimentary waiting time after landing to collect luggage and pass through border control.</p>
+              <p class="step-desc">Your driver waits up to 45 minutes after landing to clear customs and collect luggage. After 45 minutes, waiting charges apply.</p>
             </div>
             <div class="step-card">
               <div class="step-badge">3</div>
@@ -1433,7 +1441,7 @@
             <div class="cta-card-content">
               <span class="badge-pill-white">INSTANT FIXED QUOTE</span>
               <h3 class="cta-card-title">Ready to Book Your Airport Transfer?</h3>
-              <p class="cta-card-sub">Reserve your chauffeur today with guaranteed fixed pricing, complimentary flight tracking, and free cancellation up to 24 hours before pickup.</p>
+              <p class="cta-card-sub">Reserve your airport transfer today with fixed pricing, flight tracking, 45 mins airport wait (charges apply after 45 mins), and standard or executive class vehicles. No cancellation after 24 hours of booking.</p>
               <div class="cta-card-buttons">
                 <button class="btn btn-light btn-lg" onclick="App.navigateTo('select-vehicle')">Book Your Transfer Now</button>
                 <button class="btn btn-outline-white btn-lg" onclick="App.navigateTo('home')">&larr; Return to Home</button>
@@ -2155,6 +2163,129 @@
                     </button>
                   </div>
                 </div>
+
+                <!-- Executive Class Portion (+£20 for 4 Seater / Terrain / 6 Seater, +£30 for 8 Seater) -->
+                <div class="executive-portion-header" id="executiveVehicleSection">
+                  <div class="exec-portion-title-row">
+                    <span class="exec-portion-badge">★ EXECUTIVE CLASS</span>
+                    <h3>Executive Class Cars</h3>
+                  </div>
+                  <p class="exec-portion-note">Upgraded executive class vehicles &bull; +£20 for 4 Seater, Terrain Car &amp; 6 Seater &bull; +£30 for 8 Seater</p>
+                </div>
+
+                <!-- Executive Vehicle 1: Executive 4 Seater (+£20) -->
+                <div class="vehicle-card-row simple-vcard exec-vcard" id="cardExecSedan" onclick="App.selectVehicle('exec_sedan')">
+                  <div class="vcard-img-wrap exec-img-wrap">
+                    <img src="./assets/images/car_exec_4seater.jpg" alt="Executive 4 Seater — JosRuralCars" />
+                  </div>
+                  <div class="vcard-info simple-vcard-info">
+                    <div class="vcard-title-row">
+                      <div>
+                        <h3 class="vcard-name">Executive 4 Seater</h3>
+                        <span class="exec-surcharge-pill">★ Executive Class (+£20)</span>
+                      </div>
+                      <div class="vcard-price-block">
+                        <span class="vcard-price-label">FIXED</span>
+                        <span class="vcard-price-value" id="cardExecSedanPrice">£140</span>
+                      </div>
+                    </div>
+                    <div class="vcard-specs">
+                      <span>👤 Up to 4 Passengers</span>
+                      <span>🧳 2–3 Suitcases</span>
+                    </div>
+                    <button type="button" class="btn btn-gold vcard-action-btn" onclick="App.requestFleetChauffeur('exec_sedan', event)">
+                      <span>Select Executive 4 Seater</span>
+                      <span class="btn-arrow">&rarr;</span>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Executive Vehicle 2: Executive Terrain Car (+£20) -->
+                <div class="vehicle-card-row simple-vcard exec-vcard" id="cardExecEstate" onclick="App.selectVehicle('exec_estate')">
+                  <div class="vcard-img-wrap exec-img-wrap">
+                    <img src="./assets/images/car_exec_terrain.jpg" alt="Executive Terrain Car — JosRuralCars" />
+                  </div>
+                  <div class="vcard-info simple-vcard-info">
+                    <div class="vcard-title-row">
+                      <div>
+                        <h3 class="vcard-name">Executive Terrain Car</h3>
+                        <span class="exec-surcharge-pill">★ Executive Class (+£20)</span>
+                      </div>
+                      <div class="vcard-price-block">
+                        <span class="vcard-price-label">FIXED</span>
+                        <span class="vcard-price-value" id="cardExecEstatePrice">£145</span>
+                      </div>
+                    </div>
+                    <div class="vcard-specs">
+                      <span>👤 Up to 4 Passengers</span>
+                      <span>🧳 4 Suitcases</span>
+                    </div>
+                    <button type="button" class="btn btn-gold vcard-action-btn" onclick="App.requestFleetChauffeur('exec_estate', event)">
+                      <span>Select Executive Terrain Car</span>
+                      <span class="btn-arrow">&rarr;</span>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Executive Vehicle 3: Executive 6 Seater (+£20) -->
+                <div class="vehicle-card-row simple-vcard exec-vcard" id="cardExec6Seater" onclick="App.selectVehicle('exec_6seater')">
+                  <div class="vcard-img-wrap exec-img-wrap">
+                    <img src="./assets/images/car_exec_6seater.jpg" alt="Executive 6 Seater — JosRuralCars" />
+                  </div>
+                  <div class="vcard-info simple-vcard-info">
+                    <div class="vcard-title-row">
+                      <div>
+                        <h3 class="vcard-name">Executive 6 Seater</h3>
+                        <span class="exec-surcharge-pill">★ Executive Class (+£20)</span>
+                      </div>
+                      <div class="vcard-price-block">
+                        <span class="vcard-price-label">FIXED</span>
+                        <span class="vcard-price-value" id="cardExec6SeaterPrice">£165</span>
+                      </div>
+                    </div>
+                    <div class="vcard-specs">
+                      <span>👤 Up to 6 Passengers</span>
+                      <span>🧳 4–5 Suitcases</span>
+                    </div>
+                    <button type="button" class="btn btn-gold vcard-action-btn" onclick="App.requestFleetChauffeur('exec_6seater', event)">
+                      <span>Select Executive 6 Seater</span>
+                      <span class="btn-arrow">&rarr;</span>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Executive Vehicle 4: Executive 8 Seater (+£30) -->
+                <div class="vehicle-card-row simple-vcard exec-vcard" id="cardExecMpv" onclick="App.selectVehicle('exec_mpv')">
+                  <div class="vcard-img-wrap exec-img-wrap">
+                    <img src="./assets/images/car_exec_8seater.jpg" alt="Executive 8 Seater — JosRuralCars" />
+                  </div>
+                  <div class="vcard-info simple-vcard-info">
+                    <div class="vcard-title-row">
+                      <div>
+                        <h3 class="vcard-name">Executive 8 Seater</h3>
+                        <span class="exec-surcharge-pill">★ Executive Class (+£30)</span>
+                      </div>
+                      <div class="vcard-price-block">
+                        <span class="vcard-price-label">FIXED</span>
+                        <span class="vcard-price-value" id="cardExecMpvPrice">£200</span>
+                      </div>
+                    </div>
+                    <div class="vcard-specs">
+                      <span>👤 Up to 8 Passengers</span>
+                      <span>🧳 8 Suitcases</span>
+                    </div>
+                    <button type="button" class="btn btn-gold vcard-action-btn" onclick="App.requestFleetChauffeur('exec_mpv', event)">
+                      <span>Select Executive 8 Seater</span>
+                      <span class="btn-arrow">&rarr;</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Airport Waiting & Cancellation Policy Notice -->
+              <div class="booking-policy-bar" role="note" aria-label="Booking &amp; Airport Waiting Policy">
+                <div><strong>⏱️ Airport Waiting Policy:</strong> Drivers wait up to <strong>45 minutes</strong> at the airport after landing. After 45 minutes, waiting charges apply.</div>
+                <div><strong>🚫 Cancellation Policy:</strong> <strong>No cancellation is allowed after 24 hours of booking.</strong></div>
               </div>
 
               <!-- Prominent Fleet Dispatch Action Card -->
@@ -2249,14 +2380,15 @@
               <div class="sidebar-standards">
                 <h4>OUR PROFESSIONAL STANDARD</h4>
                 <ul>
-                  <li>✓ Premium comfort and cleanliness</li>
-                  <li>✓ Licensed & vetted professional drivers</li>
-                  <li>✓ Complimentary flight tracking</li>
+                  <li>✓ Clean, comfortable Standard &amp; Executive cars</li>
+                  <li>✓ Licensed &amp; vetted local drivers</li>
+                  <li>✓ 45 mins airport wait (charges apply after 45 mins)</li>
+                  <li>✓ No cancellation allowed after 24 hrs of booking</li>
                 </ul>
                 <div class="trust-icons-row">
                   <div class="trust-pill">🔒 SECURE</div>
-                  <div class="trust-pill">📅 FREE CANCEL</div>
-                  <div class="trust-pill">🚫 NO HIDDEN</div>
+                  <div class="trust-pill">⏱️ 45M WAIT</div>
+                  <div class="trust-pill">🚫 NO CANCEL &gt;24H</div>
                 </div>
               </div>
 
@@ -2553,7 +2685,7 @@
                 </div>
                 <div class="trust-box">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
-                  <span>FREE CANCELLATION</span>
+                  <span>NO CANCEL AFTER 24H</span>
                 </div>
                 <div class="trust-box">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="8.5" cy="7" r="4"></circle><polyline points="17 11 19 13 23 9"></polyline></svg>
@@ -2672,7 +2804,7 @@
                 <div class="vfeat-perks">
                   <span>✈️ Flight Monitoring</span>
                   <span>👋 Meet & Greet</span>
-                  <span>⏱️ Free Waiting Time</span>
+                  <span>⏱️ Airport Wait (45m max free)</span>
                   <span>❄️ Air Conditioning</span>
                   <span>👔 Professional Driver</span>
                 </div>
@@ -2763,7 +2895,7 @@
                 <!-- Refund Banner -->
                 <div class="refund-info-banner">
                   <span class="refund-icon">ℹ️</span>
-                  <span>Cancel up to 24 hours before pickup for a full Stripe refund.</span>
+                  <span><strong>Policy:</strong> No cancellation is allowed after 24 hours of booking. Airport drivers wait up to 45 mins free; waiting charges apply after 45 mins.</span>
                 </div>
 
                 <!-- Why Customers Choose Us -->
@@ -3562,7 +3694,7 @@
                   </div>
                   <div class="f-row">
                     <span>Airport Wait Time:</span>
-                    <span>60 Mins Complimentary Included</span>
+                    <span>45 Mins Included (Charges Apply After 45 Mins)</span>
                   </div>
                 </div>
               </div>
@@ -4466,7 +4598,7 @@
                   <div class="rate-input-group">
                     <div>
                       <strong>London Gatwick (LGW) North &amp; South</strong>
-                      <span class="text-xs text-muted" style="display:block;">Central Beds 86 mi &bull; incl. &pound;6 terminal fee &amp; 60m wait</span>
+                      <span class="text-xs text-muted" style="display:block;">Central Beds 86 mi &bull; incl. &pound;6 terminal fee &amp; 45m wait</span>
                     </div>
                     <div style="display: flex; align-items: center; gap: 6px;">
                       <span>&pound;</span>
@@ -4554,8 +4686,8 @@
 
                   <div class="policy-toggle-item">
                     <div>
-                      <strong>Complimentary 60-Minute Airport Wait Time</strong>
-                      <span class="text-xs text-muted" style="display:block;">Drivers hold without fee for 60 mins after aircraft wheels-down</span>
+                      <strong>Airport 45-Minute Waiting Policy</strong>
+                      <span class="text-xs text-muted" style="display:block;">Drivers wait up to 45 mins after landing; waiting charges apply after 45 mins</span>
                     </div>
                     <label class="toggle-switch">
                       <input type="checkbox" id="sysToggleFreeWait" checked onchange="App.toggleSystemSetting('freeWait', this.checked)" />

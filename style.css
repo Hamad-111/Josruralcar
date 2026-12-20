@@ -1672,6 +1672,78 @@ a {
   gap: 10px;
 }
 
+/* Executive Class Portion & Booking Policy Notice */
+.executive-portion-header {
+  margin-top: 22px;
+  padding: 16px 20px;
+  background: linear-gradient(135deg, #0b1630 0%, #172546 100%);
+  border: 1px solid rgba(222, 177, 59, 0.45);
+  border-radius: var(--radius-lg);
+  color: #ffffff;
+}
+.exec-portion-title-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.exec-portion-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #deb13b;
+  color: #0b1630;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+}
+.executive-portion-header h3 {
+  margin: 0;
+  font-size: 1.15rem;
+  color: #ffffff;
+}
+.exec-portion-note {
+  margin: 6px 0 0;
+  font-size: 0.84rem;
+  color: #fde68a;
+  font-weight: 600;
+}
+.exec-vcard {
+  border: 1.5px solid rgba(222, 177, 59, 0.55);
+  background: linear-gradient(180deg, #ffffff 0%, #fdfaf1 100%);
+}
+.exec-vcard.selected-vcard {
+  border-color: #ca8a04;
+  box-shadow: 0 10px 28px rgba(202, 138, 4, 0.22);
+}
+.exec-img-wrap {
+  background: #141820;
+}
+.exec-surcharge-pill {
+  display: inline-block;
+  margin-top: 3px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: #0b1630;
+  color: #fde68a;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+.booking-policy-bar {
+  margin-top: 16px;
+  padding: 14px 18px;
+  background: #fffbeb;
+  border: 1px solid #fcd34d;
+  border-radius: var(--radius-md);
+  color: #78350f;
+  font-size: 0.84rem;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  line-height: 1.45;
+}
+
 .vcard-plate-chip {
   position: absolute;
   bottom: 8px;

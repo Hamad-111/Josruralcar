@@ -7,7 +7,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { BRAND_CONTACT, FLEET_TIERS } from './sites-data.mjs';
+import { BRAND_CONTACT, EXECUTIVE_TIERS, FLEET_TIERS } from './sites-data.mjs';
 
 const __tplFile = fileURLToPath(import.meta.url);
 const __tplDir = path.dirname(__tplFile);
@@ -287,6 +287,35 @@ export function renderIndexHtml(site, allSites, domainsConfig) {
               <span>🧳 ${escapeHtml(car.luggage)}</span>
             </div>
             <a class="btn btn-outline btn-block" href="${escapeHtml(fleetBookLink)}" target="_blank" rel="noopener noreferrer">
+              Select ${escapeHtml(car.shortName)} →
+            </a>
+          </div>
+        </article>`;
+  }).join('');
+
+  const executiveFleetHtml = EXECUTIVE_TIERS.map(car => {
+    const sampleBase = Math.round(site.routes[0].fare * car.multiplier);
+    const sampleFare = sampleBase + car.surcharge;
+    const fleetBookLink = buildBookingDeepLink(mainPrimary, {
+      pickup: site.defaultPickup,
+      dropoff: site.defaultDropoff,
+      passengers: car.id === 'exec_mpv' || car.id === 'exec_6seater' ? '5-8 Passengers' : car.id === 'exec_estate' ? '4 Passengers' : '2 Passengers',
+      vehicle: car.id,
+      sourceSlug: site.slug
+    });
+    return `
+        <article class="fleet-card fleet-card-exec">
+          <div class="fleet-img-wrap fleet-img-exec">
+            <img src="${car.image}" loading="lazy" alt="${escapeHtml(car.name)} available in ${escapeHtml(site.townName)}" />
+            <span class="fleet-badge fleet-badge-exec">+£${car.surcharge} • From £${sampleFare}</span>
+          </div>
+          <div class="fleet-body">
+            <h3>${escapeHtml(car.name)}</h3>
+            <div class="fleet-specs">
+              <span>👤 ${escapeHtml(car.passengers)}</span>
+              <span>🧳 ${escapeHtml(car.luggage)}</span>
+            </div>
+            <a class="btn btn-accent btn-block" href="${escapeHtml(fleetBookLink)}" target="_blank" rel="noopener noreferrer">
               Select ${escapeHtml(car.shortName)} →
             </a>
           </div>
@@ -597,7 +626,11 @@ ${jsonLd}
             </div>
 
             <div class="field">
-              <label>🚗 Tap to compare vehicle prices</label>
+              <label>🚗 Service Class &amp; Vehicle</label>
+              <div class="class-toggle-row" role="group" aria-label="Service class">
+                <button type="button" class="class-toggle-btn active" data-service-class="standard" aria-pressed="true">Standard Cars</button>
+                <button type="button" class="class-toggle-btn" data-service-class="executive" aria-pressed="false">★ Executive Class (+£20 / +£30)</button>
+              </div>
               <div class="veh-grid" id="vehicleSelectorGrid">
                 ${vehicleButtonsHtml}
               </div>
@@ -730,6 +763,11 @@ ${jsonLd}
         <div class="table-footnote">
           Travelling somewhere else? Check any UK postcode on our <a href="${escapeHtml(mainPrimary)}/" target="_blank" rel="noopener noreferrer">live start-to-end map calculator on josruralcars.co.uk</a> (£2.50/mile out of area).
         </div>
+
+        <div class="policy-notice-box" role="note" aria-label="Airport Waiting and Cancellation Policy">
+          <div><strong>⏱️ Airport Waiting Policy:</strong> Drivers wait up to <strong>45 minutes</strong> at the airport after landing. After 45 minutes, waiting charges apply.</div>
+          <div><strong>🚫 Cancellation Policy:</strong> <strong>No cancellation is allowed after 24 hours of booking.</strong></div>
+        </div>
       </div>
     </section>
 
@@ -738,11 +776,20 @@ ${jsonLd}
       <div class="container">
         <div class="section-head">
           <span class="eyebrow">CLEAN, MODERN &amp; LICENSED VEHICLES</span>
-          <h2>Pick the Right Vehicle for Your Journey</h2>
+          <h2>Standard Cars</h2>
           <p>Clean, reliable 4 Seater, Terrain Car, 6 Seater, and 8 Seater cars driven by licensed local drivers.</p>
         </div>
         <div class="fleet-grid">
           ${fleetHtml}
+        </div>
+
+        <div class="exec-fleet-banner" id="executive-class">
+          <span class="exec-kicker">★ EXECUTIVE CLASS PORTION</span>
+          <h2>Executive Class Cars</h2>
+          <p>Upgraded executive class cars &bull; <strong>+£20</strong> for 4 Seater, Terrain Car &amp; 6 Seater &bull; <strong>+£30</strong> for 8 Seater</p>
+        </div>
+        <div class="fleet-grid">
+          ${executiveFleetHtml}
         </div>
       </div>
     </section>
@@ -1443,6 +1490,64 @@ a { color: inherit; }
 .table-footnote { text-align: center; margin-top: 18px; font-size: 0.94rem; color: var(--muted); }
 .table-footnote a { color: var(--highlight); font-weight: 700; }
 
+.policy-notice-box {
+  margin-top: 16px;
+  padding: 14px 18px;
+  background: #fffbeb;
+  border: 1px solid #fcd34d;
+  border-radius: 12px;
+  color: #78350f;
+  font-size: 0.86rem;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.class-toggle-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.class-toggle-btn {
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1.5px solid var(--border);
+  background: #fff;
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+.class-toggle-btn.active {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+}
+.exec-fleet-banner {
+  margin: 44px 0 22px;
+  padding: 20px 24px;
+  background: linear-gradient(135deg, #0b1630 0%, #172546 100%);
+  border: 1px solid rgba(222, 177, 59, 0.45);
+  border-radius: 16px;
+  color: #fff;
+}
+.exec-kicker {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #deb13b;
+  color: #0b1630;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  margin-bottom: 6px;
+}
+.exec-fleet-banner h2 { margin: 0 0 4px; color: #fff; font-size: clamp(1.35rem, 2.4vw, 1.8rem); }
+.exec-fleet-banner p { margin: 0; color: #fde68a; font-size: 0.92rem; }
+.fleet-card-exec { border: 1.5px solid rgba(222, 177, 59, 0.55); background: #fffdf5; }
+.fleet-img-exec { background: #141820; }
+.fleet-badge-exec { background: #deb13b !important; color: #0b1630 !important; }
+
 /* Fleet Cards */
 .fleet-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
 .fleet-card {
@@ -1768,16 +1873,25 @@ export function renderAppJs() {
   const form = document.getElementById('corridorQuoteForm');
   const quickChips = document.querySelectorAll('.quick-chip');
   const vehPills = document.querySelectorAll('.veh-pill');
+  const classToggleBtns = document.querySelectorAll('.class-toggle-btn');
+
+  const EXEC_SURCHARGES = { sedan: 20, estate: 20, executive: 20, mpv: 30 };
+  const EXEC_VEHICLE_IDS = { sedan: 'exec_sedan', estate: 'exec_estate', executive: 'exec_6seater', mpv: 'exec_mpv' };
 
   let selectedVehicle = 'sedan';
+  let serviceClass = 'standard';
 
   function getRouteFare(routeObj, vehKey) {
     if (!routeObj) return null;
+    let base;
     if (routeObj.fares && typeof routeObj.fares[vehKey] === 'number') {
-      return routeObj.fares[vehKey];
+      base = routeObj.fares[vehKey];
+    } else {
+      const mult = multipliers[vehKey] || 1.0;
+      base = Math.round(routeObj.fare * mult);
     }
-    const mult = multipliers[vehKey] || 1.0;
-    return Math.round(routeObj.fare * mult);
+    const surcharge = serviceClass === 'executive' ? (EXEC_SURCHARGES[vehKey] || 20) : 0;
+    return base + surcharge;
   }
 
   function updateVehicleButtonPrices(routeObj) {
@@ -1853,6 +1967,18 @@ export function renderAppJs() {
     });
   });
 
+  classToggleBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      serviceClass = btn.getAttribute('data-service-class') === 'executive' ? 'executive' : 'standard';
+      classToggleBtns.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-pressed', String(active));
+      });
+      updateEstimate();
+    });
+  });
+
   if (routeSelect) {
     routeSelect.addEventListener('change', () => {
       const val = routeSelect.value;
@@ -1898,7 +2024,10 @@ export function renderAppJs() {
       if (pickupEl && pickupEl.value.trim()) params.set('pickup', pickupEl.value.trim());
       if (dropoffEl && dropoffEl.value.trim()) params.set('dropoff', dropoffEl.value.trim());
       if (passengersEl && passengersEl.value) params.set('passengers', passengersEl.value);
-      if (selectedVehicle) params.set('vehicle', selectedVehicle);
+      if (selectedVehicle) {
+        const outboundVehicle = serviceClass === 'executive' ? (EXEC_VEHICLE_IDS[selectedVehicle] || selectedVehicle) : selectedVehicle;
+        params.set('vehicle', outboundVehicle);
+      }
       if (data.slug) params.set('utm_source', data.slug);
       params.set('utm_medium', 'town-website');
       const targetUrl = \`\${base}/?\${params.toString()}#select-vehicle\`;

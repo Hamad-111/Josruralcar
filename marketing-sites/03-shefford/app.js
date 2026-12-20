@@ -14,16 +14,25 @@
   const form = document.getElementById('corridorQuoteForm');
   const quickChips = document.querySelectorAll('.quick-chip');
   const vehPills = document.querySelectorAll('.veh-pill');
+  const classToggleBtns = document.querySelectorAll('.class-toggle-btn');
+
+  const EXEC_SURCHARGES = { sedan: 20, estate: 20, executive: 20, mpv: 30 };
+  const EXEC_VEHICLE_IDS = { sedan: 'exec_sedan', estate: 'exec_estate', executive: 'exec_6seater', mpv: 'exec_mpv' };
 
   let selectedVehicle = 'sedan';
+  let serviceClass = 'standard';
 
   function getRouteFare(routeObj, vehKey) {
     if (!routeObj) return null;
+    let base;
     if (routeObj.fares && typeof routeObj.fares[vehKey] === 'number') {
-      return routeObj.fares[vehKey];
+      base = routeObj.fares[vehKey];
+    } else {
+      const mult = multipliers[vehKey] || 1.0;
+      base = Math.round(routeObj.fare * mult);
     }
-    const mult = multipliers[vehKey] || 1.0;
-    return Math.round(routeObj.fare * mult);
+    const surcharge = serviceClass === 'executive' ? (EXEC_SURCHARGES[vehKey] || 20) : 0;
+    return base + surcharge;
   }
 
   function updateVehicleButtonPrices(routeObj) {
@@ -99,6 +108,18 @@
     });
   });
 
+  classToggleBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      serviceClass = btn.getAttribute('data-service-class') === 'executive' ? 'executive' : 'standard';
+      classToggleBtns.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-pressed', String(active));
+      });
+      updateEstimate();
+    });
+  });
+
   if (routeSelect) {
     routeSelect.addEventListener('change', () => {
       const val = routeSelect.value;
@@ -144,7 +165,10 @@
       if (pickupEl && pickupEl.value.trim()) params.set('pickup', pickupEl.value.trim());
       if (dropoffEl && dropoffEl.value.trim()) params.set('dropoff', dropoffEl.value.trim());
       if (passengersEl && passengersEl.value) params.set('passengers', passengersEl.value);
-      if (selectedVehicle) params.set('vehicle', selectedVehicle);
+      if (selectedVehicle) {
+        const outboundVehicle = serviceClass === 'executive' ? (EXEC_VEHICLE_IDS[selectedVehicle] || selectedVehicle) : selectedVehicle;
+        params.set('vehicle', outboundVehicle);
+      }
       if (data.slug) params.set('utm_source', data.slug);
       params.set('utm_medium', 'town-website');
       const targetUrl = `${base}/?${params.toString()}#select-vehicle`;

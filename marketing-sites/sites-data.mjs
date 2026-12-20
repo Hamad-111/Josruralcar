@@ -83,6 +83,53 @@ export const FLEET_TIERS = [
   }
 ];
 
+export const EXECUTIVE_TIERS = [
+  {
+    id: 'exec_sedan',
+    baseId: 'sedan',
+    shortName: 'Executive 4 Seater',
+    name: 'Executive 4 Seater',
+    passengers: 'Up to 4 Passengers',
+    luggage: '2–3 Suitcases',
+    image: './assets/images/car_exec_4seater.jpg',
+    surcharge: 20,
+    multiplier: 1.0
+  },
+  {
+    id: 'exec_estate',
+    baseId: 'estate',
+    shortName: 'Executive Terrain Car',
+    name: 'Executive Terrain Car',
+    passengers: 'Up to 4 Passengers',
+    luggage: '4 Suitcases',
+    image: './assets/images/car_exec_terrain.jpg',
+    surcharge: 20,
+    multiplier: 1.10
+  },
+  {
+    id: 'exec_6seater',
+    baseId: 'executive',
+    shortName: 'Executive 6 Seater',
+    name: 'Executive 6 Seater',
+    passengers: 'Up to 6 Passengers',
+    luggage: '4–5 Suitcases',
+    image: './assets/images/car_exec_6seater.jpg',
+    surcharge: 20,
+    multiplier: 1.25
+  },
+  {
+    id: 'exec_mpv',
+    baseId: 'mpv',
+    shortName: 'Executive 8 Seater',
+    name: 'Executive 8 Seater',
+    passengers: 'Up to 8 Passengers',
+    luggage: '8 Suitcases',
+    image: './assets/images/car_exec_8seater.jpg',
+    surcharge: 30,
+    multiplier: 1.55
+  }
+];
+
 export const SITES = [
   // =========================================================================
   // 1. SANDY — www.josruralcarssandy.com (Greensand Pine Ridge & Rail)
@@ -316,7 +363,7 @@ export const SITES = [
       {
         icon: '💷',
         title: 'All 5 Major UK Airports on Fixed Tariffs',
-        text: 'Luton (£60), Stansted (£110), Heathrow (£120), Gatwick (£160), and Manchester (£250)—every quote includes terminal drop-off charges, live flight monitoring, and 60 min arrivals wait.'
+        text: 'Luton (£60), Stansted (£110), Heathrow (£120), Gatwick (£160), and Manchester (£250)—every quote includes terminal drop-off charges, live flight monitoring, and 45 mins airport waiting time (waiting charges apply after 45 mins).'
       }
     ],
     routesTitle: 'Popular Biggleswade (SG18) Local & Airport Fares',
@@ -620,7 +667,7 @@ export const SITES = [
       {
         icon: '✈️',
         title: 'Fixed Fares to Luton (£55), Stansted (£110) & Heathrow (£120)',
-        text: 'All London airports covered on transparent fixed tariffs with terminal drop-off charges, live flight monitoring, and 60 minutes free return waiting.'
+        text: 'All London airports covered on transparent fixed tariffs with terminal drop-off charges, live flight monitoring, and 45 minutes airport waiting time (waiting charges apply after 45 mins).'
       }
     ],
     routesTitle: 'Henlow (SG16), Champneys & Lower Stondon Fixed Fares',

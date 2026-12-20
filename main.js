@@ -328,14 +328,74 @@ const App = (() => {
         model: '8 Seater Minibus / MPV',
         plate: 'JosRuralCars',
         img: './assets/images/car_mpv.jpg',
-        basePrice: 279,
+        basePrice: 164,
         tax: 6,
-        total: 285,
+        total: 170,
         mpg: 30,
         fuelCost: 32,
         applianceFee: 25,
-        appliances: '8 Captain Leather Chairs • Tri-Zone Climate • 240V/USB Power',
-        specs: '👤 8 Max • 🧳 8 Large • 🛋️ Captain Chairs • ⚡ USB Chargers'
+        appliances: 'Up to 8 Passengers • 8 Suitcases',
+        specs: '👤 Up to 8 Passengers • 🧳 8 Suitcases'
+      },
+      exec_sedan: {
+        name: 'Executive 4 Seater',
+        model: 'Executive Class 4 Seater',
+        plate: 'JosRuralCars',
+        img: './assets/images/car_exec_4seater.jpg',
+        basePrice: 134,
+        tax: 6,
+        total: 140,
+        mpg: 40,
+        fuelCost: 23,
+        applianceFee: 20,
+        executiveSurcharge: 20,
+        appliances: 'Executive Class • Up to 4 Passengers • 2–3 Suitcases',
+        specs: '★ Executive Class • 👤 Up to 4 Passengers • 🧳 2–3 Suitcases'
+      },
+      exec_estate: {
+        name: 'Executive Terrain Car',
+        model: 'Executive Class Terrain Car',
+        plate: 'JosRuralCars',
+        img: './assets/images/car_exec_terrain.jpg',
+        basePrice: 139,
+        tax: 6,
+        total: 145,
+        mpg: 35,
+        fuelCost: 27,
+        applianceFee: 20,
+        executiveSurcharge: 20,
+        appliances: 'Executive Class • Up to 4 Passengers • 4 Suitcases',
+        specs: '★ Executive Class • 👤 Up to 4 Passengers • 🧳 4 Suitcases'
+      },
+      exec_6seater: {
+        name: 'Executive 6 Seater',
+        model: 'Executive Class 6 Seater',
+        plate: 'JosRuralCars',
+        img: './assets/images/car_exec_6seater.jpg',
+        basePrice: 159,
+        tax: 6,
+        total: 165,
+        mpg: 33,
+        fuelCost: 26,
+        applianceFee: 20,
+        executiveSurcharge: 20,
+        appliances: 'Executive Class • Up to 6 Passengers • 4–5 Suitcases',
+        specs: '★ Executive Class • 👤 Up to 6 Passengers • 🧳 4–5 Suitcases'
+      },
+      exec_mpv: {
+        name: 'Executive 8 Seater',
+        model: 'Executive Class 8 Seater',
+        plate: 'JosRuralCars',
+        img: './assets/images/car_exec_8seater.jpg',
+        basePrice: 194,
+        tax: 6,
+        total: 200,
+        mpg: 29,
+        fuelCost: 32,
+        applianceFee: 30,
+        executiveSurcharge: 30,
+        appliances: 'Executive Class • Up to 8 Passengers • 8 Suitcases',
+        specs: '★ Executive Class • 👤 Up to 8 Passengers • 🧳 8 Suitcases'
       }
     },
     // Admin & Dispatch Management State
@@ -1057,6 +1117,17 @@ const App = (() => {
     setTimeout(() => scrollToRouteMap(), 140);
   }
 
+  const VEHICLE_CARD_ID_MAP = {
+    sedan: 'cardSedan',
+    estate: 'cardEstate',
+    executive: 'cardExecutive',
+    mpv: 'cardMpv',
+    exec_sedan: 'cardExecSedan',
+    exec_estate: 'cardExecEstate',
+    exec_6seater: 'cardExec6Seater',
+    exec_mpv: 'cardExecMpv'
+  };
+
   // Select Vehicle in Fleet or Vehicle Selection
   function selectVehicle(vehicleKey) {
     if (!state.vehicles[vehicleKey]) return;
@@ -1066,7 +1137,8 @@ const App = (() => {
     document.querySelectorAll('.vehicle-card-row').forEach(row => {
       row.classList.remove('selected-vcard');
     });
-    const selectedRow = document.getElementById(`card${capitalize(vehicleKey)}`);
+    const cardId = VEHICLE_CARD_ID_MAP[vehicleKey] || `card${capitalize(vehicleKey)}`;
+    const selectedRow = document.getElementById(cardId);
     if (selectedRow) selectedRow.classList.add('selected-vcard');
 
     updateSummarySidebar();
@@ -1448,7 +1520,29 @@ const App = (() => {
     return wrap(50, '~1h 05m', 'via Scenic UK Motorway', 'Central Bedfordshire Out-of-Area', 0, null);
   }
 
+  // Executive Class surcharges (GBP £):
+  // 4 Seater = +£20, Terrain Car = +£20, 6 Seater = +£20, 8 Seater = +£30
+  const EXECUTIVE_SURCHARGE_MAP = {
+    exec_sedan: { baseKey: 'sedan', surcharge: 20 },
+    exec_estate: { baseKey: 'estate', surcharge: 20 },
+    exec_6seater: { baseKey: 'executive', surcharge: 20 },
+    exec_mpv: { baseKey: 'mpv', surcharge: 30 }
+  };
+
   function calculateVehicleQuote(vehicleKey, pickup, dropoff) {
+    const execCfg = EXECUTIVE_SURCHARGE_MAP[vehicleKey];
+    if (execCfg) {
+      const baseQuote = calculateVehicleQuote(execCfg.baseKey, pickup, dropoff);
+      const gross = baseQuote.total + execCfg.surcharge;
+      return {
+        ...baseQuote,
+        vehicleKey,
+        basePrice: baseQuote.basePrice + execCfg.surcharge,
+        total: gross,
+        executiveSurcharge: execCfg.surcharge
+      };
+    }
+
     const profile = VEHICLE_APPLIANCE_PROFILES[vehicleKey] || VEHICLE_APPLIANCE_PROFILES.sedan;
     const metrics = calculateRouteMetrics(pickup, dropoff);
     const rates = state.admin?.rates || {};
@@ -1859,7 +1953,11 @@ const App = (() => {
       sedan: { price: 'cardSedanPrice', meta: 'cardSedanFuelMeta' },
       executive: { price: 'cardExecutivePrice', meta: 'cardExecutiveFuelMeta' },
       estate: { price: 'cardEstatePrice', meta: 'cardEstateFuelMeta' },
-      mpv: { price: 'cardMpvPrice', meta: 'cardMpvFuelMeta' }
+      mpv: { price: 'cardMpvPrice', meta: 'cardMpvFuelMeta' },
+      exec_sedan: { price: 'cardExecSedanPrice', meta: null },
+      exec_estate: { price: 'cardExecEstatePrice', meta: null },
+      exec_6seater: { price: 'cardExec6SeaterPrice', meta: null },
+      exec_mpv: { price: 'cardExecMpvPrice', meta: null }
     };
 
     Object.keys(state.vehicles).forEach(key => {

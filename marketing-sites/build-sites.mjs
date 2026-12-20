@@ -9,7 +9,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { BRAND_CONTACT, FLEET_TIERS, SITES } from './sites-data.mjs';
+import { BRAND_CONTACT, EXECUTIVE_TIERS, FLEET_TIERS, SITES } from './sites-data.mjs';
 import { generateFaviconFiles, renderWebManifest } from '../seo/generate-favicons.mjs';
 import {
   renderAppJs,
@@ -35,7 +35,7 @@ function buildOptimizedAssetCache(cacheDir) {
   fs.mkdirSync(cacheDir, { recursive: true });
 
   const neededImages = new Set(['logo.png']);
-  for (const tier of FLEET_TIERS) {
+  for (const tier of [...FLEET_TIERS, ...EXECUTIVE_TIERS]) {
     neededImages.add(path.basename(tier.image));
   }
   for (const site of SITES) {
@@ -225,7 +225,8 @@ export function buildAllMarketingSites({ skipImageRebuild = false } = {}) {
     const requiredImages = new Set([
       'logo.png',
       path.basename(site.heroImage),
-      ...FLEET_TIERS.map(t => path.basename(t.image))
+      ...FLEET_TIERS.map(t => path.basename(t.image)),
+      ...EXECUTIVE_TIERS.map(t => path.basename(t.image))
     ]);
 
     for (const imgName of requiredImages) {
