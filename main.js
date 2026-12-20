@@ -271,48 +271,47 @@ const App = (() => {
       },
       bookingRef: 'JRC-2026-8821',
       dispatchStatus: 'idle',
-      assignedDriver: 'Dave M. (Executive Mercedes-Benz E-Class)',
+      assignedDriver: 'Dave M. (4 Seater)',
       driverDetails: {
         name: 'Dave M.',
         rating: '4.98 ★ (520+ Transfers)',
-        vehicle: 'Executive Mercedes-Benz E-Class',
+        vehicle: '4 Seater',
         reg: 'JosRuralCars',
         phone: '01767 601-601'
       }
     },
     vehicles: {
       sedan: {
-        name: '4 Seater Normal Car (E-Class White)',
-        model: '4 Seater Normal Car • Mercedes-Benz E-Class Saloon (JosRuralCars)',
+        name: '4 Seater',
+        model: '4 Seater Standard Car',
         plate: 'JosRuralCars',
-        img: './assets/images/car_mercedes_eclass_white.jpg',
-        sideImg: './assets/images/car_mercedes_white_side.jpg',
+        img: './assets/images/car_sedan.jpg',
         basePrice: 114,
         tax: 6,
         total: 120,
         mpg: 42,
         fuelCost: 23,
         applianceFee: 0,
-        appliances: 'Dual-Zone Climate • Panoramic Roof • AMG Heated Leather',
-        specs: '👤 4 Max • 🧳 2 Large • ❄️ Dual Climate • ⏱️ 60m Free Wait'
+        appliances: 'Up to 4 Passengers • 2–3 Suitcases',
+        specs: '👤 Up to 4 Passengers • 🧳 2–3 Suitcases'
       },
       executive: {
-        name: '6 Seater (Executive MPV)',
-        model: '6 Seater Executive MPV • Mercedes-Benz (JosRuralCars)',
+        name: '6 Seater',
+        model: '6 Seater MPV',
         plate: 'JosRuralCars',
-        img: './assets/images/car_mercedes_eclass_silver.jpg',
+        img: './assets/images/car_executive.jpg',
         basePrice: 139,
         tax: 6,
         total: 145,
         mpg: 34,
         fuelCost: 26,
         applianceFee: 10,
-        appliances: '6 Passenger Comfort Cabin • Onboard Wi-Fi & USB-C Hub',
-        specs: '👤 6 Max • 🧳 4 Large • ❄️ Dual Climate • ⏱️ 60m Free Wait'
+        appliances: 'Up to 6 Passengers • 4–5 Suitcases',
+        specs: '👤 Up to 6 Passengers • 🧳 4–5 Suitcases'
       },
       estate: {
-        name: 'Terrain Car (All-Terrain Estate)',
-        model: 'Terrain Car • Mercedes-Benz E-Class All-Terrain Estate',
+        name: 'Terrain Car',
+        model: 'Terrain Estate Car',
         plate: 'JosRuralCars',
         img: './assets/images/car_estate.jpg',
         basePrice: 119,
@@ -321,12 +320,12 @@ const App = (() => {
         mpg: 36,
         fuelCost: 27,
         applianceFee: 15,
-        appliances: 'AWD Air Suspension • 4-Suitcase Load Bay • ISOFIX Child Seat',
-        specs: '👤 4 Max • 🧳 4 Large • 👶 Child Seat Avail. • ❄️ Dual Climate'
+        appliances: 'Up to 4 Passengers • 4 Suitcases',
+        specs: '👤 Up to 4 Passengers • 🧳 4 Suitcases'
       },
       mpv: {
-        name: '8 Seater (Luxury MPV)',
-        model: '8 Seater Luxury MPV • Mercedes-Benz V-Class',
+        name: '8 Seater',
+        model: '8 Seater Minibus / MPV',
         plate: 'JosRuralCars',
         img: './assets/images/car_mpv.jpg',
         basePrice: 279,
@@ -364,7 +363,7 @@ const App = (() => {
             dropoff: 'London Heathrow Terminal 5',
             date: '2026-10-24',
             time: '04:30',
-            vehicle: 'Executive (Mercedes-Benz S-Class)',
+            vehicle: '6 Seater',
             amount: 75,
             status: 'Confirmed',
             payment_status: 'Paid',
@@ -380,7 +379,7 @@ const App = (() => {
             dropoff: 'London Luton Airport (LTN)',
             date: '2026-10-25',
             time: '06:00',
-            vehicle: 'Business Class (Mercedes S-Class LWB)',
+            vehicle: '6 Seater',
             amount: 55,
             status: 'Confirmed',
             payment_status: 'Paid',
@@ -396,7 +395,7 @@ const App = (() => {
             dropoff: 'London Gatwick North Terminal',
             date: todayStr,
             time: '14:15',
-            vehicle: 'Luxury MPV (Mercedes V-Class)',
+            vehicle: '8 Seater',
             amount: 220,
             status: 'En Route',
             payment_status: 'Paid',
@@ -414,7 +413,7 @@ const App = (() => {
             completed_date: todayStr,
             completed_at: new Date().toISOString(),
             time: '09:00',
-            vehicle: 'Executive Estate (Mercedes Estate)',
+            vehicle: 'Terrain Car',
             amount: 120,
             status: 'Completed',
             payment_status: 'Paid',
@@ -511,60 +510,60 @@ const App = (() => {
         const defaultCars = [
           {
             id: 'car-1',
-            name: 'Mercedes-Benz E-Class Saloon AMG Line (Polar White)',
+            name: '4 Seater',
             plate: 'JosRuralCars',
             category: 'Sedan',
             passengers: 4,
-            luggage: 2,
+            luggage: 3,
             basePrice: 114,
             mpg: 42,
-            fuelType: '2.0L Petrol Mild-Hybrid',
-            appliances: 'Dual-Zone Climate, Panoramic Roof, AMG Leather',
+            fuelType: 'Standard 4 Seater',
+            appliances: 'Up to 4 Passengers, 2–3 Suitcases',
             driver: 'Zahor Ahmed',
             status: 'Available',
-            img: './assets/images/car_mercedes_eclass_white.jpg'
+            img: './assets/images/car_sedan.jpg'
           },
           {
             id: 'car-2',
-            name: 'Mercedes-Benz E-Class Saloon AMG Line (Iridium Silver)',
+            name: '6 Seater',
             plate: 'JosRuralCars',
             category: 'Executive',
             passengers: 6,
-            luggage: 4,
+            luggage: 5,
             basePrice: 139,
-            mpg: 40,
-            fuelType: '2.0L Petrol Executive',
-            appliances: 'Acoustic Cabin Glass, Onboard Wi-Fi, Dual USB-C Hub',
+            mpg: 34,
+            fuelType: 'Standard 6 Seater',
+            appliances: 'Up to 6 Passengers, 4–5 Suitcases',
             driver: 'Ibrar Ali',
             status: 'Available',
-            img: './assets/images/car_mercedes_eclass_silver.jpg'
+            img: './assets/images/car_executive.jpg'
           },
           {
             id: 'car-3',
-            name: 'Mercedes-Benz E-Class Estate All-Terrain',
+            name: 'Terrain Car',
             plate: 'JosRuralCars',
             category: 'Estate',
             passengers: 4,
             luggage: 4,
             basePrice: 119,
             mpg: 36,
-            fuelType: '2.0L AWD Estate',
-            appliances: 'AWD Air Suspension, 4-Suitcase Bay, ISOFIX Seat',
+            fuelType: 'All-Terrain Estate',
+            appliances: 'Up to 4 Passengers, 4 Suitcases',
             driver: 'David Miller',
             status: 'Available',
             img: './assets/images/car_estate.jpg'
           },
           {
             id: 'car-4',
-            name: 'Mercedes-Benz V-Class Extra-Long MPV',
+            name: '8 Seater',
             plate: 'JosRuralCars',
             category: 'MPV',
             passengers: 8,
             luggage: 8,
             basePrice: 164,
             mpg: 30,
-            fuelType: '2.0d Long-Wheelbase MPV',
-            appliances: '8 Captain Chairs, Tri-Zone Rear A/C, 240V/USB Power',
+            fuelType: '8 Seater Minibus',
+            appliances: 'Up to 8 Passengers, 8 Suitcases',
             driver: 'Marcus Brody',
             status: 'Available',
             img: './assets/images/car_mpv.jpg'
@@ -574,7 +573,7 @@ const App = (() => {
           const saved = localStorage.getItem('jos_admin_cars');
           if (saved) {
             const parsed = JSON.parse(saved);
-            if (Array.isArray(parsed) && parsed.some(c => c.plate === 'JosRuralCars')) {
+            if (Array.isArray(parsed) && parsed.some(c => c.name === '4 Seater' && c.img === './assets/images/car_sedan.jpg')) {
               return parsed;
             }
           }
@@ -595,7 +594,7 @@ const App = (() => {
             licenceExpiry: '22/10/2033',
             address: '89 Eldon Road, Luton, LU4 0AY',
             dob: '07.01.1971',
-            car: 'JosRuralCars (Polar White E-Class)',
+            car: 'JosRuralCars (4 Seater)',
             status: 'On Duty',
             rating: 4.99,
             rides: 540,
@@ -619,7 +618,7 @@ const App = (() => {
             licenceExpiry: '18/03/2035',
             address: '18 Maple Road East, Luton, LU4 8BG',
             dob: '12.01.1974',
-            car: 'JosRuralCars (Iridium Silver E-Class)',
+            car: 'JosRuralCars (6 Seater)',
             status: 'On Duty',
             rating: 4.98,
             rides: 490,
@@ -637,7 +636,7 @@ const App = (() => {
             phone: '+44 7700 900142',
             email: 'arthur@josruralcars.co.uk',
             badge: 'PHD-GL-4412',
-            car: 'GL73 SVO (S-Class)',
+            car: 'JosRuralCars (Terrain Car)',
             status: 'On Duty',
             rating: 4.98,
             rides: 412
@@ -648,7 +647,7 @@ const App = (() => {
             phone: '+44 7700 900298',
             email: 'sarah.j@josruralcars.co.uk',
             badge: 'PHD-GL-3891',
-            car: 'GL24 XKR (E-Class)',
+            car: 'JosRuralCars (8 Seater)',
             status: 'On Duty',
             rating: 4.95,
             rides: 348
@@ -2229,11 +2228,11 @@ const App = (() => {
     const v = state.vehicles[state.booking.vehicleKey] || state.vehicles.executive;
 
     state.booking.dispatchStatus = 'accepted';
-    state.booking.assignedDriver = `${driverName} (${v.model || 'Executive Mercedes-Benz'})`;
+    state.booking.assignedDriver = `${driverName} (${v.name || '4 Seater'})`;
     state.booking.driverDetails = {
       name: driverName,
       rating: '4.98 ★ (520+ Transfers)',
-      vehicle: v.model || 'Executive Mercedes-Benz E-Class',
+      vehicle: v.name || '4 Seater',
       reg: 'JosRuralCars',
       phone: '01767 601-601'
     };
@@ -2311,7 +2310,7 @@ const App = (() => {
     const driver = state.booking.driverDetails || {
       name: 'Dave M.',
       rating: '4.98 ★ (520+ Transfers)',
-      vehicle: 'Executive Mercedes-Benz E-Class',
+      vehicle: '4 Seater',
       reg: 'JosRuralCars'
     };
 
@@ -2507,11 +2506,11 @@ const App = (() => {
               date: '2026-10-24',
               time: '04:30',
               passengers: 2,
-              vehicle: 'Executive Sedan (Mercedes-Benz)',
+              vehicle: '4 Seater',
               amount: 135,
               status: 'Confirmed',
               payment_status: 'Paid',
-              assigned_driver: 'Dave M. (Mercedes E-Class)',
+              assigned_driver: 'Dave M. (4 Seater)',
               flight_number: 'BA184'
             },
             {
@@ -2521,7 +2520,7 @@ const App = (() => {
               date: '2026-10-14',
               time: '08:15',
               passengers: 4,
-              vehicle: 'Mercedes V-Class Luxury MPV',
+              vehicle: '8 Seater',
               amount: 55,
               status: 'Completed',
               payment_status: 'Paid',
@@ -2542,7 +2541,7 @@ const App = (() => {
           date: ongoing.date || '2026-10-24',
           time: ongoing.time || '04:30',
           passengers: ongoing.passengers || 2,
-          vehicle: ongoing.vehicleName || 'Executive Mercedes-Benz',
+          vehicle: ongoing.vehicleName || '4 Seater',
           amount: ongoing.fare || 75,
           status: ongoing.status === 'dropped_off' ? 'Completed' : 'Confirmed',
           payment_status: 'Paid',
@@ -2647,7 +2646,7 @@ const App = (() => {
         if (meta) {
           meta.innerHTML = `
             <span>📅 ${formatDateDisplay(nextBooking.date)}, ${nextBooking.time || '04:30 AM'}</span>
-            <span>🚘 ${nextBooking.vehicle || 'Executive Sedan (Mercedes-Benz)'}</span>
+            <span>🚘 ${nextBooking.vehicle || '4 Seater'}</span>
             <span>👤 ${nextBooking.passengers || 2} Passengers • Ref ${nextBooking.ref}</span>
           `;
         }
@@ -2801,7 +2800,7 @@ const App = (() => {
       status: 'Confirmed',
       payment_status: 'Paid',
       payment_method: 'Stripe Checkout',
-      assigned_driver: state.booking.assignedDriver || 'Dave M. (Executive Mercedes-Benz E-Class)',
+      assigned_driver: state.booking.assignedDriver || 'Dave M. (4 Seater)',
       flight_number: pass.flightNum || null,
       special_requests: pass.requests || [],
       admin_notes: pass.notes || null,
@@ -3352,7 +3351,7 @@ const App = (() => {
               created_at: '2026-10-14',
               pickup: 'Sandy, Central Bedfordshire, SG19',
               dropoff: 'London Luton Airport (LTN)',
-              vehicle: 'Mercedes V-Class MPV',
+              vehicle: '8 Seater',
               date: '2026-10-14',
               time: '08:15'
             }
@@ -3417,7 +3416,7 @@ const App = (() => {
     if (elDate) elDate.textContent = `${date || 'Scheduled'}, ${time || '04:30 AM'}`;
     if (elPickup) elPickup.textContent = pickup;
     if (elDropoff) elDropoff.textContent = dropoff;
-    if (elVehicle) elVehicle.textContent = vehicle || 'Executive Sedan (Mercedes-Benz)';
+    if (elVehicle) elVehicle.textContent = vehicle || '4 Seater';
     const numFare = Number(fare) || 75;
     if (elTotal) elTotal.textContent = `£${numFare.toFixed(2)}`;
 
@@ -4896,7 +4895,7 @@ const App = (() => {
               dropoff: 'London Heathrow Terminal 5',
               date: '2026-10-24',
               time: '04:30',
-              vehicle: 'Executive (Mercedes-Benz S-Class)',
+              vehicle: '6 Seater',
               amount: 135,
               status: 'Confirmed',
               payment_status: 'Paid',
@@ -4912,7 +4911,7 @@ const App = (() => {
               dropoff: 'London Luton Airport (LTN)',
               date: '2026-10-25',
               time: '06:00',
-              vehicle: 'Business Class (Mercedes S-Class LWB)',
+              vehicle: '6 Seater',
               amount: 55,
               status: 'Confirmed',
               payment_status: 'Paid',
@@ -4928,7 +4927,7 @@ const App = (() => {
               dropoff: 'London Gatwick North Terminal',
               date: todayStr,
               time: '14:15',
-              vehicle: 'Luxury MPV (Mercedes V-Class)',
+              vehicle: '8 Seater',
               amount: 220,
               status: 'En Route',
               payment_status: 'Paid',
@@ -4946,7 +4945,7 @@ const App = (() => {
               completed_date: todayStr,
               completed_at: new Date().toISOString(),
               time: '09:00',
-              vehicle: 'Executive Estate (Mercedes Estate)',
+              vehicle: 'Terrain Car',
               amount: 120,
               status: 'Completed',
               payment_status: 'Paid',
@@ -5194,11 +5193,11 @@ const App = (() => {
     bookings.forEach(b => {
       const v = (b.vehicle || '').toLowerCase();
       const amt = Number(b.amount) || 0;
-      if (v.includes('sedan') || v.includes('e-class')) revSedan += amt;
-      else if (v.includes('estate')) revEstate += amt;
-      else if (v.includes('business') || v.includes('s-class') || v.includes('executive')) revBusiness += amt;
-      else if (v.includes('mpv') || v.includes('v-class')) revMpv += amt;
-      else revBusiness += amt;
+      if (v.includes('4 seater') || v.includes('sedan')) revSedan += amt;
+      else if (v.includes('terrain') || v.includes('estate')) revEstate += amt;
+      else if (v.includes('6 seater') || v.includes('business') || v.includes('executive')) revBusiness += amt;
+      else if (v.includes('8 seater') || v.includes('mpv')) revMpv += amt;
+      else revSedan += amt;
     });
 
     const elSedan = document.getElementById('adminRevExecutiveSedan');
@@ -6893,8 +6892,8 @@ CREATE POLICY "Public Insert Payments" ON public.payments FOR INSERT WITH CHECK 
           time: state.booking.time || '04:30',
           amount: 135.00,
           customer_name: (state.currentUser && state.currentUser.name) || 'James Doe',
-          assigned_driver: 'Dave M. (Mercedes E-Class)',
-          vehicle: 'Executive Mercedes-Benz E-Class',
+          assigned_driver: 'Dave M. (4 Seater)',
+          vehicle: '4 Seater',
           vehicleReg: 'JosRuralCars',
           flight_number: 'BA184'
         });
@@ -6930,7 +6929,7 @@ CREATE POLICY "Public Insert Payments" ON public.payments FOR INSERT WITH CHECK 
     const flightDisplay = document.getElementById('trackFlightCard');
 
     if (driverDisplay) driverDisplay.textContent = ride.driverName || 'Dave M.';
-    if (vehicleDisplay) vehicleDisplay.textContent = `${ride.vehicle || 'Executive Mercedes-Benz E-Class'} • ${ride.vehicleReg || 'JosRuralCars'}`;
+    if (vehicleDisplay) vehicleDisplay.textContent = `${ride.vehicle || '4 Seater'} • ${ride.vehicleReg || 'JosRuralCars'}`;
     if (flightDisplay) flightDisplay.textContent = ride.flight_number || 'BA184';
 
     // Update Status Pill
@@ -7301,7 +7300,7 @@ CREATE POLICY "Public Insert Payments" ON public.payments FOR INSERT WITH CHECK 
       dropoff: dropoff,
       amount: 75.00,
       customer_name: (state.currentUser && state.currentUser.name) || 'James Doe',
-      assigned_driver: 'Dave M. (Mercedes E-Class)'
+      assigned_driver: 'Dave M. (4 Seater)'
     });
 
     state.ongoingRide = ride;
@@ -7432,7 +7431,7 @@ CREATE POLICY "Public Insert Payments" ON public.payments FOR INSERT WITH CHECK 
             customer_name: b.customer_name || 'Passenger',
             pickup: b.pickup || 'Biggleswade, Central Bedfordshire',
             dropoff: b.dropoff || 'London Heathrow',
-            vehicle: b.vehicle || 'Mercedes-Benz E-Class',
+            vehicle: b.vehicle || '4 Seater',
             driverName: b.assigned_driver || 'Dave M.',
             status: b.status === 'Confirmed' ? RIDE_STAGES.CONFIRMED : RIDE_STAGES.EN_ROUTE,
             isOngoing: true,
@@ -7471,7 +7470,7 @@ CREATE POLICY "Public Insert Payments" ON public.payments FOR INSERT WITH CHECK 
           </td>
           <td>
             <div style="font-size:0.82rem;">${escapeHtml(r.driverName || 'Dave M.')}</div>
-            <div style="font-size:0.72rem; color:#94a3b8;">${escapeHtml(r.vehicle || 'Mercedes E-Class')}</div>
+            <div style="font-size:0.72rem; color:#94a3b8;">${escapeHtml(r.vehicle || '4 Seater')}</div>
           </td>
           <td>
             <span class="badge-status ${cfg.badgeClass}" style="font-size:0.75rem;">

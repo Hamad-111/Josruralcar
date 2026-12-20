@@ -35,51 +35,51 @@ export const BRAND_CONTACT = {
 export const FLEET_TIERS = [
   {
     id: 'sedan',
-    shortName: '4-Seater',
-    name: '4 Seater Normal Car',
-    model: 'Mercedes-Benz E-Class / Executive Saloon',
+    shortName: '4 Seater',
+    name: '4 Seater',
+    model: 'Standard 4 Seater Car',
     passengers: 'Up to 4 Passengers',
     paxShort: '1–4 Pax',
-    luggage: '3 Medium Suitcases + 2 Cabin Bags',
+    luggage: '2–3 Suitcases',
     image: './assets/images/car_sedan.jpg',
     multiplier: 1.0,
-    perks: ['Fixed upfront fare', 'Bottled water & USB charging', 'Free 60-min airport wait']
+    perks: []
   },
   {
     id: 'estate',
     shortName: 'Terrain Car',
-    name: 'Terrain Car (All-Terrain)',
-    model: 'Mercedes-Benz E-Class All-Terrain / SUV Estate',
+    name: 'Terrain Car',
+    model: 'All-Terrain Estate Car',
     passengers: 'Up to 4 Passengers',
     paxShort: '1–4 Pax',
-    luggage: '4 Large Suitcases + Pushchairs / Golf',
+    luggage: '4 Suitcases',
     image: './assets/images/car_estate.jpg',
     multiplier: 1.10,
-    perks: ['Extra-deep boot space', 'Great for holidays & prams', 'No surge or hidden fees']
+    perks: []
   },
   {
     id: 'executive',
-    shortName: '6-Seater',
-    name: '6 Seater MPV',
-    model: 'Mercedes-Benz 6-Seater Executive MPV',
+    shortName: '6 Seater',
+    name: '6 Seater',
+    model: 'Standard 6 Seater MPV',
     passengers: 'Up to 6 Passengers',
     paxShort: '1–6 Pax',
-    luggage: '5 Large Suitcases + Cabin Bags',
+    luggage: '4–5 Suitcases',
     image: './assets/images/car_executive.jpg',
     multiplier: 1.25,
-    perks: ['Spacious 6-passenger cabin', 'Privacy glass & leather seating', 'Real-time flight telemetry']
+    perks: []
   },
   {
     id: 'mpv',
-    shortName: '8-Seater',
-    name: '8 Seater Luxury MPV',
-    model: 'Mercedes-Benz V-Class / Vito Tourer',
+    shortName: '8 Seater',
+    name: '8 Seater',
+    model: '8 Seater Minibus / MPV',
     passengers: 'Up to 8 Passengers',
     paxShort: '5–8 Pax',
-    luggage: '8 Large Suitcases + Hand Luggage',
+    luggage: '8 Suitcases',
     image: './assets/images/car_mpv.jpg',
     multiplier: 1.55,
-    perks: ['Roomy family & group seating', 'Child & booster seats free', 'Best value for 5–8 travellers']
+    perks: []
   }
 ];
 
@@ -102,7 +102,7 @@ export const SITES = [
     geoLat: '52.1292',
     geoLng: '-0.2966',
     heroImage: './assets/images/env_sandy.jpg',
-    heroImageAlt: "Executive Mercedes taxi along Sandy's sunlit Greensand Ridge pine woods in Bedfordshire",
+    heroImageAlt: "Local taxi car along Sandy's sunlit Greensand Ridge pine woods in Bedfordshire",
     environment: {
       settingLabel: 'Greensand Pine Ridge • RSPB Heathland • East Coast Rail',
       welcomeNote: 'Friendly local private hire serving Sandy Town, Sandy Station, Beeston, Blunham & Potton — designed for effortless 1-tap booking on mobile or by phone.',
@@ -203,7 +203,7 @@ export const SITES = [
         route: 'Sandy SG19 → Luton Airport (LTN)'
       },
       {
-        quote: 'Booked an 8-seater V-Class from Blunham for a family holiday out of Heathrow T5. Plenty of room for six cases and zero hidden drop-off fees.',
+        quote: 'Booked an 8-seater from Blunham for a family holiday out of Heathrow T5. Plenty of room for six cases and zero hidden drop-off fees.',
         author: 'Helen Brooks',
         route: 'Blunham / Sandy → Heathrow Terminal 5'
       }
@@ -231,7 +231,7 @@ export const SITES = [
       },
       {
         q: 'Do you have 8-seater minibuses or estate cars available in Sandy?',
-        a: 'Yes. Our fleet includes Executive Saloons, spacious Estates for extra luggage or pushchairs, and 8-seater Mercedes V-Class MPVs for group airport runs and wedding travel.'
+        a: 'Yes. We offer 4-seater cars, Terrain cars for extra luggage, 6-seaters, and 8-seaters for group airport runs and family travel.'
       }
     ]
   },
@@ -254,7 +254,7 @@ export const SITES = [
     geoLat: '52.0853',
     geoLng: '-0.2654',
     heroImage: './assets/images/env_biggleswade.jpg',
-    heroImageAlt: "Executive silver Mercedes taxi in Biggleswade's sunlit Georgian market town square",
+    heroImageAlt: "Local taxi car in Biggleswade's sunlit Georgian market town square",
     environment: {
       settingLabel: 'Georgian Market Square • River Ivel • Shuttleworth Heritage',
       welcomeNote: 'Our Central Bedfordshire home base — serving Biggleswade Market Square, Kings Reach, A1 Retail Park, Station & Shuttleworth with clear fixed fares.',
@@ -296,7 +296,7 @@ export const SITES = [
     defaultPickup: 'Biggleswade Market Square, SG18',
     defaultDropoff: 'London Heathrow Terminal 5 (LHR)',
     corridorIntroTitle: 'Biggleswade\'s Trusted Local Private Hire & Chauffeur Team',
-    corridorIntroText: 'From quick shopping runs to A1 Retail Park and school/commuter trips from Kings Reach to executive Mercedes airport transfers straight down the A1(M), Jo\'s Rural Cars Biggleswade delivers licensed Central Bedfordshire drivers, spotless vehicles, and guaranteed prices before you step aboard.',
+    corridorIntroText: 'From quick shopping runs to A1 Retail Park and school/commuter trips from Kings Reach to fixed-price airport transfers straight down the A1(M), Jo\'s Rural Cars Biggleswade delivers licensed Central Bedfordshire drivers, spotless vehicles, and guaranteed prices before you step aboard.',
     localHighlights: [
       {
         icon: '🏛️',
@@ -345,7 +345,7 @@ export const SITES = [
     ],
     testimonials: [
       {
-        quote: 'We live on Kings Reach in Biggleswade and use Jo\'s Rural Cars for every business flight out of Heathrow and Stansted. Always immaculate Mercedes cars and honest fixed fares.',
+        quote: 'We live on Kings Reach in Biggleswade and use Jo\'s Rural Cars for every business flight out of Heathrow and Stansted. Always immaculate cars and honest fixed fares.',
         author: 'Andrew & Nicola Kemp',
         route: 'Kings Reach Biggleswade → Heathrow T5'
       },
@@ -379,7 +379,7 @@ export const SITES = [
       },
       {
         q: 'Are your Biggleswade drivers licensed by Central Bedfordshire Council?',
-        a: 'Yes. Every driver is fully vetted, DBS-checked, insured, and licensed for private hire, with clean modern saloons, estates, and Mercedes V-Class vehicles.'
+        a: 'Yes. Every driver is fully vetted, DBS-checked, insured, and licensed for private hire, with clean modern 4-seaters, Terrain cars, 6-seaters, and 8-seaters.'
       },
       {
         q: 'Can I pay by card, Apple Pay, or corporate account in Biggleswade?',
@@ -406,7 +406,7 @@ export const SITES = [
     geoLat: '52.0378',
     geoLng: '-0.3340',
     heroImage: './assets/images/env_shefford.jpg',
-    heroImageAlt: "Executive dark-navy Mercedes taxi beside Shefford's sunlit riverside bridge and meadows",
+    heroImageAlt: "Local taxi car beside Shefford's sunlit riverside bridge and meadows",
     environment: {
       settingLabel: 'River Flit Bridges • Historic High Street • Rolling SG17 Meadows',
       welcomeNote: 'Door-to-door village & town taxis bridging Shefford, Campton, Clifton, Meppershall & Southill directly to Arlesey/Flitwick trains and Luton Airport.',
@@ -531,7 +531,7 @@ export const SITES = [
       },
       {
         q: 'What vehicles can I book in Shefford for family holidays?',
-        a: 'We offer Executive Saloons (up to 3 passengers), Estates (4 passengers + large cases), and Luxury 8-Seater Mercedes V-Class MPVs carrying up to 8 passengers and 8 full suitcases.'
+        a: 'We offer 4 Seater cars (up to 4 passengers), Terrain Cars (4 passengers + extra luggage), 6 Seaters (up to 6 passengers), and 8 Seaters carrying up to 8 passengers and 8 suitcases.'
       },
       {
         q: 'How are journeys from Shefford to London or other UK cities calculated?',
@@ -558,7 +558,7 @@ export const SITES = [
     geoLat: '52.0320',
     geoLng: '-0.2810',
     heroImage: './assets/images/env_henlow.jpg',
-    heroImageAlt: "Luxury black Mercedes chauffeur arriving at a stately Georgian country spa manor in Henlow",
+    heroImageAlt: "Private hire car arriving at a stately Georgian country spa manor in Henlow",
     environment: {
       settingLabel: 'Champneys Stately Spa Gardens • Henlow Village • RAF Heritage',
       welcomeNote: 'Boutique five-star hospitality for Champneys Henlow guests alongside warm, dependable everyday cabs for Henlow Village, Henlow Camp & Lower Stondon.',
@@ -605,7 +605,7 @@ export const SITES = [
       {
         icon: '✨',
         title: 'Champneys Henlow Health Spa Chauffeur Transfers',
-        text: 'Refined Mercedes-Benz saloons and 8-seater V-Class MPVs for spa-day groups and weekend guests travelling between Champneys Henlow, Arlesey/Hitchin stations, Central London, and Heathrow.'
+        text: 'Comfortable 4-seater, 6-seater, and 8-seater cars for spa-day groups and weekend guests travelling between Champneys Henlow, Arlesey/Hitchin stations, Central London, and Heathrow.'
       },
       {
         icon: '🚆',
@@ -649,7 +649,7 @@ export const SITES = [
     ],
     testimonials: [
       {
-        quote: 'Six friends booked a spa weekend at Champneys Henlow and used Jo\'s Rural Cars\' 8-seater V-Class from Hitchin Station and back to Heathrow. Pure luxury from start to finish.',
+        quote: 'Six friends booked a spa weekend at Champneys Henlow and used Jo\'s Rural Cars\' 8-seater from Hitchin Station and back to Heathrow. Smooth and comfortable from start to finish.',
         author: 'Sarah-Jane Miller',
         route: 'Champneys Henlow SG16 → Heathrow (LHR)'
       },
@@ -659,7 +659,7 @@ export const SITES = [
         route: 'Henlow Camp SG16 → Arlesey Station'
       },
       {
-        quote: 'Fixed £90 from Lower Stondon to Stansted Airport for an early 6 AM flight. Comfortable Mercedes Estate with room for three large cases.',
+        quote: 'Fixed £110 from Lower Stondon to Stansted Airport for an early 6 AM flight. Comfortable Terrain car with room for three large cases.',
         author: 'Emma & Matt Foster',
         route: 'Lower Stondon SG16 → Stansted Airport'
       }
@@ -667,7 +667,7 @@ export const SITES = [
     faqs: [
       {
         q: 'Do you provide transfers to and from Champneys Henlow Health Spa?',
-        a: 'Yes! We are the local specialists for Champneys Henlow (SG16 6DB), offering luxury Mercedes saloons and 8-seater V-Class MPVs from Arlesey Station, Hitchin Station, Central London, Luton, and Heathrow.'
+        a: 'Yes! We are the local specialists for Champneys Henlow (SG16 6DB), offering 4-seater, Terrain, 6-seater, and 8-seater cars from Arlesey Station, Hitchin Station, Central London, Luton, and Heathrow.'
       },
       {
         q: 'What phone number should I call for a taxi in Henlow or Lower Stondon?',
@@ -683,7 +683,7 @@ export const SITES = [
       },
       {
         q: 'Can you collect groups of 5 to 8 passengers in Henlow for nights out in Hitchin or airport trips?',
-        a: 'Yes. Our Luxury 8-Seater Mercedes V-Class MPVs are ideal for spa weekends, Hitchin restaurant evenings, weddings, and family airport transfers.'
+        a: 'Yes. Our 6 Seater and 8 Seater cars are ideal for spa weekends, Hitchin restaurant evenings, weddings, and family airport transfers.'
       },
       {
         q: 'Do you cover Shillington, Mount Pleasant Golf Club, and Upper Stondon?',
@@ -710,7 +710,7 @@ export const SITES = [
     geoLat: '52.0439',
     geoLng: '-0.3547',
     heroImage: './assets/images/env_chicksands.jpg',
-    heroImageAlt: "Polished black executive Mercedes along Chicksands priory stone wall and woodland pines",
+    heroImageAlt: "Private hire taxi along Chicksands priory stone wall and woodland pines",
     environment: {
       settingLabel: 'Chicksands Priory Stone • Rowney Warren Pines • Civic & MOD Hub',
       welcomeNote: 'Disciplined, DBS-vetted private hire for MOD Chicksands, Priory House Council HQ, Rowney Warren Woods & neighbouring Clophill/Silsoe — with instant digital receipts.',
@@ -862,7 +862,7 @@ export const SITES = [
     geoLat: '52.0125',
     geoLng: '-0.2643',
     heroImage: './assets/images/env_arlesey.jpg',
-    heroImageAlt: "Executive silver Mercedes waiting outside Arlesey's red-brick commuter railway station and parkland",
+    heroImageAlt: "Local taxi waiting outside Arlesey's red-brick commuter railway station and parkland",
     environment: {
       settingLabel: 'Arlesey Mainline Station • Victorian Fairfield Park • A1(M) J10',
       welcomeNote: 'Fast, commuter-friendly taxis serving Arlesey Railway Station, High Street, Fairfield Park & Stotfold — built for effortless train & airport connections.',
@@ -991,7 +991,7 @@ export const SITES = [
       },
       {
         q: 'Can I book an 8-seater MPV in Arlesey for group airport travel?',
-        a: 'Yes. Our Mercedes V-Class 8-seater MPVs accommodate up to 8 passengers and 8 full suitcases, with child seats available on request.'
+        a: 'Yes. Our 8 Seater cars accommodate up to 8 passengers and 8 suitcases, with child seats available on request.'
       }
     ]
   },
@@ -1014,7 +1014,7 @@ export const SITES = [
     geoLat: '52.1046',
     geoLng: '-0.2899',
     heroImage: './assets/images/env_upper_caldecote.jpg',
-    heroImageAlt: "Pearl-white Mercedes saloon beside Upper Caldecote's sunlit English village green and hedgerows",
+    heroImageAlt: "Local taxi beside Upper Caldecote's sunlit English village green and hedgerows",
     environment: {
       settingLabel: 'English Village Green • Northill & Ickwell Lanes • Golden Farmland',
       welcomeNote: 'Warm countryside private hire for Upper & Lower Caldecote, Northill, Ickwell Green & Old Warden — guaranteed rural pickups where app-only cabs fail.',
@@ -1115,7 +1115,7 @@ export const SITES = [
         route: 'Hitchin → Ickwell / Upper Caldecote'
       },
       {
-        quote: 'Quick, friendly school-holiday run to Luton Airport from Lower Caldecote in an immaculate 8-seater V-Class. Worth every penny.',
+        quote: 'Quick, friendly school-holiday run to Luton Airport from Lower Caldecote in a spotless 8-seater car. Worth every penny.',
         author: 'Tracey & Mark Wilkins',
         route: 'Lower Caldecote SG18 → Luton Airport'
       }

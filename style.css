@@ -1648,8 +1648,8 @@ a {
 
 .vcard-img-wrap {
   position: relative;
-  height: 168px;
-  background: #f8faff;
+  height: 150px;
+  background: #e5e7eb;
   border-radius: var(--radius-md);
   overflow: hidden;
   display: flex;
@@ -1664,11 +1664,12 @@ a {
   object-position: center;
   border-radius: var(--radius-md);
 }
-.vcard-img-wrap img.vcard-img-plate-white {
-  object-position: center 94%;
+.simple-vcard {
+  align-items: center;
+  padding: 16px;
 }
-.vcard-img-wrap img.vcard-img-plate-silver {
-  object-position: center 62%;
+.simple-vcard-info {
+  gap: 10px;
 }
 
 .vcard-plate-chip {

@@ -267,30 +267,27 @@ export function renderIndexHtml(site, allSites, domainsConfig) {
 
   const fleetHtml = FLEET_TIERS.map(car => {
     const sampleFare = Math.round(site.routes[0].fare * car.multiplier);
-    const perksHtml = car.perks.map(p => `<li>✓ ${escapeHtml(p)}</li>`).join('');
     const fleetBookLink = buildBookingDeepLink(mainPrimary, {
       pickup: site.defaultPickup,
       dropoff: site.defaultDropoff,
-      passengers: car.id === 'mpv' ? '5-8 Passengers' : car.id === 'estate' ? '4 Passengers' : '2 Passengers',
+      passengers: car.id === 'mpv' ? '5-8 Passengers' : car.id === 'executive' ? '5-8 Passengers' : car.id === 'estate' ? '4 Passengers' : '2 Passengers',
       vehicle: car.id,
       sourceSlug: site.slug
     });
     return `
         <article class="fleet-card">
           <div class="fleet-img-wrap">
-            <img src="${car.image}" loading="lazy" alt="${escapeHtml(car.name)} (${escapeHtml(car.model)}) available in ${escapeHtml(site.townName)}" />
+            <img src="${car.image}" loading="lazy" alt="${escapeHtml(car.name)} available in ${escapeHtml(site.townName)}" />
             <span class="fleet-badge">From £${sampleFare}</span>
           </div>
           <div class="fleet-body">
             <h3>${escapeHtml(car.name)}</h3>
-            <p class="fleet-model">${escapeHtml(car.model)}</p>
             <div class="fleet-specs">
               <span>👤 ${escapeHtml(car.passengers)}</span>
               <span>🧳 ${escapeHtml(car.luggage)}</span>
             </div>
-            <ul class="fleet-perks">${perksHtml}</ul>
             <a class="btn btn-outline btn-block" href="${escapeHtml(fleetBookLink)}" target="_blank" rel="noopener noreferrer">
-              Book ${escapeHtml(car.shortName)} →
+              Select ${escapeHtml(car.shortName)} →
             </a>
           </div>
         </article>`;
@@ -742,7 +739,7 @@ ${jsonLd}
         <div class="section-head">
           <span class="eyebrow">CLEAN, MODERN &amp; LICENSED VEHICLES</span>
           <h2>Pick the Right Vehicle for Your Journey</h2>
-          <p>Spotless Mercedes-Benz saloons, roomy Estates, and 8-seater V-Class MPVs driven by courteous local DBS-checked drivers.</p>
+          <p>Clean, reliable 4 Seater, Terrain Car, 6 Seater, and 8 Seater cars driven by licensed local drivers.</p>
         </div>
         <div class="fleet-grid">
           ${fleetHtml}
