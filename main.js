@@ -2059,27 +2059,6 @@ const App = (() => {
 
     // Calculate dynamic route metrics
     const metrics = calculateRouteMetrics(state.booking.pickup, state.booking.dropoff);
-    const officialFixedFare =
-      metrics.airportKey && (metrics.airportKey === 'manchester' || isCentralBedsCoreLocation(pickup) || isCentralBedsCoreLocation(dropoff))
-        ? getOfficialAirportFare(metrics.airportKey, pickup, dropoff, vehicleKey)
-        : null;
-
-    if (officialFixedFare !== null) {
-      const gross = officialFixedFare;
-      const basePrice = Math.max(35, gross - terminalFee);
-      return {
-        vehicleKey,
-        metrics,
-        basePrice,
-        tax: terminalFee,
-        total: gross,
-        fuelCost,
-        applianceFee: profile.applianceFee,
-        mpg: profile.mpg,
-        appliances: profile.appliances,
-        fuelLabel: profile.fuelLabel
-      };
-    }
 
     if (metrics.isLocalTaxi) {
       state.booking.bookingType = 'local';

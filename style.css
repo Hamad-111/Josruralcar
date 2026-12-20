@@ -1648,20 +1648,27 @@ a {
 
 .vcard-img-wrap {
   position: relative;
-  height: 140px;
+  height: 168px;
   background: #f8faff;
   border-radius: var(--radius-md);
   overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 6px;
+  padding: 0;
 }
 .vcard-img-wrap img {
-  max-height: 100%;
+  height: 100%;
   width: 100%;
   object-fit: cover;
-  border-radius: var(--radius-sm);
+  object-position: center;
+  border-radius: var(--radius-md);
+}
+.vcard-img-wrap img.vcard-img-plate-white {
+  object-position: center 94%;
+}
+.vcard-img-wrap img.vcard-img-plate-silver {
+  object-position: center 62%;
 }
 
 .vcard-plate-chip {
