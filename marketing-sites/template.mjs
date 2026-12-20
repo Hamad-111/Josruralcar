@@ -53,6 +53,14 @@ export function renderJsonLd(site, domainUrl, domainsConfig) {
     '@context': 'https://schema.org',
     '@graph': [
       {
+        '@type': 'WebSite',
+        '@id': `${origin}/#website`,
+        url: `${origin}/`,
+        name: site.brandTitle,
+        alternateName: BRAND_CONTACT.parentName,
+        inLanguage: 'en-GB'
+      },
+      {
         '@type': 'TaxiService',
         '@id': `${origin}/#service`,
         name: `${site.brandTitle} — ${BRAND_CONTACT.parentName}`,
@@ -404,10 +412,21 @@ export function renderIndexHtml(site, allSites, domainsConfig) {
   <meta name="keywords" content="${escapeHtml(metaKeywordsStr)}" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
   <meta name="author" content="${escapeHtml(BRAND_CONTACT.parentName)}" />
+  <meta name="theme-color" content="${escapeHtml(site.theme.primary)}" />
 
   <link rel="canonical" href="${escapeHtml(origin)}/" />
   <link rel="alternate" hreflang="en-gb" href="${escapeHtml(origin)}/" />
   <link rel="alternate" hreflang="x-default" href="${escapeHtml(origin)}/" />
+
+  <!-- Browser Tab Logos & Google Search Favicons -->
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="shortcut icon" href="/favicon.ico" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
 
   <!-- Open Graph / Social -->
   <meta property="og:type" content="website" />
@@ -440,7 +459,6 @@ ${jsonLd}
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="preload" as="image" href="${site.heroImage}" />
-  <link rel="icon" type="image/png" href="./assets/images/logo.png" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
@@ -1965,6 +1983,8 @@ export function renderRobotsTxt(domainUrl) {
   const origin = normalizeOrigin(domainUrl);
   return `User-agent: *
 Allow: /
+Allow: /favicon.ico
+Allow: /assets/
 
 Sitemap: ${origin}/sitemap.xml
 `;
@@ -1973,35 +1993,35 @@ Sitemap: ${origin}/sitemap.xml
 export function renderSitemapXml(site, domainUrl) {
   const origin = normalizeOrigin(domainUrl);
   const today = new Date().toISOString().split('T')[0];
-  const sections = [
-    { loc: `${origin}/`, priority: '1.00', freq: 'weekly' },
-    { loc: `${origin}/#how-it-works`, priority: '0.80', freq: 'monthly' },
-    { loc: `${origin}/#corridor-guide`, priority: '0.85', freq: 'monthly' },
-    { loc: `${origin}/#fixed-fares`, priority: '0.90', freq: 'weekly' },
-    { loc: `${origin}/#fleet`, priority: '0.80', freq: 'monthly' },
-    { loc: `${origin}/#areas`, priority: '0.85', freq: 'monthly' },
-    { loc: `${origin}/#faq`, priority: '0.80', freq: 'monthly' },
-    ...site.areas.map(a => ({
-      loc: `${origin}/#area-${a.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`,
-      priority: '0.75',
-      freq: 'monthly'
+  const heroPath = site.heroImage.replace(/^\.\//, '');
+  const images = [
+    { loc: `${origin}/${heroPath}`, title: site.heroImageAlt || `${site.brandTitle} Local Taxi & Airport Transfers` },
+    { loc: `${origin}/assets/images/logo.png`, title: `${site.brandTitle} Official Logo` },
+    ...FLEET_TIERS.map(car => ({
+      loc: `${origin}/${car.image.replace(/^\.\//, '')}`,
+      title: `${car.name} (${car.model}) — ${site.townName}`
     }))
   ];
 
-  const urlsXml = sections
+  const imagesXml = images
     .map(
-      s => `  <url>
-    <loc>${escapeHtml(s.loc)}</loc>
-    <lastmod>${today}</lastmod>
-    <changefreq>${s.freq}</changefreq>
-    <priority>${s.priority}</priority>
-  </url>`
+      img => `    <image:image>
+      <image:loc>${escapeHtml(img.loc)}</image:loc>
+      <image:title>${escapeHtml(img.title)}</image:title>
+    </image:image>`
     )
     .join('\n');
 
   return `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urlsXml}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>${escapeHtml(origin)}/</loc>
+    <lastmod>${today}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+${imagesXml}
+  </url>
 </urlset>
 `;
 }
@@ -2035,6 +2055,26 @@ export function renderVercelJson(domainUrl) {
             { key: 'X-Frame-Options', value: 'DENY' },
             { key: 'X-Content-Type-Options', value: 'nosniff' },
             { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' }
+          ]
+        },
+        {
+          source: '/sitemap.xml',
+          headers: [
+            { key: 'Content-Type', value: 'application/xml; charset=utf-8' },
+            { key: 'Cache-Control', value: 'public, max-age=3600' }
+          ]
+        },
+        {
+          source: '/robots.txt',
+          headers: [
+            { key: 'Content-Type', value: 'text/plain; charset=utf-8' },
+            { key: 'Cache-Control', value: 'public, max-age=3600' }
+          ]
+        },
+        {
+          source: '/(favicon\\.ico|favicon-.*\\.png|apple-touch-icon\\.png|site\\.webmanifest)',
+          headers: [
+            { key: 'Cache-Control', value: 'public, max-age=604800' }
           ]
         },
         {

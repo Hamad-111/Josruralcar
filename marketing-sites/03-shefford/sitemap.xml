@@ -1,93 +1,34 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://www.josruralcarsshefford.com/</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>1.00</priority>
-  </url>
-  <url>
-    <loc>https://www.josruralcarsshefford.com/#how-it-works</loc>
-    <lastmod>2026-12-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.80</priority>
-  </url>
-  <url>
-    <loc>https://www.josruralcarsshefford.com/#corridor-guide</loc>
-    <lastmod>2026-12-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://www.josruralcarsshefford.com/#fixed-fares</loc>
-    <lastmod>2026-12-18</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.90</priority>
-  </url>
-  <url>
-    <loc>https://www.josruralcarsshefford.com/#fleet</loc>
-    <lastmod>2026-12-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.80</priority>
-  </url>
-  <url>
-    <loc>https://www.josruralcarsshefford.com/#areas</loc>
-    <lastmod>2026-12-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://www.josruralcarsshefford.com/#faq</loc>
-    <lastmod>2026-12-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.80</priority>
-  </url>
-  <url>
-    <loc>https://www.josruralcarsshefford.com/#area-shefford-town-high-street</loc>
-    <lastmod>2026-12-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://www.josruralcarsshefford.com/#area-campton-campton-plantation</loc>
-    <lastmod>2026-12-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://www.josruralcarsshefford.com/#area-clifton-stanford</loc>
-    <lastmod>2026-12-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://www.josruralcarsshefford.com/#area-meppershall</loc>
-    <lastmod>2026-12-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://www.josruralcarsshefford.com/#area-southill-broom</loc>
-    <lastmod>2026-12-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://www.josruralcarsshefford.com/#area-haynes-deadman-s-cross</loc>
-    <lastmod>2026-12-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://www.josruralcarsshefford.com/#area-chicksands-beadlow</loc>
-    <lastmod>2026-12-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://www.josruralcarsshefford.com/#area-arlesey-henlow-flitwick-links</loc>
-    <lastmod>2026-12-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://www.josruralcarsshefford.com/assets/images/env_shefford.jpg</image:loc>
+      <image:title>Executive dark-navy Mercedes taxi beside Shefford's sunlit riverside bridge and meadows</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.josruralcarsshefford.com/assets/images/logo.png</image:loc>
+      <image:title>Jo's Rural Cars Shefford Official Logo</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.josruralcarsshefford.com/assets/images/car_sedan.jpg</image:loc>
+      <image:title>4 Seater Normal Car (Mercedes-Benz E-Class / Executive Saloon) — Shefford</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.josruralcarsshefford.com/assets/images/car_estate.jpg</image:loc>
+      <image:title>Terrain Car (All-Terrain) (Mercedes-Benz E-Class All-Terrain / SUV Estate) — Shefford</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.josruralcarsshefford.com/assets/images/car_executive.jpg</image:loc>
+      <image:title>6 Seater MPV (Mercedes-Benz 6-Seater Executive MPV) — Shefford</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.josruralcarsshefford.com/assets/images/car_mpv.jpg</image:loc>
+      <image:title>8 Seater Luxury MPV (Mercedes-Benz V-Class / Vito Tourer) — Shefford</image:title>
+    </image:image>
   </url>
 </urlset>

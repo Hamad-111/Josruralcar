@@ -52,7 +52,14 @@ for (const site of SITES) {
     'robots.txt',
     'sitemap.xml',
     'vercel.json',
-    'site-config.json'
+    'site-config.json',
+    'favicon.ico',
+    'favicon-32x32.png',
+    'favicon-48x48.png',
+    'favicon-96x96.png',
+    'favicon-192x192.png',
+    'apple-touch-icon.png',
+    'site.webmanifest'
   ];
 
   check(`[${site.folder}] All required standalone files exist`, () => {
@@ -104,9 +111,11 @@ for (const site of SITES) {
     const graph = parsed['@graph'];
     assert.ok(Array.isArray(graph), 'JSON-LD missing @graph');
 
+    const website = graph.find(x => x['@type'] === 'WebSite');
     const service = graph.find(x => x['@type'] === 'TaxiService');
     const faq = graph.find(x => x['@type'] === 'FAQPage');
     const crumb = graph.find(x => x['@type'] === 'BreadcrumbList');
+    assert.ok(website, 'Missing WebSite schema');
     assert.ok(service, 'Missing TaxiService');
     assert.ok(faq && faq.mainEntity.length === 6, 'Expected 6 FAQ items in JSON-LD');
     assert.ok(crumb, 'Missing BreadcrumbList');
@@ -161,11 +170,21 @@ for (const site of SITES) {
     }
   });
 
-  check(`[${site.folder}] robots.txt, sitemap.xml, vercel.json (incl. apex->www 301) & site-config.json valid`, () => {
+  check(`[${site.folder}] robots.txt, clean non-fragment sitemap.xml, favicons, vercel.json & site-config.json valid`, () => {
+    assert.ok(html.includes('href="/favicon.ico"'), 'Missing /favicon.ico link in <head>');
+    assert.ok(html.includes('href="/favicon-48x48.png"'), 'Missing /favicon-48x48.png link in <head>');
+    assert.ok(html.includes('href="/apple-touch-icon.png"'), 'Missing /apple-touch-icon.png link in <head>');
+    assert.ok(html.includes('href="/site.webmanifest"'), 'Missing /site.webmanifest link in <head>');
     assert.ok(robots.includes(`Sitemap: ${expectedOrigin}/sitemap.xml`), 'robots.txt sitemap mismatch');
     assert.ok(sitemap.includes(`<loc>${expectedOrigin}/</loc>`), 'sitemap.xml root loc mismatch');
-    const urlCount = (sitemap.match(/<url>/g) || []).length;
-    assert.ok(urlCount >= 12, `Expected >=12 sitemap URLs, found ${urlCount}`);
+    const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
+    assert.ok(locs.length >= 1, 'Expected at least 1 canonical sitemap URL');
+    for (const loc of locs) {
+      assert.ok(!loc.includes('#'), `Invalid #fragment URL in sitemap.xml: ${loc}`);
+      assert.ok(loc.startsWith(`${expectedOrigin}/`), `Non-canonical origin in sitemap.xml: ${loc}`);
+    }
+    const imageCount = (sitemap.match(/<image:image>/g) || []).length;
+    assert.ok(imageCount >= 5, `Expected >=5 sitemap image entries, found ${imageCount}`);
     assert.ok(Array.isArray(vercel.headers) && vercel.headers.length >= 1, 'vercel.json headers missing');
     assert.ok(Array.isArray(vercel.redirects) && vercel.redirects.length === 1 && vercel.redirects[0].permanent === true, 'vercel.json apex->www 301 redirect missing');
     assert.equal(siteCfg.domain, expectedOrigin, 'site-config.json domain mismatch');

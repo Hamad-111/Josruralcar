@@ -10,6 +10,7 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { BRAND_CONTACT, FLEET_TIERS, SITES } from './sites-data.mjs';
+import { generateFaviconFiles, renderWebManifest } from '../seo/generate-favicons.mjs';
 import {
   renderAppJs,
   renderIndexHtml,
@@ -132,6 +133,9 @@ function renderHubPreviewHtml(domainsConfig) {
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Jo's Rural Cars — 7 Dedicated Town Websites Hub</title>
+  <link rel="icon" href="../public/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="48x48" href="../public/favicon-48x48.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../public/apple-touch-icon.png" />
   <style>
     * { box-sizing: border-box; }
     body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: #0a1426; color: #f8fafc; line-height: 1.5; }
@@ -191,10 +195,13 @@ function renderHubPreviewHtml(domainsConfig) {
 export function buildAllMarketingSites({ skipImageRebuild = false } = {}) {
   const domainsConfig = loadDomainsConfig();
   const cacheDir = path.join(__dirname, '.asset-cache');
+  const faviconCacheDir = path.join(cacheDir, 'favicons');
 
   if (!skipImageRebuild || !fs.existsSync(cacheDir)) {
     buildOptimizedAssetCache(cacheDir);
   }
+  generateFaviconFiles(faviconCacheDir);
+  const faviconFileNames = fs.readdirSync(faviconCacheDir);
 
   const validFolders = new Set(SITES.map(s => s.folder));
   for (const entry of fs.readdirSync(__dirname, { withFileTypes: true })) {
@@ -224,6 +231,21 @@ export function buildAllMarketingSites({ skipImageRebuild = false } = {}) {
     for (const imgName of requiredImages) {
       fs.copyFileSync(path.join(cacheDir, imgName), path.join(imgDir, imgName));
     }
+
+    // Copy complete multi-size tab logo / Google Search favicon bundle to site root
+    for (const favName of faviconFileNames) {
+      fs.copyFileSync(path.join(faviconCacheDir, favName), path.join(siteDir, favName));
+    }
+    fs.writeFileSync(
+      path.join(siteDir, 'site.webmanifest'),
+      renderWebManifest({
+        name: site.brandTitle,
+        shortName: site.shortLabel,
+        themeColor: site.theme.primary,
+        backgroundColor: site.theme.primary
+      }),
+      'utf8'
+    );
 
     fs.writeFileSync(path.join(siteDir, 'index.html'), renderIndexHtml(site, SITES, domainsConfig), 'utf8');
     fs.writeFileSync(path.join(siteDir, 'styles.css'), renderStylesCss(site), 'utf8');

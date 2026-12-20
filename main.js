@@ -2569,9 +2569,10 @@ const App = (() => {
 
       // Add ongoing recorded ride if present
       const ongoing = getOngoingRide();
-      if (ongoing && !bookings.some(b => b.ref === ongoing.tripRef || b.ref === '#' + ongoing.tripRef)) {
+      const rawOngoingRef = ongoing ? String(ongoing.tripRef || ongoing.bookingRef || '').trim() : '';
+      if (ongoing && rawOngoingRef && !bookings.some(b => b.ref === rawOngoingRef || b.ref === '#' + rawOngoingRef)) {
         bookings.unshift({
-          ref: ongoing.tripRef.startsWith('#') ? ongoing.tripRef : '#' + ongoing.tripRef,
+          ref: rawOngoingRef.startsWith('#') ? rawOngoingRef : '#' + rawOngoingRef,
           pickup: ongoing.pickupAddress,
           dropoff: ongoing.dropoffAddress,
           date: ongoing.date || '2026-10-24',

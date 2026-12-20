@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Allow: /favicon.ico
+Allow: /assets/
 
 Sitemap: https://www.josruralcarsarseley.com/sitemap.xml

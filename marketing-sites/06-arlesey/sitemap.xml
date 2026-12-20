@@ -1,93 +1,34 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://www.josruralcarsarseley.com/</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>1.00</priority>
-  </url>
-  <url>
-    <loc>https://www.josruralcarsarseley.com/#how-it-works</loc>
-    <lastmod>2026-12-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.80</priority>
-  </url>
-  <url>
-    <loc>https://www.josruralcarsarseley.com/#corridor-guide</loc>
-    <lastmod>2026-12-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://www.josruralcarsarseley.com/#fixed-fares</loc>
-    <lastmod>2026-12-18</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.90</priority>
-  </url>
-  <url>
-    <loc>https://www.josruralcarsarseley.com/#fleet</loc>
-    <lastmod>2026-12-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.80</priority>
-  </url>
-  <url>
-    <loc>https://www.josruralcarsarseley.com/#areas</loc>
-    <lastmod>2026-12-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://www.josruralcarsarseley.com/#faq</loc>
-    <lastmod>2026-12-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.80</priority>
-  </url>
-  <url>
-    <loc>https://www.josruralcarsarseley.com/#area-arlesey-railway-station</loc>
-    <lastmod>2026-12-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://www.josruralcarsarseley.com/#area-arlesey-high-st-church-end</loc>
-    <lastmod>2026-12-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://www.josruralcarsarseley.com/#area-fairfield-park-fairfield-hall</loc>
-    <lastmod>2026-12-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://www.josruralcarsarseley.com/#area-stotfold-astwick</loc>
-    <lastmod>2026-12-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://www.josruralcarsarseley.com/#area-letchworth-garden-city</loc>
-    <lastmod>2026-12-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://www.josruralcarsarseley.com/#area-hitchin-ickleford</loc>
-    <lastmod>2026-12-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://www.josruralcarsarseley.com/#area-henlow-lower-stondon</loc>
-    <lastmod>2026-12-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://www.josruralcarsarseley.com/#area-baldock-a1-m-corridor</loc>
-    <lastmod>2026-12-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://www.josruralcarsarseley.com/assets/images/env_arlesey.jpg</image:loc>
+      <image:title>Executive silver Mercedes waiting outside Arlesey's red-brick commuter railway station and parkland</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.josruralcarsarseley.com/assets/images/logo.png</image:loc>
+      <image:title>Jo's Rural Cars Arlesey Official Logo</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.josruralcarsarseley.com/assets/images/car_sedan.jpg</image:loc>
+      <image:title>4 Seater Normal Car (Mercedes-Benz E-Class / Executive Saloon) — Arlesey</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.josruralcarsarseley.com/assets/images/car_estate.jpg</image:loc>
+      <image:title>Terrain Car (All-Terrain) (Mercedes-Benz E-Class All-Terrain / SUV Estate) — Arlesey</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.josruralcarsarseley.com/assets/images/car_executive.jpg</image:loc>
+      <image:title>6 Seater MPV (Mercedes-Benz 6-Seater Executive MPV) — Arlesey</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.josruralcarsarseley.com/assets/images/car_mpv.jpg</image:loc>
+      <image:title>8 Seater Luxury MPV (Mercedes-Benz V-Class / Vito Tourer) — Arlesey</image:title>
+    </image:image>
   </url>
 </urlset>
