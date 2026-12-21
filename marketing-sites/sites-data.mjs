@@ -47,9 +47,9 @@ export const FLEET_TIERS = [
   },
   {
     id: 'estate',
-    shortName: 'Terrain Car',
-    name: 'Terrain Car',
-    model: 'All-Terrain Estate Car',
+    shortName: 'Estate Car',
+    name: 'Estate Car',
+    model: 'Standard Estate Car',
     passengers: 'Up to 4 Passengers',
     paxShort: '1–4 Pax',
     luggage: '4 Suitcases',
@@ -98,8 +98,8 @@ export const EXECUTIVE_TIERS = [
   {
     id: 'exec_estate',
     baseId: 'estate',
-    shortName: 'Executive Terrain Car',
-    name: 'Executive Terrain Car',
+    shortName: 'Executive Estate Car',
+    name: 'Executive Estate Car',
     passengers: 'Up to 4 Passengers',
     luggage: '4 Suitcases',
     image: './assets/images/car_exec_terrain.jpg',
@@ -206,7 +206,7 @@ export const SITES = [
       {
         icon: '✈️',
         title: 'Fixed Airport Transfers from Sandy SG19',
-        text: 'Direct door-to-terminal 4-seaters, Terrain cars, 6-seaters, and 8-seater MPVs from Sandy to Luton (£65), Stansted (£110), Heathrow (£120), Gatwick (£160), and Manchester (£250) with flight monitoring included.'
+        text: 'Direct door-to-terminal 4-seaters, Estate cars, 6-seaters, and 8-seater MPVs from Sandy to Luton (£65), Stansted (£110), Heathrow (£120), Gatwick (£160), and Manchester (£250) with flight monitoring included.'
       },
       {
         icon: '📞',
@@ -278,7 +278,7 @@ export const SITES = [
       },
       {
         q: 'Do you have 8-seater minibuses or estate cars available in Sandy?',
-        a: 'Yes. We offer 4-seater cars, Terrain cars for extra luggage, 6-seaters, and 8-seaters for group airport runs and family travel.'
+        a: 'Yes. We offer 4-seater cars, Estate cars for extra luggage, 6-seaters, and 8-seaters for group airport runs and family travel.'
       }
     ]
   },
@@ -426,7 +426,7 @@ export const SITES = [
       },
       {
         q: 'Are your Biggleswade drivers licensed by Central Bedfordshire Council?',
-        a: 'Yes. Every driver is fully vetted, DBS-checked, insured, and licensed for private hire, with clean modern 4-seaters, Terrain cars, 6-seaters, and 8-seaters.'
+        a: 'Yes. Every driver is fully vetted, DBS-checked, insured, and licensed for private hire, with clean modern 4-seaters, Estate cars, 6-seaters, and 8-seaters.'
       },
       {
         q: 'Can I pay by card, Apple Pay, or corporate account in Biggleswade?',
@@ -578,7 +578,7 @@ export const SITES = [
       },
       {
         q: 'What vehicles can I book in Shefford for family holidays?',
-        a: 'We offer 4 Seater cars (up to 4 passengers), Terrain Cars (4 passengers + extra luggage), 6 Seaters (up to 6 passengers), and 8 Seaters carrying up to 8 passengers and 8 suitcases.'
+        a: 'We offer 4 Seater cars (up to 4 passengers), Estate Cars (4 passengers + extra luggage), 6 Seaters (up to 6 passengers), and 8 Seaters carrying up to 8 passengers and 8 suitcases.'
       },
       {
         q: 'How are journeys from Shefford to London or other UK cities calculated?',
@@ -706,7 +706,7 @@ export const SITES = [
         route: 'Henlow Camp SG16 → Arlesey Station'
       },
       {
-        quote: 'Fixed £110 from Lower Stondon to Stansted Airport for an early 6 AM flight. Comfortable Terrain car with room for three large cases.',
+        quote: 'Fixed £110 from Lower Stondon to Stansted Airport for an early 6 AM flight. Comfortable Estate car with room for three large cases.',
         author: 'Emma & Matt Foster',
         route: 'Lower Stondon SG16 → Stansted Airport'
       }
@@ -714,7 +714,7 @@ export const SITES = [
     faqs: [
       {
         q: 'Do you provide transfers to and from Champneys Henlow Health Spa?',
-        a: 'Yes! We are the local specialists for Champneys Henlow (SG16 6DB), offering 4-seater, Terrain, 6-seater, and 8-seater cars from Arlesey Station, Hitchin Station, Central London, Luton, and Heathrow.'
+        a: 'Yes! We are the local specialists for Champneys Henlow (SG16 6DB), offering 4-seater, Estate, 6-seater, and 8-seater cars from Arlesey Station, Hitchin Station, Central London, Luton, and Heathrow.'
       },
       {
         q: 'What phone number should I call for a taxi in Henlow or Lower Stondon?',
@@ -1123,7 +1123,7 @@ export const SITES = [
       {
         icon: '✈️',
         title: 'Fixed Airport Transfers Straight from Your Door',
-        text: 'Direct fixed 4-Seater, Terrain Car, 6-Seater, and 8-Seater MPV fares from Upper Caldecote to Luton (£60), Stansted (£110), Heathrow (£120), Gatwick (£160), and Manchester (£250).'
+        text: 'Direct fixed 4-Seater, Estate Car, 6-Seater, and 8-Seater MPV fares from Upper Caldecote to Luton (£60), Stansted (£110), Heathrow (£120), Gatwick (£160), and Manchester (£250).'
       }
     ],
     routesTitle: 'Upper Caldecote (SG18) Local & Airport Fixed Fares',

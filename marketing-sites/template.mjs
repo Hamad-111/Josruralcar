@@ -253,7 +253,7 @@ export function renderIndexHtml(site, allSites, domainsConfig) {
           </td>
           <td data-label="Distance &amp; Time"><strong>${r.miles} mi</strong> <span class="muted">(${escapeHtml(r.duration)})</span></td>
           <td data-label="4-Seater" class="fare-cell">£${sedanFare}</td>
-          <td data-label="Terrain Car" class="fare-cell">£${estateFare}</td>
+          <td data-label="Estate Car" class="fare-cell">£${estateFare}</td>
           <td data-label="6-Seater" class="fare-cell">£${execFare}</td>
           <td data-label="8-Seater" class="fare-cell">£${mpvFare}</td>
           <td data-label="Book">
@@ -748,7 +748,7 @@ ${jsonLd}
                 <th>Journey from ${escapeHtml(site.townName)}</th>
                 <th>Distance &amp; Time</th>
                 <th>4-Seater</th>
-                <th>Terrain Car</th>
+                <th>Estate Car</th>
                 <th>6-Seater</th>
                 <th>8-Seater</th>
                 <th>Book</th>
@@ -778,7 +778,7 @@ ${jsonLd}
         <div class="section-head">
           <span class="eyebrow">CLEAN, MODERN &amp; LICENSED VEHICLES</span>
           <h2>Standard Cars</h2>
-          <p>Clean, reliable 4 Seater, Terrain Car, 6 Seater, and 8 Seater cars driven by licensed local drivers.</p>
+          <p>Clean, reliable 4 Seater, Estate Car, 6 Seater, and 8 Seater cars driven by licensed local drivers.</p>
         </div>
         <div class="fleet-grid">
           ${fleetHtml}
@@ -787,7 +787,7 @@ ${jsonLd}
         <div class="exec-fleet-banner" id="executive-class">
           <span class="exec-kicker">★ EXECUTIVE CLASS PORTION</span>
           <h2>Executive Class Cars</h2>
-          <p>Upgraded executive class cars &bull; <strong>+£20</strong> for 4 Seater, Terrain Car &amp; 6 Seater &bull; <strong>+£30</strong> for 8 Seater</p>
+          <p>Upgraded executive class cars &bull; <strong>+£20</strong> for 4 Seater, Estate Car &amp; 6 Seater &bull; <strong>+£30</strong> for 8 Seater</p>
         </div>
         <div class="fleet-grid">
           ${executiveFleetHtml}

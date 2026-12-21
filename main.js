@@ -310,8 +310,8 @@ const App = (() => {
         specs: '👤 Up to 6 Passengers • 🧳 4–5 Suitcases'
       },
       estate: {
-        name: 'Terrain Car',
-        model: 'Terrain Estate Car',
+        name: 'Estate Car',
+        model: 'Standard Estate Car',
         plate: 'JosRuralCars',
         img: './assets/images/car_estate.jpg',
         basePrice: 119,
@@ -353,8 +353,8 @@ const App = (() => {
         specs: '★ Executive Class • 👤 Up to 4 Passengers • 🧳 2–3 Suitcases'
       },
       exec_estate: {
-        name: 'Executive Terrain Car',
-        model: 'Executive Class Terrain Car',
+        name: 'Executive Estate Car',
+        model: 'Executive Class Estate Car',
         plate: 'JosRuralCars',
         img: './assets/images/car_exec_terrain.jpg',
         basePrice: 139,
@@ -473,7 +473,7 @@ const App = (() => {
             completed_date: todayStr,
             completed_at: new Date().toISOString(),
             time: '09:00',
-            vehicle: 'Terrain Car',
+            vehicle: 'Estate Car',
             amount: 120,
             status: 'Completed',
             payment_status: 'Paid',
@@ -600,14 +600,14 @@ const App = (() => {
           },
           {
             id: 'car-3',
-            name: 'Terrain Car',
+            name: 'Estate Car',
             plate: 'JosRuralCars',
             category: 'Estate',
             passengers: 4,
             luggage: 4,
             basePrice: 119,
             mpg: 36,
-            fuelType: 'All-Terrain Estate',
+            fuelType: 'Standard Estate Car',
             appliances: 'Up to 4 Passengers, 4 Suitcases',
             driver: 'David Miller',
             status: 'Available',
@@ -696,7 +696,7 @@ const App = (() => {
             phone: '+44 7700 900142',
             email: 'arthur@josruralcars.co.uk',
             badge: 'PHD-GL-4412',
-            car: 'JosRuralCars (Terrain Car)',
+            car: 'JosRuralCars (Estate Car)',
             status: 'On Duty',
             rating: 4.98,
             rides: 412
@@ -1297,7 +1297,7 @@ const App = (() => {
       mpg: 36,
       applianceFee: 15,
       classMultiplier: 1.18,
-      fuelLabel: 'Terrain Car',
+      fuelLabel: 'Estate Car',
       appliances: 'Up to 4 Passengers • 4 Suitcases'
     },
     mpv: {
@@ -1320,7 +1320,7 @@ const App = (() => {
   };
 
   // Official State to State Travel Price List (GBP £)
-  // sedan = 4 Seater Normal Car | estate = Terrain Car | executive = 6 Seater | mpv = 8 Seater
+  // sedan = 4 Seater Normal Car | estate = Estate Car | executive = 6 Seater | mpv = 8 Seater
   const OFFICIAL_AIRPORT_TARIFFS = {
     luton: {
       sandyPotton: { sedan: 65, estate: 70, executive: 85, mpv: 110 },
@@ -1521,7 +1521,7 @@ const App = (() => {
   }
 
   // Executive Class surcharges (GBP £):
-  // 4 Seater = +£20, Terrain Car = +£20, 6 Seater = +£20, 8 Seater = +£30
+  // 4 Seater = +£20, Estate Car = +£20, 6 Seater = +£20, 8 Seater = +£30
   const EXECUTIVE_SURCHARGE_MAP = {
     exec_sedan: { baseKey: 'sedan', surcharge: 20 },
     exec_estate: { baseKey: 'estate', surcharge: 20 },
@@ -5030,7 +5030,7 @@ const App = (() => {
               completed_date: todayStr,
               completed_at: new Date().toISOString(),
               time: '09:00',
-              vehicle: 'Terrain Car',
+              vehicle: 'Estate Car',
               amount: 120,
               status: 'Completed',
               payment_status: 'Paid',
