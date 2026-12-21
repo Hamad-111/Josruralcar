@@ -45,6 +45,20 @@
       "headers": [
         {"key": "Cache-Control", "value": "public, max-age=604800"}
       ]
+    },
+    {
+      "source": "/assets/(.*car_mercedes.*|car_mpv-D16Z6knH\\.jpg|car_estate-B0ntEtxx\\.jpg|car_estate-a22DvWkO\\.jpg|car_executive-vqGttVFx\\.jpg|hero_car-CFwxXHXu\\.jpg)",
+      "headers": [
+        {"key": "X-Robots-Tag", "value": "noindex, noimageindex, noarchive"},
+        {"key": "Cache-Control", "value": "no-store, max-age=0"}
+      ]
+    },
+    {
+      "source": "/assets/images/drivers/(.*)",
+      "headers": [
+        {"key": "X-Robots-Tag", "value": "noindex, noimageindex, noarchive"},
+        {"key": "Cache-Control", "value": "private, no-store"}
+      ]
     }
   ],
   "rewrites": [
