@@ -1266,15 +1266,15 @@ const App = (() => {
     { name: 'London Heathrow Terminal 4 (LHR)', short: 'Heathrow T4', tag: 'SkyTeam Hub (52 mi)', icon: '✈️' },
     { name: 'London Gatwick South Terminal (LGW)', short: 'Gatwick South', tag: 'West Sussex Hub (86 mi)', icon: '✈️' },
     { name: 'London Gatwick North Terminal (LGW)', short: 'Gatwick North', tag: 'West Sussex Hub (86 mi)', icon: '✈️' },
+    { name: 'London City Airport (LCY)', short: 'London City', tag: 'East London Docklands • City Airport (56 mi)', icon: '✈️' },
+    { name: 'Manchester City / Airport (MAN)', short: 'Manchester', tag: 'North West UK Hub (155 mi)', icon: '✈️' },
     { name: 'Birmingham International Airport (BHX)', short: 'Birmingham', tag: 'West Midlands Hub (74 mi)', icon: '✈️' },
     { name: 'Bristol Airport (BRS)', short: 'Bristol', tag: 'Southwest Hub (118 mi)', icon: '✈️' },
-    { name: 'London City Airport (LCY)', short: 'London City', tag: 'East London Docklands (56 mi)', icon: '✈️' },
     { name: 'Central London / West End, W1', short: 'London West End', tag: 'Central London (48 mi)', icon: '🏛️' },
     { name: 'Cambridge City Centre & Science Park, CB1', short: 'Cambridge', tag: 'Innovation Corridor (24 mi)', icon: '🔬' },
     { name: 'Oxford City Centre, OX1', short: 'Oxford', tag: 'Varsity Corridor (54 mi)', icon: '🎓' },
     { name: 'Milton Keynes Central, MK9', short: 'Milton Keynes', tag: 'A421 Expressway (22 mi)', icon: '🏙️' },
     { name: 'Southampton Cruise Port, SO14', short: 'Southampton', tag: 'Hampshire Terminal (104 mi)', icon: '🚢' },
-    { name: 'Manchester City / Airport (MAN)', short: 'Manchester', tag: 'North West (155 mi)', icon: '🏙️' },
     { name: 'Edinburgh City / Airport (EDI)', short: 'Edinburgh', tag: 'Scotland Express (360 mi)', icon: '🏰' }
   ];
 
@@ -1289,21 +1289,21 @@ const App = (() => {
     executive: {
       mpg: 34,
       applianceFee: 10,
-      classMultiplier: 1.08,
+      classMultiplier: 1.22,
       fuelLabel: '6 Seater',
       appliances: 'Up to 6 Passengers • 4–5 Suitcases'
     },
     estate: {
-      mpg: 36,
-      applianceFee: 15,
-      classMultiplier: 1.18,
+      mpg: 38,
+      applianceFee: 5,
+      classMultiplier: 1.06,
       fuelLabel: 'Estate Car',
       appliances: 'Up to 4 Passengers • 4 Suitcases'
     },
     mpv: {
       mpg: 30,
-      applianceFee: 25,
-      classMultiplier: 1.45,
+      applianceFee: 15,
+      classMultiplier: 1.50,
       fuelLabel: '8 Seater',
       appliances: 'Up to 8 Passengers • 8 Suitcases'
     }
@@ -1388,7 +1388,7 @@ const App = (() => {
     const outKeys = [
       'luton', 'ltn', 'stansted', 'stn', 'heathrow', 'lhr',
       'gatwick', 'lgw', 'birmingham', 'bhx', 'bristol', 'brs',
-      'city airport', 'lcy', 'london', 'mayfair', 'west end',
+      'city airport', 'london city', 'lcy', 'london', 'mayfair', 'west end',
       'cambridge', 'oxford', 'milton keynes', 'southampton',
       'manchester', 'edinburgh', 'w1', 'ec1', 'sw1', 'cb1', 'cb4', 'ox1', 'mk9'
     ];
@@ -1431,8 +1431,8 @@ const App = (() => {
     const hasBoth = (a, b) => (p.includes(a) && d.includes(b)) || (p.includes(b) && d.includes(a));
     const hasAny = (keys) => keys.some(k => pair.includes(k));
     const hasCentralLondon = hasAny(['london west end', 'mayfair', 'west end', 'central london', 'w1', 'ec1', 'sw1', 'city of london']) ||
-      ((p.includes('london') && !p.includes('heathrow') && !p.includes('gatwick') && !p.includes('luton') && !p.includes('stansted') && !p.includes('city airport')) ||
-       (d.includes('london') && !d.includes('heathrow') && !d.includes('gatwick') && !d.includes('luton') && !d.includes('stansted') && !d.includes('city airport')));
+      ((p.includes('london') && !p.includes('heathrow') && !p.includes('gatwick') && !p.includes('luton') && !p.includes('stansted') && !p.includes('city airport') && !p.includes('london city')) ||
+       (d.includes('london') && !d.includes('heathrow') && !d.includes('gatwick') && !d.includes('luton') && !d.includes('stansted') && !d.includes('city airport') && !d.includes('london city')));
 
     const wrap = (miles, time, route, regionLabel, terminalFee = 0, airportKey = null, isLocalTaxi = false) => ({
       miles,
@@ -1496,7 +1496,7 @@ const App = (() => {
       return wrap(118, '~2h 05m', 'via M1, M25 & M4', 'Central Beds to Southwest', 6, 'bristol');
     }
 
-    if (pair.includes('city airport') || pair.includes('lcy')) return wrap(56, '~1h 20m', 'via A1(M) & A406', 'Central Beds to London City', 6, 'city');
+    if (pair.includes('city airport') || pair.includes('london city') || pair.includes('lcy')) return wrap(56, '~1h 20m', 'via A1(M) & A406', 'Central Beds to London City', 6, 'city');
     if (hasCentralLondon) return wrap(48, '~1h 20m', 'via A1(M) / A1 or M1', 'Central Beds to London (ULEZ / CCZ)', 15, null);
     if (pair.includes('cambridge')) return wrap(24, '~32 min', 'via A603 / A505', 'Central Beds to Cambridge Corridor', 0, null);
     if (pair.includes('oxford')) return wrap(54, '~1h 10m', 'via A421 & A34', 'Central Beds to Oxford Corridor', 0, null);
@@ -1619,7 +1619,7 @@ const App = (() => {
     { aliases: ['stansted', 'stn'], name: 'London Stansted (STN)', lat: 51.8860, lng: 0.2389 },
     { aliases: ['heathrow', 'lhr'], name: 'London Heathrow (LHR)', lat: 51.4700, lng: -0.4543 },
     { aliases: ['gatwick', 'lgw'], name: 'London Gatwick (LGW)', lat: 51.1537, lng: -0.1821 },
-    { aliases: ['city airport', 'lcy'], name: 'London City (LCY)', lat: 51.5048, lng: 0.0495 },
+    { aliases: ['city airport', 'london city', 'lcy'], name: 'London City (LCY)', lat: 51.5048, lng: 0.0495 },
     { aliases: ['birmingham', 'bhx'], name: 'Birmingham Airport (BHX)', lat: 52.4539, lng: -1.7480 },
     { aliases: ['bristol', 'brs'], name: 'Bristol Airport (BRS)', lat: 51.3827, lng: -2.7191 },
     { aliases: ['london west end', 'mayfair', 'west end', 'central london', 'w1', 'ec1', 'sw1', 'city of london'], name: 'Central London', lat: 51.5074, lng: -0.1278 },

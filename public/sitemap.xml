@@ -31,5 +31,9 @@
       <image:loc>https://www.josruralcars.co.uk/assets/images/airport_gatwick.jpg</image:loc>
       <image:title>London Gatwick Airport (LGW) Private Hire Transfers</image:title>
     </image:image>
+    <image:image>
+      <image:loc>https://www.josruralcars.co.uk/assets/images/airport_london_city.jpg</image:loc>
+      <image:title>London City Airport (LCY) &amp; UK City Airports Taxi Transfers</image:title>
+    </image:image>
   </url>
 </urlset>

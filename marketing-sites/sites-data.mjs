@@ -224,7 +224,8 @@ export const SITES = [
       { type: 'airport', from: 'Sandy / Beeston (SG19)', to: 'London Luton Airport (LTN)', miles: 21, duration: '30–40 min', fare: 65, fares: { sedan: 65, estate: 70, executive: 85, mpv: 110 } },
       { type: 'local', from: 'Sandy / Potton (SG19)', to: 'Cambridge City & Addenbrooke\'s (CB2)', miles: 20, duration: '28–38 min', fare: 52 },
       { type: 'airport', from: 'Sandy (SG19)', to: 'London Stansted Airport (STN)', miles: 40, duration: '50–60 min', fare: 110, fares: { sedan: 110, estate: 120, executive: 130, mpv: 160 } },
-      { type: 'airport', from: 'Sandy (SG19)', to: 'London Heathrow Airport (LHR)', miles: 54, duration: '65–80 min', fare: 120, fares: { sedan: 120, estate: 125, executive: 145, mpv: 170 } }
+      { type: 'airport', from: 'Sandy (SG19)', to: 'London Heathrow Airport (LHR)', miles: 54, duration: '65–80 min', fare: 120, fares: { sedan: 120, estate: 125, executive: 145, mpv: 170 } },
+      { type: 'airport', from: 'Sandy (SG19)', to: 'London City Airport (LCY)', miles: 58, duration: '75–90 min', fare: 145, fares: { sedan: 145, estate: 160, executive: 185, mpv: 230 } }
     ],
     areasTitle: 'Sandy Neighbourhoods & Surrounding SG19 Villages Served',
     areasSubtitle: 'Local private hire and executive airport pickups across every Sandy street and neighbouring village.',
@@ -376,6 +377,7 @@ export const SITES = [
       { type: 'airport', from: 'Biggleswade (SG18)', to: 'London Stansted Airport (STN)', miles: 38, duration: '48–58 min', fare: 110, fares: { sedan: 110, estate: 120, executive: 130, mpv: 160 } },
       { type: 'airport', from: 'Biggleswade (SG18)', to: 'London Heathrow Airport (LHR)', miles: 52, duration: '65–80 min', fare: 120, fares: { sedan: 120, estate: 125, executive: 145, mpv: 170 } },
       { type: 'airport', from: 'Biggleswade (SG18)', to: 'London Gatwick Airport (LGW)', miles: 86, duration: '95–115 min', fare: 160, fares: { sedan: 160, estate: 165, executive: 190, mpv: 230 } },
+      { type: 'airport', from: 'Biggleswade (SG18)', to: 'London City Airport (LCY)', miles: 56, duration: '70–85 min', fare: 145, fares: { sedan: 145, estate: 160, executive: 185, mpv: 230 } },
       { type: 'airport', from: 'Biggleswade (SG18)', to: 'Manchester Airport (MAN)', miles: 155, duration: '2h 45m', fare: 250, fares: { sedan: 250, estate: 265, executive: 285, mpv: 310 } }
     ],
     areasTitle: 'Biggleswade Estates, Business Parks & SG18 Villages Covered',
@@ -528,7 +530,8 @@ export const SITES = [
       { type: 'airport', from: 'Shefford / Campton (SG17)', to: 'London Luton Airport (LTN)', miles: 15, duration: '24–32 min', fare: 55, fares: { sedan: 55, estate: 60, executive: 75, mpv: 90 } },
       { type: 'airport', from: 'Shefford (SG17)', to: 'London Stansted Airport (STN)', miles: 36, duration: '45–55 min', fare: 110, fares: { sedan: 110, estate: 120, executive: 130, mpv: 160 } },
       { type: 'airport', from: 'Shefford (SG17)', to: 'London Heathrow Airport (LHR)', miles: 51, duration: '62–78 min', fare: 120, fares: { sedan: 120, estate: 125, executive: 145, mpv: 170 } },
-      { type: 'airport', from: 'Shefford (SG17)', to: 'London Gatwick Airport (LGW)', miles: 84, duration: '95–115 min', fare: 160, fares: { sedan: 160, estate: 165, executive: 190, mpv: 230 } }
+      { type: 'airport', from: 'Shefford (SG17)', to: 'London Gatwick Airport (LGW)', miles: 84, duration: '95–115 min', fare: 160, fares: { sedan: 160, estate: 165, executive: 190, mpv: 230 } },
+      { type: 'airport', from: 'Shefford (SG17)', to: 'London City Airport (LCY)', miles: 55, duration: '70–85 min', fare: 145, fares: { sedan: 145, estate: 160, executive: 185, mpv: 230 } }
     ],
     areasTitle: 'Shefford Town & Surrounding SG17 Parishes Covered',
     areasSubtitle: '24/7 door-to-door private hire across Shefford and every neighbouring village.',
@@ -680,6 +683,7 @@ export const SITES = [
       { type: 'airport', from: 'Henlow / Lower Stondon (SG16)', to: 'London Luton Airport (LTN)', miles: 14, duration: '22–30 min', fare: 55, fares: { sedan: 55, estate: 60, executive: 75, mpv: 90 } },
       { type: 'airport', from: 'Henlow / Henlow Camp (SG16)', to: 'London Stansted Airport (STN)', miles: 35, duration: '44–54 min', fare: 110, fares: { sedan: 110, estate: 120, executive: 130, mpv: 160 } },
       { type: 'airport', from: 'Henlow / Champneys (SG16)', to: 'London Heathrow Airport (LHR)', miles: 50, duration: '62–78 min', fare: 120, fares: { sedan: 120, estate: 125, executive: 145, mpv: 170 } },
+      { type: 'airport', from: 'Henlow (SG16)', to: 'London City Airport (LCY)', miles: 54, duration: '68–82 min', fare: 145, fares: { sedan: 145, estate: 160, executive: 185, mpv: 230 } },
       { type: 'local', from: 'Champneys Henlow (SG16)', to: 'Central London / Mayfair (W1)', miles: 44, duration: '65–85 min', fare: 130 }
     ],
     areasTitle: 'Henlow, Henlow Camp & Neighbouring SG16 Areas Covered',
@@ -832,7 +836,8 @@ export const SITES = [
       { type: 'airport', from: 'Chicksands / Haynes (SG17)', to: 'London Luton Airport (LTN)', miles: 15, duration: '24–32 min', fare: 55, fares: { sedan: 55, estate: 60, executive: 75, mpv: 90 } },
       { type: 'airport', from: 'Chicksands (SG17)', to: 'London Stansted Airport (STN)', miles: 38, duration: '48–58 min', fare: 110, fares: { sedan: 110, estate: 120, executive: 130, mpv: 160 } },
       { type: 'airport', from: 'Chicksands (SG17)', to: 'London Heathrow Airport (LHR)', miles: 52, duration: '64–80 min', fare: 120, fares: { sedan: 120, estate: 125, executive: 145, mpv: 170 } },
-      { type: 'airport', from: 'Chicksands (SG17)', to: 'London Gatwick Airport (LGW)', miles: 85, duration: '95–115 min', fare: 160, fares: { sedan: 160, estate: 165, executive: 190, mpv: 230 } }
+      { type: 'airport', from: 'Chicksands (SG17)', to: 'London Gatwick Airport (LGW)', miles: 85, duration: '95–115 min', fare: 160, fares: { sedan: 160, estate: 165, executive: 190, mpv: 230 } },
+      { type: 'airport', from: 'Chicksands (SG17)', to: 'London City Airport (LCY)', miles: 56, duration: '72–86 min', fare: 145, fares: { sedan: 145, estate: 160, executive: 185, mpv: 230 } }
     ],
     areasTitle: 'Chicksands Landmarks & Neighbouring Villages Served',
     areasSubtitle: 'Pre-booked taxis covering every SG17 & MK45 destination around Chicksands.',
@@ -984,7 +989,8 @@ export const SITES = [
       { type: 'airport', from: 'Arlesey / Fairfield Park (SG15)', to: 'London Luton Airport (LTN)', miles: 13, duration: '20–28 min', fare: 55, fares: { sedan: 55, estate: 60, executive: 75, mpv: 90 } },
       { type: 'airport', from: 'Arlesey / Stotfold (SG15)', to: 'London Stansted Airport (STN)', miles: 34, duration: '42–52 min', fare: 110, fares: { sedan: 110, estate: 120, executive: 130, mpv: 160 } },
       { type: 'airport', from: 'Arlesey (SG15)', to: 'London Heathrow Airport (LHR)', miles: 49, duration: '58–72 min', fare: 120, fares: { sedan: 120, estate: 125, executive: 145, mpv: 170 } },
-      { type: 'airport', from: 'Arlesey (SG15)', to: 'London Gatwick Airport (LGW)', miles: 82, duration: '90–110 min', fare: 160, fares: { sedan: 160, estate: 165, executive: 190, mpv: 230 } }
+      { type: 'airport', from: 'Arlesey (SG15)', to: 'London Gatwick Airport (LGW)', miles: 82, duration: '90–110 min', fare: 160, fares: { sedan: 160, estate: 165, executive: 190, mpv: 230 } },
+      { type: 'airport', from: 'Arlesey (SG15)', to: 'London City Airport (LCY)', miles: 52, duration: '65–80 min', fare: 145, fares: { sedan: 145, estate: 160, executive: 185, mpv: 230 } }
     ],
     areasTitle: 'Arlesey, Fairfield Park & Surrounding SG15/SG5 Areas',
     areasSubtitle: 'Door-to-door licensed taxis serving Arlesey and the Bedfordshire–Hertfordshire border.',
@@ -1136,7 +1142,8 @@ export const SITES = [
       { type: 'airport', from: 'Upper / Lower Caldecote (SG18)', to: 'London Luton Airport (LTN)', miles: 20, duration: '28–38 min', fare: 60, fares: { sedan: 60, estate: 65, executive: 85, mpv: 90 } },
       { type: 'airport', from: 'Upper Caldecote (SG18)', to: 'London Stansted Airport (STN)', miles: 39, duration: '48–58 min', fare: 110, fares: { sedan: 110, estate: 120, executive: 130, mpv: 160 } },
       { type: 'airport', from: 'Upper Caldecote (SG18)', to: 'London Heathrow Airport (LHR)', miles: 53, duration: '65–80 min', fare: 120, fares: { sedan: 120, estate: 125, executive: 145, mpv: 170 } },
-      { type: 'airport', from: 'Upper Caldecote (SG18)', to: 'London Gatwick Airport (LGW)', miles: 86, duration: '95–115 min', fare: 160, fares: { sedan: 160, estate: 165, executive: 190, mpv: 230 } }
+      { type: 'airport', from: 'Upper Caldecote (SG18)', to: 'London Gatwick Airport (LGW)', miles: 86, duration: '95–115 min', fare: 160, fares: { sedan: 160, estate: 165, executive: 190, mpv: 230 } },
+      { type: 'airport', from: 'Upper Caldecote (SG18)', to: 'London City Airport (LCY)', miles: 57, duration: '72–86 min', fare: 145, fares: { sedan: 145, estate: 160, executive: 185, mpv: 230 } }
     ],
     areasTitle: 'Upper Caldecote & Surrounding Rural SG18 Hamlets Served',
     areasSubtitle: 'Guaranteed local village pickups across Northill parish and the A1 corridor.',

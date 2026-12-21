@@ -398,9 +398,11 @@ export function renderIndexHtml(site, allSites, domainsConfig) {
             ? 'London Stansted Airport (STN)'
             : /gatwick/i.test(kw)
               ? 'London Gatwick South Terminal (LGW)'
-              : /birmingham/i.test(kw)
-                ? 'Birmingham International Airport (BHX)'
-                : site.defaultDropoff;
+              : /london city|city airport|lcy/i.test(kw)
+                ? 'London City Airport (LCY)'
+                : /birmingham/i.test(kw)
+                  ? 'Birmingham International Airport (BHX)'
+                  : site.defaultDropoff;
       const veh = /8 seater|7 seater|mpv|minibus/i.test(kw) ? 'mpv' : /estate/i.test(kw) ? 'estate' : undefined;
       const link = buildBookingDeepLink(mainPrimary, {
         pickup: site.defaultPickup,
@@ -761,10 +763,11 @@ ${jsonLd}
         </div>
 
         <div class="table-footnote">
-          Travelling somewhere else? Check any UK postcode on our <a href="${escapeHtml(mainPrimary)}/" target="_blank" rel="noopener noreferrer">live start-to-end map calculator on josruralcars.co.uk</a> (£2.50/mile out of area).
+          <strong>✈️ City Airports Also Covered:</strong> London City Airport (LCY) &amp; UK city airports are also covered 24/7. Travelling somewhere else? Check any UK postcode on our <a href="${escapeHtml(mainPrimary)}/" target="_blank" rel="noopener noreferrer">live start-to-end map calculator on josruralcars.co.uk</a> (£2.50/mile out of area).
         </div>
 
-        <div class="policy-notice-box" role="note" aria-label="All-Inclusive Fares, Airport Waiting and Cancellation Policy">
+        <div class="policy-notice-box" role="note" aria-label="All-Inclusive Fares, City Airports Coverage, Airport Waiting and Cancellation Policy">
+          <div><strong>✈️ City Airports Also Covered:</strong> We cover Luton (LTN), Stansted (STN), Heathrow (LHR), Gatwick (LGW), <strong>London City Airport (LCY)</strong>, Manchester (MAN) &amp; all UK city airports 24/7.</div>
           <div><strong>✅ All-Inclusive Fares:</strong> All quoted booking fares are fully inclusive, covering any applicable pick-up and drop-off point charges at airports where these services are available. No additional charges will apply for these services.</div>
           <div><strong>⏱️ Airport Waiting Policy:</strong> Drivers wait up to <strong>45 minutes</strong> at the airport after landing. After 45 minutes, waiting charges apply.</div>
           <div><strong>🚫 Cancellation Policy:</strong> <strong>No cancellations allowed 24hrs before your booking.</strong> Extenuating circumstances require a call 📞 to our Bookings Office/Department (<a href="${BRAND_CONTACT.landline1Href}"><strong>${BRAND_CONTACT.landline1Display}</strong></a> / <a href="${BRAND_CONTACT.landline2Href}"><strong>${BRAND_CONTACT.landline2Display}</strong></a>) for confirmation.</div>
@@ -903,7 +906,7 @@ ${jsonLd}
         <ul>
           <li><a href="${escapeHtml(mainPrimary)}/" target="_blank" rel="noopener noreferrer">josruralcars.co.uk — UK Booking Engine</a></li>
           <li><a href="${escapeHtml(mainSecondary)}/" target="_blank" rel="noopener noreferrer">josruralcars.com — Official Global Site</a></li>
-          <li><a href="${escapeHtml(mainPrimary)}/#airports" target="_blank" rel="noopener noreferrer">All UK Airport Guides</a></li>
+          <li><a href="${escapeHtml(mainPrimary)}/#airports" target="_blank" rel="noopener noreferrer">All UK &amp; City Airport Guides (incl. London City LCY)</a></li>
           <li><a href="${escapeHtml(mainPrimary)}/#central-beds-corridors" target="_blank" rel="noopener noreferrer">Central Bedfordshire Coverage</a></li>
         </ul>
       </div>

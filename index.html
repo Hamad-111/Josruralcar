@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Jo's Rural Cars | Central Beds Taxi &amp; Airport Transfers</title>
   <meta name="description" content="Local taxi &amp; fixed-price airport transfers across Sandy (SG19), Biggleswade (SG18), Henlow (SG16), Shefford (SG17), Arlesey (SG15), Campton, Potton, Chicksands &amp; Lower Stondon. £2.50/mi out of area. Call 01767 601-601." />
-  <meta name="keywords" content="taxi Sandy SG19, taxi Biggleswade SG18, taxi Henlow SG16, taxi Shefford SG17, taxi Arlesey SG15, taxi Campton, taxi Potton, taxi Chicksands, taxi Lower Stondon, taxi Upper Caldecote SG18, taxi near me Central Bedfordshire, Biggleswade airport transfer, Sandy to Luton airport taxi, Henlow taxi service, Arlesey taxi cab, Shefford airport transfer, Central Bedfordshire to Heathrow taxi, Biggleswade to Heathrow, Sandy to Gatwick taxi, Flitwick to Heathrow, Ampthill taxi, Dunstable taxi, Leighton Buzzard airport transfers, Stotfold taxi, Cranfield taxi, Woburn taxi, Bedford taxi, Jo's Rural Cars, Central Bedfordshire airport transfers, Manchester airport transfer, £2.50 per mile out of area, 4 seater taxi, 6 seater taxi, 8 seater airport transfer, fixed price airport taxi, flight monitoring, 01767 601-601, 01462 677-677" />
+  <meta name="keywords" content="taxi Sandy SG19, taxi Biggleswade SG18, taxi Henlow SG16, taxi Shefford SG17, taxi Arlesey SG15, taxi Campton, taxi Potton, taxi Chicksands, taxi Lower Stondon, taxi Upper Caldecote SG18, taxi near me Central Bedfordshire, Biggleswade airport transfer, Sandy to Luton airport taxi, Henlow taxi service, Arlesey taxi cab, Shefford airport transfer, Central Bedfordshire to Heathrow taxi, Biggleswade to Heathrow, Sandy to Gatwick taxi, London City airport transfer, London City LCY taxi, UK city airports covered, Flitwick to Heathrow, Ampthill taxi, Dunstable taxi, Leighton Buzzard airport transfers, Stotfold taxi, Cranfield taxi, Woburn taxi, Bedford taxi, Jo's Rural Cars, Central Bedfordshire airport transfers, Manchester airport transfer, £2.50 per mile out of area, 4 seater taxi, 6 seater taxi, 8 seater airport transfer, fixed price airport taxi, flight monitoring, 01767 601-601, 01462 677-677" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
   <meta name="author" content="Jo's Rural Cars" />
   <meta name="theme-color" content="#0b1630" />
@@ -109,7 +109,7 @@
           "Chicksands SG17, MOD Chicksands and Priory House vetted taxis",
           "Arlesey SG15 railway station, Fairfield Park and Stotfold cabs",
           "Upper Caldecote SG18, Lower Caldecote, Northill and Ickwell rural taxis",
-          "Fixed price Luton, Heathrow, Stansted, Gatwick and Manchester airport transfers",
+          "Fixed price Luton, Heathrow, Stansted, Gatwick, London City (LCY), Manchester and UK city airport transfers",
           "8 seater MPV airport transfers",
           "Corporate, hospital, wedding and long-distance £2.50 per mile UK private hire"
         ],
@@ -186,6 +186,13 @@
               "itemOffered": {
                 "@type": "Service",
                 "name": "London Gatwick (LGW) Airport Transfer"
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "London City Airport (LCY) & UK City Airports Transfer"
               }
             },
             {
@@ -462,6 +469,8 @@
               <option value="London Stansted Airport (STN)"></option>
               <option value="London Heathrow Terminal 5"></option>
               <option value="London Gatwick South Terminal (LGW)"></option>
+              <option value="London City Airport (LCY)"></option>
+              <option value="Manchester Airport (MAN)"></option>
             </datalist>
 
             <form id="heroBookingForm" class="booking-widget-form" onsubmit="App.handleHeroSearch(event)">
@@ -596,7 +605,7 @@
           <div class="section-header-row">
             <div>
               <h2 class="section-title">Major Airport Coverage</h2>
-              <p class="section-sub">We provide premium transfers to and from all major UK airports with reliable meet-and-greet services.</p>
+              <p class="section-sub">We provide reliable transfers to and from all major UK airports — including <strong>London City Airport (LCY) &amp; UK city airports</strong> — with meet-and-greet services.</p>
             </div>
             <button class="btn btn-navy" onclick="App.navigateTo('airports')" id="btnViewAllAirportsHome">
               Explore All UK Airports &rarr;
@@ -668,6 +677,22 @@
               </div>
             </div>
 
+            <!-- London City -->
+            <div class="airport-card" onclick="App.quickSelectAirport('London City Airport (LCY)', 145)">
+              <div class="airport-img-wrap">
+                <img src="./assets/images/airport_london_city.jpg" loading="lazy" alt="London City Airport (LCY) Taxi & City Airports Transfer from Central Bedfordshire" />
+                <span class="airport-code-badge">LCY</span>
+              </div>
+              <div class="airport-content">
+                <h3 class="airport-name">London City</h3>
+                <p class="airport-dest">East London Docklands • City Airports Also Covered • £2.50/mi</p>
+                <div class="airport-footer">
+                  <span class="price-from">From <strong>£145</strong></span>
+                  <span class="arrow-circle">→</span>
+                </div>
+              </div>
+            </div>
+
             <!-- Manchester -->
             <div class="airport-card" onclick="App.quickSelectAirport('Manchester Airport (MAN)', 250)">
               <div class="airport-img-wrap">
@@ -686,7 +711,7 @@
           </div>
 
           <div class="airports-home-cta-box text-center mt-3">
-            <p class="text-muted">Traveling to another UK terminal or private aviation FBO? We cover all UK airports 24/7.</p>
+            <p class="text-muted"><strong>City Airports Also Covered:</strong> London City Airport (LCY), regional UK city airports, and private aviation FBOs are all covered 24/7.</p>
             <div class="mt-2">
               <button class="btn btn-outline btn-sm" onclick="App.navigateTo('airports')">View Full Airport &amp; Terminal Directory &rarr;</button>
             </div>
@@ -1093,7 +1118,7 @@
             </span>
             <h1 class="airports-hero-title">UK Major Airport Transfers &amp; Terminals</h1>
             <p class="airports-hero-sub">
-              All quoted booking fares are fully inclusive, covering any applicable pick-up and drop-off point charges at airports where these services are available — no additional charges will apply. Includes flight tracking and 45 minutes airport waiting time (waiting charges apply after 45 mins).
+              All quoted booking fares are fully inclusive, covering any applicable pick-up and drop-off point charges at airports where these services are available — no additional charges will apply. <strong>London City Airport (LCY) and UK city airports are also covered.</strong> Includes flight tracking and 45 minutes airport waiting time (waiting charges apply after 45 mins).
             </p>
 
             <!-- Airport Filter Navigation Pills -->
@@ -1358,7 +1383,58 @@
               </div>
             </div>
 
-            <!-- Airport 5: Manchester Airport -->
+            <!-- Airport 5: London City Airport (LCY) & City Airports -->
+            <div class="airport-detail-card" data-category="london">
+              <div class="airport-card-media">
+                <img src="./assets/images/airport_london_city.jpg" alt="London City Airport (LCY) Terminal & City Airports Coverage" />
+                <span class="airport-badge-code">LCY</span>
+                <span class="airport-tag-location">East London &amp; Canary Wharf</span>
+              </div>
+              <div class="airport-card-body">
+                <div class="airport-title-header">
+                  <div>
+                    <h3 class="airport-title-text">London City Airport</h3>
+                    <span class="airport-subtitle-text">Main Terminal &amp; Private Jet Centre &bull; Royal Docks, East London</span>
+                  </div>
+                  <div class="airport-fare-pill">
+                    <small>FROM</small>
+                    <strong>&pound;145</strong>
+                  </div>
+                </div>
+
+                <div class="airport-perks-strip">
+                  <span>&check; City Airports Also Covered</span>
+                  <span>&check; 45m Airport Wait</span>
+                  <span>&check; Meet &amp; Greet Inside</span>
+                </div>
+
+                <div class="airport-info-block">
+                  <h5 class="info-block-heading">Terminal Meeting Points:</h5>
+                  <ul class="terminal-meeting-list">
+                    <li><strong>Main Terminal:</strong> Inside the single-level arrivals concourse directly opposite baggage reclaim.</li>
+                    <li><strong>Private Jet Centre:</strong> Direct chauffeur greeting at the London City Jet Centre.</li>
+                  </ul>
+                </div>
+
+                <div class="airport-info-block">
+                  <h5 class="info-block-heading">All-Inclusive Fares (56 mi &bull; &pound;2.50/mi):</h5>
+                  <div class="route-price-tags">
+                    <span>4 Seater Normal Car &bull; <strong>&pound;145</strong></span>
+                    <span>Estate Car &bull; <strong>&pound;160</strong></span>
+                    <span>6 Seater &bull; <strong>&pound;185</strong></span>
+                    <span>8 Seater &bull; <strong>&pound;230</strong></span>
+                  </div>
+                </div>
+
+                <div class="airport-card-actions">
+                  <button class="btn btn-navy btn-block" onclick="App.bookAirportTransfer('London City Airport (LCY)', 'Biggleswade, Central Bedfordshire, SG18', 145)">
+                    Book London City Transfer &rarr;
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Airport 6: Manchester Airport -->
             <div class="airport-detail-card" data-category="regional">
               <div class="airport-card-media">
                 <img src="./assets/images/airport_stansted.jpg" alt="Manchester Airport Executive Transfer" />
@@ -1772,7 +1848,7 @@
                     <span class="step-num-pill">STEP 1</span>
                     <h2 class="step-tag-title">Enter Journey Route</h2>
                   </div>
-                  <p class="fleet-step-desc">Enter your pickup and destination to calculate fixed fares across Central Bedfordshire (Sandy, Biggleswade, Henlow, Campton, Potton, Shefford, Arlesey, Chicksands &amp; Lower Stondon). <strong>We cover all surrounding areas also.</strong></p>
+                  <p class="fleet-step-desc">Enter your pickup and destination to calculate fixed fares across Central Bedfordshire (Sandy, Biggleswade, Henlow, Campton, Potton, Shefford, Arlesey, Chicksands &amp; Lower Stondon). <strong>We cover all surrounding areas also.</strong> <strong>City airports (including London City Airport LCY) are also covered.</strong></p>
                 </div>
                 <div class="fleet-live-pulse-badge">
                   <span class="status-dot-pulse"></span>
@@ -1868,6 +1944,7 @@
                       <button type="button" class="route-chip-btn chip-airport" onclick="App.setFleetDropoffAirport('London Gatwick South Terminal (LGW)')">✈️ Gatwick</button>
                       <button type="button" class="route-chip-btn chip-airport" onclick="App.setFleetDropoffAirport('London Luton Airport (LTN)')">✈️ Luton</button>
                       <button type="button" class="route-chip-btn chip-airport" onclick="App.setFleetDropoffAirport('London Stansted Airport (STN)')">✈️ Stansted</button>
+                      <button type="button" class="route-chip-btn chip-airport" onclick="App.setFleetDropoffAirport('London City Airport (LCY)')">✈️ London City (LCY)</button>
                       <button type="button" class="route-chip-btn chip-airport" onclick="App.setFleetDropoffAirport('Manchester Airport (MAN)')">✈️ Manchester</button>
                     </div>
 
@@ -5816,7 +5893,9 @@
           <li><a href="#airports" onclick="App.navigateTo('airports')">Gatwick (LGW)</a></li>
           <li><a href="#airports" onclick="App.navigateTo('airports')">Stansted (STN)</a></li>
           <li><a href="#airports" onclick="App.navigateTo('airports')">Luton (LTN)</a></li>
+          <li><a href="#airports" onclick="App.navigateTo('airports')">London City (LCY)</a></li>
           <li><a href="#airports" onclick="App.navigateTo('airports')">Manchester (MAN)</a></li>
+          <li><a href="#airports" onclick="App.navigateTo('airports')">All UK City Airports</a></li>
         </ul>
       </div>
 
