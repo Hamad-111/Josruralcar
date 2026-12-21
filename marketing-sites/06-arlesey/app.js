@@ -16,11 +16,21 @@
   const vehPills = document.querySelectorAll('.veh-pill');
   const classToggleBtns = document.querySelectorAll('.class-toggle-btn');
 
+  const FARE_MARKUP_MULTIPLIER = 1.025;
   const EXEC_SURCHARGES = { sedan: 20, estate: 20, executive: 20, mpv: 30 };
   const EXEC_VEHICLE_IDS = { sedan: 'exec_sedan', estate: 'exec_estate', executive: 'exec_6seater', mpv: 'exec_mpv' };
 
   let selectedVehicle = 'sedan';
   let serviceClass = 'standard';
+
+  function applyFareMarkup(rawAmount) {
+    const rawPence = Math.round(Number(rawAmount || 0) * 100);
+    return Math.floor((rawPence * 1025 + 500) / 1000) / 100;
+  }
+
+  function formatGbp(amount) {
+    return `£${Number(amount || 0).toFixed(2)}`;
+  }
 
   function getRouteFare(routeObj, vehKey) {
     if (!routeObj) return null;
@@ -32,7 +42,7 @@
       base = Math.round(routeObj.fare * mult);
     }
     const surcharge = serviceClass === 'executive' ? (EXEC_SURCHARGES[vehKey] || 20) : 0;
-    return base + surcharge;
+    return applyFareMarkup(base + surcharge);
   }
 
   function updateVehicleButtonPrices(routeObj) {
@@ -40,7 +50,7 @@
       const el = document.querySelector(`[data-veh-fare="${vehKey}"]`);
       if (!el) return;
       const fare = getRouteFare(routeObj, vehKey);
-      el.textContent = fare !== null ? `£${fare}` : 'Map';
+      el.textContent = fare !== null ? formatGbp(fare) : 'Map';
     });
   }
 
@@ -92,7 +102,7 @@
     const est = getRouteFare(r, selectedVehicle);
     if (routeLineEl) routeLineEl.textContent = `${r.from} → ${r.to}`;
     summaryEl.textContent = `${r.miles} miles • ${r.duration} • Fixed Price`;
-    priceEl.textContent = `£${est}`;
+    priceEl.textContent = formatGbp(est);
     updateVehicleButtonPrices(r);
   }
 

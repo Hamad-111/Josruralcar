@@ -28,6 +28,17 @@ function escapeHtml(str = '') {
     .replace(/"/g, '&quot;');
 }
 
+const FARE_MARKUP_MULTIPLIER = 1.025; // +2.5% applied cleanly once to every website fare
+
+function applyFareMarkup(rawAmount) {
+  const rawPence = Math.round(Number(rawAmount || 0) * 100);
+  return Math.floor((rawPence * 1025 + 500) / 1000) / 100;
+}
+
+function formatGbp(amount) {
+  return `£${Number(amount || 0).toFixed(2)}`;
+}
+
 function normalizeOrigin(url) {
   return String(url || '').trim().replace(/\/+$/, '');
 }
@@ -121,7 +132,7 @@ export function renderJsonLd(site, domainUrl, domainsConfig) {
           itemListElement: site.routes.map(r => ({
             '@type': 'Offer',
             priceCurrency: 'GBP',
-            price: String(r.fare),
+            price: applyFareMarkup(r.fare).toFixed(2),
             itemOffered: {
               '@type': 'Service',
               name: `${r.from} to ${r.to} Private Taxi`
@@ -190,17 +201,17 @@ export function renderIndexHtml(site, allSites, domainsConfig) {
   const routeOptionsHtml = site.routes
     .map(
       (r, i) =>
-        `<option value="${i}">${escapeHtml(r.from)} → ${escapeHtml(r.to)} (${r.miles} mi • From £${r.fare})</option>`
+        `<option value="${i}">${escapeHtml(r.from)} → ${escapeHtml(r.to)} (${r.miles} mi • From ${formatGbp(applyFareMarkup(r.fare))})</option>`
     )
     .join('\n                ');
 
   const vehicleButtonsHtml = FLEET_TIERS.map((car, idx) => {
-    const startFare = Math.round(site.routes[0].fare * car.multiplier);
+    const startFare = applyFareMarkup(Math.round(site.routes[0].fare * car.multiplier));
     return `
                 <button type="button" class="veh-pill${idx === 0 ? ' active' : ''}" data-vehicle="${car.id}" aria-pressed="${idx === 0 ? 'true' : 'false'}">
                   <span class="veh-name">${escapeHtml(car.shortName)}</span>
                   <span class="veh-pax">${escapeHtml(car.paxShort)}</span>
-                  <strong class="veh-fare" data-veh-fare="${car.id}">£${startFare}</strong>
+                  <strong class="veh-fare" data-veh-fare="${car.id}">${formatGbp(startFare)}</strong>
                 </button>`;
   }).join('');
 
@@ -230,10 +241,10 @@ export function renderIndexHtml(site, allSites, domainsConfig) {
 
   const routesRowsHtml = site.routes
     .map(r => {
-      const sedanFare = r.fares?.sedan ?? r.fare;
-      const estateFare = r.fares?.estate ?? Math.round(r.fare * 1.15);
-      const execFare = r.fares?.executive ?? Math.round(r.fare * 1.25);
-      const mpvFare = r.fares?.mpv ?? Math.round(r.fare * 1.55);
+      const sedanFare = applyFareMarkup(r.fares?.sedan ?? r.fare);
+      const estateFare = applyFareMarkup(r.fares?.estate ?? Math.round(r.fare * 1.15));
+      const execFare = applyFareMarkup(r.fares?.executive ?? Math.round(r.fare * 1.25));
+      const mpvFare = applyFareMarkup(r.fares?.mpv ?? Math.round(r.fare * 1.55));
       const badgeLabel = r.type === 'airport' ? '✈️ Airport' : '🚕 Local / Rail';
       const deepLink = buildBookingDeepLink(mainPrimary, {
         pickup: r.from,
@@ -252,10 +263,10 @@ export function renderIndexHtml(site, allSites, domainsConfig) {
             </div>
           </td>
           <td data-label="Distance &amp; Time"><strong>${r.miles} mi</strong> <span class="muted">(${escapeHtml(r.duration)})</span></td>
-          <td data-label="4-Seater" class="fare-cell">£${sedanFare}</td>
-          <td data-label="Estate Car" class="fare-cell">£${estateFare}</td>
-          <td data-label="6-Seater" class="fare-cell">£${execFare}</td>
-          <td data-label="8-Seater" class="fare-cell">£${mpvFare}</td>
+          <td data-label="4-Seater" class="fare-cell">${formatGbp(sedanFare)}</td>
+          <td data-label="Estate Car" class="fare-cell">${formatGbp(estateFare)}</td>
+          <td data-label="6-Seater" class="fare-cell">${formatGbp(execFare)}</td>
+          <td data-label="8-Seater" class="fare-cell">${formatGbp(mpvFare)}</td>
           <td data-label="Book">
             <a class="btn btn-sm btn-primary" href="${escapeHtml(deepLink)}" target="_blank" rel="noopener noreferrer">
               Book Now →
@@ -266,7 +277,7 @@ export function renderIndexHtml(site, allSites, domainsConfig) {
     .join('');
 
   const fleetHtml = FLEET_TIERS.map(car => {
-    const sampleFare = Math.round(site.routes[0].fare * car.multiplier);
+    const sampleFare = applyFareMarkup(Math.round(site.routes[0].fare * car.multiplier));
     const fleetBookLink = buildBookingDeepLink(mainPrimary, {
       pickup: site.defaultPickup,
       dropoff: site.defaultDropoff,
@@ -278,7 +289,7 @@ export function renderIndexHtml(site, allSites, domainsConfig) {
         <article class="fleet-card">
           <div class="fleet-img-wrap">
             <img src="${car.image}" loading="lazy" alt="${escapeHtml(car.name)} available in ${escapeHtml(site.townName)}" />
-            <span class="fleet-badge">From £${sampleFare}</span>
+            <span class="fleet-badge">From ${formatGbp(sampleFare)}</span>
           </div>
           <div class="fleet-body">
             <h3>${escapeHtml(car.name)}</h3>
@@ -295,7 +306,8 @@ export function renderIndexHtml(site, allSites, domainsConfig) {
 
   const executiveFleetHtml = EXECUTIVE_TIERS.map(car => {
     const sampleBase = Math.round(site.routes[0].fare * car.multiplier);
-    const sampleFare = sampleBase + car.surcharge;
+    const sampleFare = applyFareMarkup(sampleBase + car.surcharge);
+    const surchargeDisplay = formatGbp(applyFareMarkup(car.surcharge));
     const fleetBookLink = buildBookingDeepLink(mainPrimary, {
       pickup: site.defaultPickup,
       dropoff: site.defaultDropoff,
@@ -307,7 +319,7 @@ export function renderIndexHtml(site, allSites, domainsConfig) {
         <article class="fleet-card fleet-card-exec">
           <div class="fleet-img-wrap fleet-img-exec">
             <img src="${car.image}" loading="lazy" alt="${escapeHtml(car.name)} available in ${escapeHtml(site.townName)}" />
-            <span class="fleet-badge fleet-badge-exec">+£${car.surcharge} • From £${sampleFare}</span>
+            <span class="fleet-badge fleet-badge-exec">+${surchargeDisplay} • From ${formatGbp(sampleFare)}</span>
           </div>
           <div class="fleet-body">
             <h3>${escapeHtml(car.name)}</h3>
@@ -631,7 +643,7 @@ ${jsonLd}
               <label>🚗 Service Class &amp; Vehicle</label>
               <div class="class-toggle-row" role="group" aria-label="Service class">
                 <button type="button" class="class-toggle-btn active" data-service-class="standard" aria-pressed="true">Standard Cars</button>
-                <button type="button" class="class-toggle-btn" data-service-class="executive" aria-pressed="false">★ Executive Class (+£20 / +£30)</button>
+                <button type="button" class="class-toggle-btn" data-service-class="executive" aria-pressed="false">★ Executive Class (+£20.50 / +£30.75)</button>
               </div>
               <div class="veh-grid" id="vehicleSelectorGrid">
                 ${vehicleButtonsHtml}
@@ -656,7 +668,7 @@ ${jsonLd}
                 <span class="fp-route-line" id="fpRouteLine">${escapeHtml(firstRoute.from)} → ${escapeHtml(firstRoute.to)}</span>
                 <span class="fp-label" id="fpRouteSummary">${firstRoute.miles} miles • ${escapeHtml(firstRoute.duration)} • Fixed Price</span>
               </div>
-              <div class="fp-price" id="fpEstimatedPrice">£${firstRoute.fare}</div>
+              <div class="fp-price" id="fpEstimatedPrice">${formatGbp(applyFareMarkup(firstRoute.fare))}</div>
             </div>
 
             <button type="submit" class="btn btn-primary btn-block btn-lg">
@@ -703,7 +715,7 @@ ${jsonLd}
           <div class="step-card">
             <span class="step-num">2</span>
             <h3>See Your Exact Fixed Price</h3>
-            <p>Review the start-to-end map &amp; mileage upfront. Local rides start at £15; out-of-area is £2.50/mile — zero surge charges.</p>
+            <p>Review the start-to-end map &amp; mileage upfront. Local rides start at £15.38; out-of-area is £2.50/mile — zero surge charges.</p>
           </div>
           <div class="step-card">
             <span class="step-num">3</span>
@@ -790,7 +802,7 @@ ${jsonLd}
         <div class="exec-fleet-banner" id="executive-class">
           <span class="exec-kicker">★ EXECUTIVE CLASS PORTION</span>
           <h2>Executive Class Cars</h2>
-          <p>Upgraded executive class cars &bull; <strong>+£20</strong> for 4 Seater, Estate Car &amp; 6 Seater &bull; <strong>+£30</strong> for 8 Seater</p>
+          <p>Upgraded executive class cars &bull; <strong>+£20.50</strong> for 4 Seater, Estate Car &amp; 6 Seater &bull; <strong>+£30.75</strong> for 8 Seater</p>
         </div>
         <div class="fleet-grid">
           ${executiveFleetHtml}
@@ -932,7 +944,7 @@ ${jsonLd}
     <div class="container footer-bottom">
       <span>© 2026 ${escapeHtml(BRAND_CONTACT.parentName)}. Licensed Central Bedfordshire Private Hire &amp; Airport Transfers.</span>
       <div class="footer-bottom-right">
-        <span>£15 Local Minimum • £2.50/mile Out-of-Area • 24/7 UK Dispatch</span>
+        <span>£15.38 Local Minimum • £2.50/mile Out-of-Area • 24/7 UK Dispatch</span>
         ${socialLinksHtml}
       </div>
     </div>
@@ -1879,11 +1891,21 @@ export function renderAppJs() {
   const vehPills = document.querySelectorAll('.veh-pill');
   const classToggleBtns = document.querySelectorAll('.class-toggle-btn');
 
+  const FARE_MARKUP_MULTIPLIER = 1.025;
   const EXEC_SURCHARGES = { sedan: 20, estate: 20, executive: 20, mpv: 30 };
   const EXEC_VEHICLE_IDS = { sedan: 'exec_sedan', estate: 'exec_estate', executive: 'exec_6seater', mpv: 'exec_mpv' };
 
   let selectedVehicle = 'sedan';
   let serviceClass = 'standard';
+
+  function applyFareMarkup(rawAmount) {
+    const rawPence = Math.round(Number(rawAmount || 0) * 100);
+    return Math.floor((rawPence * 1025 + 500) / 1000) / 100;
+  }
+
+  function formatGbp(amount) {
+    return \`£\${Number(amount || 0).toFixed(2)}\`;
+  }
 
   function getRouteFare(routeObj, vehKey) {
     if (!routeObj) return null;
@@ -1895,7 +1917,7 @@ export function renderAppJs() {
       base = Math.round(routeObj.fare * mult);
     }
     const surcharge = serviceClass === 'executive' ? (EXEC_SURCHARGES[vehKey] || 20) : 0;
-    return base + surcharge;
+    return applyFareMarkup(base + surcharge);
   }
 
   function updateVehicleButtonPrices(routeObj) {
@@ -1903,7 +1925,7 @@ export function renderAppJs() {
       const el = document.querySelector(\`[data-veh-fare="\${vehKey}"]\`);
       if (!el) return;
       const fare = getRouteFare(routeObj, vehKey);
-      el.textContent = fare !== null ? \`£\${fare}\` : 'Map';
+      el.textContent = fare !== null ? formatGbp(fare) : 'Map';
     });
   }
 
@@ -1955,7 +1977,7 @@ export function renderAppJs() {
     const est = getRouteFare(r, selectedVehicle);
     if (routeLineEl) routeLineEl.textContent = \`\${r.from} → \${r.to}\`;
     summaryEl.textContent = \`\${r.miles} miles • \${r.duration} • Fixed Price\`;
-    priceEl.textContent = \`£\${est}\`;
+    priceEl.textContent = formatGbp(est);
     updateVehicleButtonPrices(r);
   }
 

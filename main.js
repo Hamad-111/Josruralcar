@@ -286,9 +286,9 @@ const App = (() => {
         model: '4 Seater Standard Car',
         plate: 'JosRuralCars',
         img: './assets/images/car_sedan.jpg',
-        basePrice: 114,
+        basePrice: 117,
         tax: 6,
-        total: 120,
+        total: 123,
         mpg: 42,
         fuelCost: 23,
         applianceFee: 0,
@@ -300,9 +300,9 @@ const App = (() => {
         model: '6 Seater MPV',
         plate: 'JosRuralCars',
         img: './assets/images/car_executive.jpg',
-        basePrice: 139,
+        basePrice: 142.63,
         tax: 6,
-        total: 145,
+        total: 148.63,
         mpg: 34,
         fuelCost: 26,
         applianceFee: 10,
@@ -314,9 +314,9 @@ const App = (() => {
         model: 'Standard Estate Car',
         plate: 'JosRuralCars',
         img: './assets/images/car_estate.jpg',
-        basePrice: 119,
+        basePrice: 122.13,
         tax: 6,
-        total: 125,
+        total: 128.13,
         mpg: 36,
         fuelCost: 27,
         applianceFee: 15,
@@ -328,9 +328,9 @@ const App = (() => {
         model: '8 Seater Minibus / MPV',
         plate: 'JosRuralCars',
         img: './assets/images/car_mpv.jpg',
-        basePrice: 164,
+        basePrice: 168.25,
         tax: 6,
-        total: 170,
+        total: 174.25,
         mpg: 30,
         fuelCost: 32,
         applianceFee: 25,
@@ -342,9 +342,9 @@ const App = (() => {
         model: 'Executive Class 4 Seater',
         plate: 'JosRuralCars',
         img: './assets/images/car_exec_4seater.jpg',
-        basePrice: 134,
+        basePrice: 137.5,
         tax: 6,
-        total: 140,
+        total: 143.5,
         mpg: 40,
         fuelCost: 23,
         applianceFee: 20,
@@ -357,9 +357,9 @@ const App = (() => {
         model: 'Executive Class Estate Car',
         plate: 'JosRuralCars',
         img: './assets/images/car_exec_terrain.jpg',
-        basePrice: 139,
+        basePrice: 142.63,
         tax: 6,
-        total: 145,
+        total: 148.63,
         mpg: 35,
         fuelCost: 27,
         applianceFee: 20,
@@ -372,9 +372,9 @@ const App = (() => {
         model: 'Executive Class 6 Seater',
         plate: 'JosRuralCars',
         img: './assets/images/car_exec_6seater.jpg',
-        basePrice: 159,
+        basePrice: 163.13,
         tax: 6,
-        total: 165,
+        total: 169.13,
         mpg: 33,
         fuelCost: 26,
         applianceFee: 20,
@@ -387,9 +387,9 @@ const App = (() => {
         model: 'Executive Class 8 Seater',
         plate: 'JosRuralCars',
         img: './assets/images/car_exec_8seater.jpg',
-        basePrice: 194,
+        basePrice: 199,
         tax: 6,
-        total: 200,
+        total: 205,
         mpg: 29,
         fuelCost: 32,
         applianceFee: 30,
@@ -1520,8 +1520,20 @@ const App = (() => {
     return wrap(50, '~1h 05m', 'via Scenic UK Motorway', 'Central Bedfordshire Out-of-Area', 0, null);
   }
 
-  // Executive Class surcharges (GBP £):
-  // 4 Seater = +£20, Estate Car = +£20, 6 Seater = +£20, 8 Seater = +£30
+  // Website fare adjustment: +2.5% applied cleanly once to every quoted fare
+  const FARE_MARKUP_MULTIPLIER = 1.025;
+
+  function applyFareMarkup(rawAmount) {
+    const rawPence = Math.round(Number(rawAmount || 0) * 100);
+    return Math.floor((rawPence * 1025 + 500) / 1000) / 100;
+  }
+
+  function formatGbp(amount) {
+    return `£${Number(amount || 0).toFixed(2)}`;
+  }
+
+  // Executive Class base surcharges (GBP £ before +2.5% fare adjustment):
+  // 4 Seater = +£20 (+£20.50), Estate Car = +£20 (+£20.50), 6 Seater = +£20 (+£20.50), 8 Seater = +£30 (+£30.75)
   const EXECUTIVE_SURCHARGE_MAP = {
     exec_sedan: { baseKey: 'sedan', surcharge: 20 },
     exec_estate: { baseKey: 'estate', surcharge: 20 },
@@ -1529,10 +1541,10 @@ const App = (() => {
     exec_mpv: { baseKey: 'mpv', surcharge: 30 }
   };
 
-  function calculateVehicleQuote(vehicleKey, pickup, dropoff) {
+  function calculateRawVehicleQuote(vehicleKey, pickup, dropoff) {
     const execCfg = EXECUTIVE_SURCHARGE_MAP[vehicleKey];
     if (execCfg) {
-      const baseQuote = calculateVehicleQuote(execCfg.baseKey, pickup, dropoff);
+      const baseQuote = calculateRawVehicleQuote(execCfg.baseKey, pickup, dropoff);
       const gross = baseQuote.total + execCfg.surcharge;
       return {
         ...baseQuote,
@@ -1610,6 +1622,18 @@ const App = (() => {
       mpg: profile.mpg,
       fuelLabel: profile.fuelLabel,
       appliances: profile.appliances
+    };
+  }
+
+  function calculateVehicleQuote(vehicleKey, pickup, dropoff) {
+    const raw = calculateRawVehicleQuote(vehicleKey, pickup, dropoff);
+    const total = applyFareMarkup(raw.total);
+    const basePrice = Math.max(0, Math.round((total - (raw.tax || 0)) * 100) / 100);
+    return {
+      ...raw,
+      rawTotal: raw.total,
+      basePrice,
+      total
     };
   }
 
@@ -1763,10 +1787,10 @@ const App = (() => {
     if (hRoute) hRoute.textContent = `${pShort} → ${dShort}`;
     if (hCalc) {
       hCalc.textContent = metrics.isLocalTaxi
-        ? `${metrics.distance} • ${metrics.time} • Local Tariff (£${perMileRate.toFixed(2)}/mi, min £15)`
+        ? `${metrics.distance} • ${metrics.time} • Local Tariff (£${perMileRate.toFixed(2)}/mi, min £15.38)`
         : `${metrics.distance} × £${perMileRate.toFixed(2)}/mi • ${metrics.time} • View Map Before Start`;
     }
-    if (hFare) hFare.textContent = `From £${sedanQ.total}`;
+    if (hFare) hFare.textContent = `From ${formatGbp(sedanQ.total)}`;
 
     // Update Map Calculation Breakdown Panel
     const elPickup = document.getElementById('mapCalcPickup');
@@ -1788,7 +1812,7 @@ const App = (() => {
     if (elRate) elRate.textContent = `£${perMileRate.toFixed(2)} / mile`;
     if (elFormula) {
       if (metrics.isLocalTaxi && metrics.miles * perMileRate < 15) {
-        elFormula.textContent = `${metrics.miles} mi × £${perMileRate.toFixed(2)}/mi = £${rawDistanceTotal} (Local min £15.00)`;
+        elFormula.textContent = `${metrics.miles} mi × £${perMileRate.toFixed(2)}/mi = £${rawDistanceTotal} (Local min £15.38)`;
       } else if (metrics.airportKey && isCentralBedsCoreLocation(pickup) && rates[metrics.airportKey]) {
         elFormula.textContent = `${metrics.miles} mi @ £${perMileRate.toFixed(2)}/mi (Corridor Fixed Rate)`;
       } else {
@@ -1804,9 +1828,9 @@ const App = (() => {
     if (elTaxLabel) {
       elTaxLabel.textContent = metrics.isLocalTaxi ? 'Local Surcharges / Tolls' : 'Airport Drop-Off / Zone Tolls';
     }
-    if (elTotal) elTotal.textContent = `£${sedanQ.total.toFixed(2)}`;
+    if (elTotal) elTotal.textContent = formatGbp(sedanQ.total);
     if (elSummary) {
-      elSummary.textContent = `Exec £${execQ.total} • Estate £${estateQ.total} • MPV £${mpvQ.total}`;
+      elSummary.textContent = `Estate ${formatGbp(estateQ.total)} • 6-Seater ${formatGbp(execQ.total)} • 8-Seater ${formatGbp(mpvQ.total)}`;
     }
     if (elCorridor) elCorridor.textContent = `${metrics.route} (${metrics.regionLabel})`;
 
@@ -1977,7 +2001,7 @@ const App = (() => {
       const dom = cardIds[key];
       if (dom) {
         const priceEl = document.getElementById(dom.price);
-        if (priceEl) priceEl.textContent = `£${quote.total}`;
+        if (priceEl) priceEl.textContent = formatGbp(quote.total);
         const metaEl = document.getElementById(dom.meta);
         if (metaEl) {
           const feeTxt = quote.tax > 0 ? ` • £${quote.tax} Terminal/Zone` : '';
@@ -6713,10 +6737,10 @@ const App = (() => {
       return `
         <tr>
           <td><strong>${c.label}</strong><br><span class="text-xs text-muted">${s.metrics.miles} mi &bull; ${s.metrics.regionLabel}</span></td>
-          <td>£${s.total}<br><span class="text-xs text-muted">~£${s.fuelCost} fuel</span></td>
-          <td>£${ex.total}<br><span class="text-xs text-muted">Wi-Fi/Quiet</span></td>
-          <td>£${es.total}<br><span class="text-xs text-muted">AWD/ISOFIX</span></td>
-          <td><strong>£${mp.total}</strong><br><span class="text-xs text-muted">8-Pax/~£${mp.fuelCost} fuel</span></td>
+          <td>${formatGbp(s.total)}<br><span class="text-xs text-muted">~£${s.fuelCost} fuel</span></td>
+          <td>${formatGbp(ex.total)}<br><span class="text-xs text-muted">Wi-Fi/Quiet</span></td>
+          <td>${formatGbp(es.total)}<br><span class="text-xs text-muted">AWD/ISOFIX</span></td>
+          <td><strong>${formatGbp(mp.total)}</strong><br><span class="text-xs text-muted">8-Pax/~£${mp.fuelCost} fuel</span></td>
         </tr>
       `;
     }).join('');

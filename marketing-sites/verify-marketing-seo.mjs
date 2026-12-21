@@ -332,7 +332,16 @@ async function runInboundPrefillCheck() {
   const localQuote = AppInstance.calculateVehicleQuote('sedan', 'Upper Caldecote, SG18', 'Biggleswade Market Square, SG18');
   assert.equal(localQuote.metrics.isLocalTaxi, true, 'Upper Caldecote -> Biggleswade detected as local taxi');
   assert.ok(localQuote.metrics.miles >= 2 && localQuote.metrics.miles <= 6, `Upper Caldecote -> Biggleswade miles reasonable (${localQuote.metrics.miles})`);
-  assert.equal(localQuote.total, 15, 'Upper Caldecote -> Biggleswade local minimum £15');
+  assert.equal(localQuote.total, 15.38, 'Upper Caldecote -> Biggleswade local minimum £15 + 2.5% = £15.38');
+
+  // Verify +2.5% fare adjustment across airports & executive class (no double markup)
+  assert.equal(AppInstance.calculateVehicleQuote('sedan', 'Shefford, SG17', 'London Luton Airport (LTN)').total, 56.38, 'Shefford -> Luton 4-Seater £55 + 2.5% = £56.38');
+  assert.equal(AppInstance.calculateVehicleQuote('sedan', 'Biggleswade, SG18', 'London Luton Airport (LTN)').total, 61.5, 'Biggleswade -> Luton 4-Seater £60 + 2.5% = £61.50');
+  assert.equal(AppInstance.calculateVehicleQuote('sedan', 'Sandy, SG19', 'London Luton Airport (LTN)').total, 66.63, 'Sandy -> Luton 4-Seater £65 + 2.5% = £66.63');
+  assert.equal(AppInstance.calculateVehicleQuote('sedan', 'Biggleswade, SG18', 'London Heathrow Terminal 5').total, 123, 'Biggleswade -> Heathrow 4-Seater £120 + 2.5% = £123.00');
+  assert.equal(AppInstance.calculateVehicleQuote('exec_sedan', 'Biggleswade, SG18', 'London Heathrow Terminal 5').total, 143.5, 'Biggleswade -> Heathrow Executive 4-Seater (£120+£20) + 2.5% = £143.50');
+  assert.equal(AppInstance.calculateVehicleQuote('sedan', 'Biggleswade, SG18', 'London City Airport (LCY)').total, 148.63, 'Biggleswade -> London City (LCY) 4-Seater £145 + 2.5% = £148.63');
+  assert.equal(AppInstance.calculateVehicleQuote('sedan', 'Biggleswade, SG18', 'Manchester Airport (MAN)').total, 256.25, 'Biggleswade -> Manchester 4-Seater £250 + 2.5% = £256.25');
 }
 
 try {
