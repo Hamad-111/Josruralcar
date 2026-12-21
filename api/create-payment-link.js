@@ -12,7 +12,7 @@ import {
   readJsonBody,
   sendJson,
   stripeApiRequest
-} from './stripe-helpers.js';
+} from '../lib/stripe-helpers.js';
 import {
   getSumUpApiKey,
   getSumUpMerchantCode,
@@ -21,8 +21,8 @@ import {
   getSumUpStaticPaymentLink,
   isSumUpApiConfigured,
   sumupApiRequest
-} from './sumup-helpers.js';
-import { getBookingNotificationRecipients } from './email-helpers.js';
+} from '../lib/sumup-helpers.js';
+import { getBookingNotificationRecipients } from '../lib/email-helpers.js';
 
 function resolveBaseUrl(req, bodyOrigin) {
   const candidate = bodyOrigin || req.headers?.origin || '';

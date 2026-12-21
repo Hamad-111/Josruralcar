@@ -1,5 +1,5 @@
-import { readJsonBody, sendJson } from './stripe-helpers.js';
-import { sendBookingConfirmationEmail } from './email-helpers.js';
+import { readJsonBody, sendJson } from '../lib/stripe-helpers.js';
+import { sendBookingConfirmationEmail } from '../lib/email-helpers.js';
 
 export function createSendBookingEmailHandler(deps = {}) {
   const sendEmail = deps.sendBookingConfirmationEmail || sendBookingConfirmationEmail;

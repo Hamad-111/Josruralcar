@@ -4,7 +4,7 @@ import {
   readJsonBody,
   sendJson,
   stripeApiRequest
-} from './stripe-helpers.js';
+} from '../lib/stripe-helpers.js';
 
 function resolveBaseUrl(req, bodyOrigin) {
   const candidate = bodyOrigin || req.headers?.origin || '';

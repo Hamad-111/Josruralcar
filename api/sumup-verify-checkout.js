@@ -8,7 +8,7 @@ import {
   getSumUpMode,
   sendJson,
   sumupApiRequest
-} from './sumup-helpers.js';
+} from '../lib/sumup-helpers.js';
 
 export function createSumUpVerifyHandler(deps = {}) {
   const sumupReq = deps.sumupApiRequest || sumupApiRequest;

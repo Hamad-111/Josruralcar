@@ -3,7 +3,7 @@
  * with hosted_checkout.enabled = true.
  * Returns a hosted_checkout_url usable both for immediate checkout redirect AND as a shareable SumUp Payment Link.
  */
-import { readJsonBody, sendJson } from './stripe-helpers.js';
+import { readJsonBody, sendJson } from '../lib/stripe-helpers.js';
 import {
   getSumUpApiKey,
   getSumUpMerchantCode,
@@ -12,8 +12,8 @@ import {
   getSumUpStaticPaymentLink,
   isSumUpApiConfigured,
   sumupApiRequest
-} from './sumup-helpers.js';
-import { getBookingNotificationRecipients } from './email-helpers.js';
+} from '../lib/sumup-helpers.js';
+import { getBookingNotificationRecipients } from '../lib/email-helpers.js';
 
 function resolveBaseUrl(req, bodyOrigin) {
   const candidate = bodyOrigin || req.headers?.origin || '';

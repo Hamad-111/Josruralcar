@@ -3,13 +3,13 @@ import {
   readRawBody,
   sendJson,
   verifyStripeWebhookSignature
-} from './stripe-helpers.js';
+} from '../lib/stripe-helpers.js';
 import {
   fetchPayments,
   insertPayment,
   updateBooking
 } from '../supabase.js';
-import { sendBookingConfirmationEmail } from './email-helpers.js';
+import { sendBookingConfirmationEmail } from '../lib/email-helpers.js';
 
 export const config = {
   api: {

@@ -4,8 +4,8 @@ import {
   getSumUpStaticPaymentLink,
   isSumUpApiConfigured,
   sendJson
-} from './sumup-helpers.js';
-import { getBookingNotificationRecipients } from './email-helpers.js';
+} from '../lib/sumup-helpers.js';
+import { getBookingNotificationRecipients } from '../lib/email-helpers.js';
 
 export function createSumUpConfigHandler(deps = {}) {
   return async function handler(req, res) {

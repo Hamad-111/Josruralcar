@@ -1,4 +1,4 @@
-import { getStripeMode } from './stripe-helpers.js';
+import { getStripeMode } from '../lib/stripe-helpers.js';
 
 export default async function handler(req, res) {
   const mode = getStripeMode();
