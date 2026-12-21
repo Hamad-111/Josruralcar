@@ -100,25 +100,27 @@ export function createWebhookHandler(deps = {}) {
           const existingPayments = await db.fetchPayments(bookingRef);
           const alreadyPaid = Array.isArray(existingPayments) && existingPayments.some((p) => p.status === 'Paid');
           if (!alreadyPaid) {
+            const isPaymentLink = Boolean(session.payment_link || session.metadata?.payment_via === 'payment_link');
+            const payMethodLabel = isPaymentLink ? 'Stripe Payment Link' : 'Stripe Checkout';
             const amountGbp = Number(session.amount_total || 0) / 100;
             const paymentRes = await db.insertPayment({
               booking_ref: bookingRef,
-              customer_email: session.customer_details?.email || session.customer_email || '',
+              customer_email: session.customer_details?.email || session.customer_email || session.metadata?.customer_email || '',
               amount: amountGbp,
               currency: String(session.currency || 'gbp').toUpperCase(),
               status: 'Paid',
-              payment_method: 'Stripe Checkout'
+              payment_method: payMethodLabel
             });
             paymentRecorded = Boolean(paymentRes?.success);
 
-            // Send booking confirmation email to booking@josruralcar.com
+            // Send booking confirmation email to BOTH booking@josruralcar.com & admin@josruralcars.com
             try {
               const updatedRow = Array.isArray(updateRes?.data) && updateRes.data[0] ? updateRes.data[0] : {};
               const emailRes = await db.sendBookingConfirmationEmail({
                 ...updatedRow,
                 ref: bookingRef,
                 customer_name: updatedRow.customer_name || session.customer_details?.name || session.metadata?.customer_name || 'Online Passenger',
-                customer_email: updatedRow.customer_email || session.customer_details?.email || session.customer_email || '',
+                customer_email: updatedRow.customer_email || session.customer_details?.email || session.customer_email || session.metadata?.customer_email || '',
                 customer_phone: updatedRow.customer_phone || session.customer_details?.phone || session.metadata?.customer_phone || 'Not provided',
                 pickup: updatedRow.pickup || session.metadata?.pickup || 'See Booking Dashboard',
                 dropoff: updatedRow.dropoff || session.metadata?.dropoff || 'See Booking Dashboard',
@@ -129,12 +131,12 @@ export function createWebhookHandler(deps = {}) {
                 amount: amountGbp || updatedRow.amount || 0,
                 status: 'Confirmed',
                 payment_status: 'Paid',
-                payment_method: 'Stripe Checkout (Webhook)',
-                source: 'Stripe Webhook'
+                payment_method: `${payMethodLabel} (Webhook)`,
+                source: isPaymentLink ? 'Stripe Payment Link (Webhook)' : 'Stripe Webhook'
               });
               emailNotified = Boolean(emailRes?.sent);
             } catch (emailErr) {
-              console.warn('Webhook booking email confirmation failed (non-blocking):', emailErr.message);
+              console.warn('Webhook booking & admin email confirmation failed (non-blocking):', emailErr.message);
             }
           }
         }

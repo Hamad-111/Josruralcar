@@ -12178,4 +12178,115 @@ input:checked + .switch-slider:before {
   margin-bottom: 14px;
 }
 
+/* Customer Shareable Payment Link Option & Dedicated Pay-by-Link View */
+.payment-link-box {
+  margin-top: 22px;
+  padding: 20px;
+  background: linear-gradient(135deg, #f8fafc 0%, #fffbeb 100%);
+  border: 1.5px dashed #d4a017;
+  border-radius: 14px;
+}
+.payment-link-badge {
+  display: inline-block;
+  background: #0b162c;
+  color: #fde68a;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
+.payment-link-header h4 {
+  margin: 0 0 6px;
+  font-size: 1.05rem;
+  color: #0b162c;
+}
+.payment-link-header p {
+  margin: 0 0 14px;
+  font-size: 0.86rem;
+  color: #475569;
+  line-height: 1.45;
+}
+.payment-link-result {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(15, 23, 42, 0.1);
+}
+.payment-link-input-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.payment-link-input-row input {
+  flex: 1;
+  font-size: 0.82rem;
+  background: #ffffff;
+  color: #0f172a;
+}
+.payment-link-actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+.payment-link-note {
+  margin: 10px 0 0;
+  font-size: 0.8rem;
+  color: #065f46;
+}
+.paylink-hero-banner {
+  background: linear-gradient(135deg, #0b162c 0%, #152b54 100%);
+  color: #ffffff;
+  border-radius: 18px;
+  padding: 28px 30px;
+  margin-bottom: 22px;
+}
+.paylink-hero-banner h1 {
+  margin: 6px 0 8px;
+  font-size: clamp(1.45rem, 2.8vw, 2rem);
+  color: #ffffff;
+}
+.paylink-hero-banner p {
+  margin: 0;
+  font-size: 0.92rem;
+  color: #cbd5e1;
+  line-height: 1.5;
+}
+.paylink-hero-banner strong {
+  color: #fde68a;
+}
+.paylink-view-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 18px;
+  padding: 26px 28px;
+  box-shadow: 0 14px 36px rgba(11, 22, 44, 0.08);
+}
+.paylink-summary-strip {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 14px 18px;
+  margin-bottom: 20px;
+}
+.paylink-amount-highlight {
+  display: block;
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: #0b162c;
+}
+.paylink-cta-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+
 

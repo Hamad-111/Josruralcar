@@ -786,6 +786,8 @@ const App = (() => {
       'fleet': 'viewSelectVehicle',
       'passenger-details': 'viewPassengerDetails',
       'payment': 'viewPayment',
+      'pay-link': 'viewPayLink',
+      'paylink': 'viewPayLink',
       'dashboard': 'viewDashboard',
       'contact': 'viewContact',
       'admin': 'viewAdmin',
@@ -856,6 +858,8 @@ const App = (() => {
         syncFleetRouteInputs();
       } else if (baseViewKey === 'passenger-details') {
         updateAllocatedChauffeurUI();
+      } else if (baseViewKey === 'pay-link' || baseViewKey === 'paylink') {
+        syncPayLinkView();
       }
     }
 
@@ -2866,11 +2870,11 @@ const App = (() => {
 
     const elEmailBanner = document.getElementById('modalEmailStatusBanner');
     if (elEmailBanner) {
-      const targetEmail = (emailResult && emailResult.recipient) || 'booking@josruralcar.com';
+      const targetEmail = (emailResult && emailResult.recipient) || 'booking@josruralcar.com, admin@josruralcars.com';
       if (emailResult && emailResult.sent) {
-        elEmailBanner.innerHTML = `✅ Booking confirmation emailed directly to <strong>${escapeHtml(targetEmail)}</strong>`;
+        elEmailBanner.innerHTML = `✅ Payment &amp; booking confirmation emailed to <strong>${escapeHtml(targetEmail)}</strong>`;
       } else {
-        elEmailBanner.innerHTML = `✉️ Booking logged for <strong>${escapeHtml(targetEmail)}</strong> &bull; Ref <strong>${escapeHtml(bookingRecord.ref)}</strong>`;
+        elEmailBanner.innerHTML = `✉️ Booking confirmed &amp; queued for <strong>${escapeHtml(targetEmail)}</strong> &bull; Ref <strong>${escapeHtml(bookingRecord.ref)}</strong>`;
       }
     }
 
@@ -2878,13 +2882,13 @@ const App = (() => {
     if (modal) modal.classList.add('show');
 
     if (emailResult && emailResult.sent) {
-      showToast(`Payment confirmed & booking emailed to ${emailResult.recipient || 'booking@josruralcar.com'}!`);
+      showToast(`Payment confirmed & emailed to ${emailResult.recipient || 'booking@josruralcar.com & admin@josruralcars.com'}!`);
       if (insertResult && insertResult.success) loadDashboardFromSupabase();
     } else if (insertResult && insertResult.success) {
-      showToast('Payment verified & booking saved! Forwarded to booking@josruralcar.com.');
+      showToast('Payment verified! Confirmation queued for booking@josruralcar.com & admin@josruralcars.com.');
       loadDashboardFromSupabase();
     } else {
-      showToast('Payment verified & booking confirmed for booking@josruralcar.com.');
+      showToast('Payment verified! Confirmation queued for booking@josruralcar.com & admin@josruralcars.com.');
     }
 
     return bookingRecord;
@@ -3027,7 +3031,9 @@ const App = (() => {
     }
 
     const methodSelect = document.getElementById('stripeTestMethodSelect');
-    const selectedLabel = (methodSelect && methodSelect.value) || 'Visa •••• 4242 (Stripe Test)';
+    const selectedLabel = (pending.paymentVia === 'payment_link')
+      ? `Payment Link (${(methodSelect && methodSelect.value) || 'Visa •••• 4242'})`
+      : ((methodSelect && methodSelect.value) || 'Visa •••• 4242 (Stripe Test)');
 
     let verified = { ok: true, paid: true };
     try {
@@ -3049,6 +3055,350 @@ const App = (() => {
     return { status: 'paid', booking: finalized };
   }
 
+  // Build fallback shareable Payment Link URL on client when running offline / file://
+  function buildClientPaymentLinkUrl(rec) {
+    const originBase = (typeof window !== 'undefined' && window.location && window.location.origin && window.location.origin !== 'null')
+      ? window.location.origin
+      : 'https://www.josruralcars.co.uk';
+    const params = new URLSearchParams();
+    params.set('pay_link', '1');
+    if (rec.ref) params.set('ref', rec.ref);
+    if (rec.amount) params.set('amount', Number(rec.amount).toFixed(2));
+    if (rec.vehicle) params.set('vehicle', rec.vehicle);
+    if (rec.pickup) params.set('pickup', rec.pickup);
+    if (rec.dropoff) params.set('dropoff', rec.dropoff);
+    if (rec.date) params.set('date', rec.date);
+    if (rec.time) params.set('time', rec.time);
+    if (rec.customer_name) params.set('name', rec.customer_name);
+    if (rec.customer_email) params.set('email', rec.customer_email);
+    if (rec.customer_phone) params.set('phone', rec.customer_phone);
+    return `${originBase}/?${params.toString()}#pay-link`;
+  }
+
+  async function requestPaymentLinkFromServer(rec) {
+    const originBase = (typeof window !== 'undefined' && window.location && window.location.origin && window.location.origin !== 'null')
+      ? window.location.origin
+      : 'https://www.josruralcars.co.uk';
+    try {
+      const resp = await fetch('/api/create-payment-link', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          bookingRef: rec.ref,
+          amountGbp: rec.amount,
+          vehicleName: rec.vehicle,
+          pickup: rec.pickup,
+          dropoff: rec.dropoff,
+          date: rec.date,
+          time: rec.time,
+          customerName: rec.customer_name,
+          customerEmail: rec.customer_email,
+          customerPhone: rec.customer_phone,
+          passengers: rec.passengers || 2,
+          origin: originBase
+        })
+      });
+      if (resp.ok) {
+        return await resp.json();
+      }
+    } catch (err) {
+      console.warn('Payment link API fallback used:', err?.message || err);
+    }
+    const fallbackUrl = buildClientPaymentLinkUrl(rec);
+    return {
+      ok: true,
+      configured: false,
+      paymentLinkUrl: fallbackUrl,
+      brandedLinkUrl: fallbackUrl,
+      bookingRef: rec.ref,
+      amountGbp: Number(rec.amount || 0)
+    };
+  }
+
+  function populateShareLinkButtons(url, rec, ids) {
+    const inputEl = document.getElementById(ids.input);
+    const wrapEl = document.getElementById(ids.wrap);
+    const openEl = document.getElementById(ids.open);
+    const waEl = document.getElementById(ids.wa);
+    const mailEl = document.getElementById(ids.email);
+
+    if (inputEl) inputEl.value = url;
+    if (wrapEl) wrapEl.style.display = 'block';
+    if (openEl) openEl.href = url;
+
+    const amtStr = formatGbp(rec.amount);
+    const msg = `Hello ${rec.customer_name || ''}, here is your secure Jo's Rural Cars payment link for booking ${rec.ref} (${rec.pickup} → ${rec.dropoff}, ${amtStr}): ${url}`;
+    if (waEl) waEl.href = `https://wa.me/?text=${encodeURIComponent(msg)}`;
+    if (mailEl) {
+      const to = rec.customer_email && rec.customer_email.includes('@') ? rec.customer_email : '';
+      const subject = `Jo's Rural Cars Payment Link — ${rec.ref} (${amtStr})`;
+      mailEl.href = `mailto:${encodeURIComponent(to)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(msg)}`;
+    }
+  }
+
+  // Step 4: Generate Shareable Payment Link for Current Booking
+  async function generateBookingPaymentLink() {
+    const btn = document.getElementById('btnGeneratePaymentLink');
+    const origText = btn ? btn.textContent : '🔗 Generate Shareable Payment Link';
+    if (btn) {
+      btn.disabled = true;
+      btn.textContent = '⏳ Creating Secure Payment Link...';
+    }
+
+    const ref = state.booking.bookingRef || ('#JR-' + Math.floor(1000 + Math.random() * 9000));
+    state.booking.bookingRef = ref;
+    const rec = buildCurrentBookingRecord(ref);
+    const data = await requestPaymentLinkFromServer(rec);
+
+    if (btn) {
+      btn.disabled = false;
+      btn.textContent = origText;
+    }
+
+    const finalUrl = data?.paymentLinkUrl || buildClientPaymentLinkUrl(rec);
+    populateShareLinkButtons(finalUrl, rec, {
+      input: 'bookingPaymentLinkUrl',
+      wrap: 'paymentLinkResultWrap',
+      open: 'btnOpenBookingPaymentLink',
+      wa: 'btnSharePaymentLinkWhatsApp',
+      email: 'btnSharePaymentLinkEmail'
+    });
+    showToast('🔗 Secure Payment Link ready! Copy or share via WhatsApp/Email.');
+    return finalUrl;
+  }
+
+  async function copyTextToClipboard(val, label = 'Payment link') {
+    if (!val) return;
+    try {
+      if (navigator?.clipboard?.writeText) {
+        await navigator.clipboard.writeText(val);
+        showToast(`📋 ${label} copied to clipboard!`);
+        return;
+      }
+    } catch (_) {}
+    showToast(`${label} ready to copy from the link field.`);
+  }
+
+  function copyBookingPaymentLink() {
+    const el = document.getElementById('bookingPaymentLinkUrl');
+    if (el) {
+      el.select?.();
+      copyTextToClipboard(el.value, 'Payment link');
+    }
+  }
+
+  function syncPayLinkButtonAmount() {
+    const amt = Number(document.getElementById('plAmount')?.value || 0);
+    const btnAmt = document.getElementById('plBtnAmountText');
+    const sumAmt = document.getElementById('plSummaryAmount');
+    const formatted = amt > 0 ? formatGbp(amt) : '£0.00';
+    if (btnAmt) btnAmt.textContent = formatted;
+    if (sumAmt) sumAmt.textContent = formatted;
+  }
+
+  function syncPayLinkView(prefill = null) {
+    const v = state.vehicles[state.booking.vehicleKey] || state.vehicles.sedan;
+    const pass = state.booking.passenger || {};
+    const refVal = (prefill && prefill.ref) || document.getElementById('plRef')?.value.trim() || state.booking.bookingRef || ('#JR-' + Math.floor(1000 + Math.random() * 9000));
+    const amtVal = (prefill && prefill.amount) || Number(document.getElementById('plAmount')?.value) || v.total || 123;
+    const nameVal = (prefill && prefill.name) || document.getElementById('plName')?.value.trim() || pass.fullName || (state.currentUser?.name) || '';
+    const emailVal = (prefill && prefill.email) || document.getElementById('plEmail')?.value.trim() || pass.email || (state.currentUser?.email) || '';
+    const phoneVal = (prefill && prefill.phone) || document.getElementById('plPhone')?.value.trim() || pass.phone || (state.currentUser?.phone) || '';
+    const pickupVal = (prefill && prefill.pickup) || document.getElementById('plPickup')?.value.trim() || state.booking.pickup || 'Biggleswade, Central Bedfordshire, SG18';
+    const dropoffVal = (prefill && prefill.dropoff) || document.getElementById('plDropoff')?.value.trim() || state.booking.dropoff || 'London Heathrow Terminal 5';
+    const dateVal = (prefill && prefill.date) || document.getElementById('plDate')?.value || state.booking.date || new Date().toISOString().split('T')[0];
+    const timeVal = (prefill && prefill.time) || document.getElementById('plTime')?.value || state.booking.time || '04:30';
+    const vehVal = (prefill && prefill.vehicle) || v.name || '4 Seater';
+
+    const setVal = (id, val) => { const el = document.getElementById(id); if (el && val !== undefined && val !== null) el.value = val; };
+    setVal('plRef', refVal);
+    setVal('plAmount', Number(amtVal).toFixed(2));
+    setVal('plName', nameVal);
+    setVal('plEmail', emailVal);
+    setVal('plPhone', phoneVal);
+    setVal('plPickup', pickupVal);
+    setVal('plDropoff', dropoffVal);
+    setVal('plDate', dateVal);
+    setVal('plTime', timeVal);
+    const vehSel = document.getElementById('plVehicle');
+    if (vehSel) {
+      const matchedOpt = Array.from(vehSel.options || []).find(o => vehVal.toLowerCase().includes(o.value.toLowerCase()));
+      if (matchedOpt) vehSel.value = matchedOpt.value;
+    }
+
+    const strip = document.getElementById('payLinkSummaryStrip');
+    const sRef = document.getElementById('plSummaryRef');
+    const sRoute = document.getElementById('plSummaryRoute');
+    if (strip) strip.style.display = 'flex';
+    if (sRef) sRef.textContent = refVal;
+    if (sRoute) sRoute.textContent = `${pickupVal.split(',')[0]} → ${dropoffVal.split(',')[0]}`;
+    syncPayLinkButtonAmount();
+  }
+
+  function readPayLinkFormRecord() {
+    const ref = (document.getElementById('plRef')?.value || '').trim() || ('#JR-' + Math.floor(1000 + Math.random() * 9000));
+    const amount = Number(document.getElementById('plAmount')?.value || 0);
+    return {
+      ref,
+      customer_name: (document.getElementById('plName')?.value || '').trim() || 'Online Customer',
+      customer_email: (document.getElementById('plEmail')?.value || '').trim(),
+      customer_phone: (document.getElementById('plPhone')?.value || '').trim() || 'Not provided',
+      pickup: (document.getElementById('plPickup')?.value || '').trim() || 'Central Bedfordshire',
+      dropoff: (document.getElementById('plDropoff')?.value || '').trim() || 'UK Airport Terminal',
+      date: (document.getElementById('plDate')?.value || '').trim() || new Date().toISOString().split('T')[0],
+      time: (document.getElementById('plTime')?.value || '').trim() || '04:30',
+      passengers: 2,
+      luggage: 2,
+      vehicle: (document.getElementById('plVehicle')?.value || '').trim() || '4 Seater',
+      amount: Number.isFinite(amount) && amount > 0 ? Number(amount.toFixed(2)) : 0,
+      status: 'Confirmed',
+      payment_status: 'Paid',
+      payment_method: 'Payment Link',
+      assigned_driver: 'To Be Assigned by Booking Desk',
+      active: true
+    };
+  }
+
+  async function generateStandalonePaymentLink() {
+    const rec = readPayLinkFormRecord();
+    if (!rec.amount || rec.amount <= 0) {
+      showToast('Please enter a valid fare amount (£) first.');
+      return null;
+    }
+    const btn = document.getElementById('btnCreateStandalonePayLink');
+    const orig = btn ? btn.textContent : '🔗 Generate Shareable Payment Link to Send';
+    if (btn) {
+      btn.disabled = true;
+      btn.textContent = '⏳ Generating Payment Link...';
+    }
+    const data = await requestPaymentLinkFromServer(rec);
+    if (btn) {
+      btn.disabled = false;
+      btn.textContent = orig;
+    }
+    const finalUrl = data?.paymentLinkUrl || buildClientPaymentLinkUrl(rec);
+    populateShareLinkButtons(finalUrl, rec, {
+      input: 'standalonePayLinkUrl',
+      wrap: 'standalonePayLinkResult',
+      open: 'btnStandaloneLinkOpen',
+      wa: 'btnStandaloneLinkWhatsApp',
+      email: 'btnStandaloneLinkEmail'
+    });
+    showToast('🔗 Shareable Payment Link created! Send it via WhatsApp or Email.');
+    return finalUrl;
+  }
+
+  function copyStandalonePaymentLink() {
+    const el = document.getElementById('standalonePayLinkUrl');
+    if (el) {
+      el.select?.();
+      copyTextToClipboard(el.value, 'Payment link');
+    }
+  }
+
+  // Customer pays directly through the Payment Link checkout page
+  async function submitPaymentLinkCheckout(e) {
+    if (e && typeof e.preventDefault === 'function') e.preventDefault();
+    const rec = readPayLinkFormRecord();
+    if (!rec.amount || rec.amount <= 0) {
+      showToast('Please enter a valid payment amount.');
+      return;
+    }
+
+    const btn = document.getElementById('btnPayLinkSubmit');
+    const origHtml = btn ? btn.innerHTML : '';
+    if (btn) {
+      btn.disabled = true;
+      btn.innerHTML = '<span>⏳ Opening Secure Payment Link Checkout...</span>';
+    }
+
+    try {
+      sessionStorage.setItem(STRIPE_PENDING_KEY, JSON.stringify({
+        bookingRecord: rec,
+        paymentVia: 'payment_link',
+        createdAt: Date.now()
+      }));
+    } catch (_) {}
+
+    let sessionData = null;
+    try {
+      const originBase = (typeof window !== 'undefined' && window.location && window.location.origin && window.location.origin !== 'null')
+        ? window.location.origin
+        : 'http://localhost:5173';
+      const resp = await fetch('/api/create-checkout-session', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          bookingRef: rec.ref,
+          amountGbp: rec.amount,
+          vehicleName: rec.vehicle,
+          pickup: rec.pickup,
+          dropoff: rec.dropoff,
+          date: rec.date,
+          time: rec.time,
+          customerEmail: rec.customer_email,
+          customerName: rec.customer_name,
+          customerPhone: rec.customer_phone,
+          passengers: rec.passengers,
+          paymentVia: 'payment_link',
+          origin: originBase
+        })
+      });
+      if (resp.ok) {
+        sessionData = await resp.json();
+      } else {
+        const errPayload = await resp.json().catch(() => ({}));
+        throw new Error(errPayload.error || `Payment checkout error (${resp.status})`);
+      }
+    } catch (err) {
+      if (typeof window !== 'undefined' && (!window.location || window.location.protocol === 'file:' || err.message.includes('Failed to fetch'))) {
+        sessionData = {
+          ok: true,
+          mode: 'local_test_sandbox',
+          configured: false,
+          sessionId: `cs_test_local_${rec.ref.replace(/[^A-Za-z0-9_-]/g, '')}_${Date.now()}`,
+          bookingRef: rec.ref
+        };
+      } else {
+        if (btn) {
+          btn.disabled = false;
+          btn.innerHTML = origHtml;
+        }
+        showToast(err.message || 'Could not start Payment Link checkout.');
+        return;
+      }
+    }
+
+    if (btn) {
+      btn.disabled = false;
+      btn.innerHTML = origHtml;
+    }
+
+    if (sessionData && sessionData.configured && sessionData.url) {
+      window.location.href = sessionData.url;
+      return;
+    }
+
+    // Open interactive Test Mode Simulator when STRIPE_SECRET_KEY is not configured yet
+    stripeRuntime.pendingSandbox = {
+      bookingRecord: rec,
+      paymentVia: 'payment_link',
+      sessionId: (sessionData && sessionData.sessionId) || `cs_test_local_${rec.ref.replace(/[^A-Za-z0-9_-]/g, '')}_${Date.now()}`
+    };
+
+    const amtEl = document.getElementById('stripeTestAmount');
+    const refEl = document.getElementById('stripeTestRef');
+    const routeEl = document.getElementById('stripeTestRoute');
+    const custEl = document.getElementById('stripeTestCustomer');
+    if (amtEl) amtEl.textContent = formatGbp(rec.amount);
+    if (refEl) refEl.textContent = `Payment Link Ref: ${rec.ref}`;
+    if (routeEl) routeEl.textContent = `${rec.pickup} → ${rec.dropoff}`;
+    if (custEl) custEl.textContent = `${rec.customer_name} (${rec.customer_email || 'No email'})`;
+
+    const sandboxModal = document.getElementById('modalStripeTestCheckout');
+    if (sandboxModal) sandboxModal.classList.add('show');
+  }
+
   // Handle redirect return from checkout.stripe.com (?stripe_status=success|cancelled&session_id=...)
   async function handleStripeCheckoutReturn() {
     if (typeof window === 'undefined' || !window.location) return false;
@@ -3056,22 +3406,24 @@ const App = (() => {
     const stripeStatus = params.get('stripe_status');
     const sessionId = params.get('session_id');
     const refParam = params.get('ref');
+    const viaParam = params.get('via') || '';
+    const isViaPayLink = viaParam === 'payment_link';
 
     if (!stripeStatus) return false;
 
     try {
-      window.history.replaceState(null, '', `${window.location.pathname}#payment`);
+      window.history.replaceState(null, '', `${window.location.pathname}#${isViaPayLink ? 'pay-link' : 'payment'}`);
     } catch (err) {}
 
     if (stripeStatus === 'cancelled') {
       try { sessionStorage.removeItem(STRIPE_PENDING_KEY); } catch (err) {}
-      navigateTo('payment');
+      navigateTo(isViaPayLink ? 'pay-link' : 'payment');
       showToast('Stripe Checkout was cancelled. You can resume payment anytime.');
       return 'cancelled';
     }
 
     if (stripeStatus === 'success' && sessionId) {
-      navigateTo('payment');
+      navigateTo(isViaPayLink ? 'pay-link' : 'payment');
       let verifyData = null;
       try {
         const resp = await fetch(`/api/verify-checkout-session?session_id=${encodeURIComponent(sessionId)}`);
@@ -3099,11 +3451,15 @@ const App = (() => {
         if (meta.vehicle) pendingRecord.vehicle = meta.vehicle;
         if (meta.customer_name) pendingRecord.customer_name = meta.customer_name;
         if (meta.customer_email) pendingRecord.customer_email = meta.customer_email;
+        if (meta.customer_phone) pendingRecord.customer_phone = meta.customer_phone;
         if (verifyData.amountTotalGbp) pendingRecord.amount = verifyData.amountTotalGbp;
       }
 
       try { sessionStorage.removeItem(STRIPE_PENDING_KEY); } catch (err) {}
-      await finalizeConfirmedBooking(pendingRecord, verifyData.paymentMethodLabel || 'Stripe Checkout');
+      const methodLabel = isViaPayLink || verifyData.metadata?.payment_via === 'payment_link'
+        ? `Stripe Payment Link (${verifyData.paymentMethodLabel || 'Card'})`
+        : (verifyData.paymentMethodLabel || 'Stripe Checkout');
+      await finalizeConfirmedBooking(pendingRecord, methodLabel);
       return 'paid';
     }
 
@@ -7597,11 +7953,27 @@ CREATE POLICY "Public Insert Payments" ON public.payments FOR INSERT WITH CHECK 
         }
       }, 400);
     }
-    // Apply inbound route prefill from any of the 7 UK regional marketing websites (?pickup=...&dropoff=...&vehicle=...)
+    // Apply inbound route prefill from any of the 7 UK regional marketing websites OR shared Payment Link (?pay_link=1&...)
     let inboundVehicle = null;
+    let inboundPayLinkData = null;
     try {
       if (typeof URLSearchParams !== 'undefined' && window.location && window.location.search) {
         const inbound = new URLSearchParams(window.location.search);
+        if (inbound.get('pay_link') === '1') {
+          inboundPayLinkData = {
+            ref: inbound.get('ref')?.trim() || '',
+            amount: Number(inbound.get('amount') || 0) || null,
+            vehicle: inbound.get('vehicle')?.trim() || '',
+            pickup: inbound.get('pickup')?.trim() || '',
+            dropoff: inbound.get('dropoff')?.trim() || '',
+            date: inbound.get('date')?.trim() || '',
+            time: inbound.get('time')?.trim() || '',
+            name: inbound.get('name')?.trim() || '',
+            email: inbound.get('email')?.trim() || '',
+            phone: inbound.get('phone')?.trim() || ''
+          };
+          initialHash = 'pay-link';
+        }
         const qPickup = inbound.get('pickup')?.trim();
         const qDropoff = inbound.get('dropoff')?.trim();
         const qPassengers = inbound.get('passengers')?.trim();
@@ -7643,6 +8015,9 @@ CREATE POLICY "Public Insert Payments" ON public.payments FOR INSERT WITH CHECK 
     recalculateDynamicFares(state.booking.pickup, state.booking.dropoff);
     if (inboundVehicle) {
       selectVehicle(inboundVehicle);
+    }
+    if (inboundPayLinkData) {
+      syncPayLinkView(inboundPayLinkData);
     }
     updateBookingModeAndCallUI();
     updateUserUI();
@@ -7695,6 +8070,13 @@ CREATE POLICY "Public Insert Payments" ON public.payments FOR INSERT WITH CHECK 
     toggleRequestChip,
     handlePassengerSubmit,
     handlePaymentSubmit,
+    generateBookingPaymentLink,
+    copyBookingPaymentLink,
+    syncPayLinkView,
+    syncPayLinkButtonAmount,
+    generateStandalonePaymentLink,
+    copyStandalonePaymentLink,
+    submitPaymentLinkCheckout,
     closeSuccessModal,
     goToDashboardAfterBooking,
     rebookTrip,

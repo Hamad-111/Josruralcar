@@ -38,6 +38,7 @@ export default async function handler(req, res) {
     const customerName = String(body.customerName || '').trim();
     const customerPhone = String(body.customerPhone || '').trim();
     const passengers = String(body.passengers || '2');
+    const paymentVia = String(body.paymentVia || 'web_checkout').trim();
     const amountPence = Math.round(amountGbp * 100);
     const baseUrl = resolveBaseUrl(req, body.origin);
 
@@ -67,20 +68,22 @@ export default async function handler(req, res) {
       allow_promotion_codes: 'false',
       submit_type: 'auto',
       'saved_payment_method_options[payment_method_save]': 'enabled',
-      integration_identifier: 'hosted_web_0001',
+      integration_identifier: 'jos_rural_cars_web_xkrpmqtn',
       origin_context: 'web',
       client_reference_id: bookingRef,
       ...(customerEmail && customerEmail.includes('@') ? { customer_email: customerEmail } : {}),
       'metadata[booking_ref]': bookingRef,
+      'metadata[payment_via]': paymentVia.slice(0, 60),
       'metadata[pickup]': pickup.slice(0, 450),
       'metadata[dropoff]': dropoff.slice(0, 450),
       'metadata[date]': date.slice(0, 100),
       'metadata[time]': time.slice(0, 50),
       'metadata[vehicle]': vehicleName.slice(0, 200),
       'metadata[customer_name]': customerName.slice(0, 200),
+      'metadata[customer_email]': customerEmail.slice(0, 200),
       'metadata[customer_phone]': customerPhone.slice(0, 60),
       'metadata[passengers]': passengers.slice(0, 40),
-      success_url: `${baseUrl}/?stripe_status=success&session_id={CHECKOUT_SESSION_ID}&ref=${refEncoded}#payment`,
+      success_url: `${baseUrl}/?stripe_status=success&session_id={CHECKOUT_SESSION_ID}&ref=${refEncoded}&via=${encodeURIComponent(paymentVia)}#payment`,
       cancel_url: `${baseUrl}/?stripe_status=cancelled&ref=${refEncoded}#payment`,
       'line_items[0][quantity]': '1',
       'line_items[0][price_data][currency]': 'gbp',

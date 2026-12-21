@@ -4,6 +4,7 @@ import createCheckoutSessionHandler from './api/create-checkout-session.js';
 import verifyCheckoutSessionHandler from './api/verify-checkout-session.js';
 import webhookHandler from './api/webhook.js';
 import sendBookingEmailHandler from './api/send-booking-email.js';
+import createPaymentLinkHandler from './api/create-payment-link.js';
 
 function createStripeDevMiddlewarePlugin() {
   return {
@@ -14,6 +15,8 @@ function createStripeDevMiddlewarePlugin() {
         'STRIPE_SECRET_KEY',
         'VITE_STRIPE_PUBLISHABLE_KEY',
         'STRIPE_WEBHOOK_SECRET',
+        'BOOKING_EMAIL',
+        'ADMIN_EMAIL',
         'ADMIN_BOOKING_EMAIL',
         'GMAIL_USER',
         'GMAIL_APP_PASSWORD',
@@ -43,6 +46,9 @@ function createStripeDevMiddlewarePlugin() {
       });
       server.middlewares.use('/api/send-booking-email', (req, res) => {
         sendBookingEmailHandler(req, res);
+      });
+      server.middlewares.use('/api/create-payment-link', (req, res) => {
+        createPaymentLinkHandler(req, res);
       });
     }
   };

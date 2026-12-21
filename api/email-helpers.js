@@ -1,13 +1,17 @@
 /**
  * Booking Email Confirmation Helpers for Jo's Rural Cars.
- * Sends formatted booking confirmation emails to booking@josruralcar.com via SMTP
- * (Microsoft 365 / Hostinger / Gmail SMTP) with optional Resend API fallback.
+ * Sends formatted booking confirmation emails to BOTH booking@josruralcar.com
+ * and admin@josruralcars.com via SMTP (Microsoft 365 / Hostinger / Gmail)
+ * with optional Resend API fallback.
  */
 import nodemailer from 'nodemailer';
 
-export const DEFAULT_ADMIN_BOOKING_EMAIL = 'booking@josruralcar.com';
+export const DEFAULT_BOOKING_EMAIL = 'booking@josruralcar.com';
+export const DEFAULT_ADMIN_EMAIL = 'admin@josruralcars.com';
+export const DEFAULT_ADMIN_BOOKING_EMAIL = DEFAULT_BOOKING_EMAIL;
 export const DEPARTMENT_EMAILS = {
   booking: 'booking@josruralcar.com',
+  admin: 'admin@josruralcars.com',
   info: 'info@josruralcar.com',
   accounts: 'accounts@josruralcar.com',
   complaint: 'complaint@josruralcar.com'
@@ -24,13 +28,41 @@ export function escapeHtml(value) {
     .replace(/'/g, '&#39;');
 }
 
+export function getBookingNotificationRecipients(env = process.env) {
+  const rawList = [];
+  const pushEmails = (val) => {
+    String(val || '')
+      .split(/[,;\s]+/)
+      .map(s => s.trim())
+      .filter(s => s && s.includes('@'))
+      .forEach(s => rawList.push(s));
+  };
+
+  pushEmails(env.BOOKING_EMAIL || DEFAULT_BOOKING_EMAIL);
+  pushEmails(env.ADMIN_EMAIL || DEFAULT_ADMIN_EMAIL);
+  if (env.ADMIN_BOOKING_EMAIL) {
+    pushEmails(env.ADMIN_BOOKING_EMAIL);
+  }
+
+  const seen = new Set();
+  const deduped = [];
+  for (const addr of rawList) {
+    const key = addr.toLowerCase();
+    if (!seen.has(key)) {
+      seen.add(key);
+      deduped.push(addr);
+    }
+  }
+  return deduped.length > 0 ? deduped : [DEFAULT_BOOKING_EMAIL, DEFAULT_ADMIN_EMAIL];
+}
+
 export function getAdminBookingEmail(env = process.env) {
-  const configured = String(env.BOOKING_EMAIL || env.ADMIN_BOOKING_EMAIL || '').trim();
-  return configured || DEFAULT_ADMIN_BOOKING_EMAIL;
+  return getBookingNotificationRecipients(env).join(', ');
 }
 
 export function getEmailConfig(env = process.env) {
-  const adminTo = getAdminBookingEmail(env);
+  const recipients = getBookingNotificationRecipients(env);
+  const adminTo = recipients.join(', ');
   const gmailUser = String(env.GMAIL_USER || env.SMTP_USER || '').trim();
   const smtpHost = String(env.SMTP_HOST || 'smtp.gmail.com').trim();
   const smtpPort = Number(env.SMTP_PORT || 465);
@@ -38,7 +70,7 @@ export function getEmailConfig(env = process.env) {
   // Strip spaces only for Google's 16-char App Password format on smtp.gmail.com
   const gmailPass = smtpHost.toLowerCase().includes('gmail.com') ? rawPass.replace(/\s+/g, '') : rawPass;
   const resendApiKey = String(env.RESEND_API_KEY || '').trim();
-  const fromEmail = String(env.EMAIL_FROM || gmailUser || adminTo).trim();
+  const fromEmail = String(env.EMAIL_FROM || gmailUser || recipients[0] || DEFAULT_BOOKING_EMAIL).trim();
 
   const isPlaceholder = (v) =>
     !v || v.includes('your_') || v.includes('app_password_here') || v.includes('example.com');
@@ -47,6 +79,7 @@ export function getEmailConfig(env = process.env) {
     return {
       provider: 'gmail_smtp',
       configured: true,
+      recipients,
       adminTo,
       fromEmail,
       gmailUser,
@@ -60,6 +93,7 @@ export function getEmailConfig(env = process.env) {
     return {
       provider: 'resend',
       configured: true,
+      recipients,
       adminTo,
       fromEmail,
       resendApiKey
@@ -69,6 +103,7 @@ export function getEmailConfig(env = process.env) {
   return {
     provider: 'unconfigured',
     configured: false,
+    recipients,
     adminTo,
     fromEmail
   };
@@ -222,6 +257,7 @@ export async function sendBookingConfirmationEmail(rawBooking, deps = {}) {
       configured: cfg.configured,
       provider: cfg.provider,
       recipient: cfg.adminTo,
+      recipients: cfg.recipients,
       bookingRef: booking.ref
     };
   }
@@ -233,8 +269,9 @@ export async function sendBookingConfirmationEmail(rawBooking, deps = {}) {
       configured: false,
       provider: 'unconfigured',
       recipient: cfg.adminTo,
+      recipients: cfg.recipients,
       bookingRef: booking.ref,
-      reason: 'Set SMTP_HOST, SMTP_PORT, SMTP_USER and SMTP_PASS (or GMAIL_USER / GMAIL_APP_PASSWORD or RESEND_API_KEY) in Vercel Environment Variables to enable live email delivery to booking@josruralcar.com.'
+      reason: 'Set SMTP_HOST, SMTP_PORT, SMTP_USER and SMTP_PASS (or GMAIL_USER / GMAIL_APP_PASSWORD or RESEND_API_KEY) in Vercel Environment Variables to enable live email delivery to booking@josruralcar.com and admin@josruralcars.com.'
     };
   }
 
@@ -271,6 +308,7 @@ export async function sendBookingConfirmationEmail(rawBooking, deps = {}) {
       configured: true,
       provider: 'gmail_smtp',
       recipient: cfg.adminTo,
+      recipients: cfg.recipients,
       bookingRef: booking.ref,
       messageId: info?.messageId || null
     };
@@ -286,7 +324,7 @@ export async function sendBookingConfirmationEmail(rawBooking, deps = {}) {
     },
     body: JSON.stringify({
       from: `Jo's Rural Cars Bookings <${cfg.fromEmail}>`,
-      to: [cfg.adminTo],
+      to: cfg.recipients,
       reply_to: replyTo,
       subject,
       text,
@@ -305,6 +343,7 @@ export async function sendBookingConfirmationEmail(rawBooking, deps = {}) {
     configured: true,
     provider: 'resend',
     recipient: cfg.adminTo,
+    recipients: cfg.recipients,
     bookingRef: booking.ref,
     messageId: payload?.id || null
   };

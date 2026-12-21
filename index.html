@@ -356,6 +356,7 @@
       <nav class="main-nav" aria-label="Main Navigation">
         <a href="#home" class="nav-link active" data-page="home" id="navHome">Home</a>
         <a href="#airports" class="nav-link" data-page="airports" id="navAirports">Airports</a>
+        <a href="#pay-link" class="nav-link" data-page="pay-link" id="navPayLink">Pay by Link</a>
         <a href="#dashboard" class="nav-link" data-page="dashboard" id="navDashboard">My Bookings</a>
         <a href="#contact" class="nav-link" data-page="contact" id="navContact">Contact</a>
       </nav>
@@ -409,6 +410,7 @@
     <div class="mobile-drawer" id="mobileDrawer">
       <a href="#home" class="mobile-link" data-page="home">Home</a>
       <a href="#airports" class="mobile-link" data-page="airports">Airports</a>
+      <a href="#pay-link" class="mobile-link" data-page="pay-link">🔗 Pay by Link</a>
       <a href="#dashboard" class="mobile-link" data-page="dashboard">📅 My Bookings</a>
       <a href="#contact" class="mobile-link" data-page="contact">Contact Us</a>
       <a href="tel:+441767601601" class="mobile-link">📞 Landline 1: 01767 601-601</a>
@@ -3371,8 +3373,8 @@
                 <div class="stripe-hosted-callout">
                   <span class="stripe-hosted-icon">✉️</span>
                   <div>
-                    <strong>Secure Payment &amp; Instant Booking Email</strong>
-                    <p>You will be redirected cleanly to Stripe's encrypted checkout to pay by card, Apple Pay, or Google Pay. Immediately after payment, your booking confirmation is emailed directly to <a href="mailto:booking@josruralcar.com"><strong>booking@josruralcar.com</strong></a>.</p>
+                    <strong>Secure Payment &amp; Instant Booking + Admin Email</strong>
+                    <p>Pay directly via Stripe Checkout or generate a shareable Payment Link below. Immediately after payment, confirmation is automatically emailed to <a href="mailto:booking@josruralcar.com"><strong>booking@josruralcar.com</strong></a> and <a href="mailto:admin@josruralcars.com"><strong>admin@josruralcars.com</strong></a>.</p>
                   </div>
                 </div>
 
@@ -3408,6 +3410,35 @@
                 <p class="payment-disclaimer text-center">No card details touch or are stored on our servers. Processed
                   securely by Stripe.</p>
               </form>
+
+              <!-- Customer Shareable Payment Link Option -->
+              <div class="payment-link-box" id="paymentLinkBox">
+                <div class="payment-link-header">
+                  <div>
+                    <span class="payment-link-badge">🔗 PAY VIA PAYMENT LINK</span>
+                    <h4>Want to Pay or Send Payment Through a Link?</h4>
+                    <p>Generate a secure payment link for this booking to pay from another device or send via WhatsApp / Email to a payer. Once paid, confirmation emails are automatically sent to <strong>booking@josruralcar.com</strong> and <strong>admin@josruralcars.com</strong>.</p>
+                  </div>
+                </div>
+                <button type="button" class="btn btn-gold btn-lg btn-block" id="btnGeneratePaymentLink"
+                  onclick="App.generateBookingPaymentLink()">
+                  🔗 Generate Shareable Payment Link
+                </button>
+
+                <div class="payment-link-result" id="paymentLinkResultWrap" style="display: none;">
+                  <label for="bookingPaymentLinkUrl" class="form-label" style="margin-bottom: 6px;">YOUR SECURE PAYMENT LINK</label>
+                  <div class="payment-link-input-row">
+                    <input type="text" id="bookingPaymentLinkUrl" class="form-control" readonly aria-label="Generated Payment Link URL" />
+                    <button type="button" class="btn btn-navy btn-sm" onclick="App.copyBookingPaymentLink()">📋 Copy</button>
+                  </div>
+                  <div class="payment-link-actions-row">
+                    <a href="#pay-link" id="btnOpenBookingPaymentLink" class="btn btn-primary btn-sm" target="_blank" rel="noopener noreferrer">💳 Open &amp; Pay Link</a>
+                    <a href="https://wa.me/" id="btnSharePaymentLinkWhatsApp" class="btn btn-outline btn-sm" target="_blank" rel="noopener noreferrer">💬 Send on WhatsApp</a>
+                    <a href="mailto:" id="btnSharePaymentLinkEmail" class="btn btn-outline btn-sm">✉️ Email Link</a>
+                  </div>
+                  <p class="payment-link-note">✅ Paying through this link automatically notifies <strong>booking@josruralcar.com</strong> &amp; <strong>admin@josruralcars.com</strong>.</p>
+                </div>
+              </div>
             </div>
           </div>
 
@@ -3458,6 +3489,133 @@
                   601-601</a>
                 <a href="tel:+441462677677" class="btn btn-outline btn-sm btn-block">📞 01462 677-677</a>
               </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================== -->
+    <!-- VIEW 4B: DEDICATED PAY-BY-PAYMENT-LINK PAGE    -->
+    <!-- ============================================== -->
+    <section id="viewPayLink" class="app-view">
+      <div class="container view-container" style="max-width: 820px;">
+        <div class="paylink-hero-banner">
+          <span class="payment-link-badge">🔗 SECURE PAYMENT LINK CHECKOUT</span>
+          <h1>Pay Your Booking via Payment Link</h1>
+          <p>Review your journey details below and pay securely online, or generate a shareable payment link to send to a passenger or corporate payer. Once paid, confirmation is automatically emailed to <strong>booking@josruralcar.com</strong> and <strong>admin@josruralcars.com</strong>.</p>
+        </div>
+
+        <div class="paylink-view-card">
+          <div class="paylink-summary-strip" id="payLinkSummaryStrip" style="display: none;">
+            <div>
+              <span class="label-tiny">BOOKING REFERENCE</span>
+              <strong id="plSummaryRef">#JR-LINK</strong>
+            </div>
+            <div>
+              <span class="label-tiny">ROUTE</span>
+              <strong id="plSummaryRoute">Biggleswade → London Heathrow</strong>
+            </div>
+            <div class="text-right">
+              <span class="label-tiny">AMOUNT DUE</span>
+              <strong class="paylink-amount-highlight" id="plSummaryAmount">£123.00</strong>
+            </div>
+          </div>
+
+          <form id="payLinkForm" onsubmit="App.submitPaymentLinkCheckout(event)">
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="plRef" class="form-label">Booking Reference</label>
+                <input type="text" id="plRef" class="form-control" placeholder="#JR-2026" required />
+              </div>
+              <div class="form-group">
+                <label for="plAmount" class="form-label">Fare Amount (£ GBP) *</label>
+                <input type="number" id="plAmount" class="form-control" step="0.01" min="1" placeholder="123.00" oninput="App.syncPayLinkButtonAmount()" required />
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="plName" class="form-label">Passenger / Payer Full Name *</label>
+                <input type="text" id="plName" class="form-control" placeholder="Full Name" required />
+              </div>
+              <div class="form-group">
+                <label for="plEmail" class="form-label">Email Address (for Receipt) *</label>
+                <input type="email" id="plEmail" class="form-control" placeholder="customer@example.com" required />
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="plPhone" class="form-label">Mobile / Contact Number *</label>
+                <input type="tel" id="plPhone" class="form-control" placeholder="+44 7700 900000" required />
+              </div>
+              <div class="form-group">
+                <label for="plVehicle" class="form-label">Vehicle Type</label>
+                <select id="plVehicle" class="form-control">
+                  <option value="4 Seater">4 Seater</option>
+                  <option value="Estate Car">Estate Car</option>
+                  <option value="6 Seater">6 Seater</option>
+                  <option value="8 Seater">8 Seater</option>
+                  <option value="Executive 4 Seater">Executive 4 Seater</option>
+                  <option value="Executive Estate Car">Executive Estate Car</option>
+                  <option value="Executive 6 Seater">Executive 6 Seater</option>
+                  <option value="Executive 8 Seater">Executive 8 Seater</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="plPickup" class="form-label">Pickup Location *</label>
+                <input type="text" id="plPickup" class="form-control" placeholder="e.g. Biggleswade, SG18" required />
+              </div>
+              <div class="form-group">
+                <label for="plDropoff" class="form-label">Drop-off Destination *</label>
+                <input type="text" id="plDropoff" class="form-control" placeholder="e.g. London Heathrow Terminal 5" required />
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="plDate" class="form-label">Journey Date</label>
+                <input type="date" id="plDate" class="form-control" />
+              </div>
+              <div class="form-group">
+                <label for="plTime" class="form-label">Pickup Time</label>
+                <input type="time" id="plTime" class="form-control" value="04:30" />
+              </div>
+            </div>
+
+            <div class="booking-email-confirm-banner" style="margin-top: 8px;">
+              <div class="bec-icon">✉️</div>
+              <div class="bec-content">
+                <strong>Automatic Dual Email Confirmation</strong>
+                <p>As soon as your payment goes through, full payment &amp; booking confirmation is automatically emailed to <strong>booking@josruralcar.com</strong> and <strong>admin@josruralcars.com</strong>.</p>
+              </div>
+            </div>
+
+            <div class="paylink-cta-stack">
+              <button type="submit" class="btn btn-stripe btn-xl btn-block" id="btnPayLinkSubmit">
+                <span>💳 Pay <strong id="plBtnAmountText">£123.00</strong> Securely via Payment Link</span>
+              </button>
+              <button type="button" class="btn btn-gold btn-lg btn-block" id="btnCreateStandalonePayLink"
+                onclick="App.generateStandalonePaymentLink()">
+                🔗 Generate Shareable Payment Link to Send
+              </button>
+            </div>
+          </form>
+
+          <div class="payment-link-result" id="standalonePayLinkResult" style="display: none; margin-top: 18px;">
+            <label for="standalonePayLinkUrl" class="form-label" style="margin-bottom: 6px;">SHAREABLE PAYMENT LINK READY</label>
+            <div class="payment-link-input-row">
+              <input type="text" id="standalonePayLinkUrl" class="form-control" readonly aria-label="Shareable Payment Link URL" />
+              <button type="button" class="btn btn-navy btn-sm" onclick="App.copyStandalonePaymentLink()">📋 Copy</button>
+            </div>
+            <div class="payment-link-actions-row">
+              <a href="https://wa.me/" id="btnStandaloneLinkWhatsApp" class="btn btn-outline btn-sm" target="_blank" rel="noopener noreferrer">💬 Send via WhatsApp</a>
+              <a href="mailto:" id="btnStandaloneLinkEmail" class="btn btn-outline btn-sm">✉️ Send via Email</a>
+              <a href="#pay-link" id="btnStandaloneLinkOpen" class="btn btn-primary btn-sm" target="_blank" rel="noopener noreferrer">🔗 Open Link</a>
             </div>
           </div>
         </div>
@@ -4581,6 +4739,9 @@
                 <a href="https://wa.me/447426885604" target="_blank" rel="noopener noreferrer" class="quick-btn">
                   <span>💬</span> WhatsApp: +44 7426 885604
                 </a>
+                <button type="button" class="quick-btn" onclick="App.navigateTo('pay-link')">
+                  <span>🔗</span> Pay via Payment Link
+                </button>
                 <button type="button" class="quick-btn" onclick="App.navigateTo('select-vehicle')">
                   <span>📋</span> Get a Quote
                 </button>
@@ -5000,6 +5161,7 @@
                     <input type="text" id="adminBookingSearch" class="form-control form-control-sm"
                       placeholder="🔍 Search by Ref, passenger, route..." oninput="App.searchAdminBookings(this.value)"
                       style="min-width: 240px;" />
+                    <button type="button" class="btn btn-gold btn-sm" onclick="App.navigateTo('pay-link')">🔗 Send Payment Link</button>
                     <button type="button" class="btn btn-navy btn-sm" onclick="App.openManualBookingModal()">+ New
                       Dispatch</button>
                   </div>
@@ -5040,6 +5202,7 @@
                       outstanding balances.</p>
                   </div>
                   <div class="admin-search-wrap">
+                    <button type="button" class="btn btn-gold btn-sm" onclick="App.navigateTo('pay-link')">🔗 Create Payment Link</button>
                     <button type="button" class="btn btn-outline btn-sm" onclick="App.exportAdminDatabase()">📥 Export
                       Ledger</button>
                   </div>
@@ -5484,12 +5647,12 @@
       <div class="modal-header-success">
         <div class="modal-check-circle">✓</div>
         <h3 class="modal-title">Booking Confirmed!</h3>
-        <p class="modal-subtitle">Payment received &amp; booking details sent to booking@josruralcar.com.</p>
+        <p class="modal-subtitle">Payment received &amp; emailed to booking@josruralcar.com &amp; admin@josruralcars.com.</p>
       </div>
 
       <div class="modal-body">
         <div class="modal-email-status-banner" id="modalEmailStatusBanner">
-          ✉️ Booking confirmation emailed directly to <strong>booking@josruralcar.com</strong>
+          ✉️ Booking confirmation emailed to <strong>booking@josruralcar.com</strong> &amp; <strong>admin@josruralcars.com</strong>
         </div>
         <div class="receipt-box">
           <div class="receipt-row">
@@ -5521,7 +5684,7 @@
             <strong id="modalTotalPrice">£123.00</strong>
           </div>
         </div>
-        <p class="receipt-notice">Your confirmed booking has been forwarded to our booking desk at <a href="mailto:booking@josruralcar.com" style="color: var(--color-primary); font-weight: 600;">booking@josruralcar.com</a>. For receipts or billing queries email <a href="mailto:accounts@josruralcar.com" style="color: var(--color-primary); font-weight: 600;">accounts@josruralcar.com</a>, or call <strong>01767 601-601</strong> / <strong>01462 677-677</strong>.</p>
+        <p class="receipt-notice">Your confirmed booking has been forwarded automatically to <a href="mailto:booking@josruralcar.com" style="color: var(--color-primary); font-weight: 600;">booking@josruralcar.com</a> and <a href="mailto:admin@josruralcars.com" style="color: var(--color-primary); font-weight: 600;">admin@josruralcars.com</a>. For receipts or billing queries email <a href="mailto:accounts@josruralcar.com" style="color: var(--color-primary); font-weight: 600;">accounts@josruralcar.com</a>, or call <strong>01767 601-601</strong> / <strong>01462 677-677</strong>.</p>
       </div>
 
       <div class="modal-footer">
@@ -6694,6 +6857,7 @@
         <ul class="footer-links">
           <li><a href="#home" onclick="App.navigateTo('home')">About Us</a></li>
           <li><a href="#airports" onclick="App.navigateTo('airports')">Airport Terminals</a></li>
+          <li><a href="#pay-link" onclick="App.navigateTo('pay-link')">Pay via Payment Link</a></li>
           <li><a href="#dashboard" onclick="App.navigateTo('dashboard')">Customer Dashboard</a></li>
           <li><a href="#contact" onclick="App.navigateTo('contact')">FAQs & Support</a></li>
           <li><a href="#contact" onclick="App.navigateTo('contact')">Terms & Conditions</a></li>

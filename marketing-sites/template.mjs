@@ -931,6 +931,7 @@ ${jsonLd}
           <li><a href="${escapeHtml(mainPrimary)}/" target="_blank" rel="noopener noreferrer">josruralcars.co.uk — UK Booking Engine</a></li>
           <li><a href="${escapeHtml(mainSecondary)}/" target="_blank" rel="noopener noreferrer">josruralcars.com — Official Global Site</a></li>
           <li><a href="${escapeHtml(mainPrimary)}/#airports" target="_blank" rel="noopener noreferrer">All UK &amp; City Airport Guides (incl. London City LCY)</a></li>
+          <li><a href="${escapeHtml(mainPrimary)}/#pay-link" target="_blank" rel="noopener noreferrer">🔗 Pay Booking via Payment Link</a></li>
           <li><a href="${escapeHtml(mainPrimary)}/#central-beds-corridors" target="_blank" rel="noopener noreferrer">Central Bedfordshire Coverage</a></li>
         </ul>
       </div>
