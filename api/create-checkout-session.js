@@ -29,12 +29,15 @@ export default async function handler(req, res) {
     }
 
     const bookingRef = String(body.bookingRef || `#JR-${Math.floor(1000 + Math.random() * 9000)}`);
-    const vehicleName = String(body.vehicleName || 'Executive Chauffeur Transfer');
-    const pickup = String(body.pickup || 'Gloucestershire');
+    const vehicleName = String(body.vehicleName || 'Standard 4 Seater');
+    const pickup = String(body.pickup || 'Central Bedfordshire');
     const dropoff = String(body.dropoff || 'UK Airport Terminal');
     const date = String(body.date || '');
     const time = String(body.time || '');
     const customerEmail = String(body.customerEmail || '').trim();
+    const customerName = String(body.customerName || '').trim();
+    const customerPhone = String(body.customerPhone || '').trim();
+    const passengers = String(body.passengers || '2');
     const amountPence = Math.round(amountGbp * 100);
     const baseUrl = resolveBaseUrl(req, body.origin);
 
@@ -66,6 +69,17 @@ export default async function handler(req, res) {
       'saved_payment_method_options[payment_method_save]': 'enabled',
       integration_identifier: 'hosted_web_0001',
       origin_context: 'web',
+      client_reference_id: bookingRef,
+      ...(customerEmail && customerEmail.includes('@') ? { customer_email: customerEmail } : {}),
+      'metadata[booking_ref]': bookingRef,
+      'metadata[pickup]': pickup.slice(0, 450),
+      'metadata[dropoff]': dropoff.slice(0, 450),
+      'metadata[date]': date.slice(0, 100),
+      'metadata[time]': time.slice(0, 50),
+      'metadata[vehicle]': vehicleName.slice(0, 200),
+      'metadata[customer_name]': customerName.slice(0, 200),
+      'metadata[customer_phone]': customerPhone.slice(0, 60),
+      'metadata[passengers]': passengers.slice(0, 40),
       success_url: `${baseUrl}/?stripe_status=success&session_id={CHECKOUT_SESSION_ID}&ref=${refEncoded}#payment`,
       cancel_url: `${baseUrl}/?stripe_status=cancelled&ref=${refEncoded}#payment`,
       'line_items[0][quantity]': '1',

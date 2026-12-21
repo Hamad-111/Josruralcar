@@ -80,7 +80,13 @@ export function renderJsonLd(site, domainUrl, domainsConfig) {
         image: `${origin}/${site.heroImage.replace(/^\.\//, '')}`,
         description: site.metaDescription,
         telephone: site.environment.primaryPhone.href.replace('tel:', '').replace('+44', '+44 '),
-        email: BRAND_CONTACT.email,
+        email: BRAND_CONTACT.emails?.info || BRAND_CONTACT.email,
+        contactPoint: [
+          { '@type': 'ContactPoint', contactType: 'reservations', email: BRAND_CONTACT.emails.booking, telephone: '+44 1767 601-601', areaServed: 'GB' },
+          { '@type': 'ContactPoint', contactType: 'customer service', email: BRAND_CONTACT.emails.info, telephone: '+44 1462 677-677', areaServed: 'GB' },
+          { '@type': 'ContactPoint', contactType: 'billing support', email: BRAND_CONTACT.emails.accounts, areaServed: 'GB' },
+          { '@type': 'ContactPoint', contactType: 'complaints', email: BRAND_CONTACT.emails.complaint, areaServed: 'GB' }
+        ],
         priceRange: '££',
         currenciesAccepted: 'GBP',
         paymentAccepted: 'Cash, Credit Card, Debit Card, Apple Pay, Stripe',
@@ -866,6 +872,12 @@ ${jsonLd}
           <a href="${BRAND_CONTACT.whatsappHref}" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-block">
             💬 WhatsApp: ${BRAND_CONTACT.whatsappDisplay}
           </a>
+          <div class="authority-emails-list" aria-label="Department email addresses">
+            <a href="mailto:${BRAND_CONTACT.emails.booking}">🚕 <strong>Bookings:</strong> ${BRAND_CONTACT.emails.booking}</a>
+            <a href="mailto:${BRAND_CONTACT.emails.info}">ℹ️ <strong>Info:</strong> ${BRAND_CONTACT.emails.info}</a>
+            <a href="mailto:${BRAND_CONTACT.emails.accounts}">🧾 <strong>Accounts:</strong> ${BRAND_CONTACT.emails.accounts}</a>
+            <a href="mailto:${BRAND_CONTACT.emails.complaint}">📝 <strong>Complaints:</strong> ${BRAND_CONTACT.emails.complaint}</a>
+          </div>
         </div>
       </div>
     </section>
@@ -936,7 +948,10 @@ ${jsonLd}
           <li><a href="${BRAND_CONTACT.landline1Href}">📞 ${BRAND_CONTACT.landline1Display}</a></li>
           <li><a href="${BRAND_CONTACT.landline2Href}">📞 ${BRAND_CONTACT.landline2Display}</a></li>
           <li><a href="${BRAND_CONTACT.whatsappHref}" target="_blank" rel="noopener noreferrer">💬 ${BRAND_CONTACT.whatsappDisplay}</a></li>
-          <li><a href="mailto:${BRAND_CONTACT.email}">✉️ ${BRAND_CONTACT.email}</a></li>
+          <li><a href="mailto:${BRAND_CONTACT.emails.booking}">🚕 Bookings: ${BRAND_CONTACT.emails.booking}</a></li>
+          <li><a href="mailto:${BRAND_CONTACT.emails.info}">ℹ️ Info: ${BRAND_CONTACT.emails.info}</a></li>
+          <li><a href="mailto:${BRAND_CONTACT.emails.accounts}">🧾 Accounts: ${BRAND_CONTACT.emails.accounts}</a></li>
+          <li><a href="mailto:${BRAND_CONTACT.emails.complaint}">📝 Complaints: ${BRAND_CONTACT.emails.complaint}</a></li>
         </ul>
       </div>
     </div>
@@ -1659,6 +1674,9 @@ a { color: inherit; }
 .authority-phones-card h3 { margin: 0 0 12px; font-family: 'Fraunces', Georgia, serif; color: #fde68a; }
 .big-phone { display: block; font-size: 1.38rem; font-weight: 800; color: #fff; text-decoration: none; margin-top: 8px; }
 .big-phone-sub { display: block; font-size: 0.8rem; color: rgba(255, 255, 255, 0.8); margin-bottom: 6px; }
+.authority-emails-list { display: flex; flex-direction: column; gap: 6px; margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(255, 255, 255, 0.16); font-size: 0.82rem; }
+.authority-emails-list a { color: #e2e8f0; text-decoration: none; word-break: break-word; }
+.authority-emails-list a:hover { color: #fde68a; text-decoration: underline; }
 .authority-phones-card .btn-whatsapp { margin-top: 12px; }
 
 /* FAQs */

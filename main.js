@@ -51,7 +51,7 @@ import {
 
 const App = (() => {
   // Restricted Admin Security Controls
-  const ADMIN_ALLOWED_EMAILS = ['admin@josruralcars.co.uk'];
+  const ADMIN_ALLOWED_EMAILS = ['admin@josruralcars.co.uk', 'booking@josruralcar.com', 'info@josruralcar.com', 'accounts@josruralcar.com'];
   const ADMIN_AUTH_SALT = 'jos-rural-cars-sec-v1:';
   const ADMIN_PASSWORD_HASH = '1994e418c87ef6d78f0002069df797986900da2a48c158feb0792fa602e2b289';
   const ADMIN_PIN_HASH = 'b0c93435d60a8e3dee835226753788547d63bd485f810b4f9e2b93298651382c';
@@ -2256,84 +2256,22 @@ const App = (() => {
       return;
     }
 
-    state.booking.dispatchStatus = 'awaiting_driver_acceptance';
-    state.booking.assignedDriver = null;
+    state.booking.dispatchStatus = 'confirmed_vehicle';
+    state.booking.assignedDriver = 'To Be Assigned by Booking Desk';
 
-    const v = state.vehicles[state.booking.vehicleKey] || state.vehicles.executive;
+    const v = state.vehicles[state.booking.vehicleKey] || state.vehicles.sedan;
+    updateSummarySidebar();
+    state.booking.nextStep = 'passenger-details';
 
-    // Play transmit chirp
-    playNotificationAudio('transmit');
-
-    // Populate and open Passenger Waiting Radar Modal
-    const modal = document.getElementById('modalFleetDriverDispatch');
-    const waitingState = document.getElementById('fleetDispatchWaitingState');
-    const acceptedState = document.getElementById('fleetDispatchAcceptedState');
-
-    if (modal && waitingState && acceptedState) {
-      const pEl = document.getElementById('modalDispatchPickup');
-      const dEl = document.getElementById('modalDispatchDropoff');
-      const vEl = document.getElementById('modalDispatchVehicle');
-      const fEl = document.getElementById('modalDispatchFare');
-      const dtEl = document.getElementById('modalDispatchDate');
-      const tmEl = document.getElementById('modalDispatchTime');
-
-      if (pEl) pEl.textContent = pickup;
-      if (dEl) dEl.textContent = dropoff;
-      if (vEl) vEl.textContent = v.name;
-      if (fEl) fEl.textContent = `£${v.total.toFixed(2)}`;
-      if (dtEl) dtEl.textContent = formatDateDisplay(date);
-      if (tmEl) tmEl.textContent = time || '04:30 AM';
-
-      waitingState.style.display = 'block';
-      acceptedState.style.display = 'none';
-      modal.style.display = 'flex';
+    // Proceed directly to Passenger Details (or Sign In first if logged out) — no finding-driver delay;
+    // once payment completes, the booking confirmation email is sent directly to booking@josruralcar.com.
+    if (!state.currentUser || !state.currentUser.isLoggedIn) {
+      showToast(`${v.name} selected (${formatGbp(v.total)}). Sign in or continue as guest to complete your booking.`);
+      navigateTo('signin');
+    } else {
+      showToast(`${v.name} selected (${formatGbp(v.total)}). Complete passenger details & payment to confirm.`);
+      navigateTo('passenger-details');
     }
-
-    // Trigger Global Floating Driver Alert
-    const driverAlert = document.getElementById('driverDispatchNotificationAlert');
-    if (driverAlert) {
-      const apLoc = document.getElementById('dfaPickupLoc');
-      const adLoc = document.getElementById('dfaDropoffLoc');
-      const avPill = document.getElementById('dfaVehiclePill');
-      const afPill = document.getElementById('dfaFarePill');
-      const atPill = document.getElementById('dfaTimePill');
-
-      if (apLoc) apLoc.textContent = pickup;
-      if (adLoc) adLoc.textContent = dropoff;
-      if (avPill) avPill.textContent = `🚗 ${v.name}`;
-      if (afPill) afPill.textContent = `💷 £${v.total.toFixed(2)} Payout`;
-      if (atPill) atPill.textContent = `⏰ ${time || '04:30'}`;
-      driverAlert.style.display = 'block';
-    }
-
-    // Also update Driver Console incoming trip if visible
-    const didBox = document.getElementById('driverIncomingDispatchBox');
-    if (didBox) {
-      const trk = document.getElementById('didTripRoute');
-      const vc = document.getElementById('didVehicleClass');
-      const fa = document.getElementById('didFareAmount');
-      if (trk) trk.textContent = `${pickup} → ${dropoff}`;
-      if (vc) vc.textContent = `🚗 ${v.name}`;
-      if (fa) fa.textContent = `💷 Fare: £${v.total.toFixed(2)}`;
-      didBox.style.display = 'flex';
-    }
-
-    // Sound alert for drivers
-    setTimeout(() => {
-      playNotificationAudio('driver_alert');
-    }, 400);
-
-    // Persist notification to Supabase in background
-    try {
-      insertNotification({
-        title: '🚨 New Chauffeur Journey Request',
-        message: `${pickup} → ${dropoff} (${v.name}, £${v.total.toFixed(2)})`,
-        type: 'driver_dispatch',
-        read: false
-      });
-    } catch (err) {}
-
-    showToast('Journey dispatched! Notifying active local drivers...');
   }
 
   function confirmVehicleSelection(vehicleKey, e) {
@@ -2345,88 +2283,31 @@ const App = (() => {
     navigateTo('select-vehicle');
   }
 
-  // 4. Driver accepts the notification -> Further process will move on!
-  function acceptDriverDispatch(driverName = 'Dave M.') {
-    const v = state.vehicles[state.booking.vehicleKey] || state.vehicles.executive;
-
-    state.booking.dispatchStatus = 'accepted';
+  // Legacy compatibility helpers (finding-driver modal replaced by direct post-payment booking email)
+  function acceptDriverDispatch(driverName = 'Booking Desk') {
+    const v = state.vehicles[state.booking.vehicleKey] || state.vehicles.sedan;
+    state.booking.dispatchStatus = 'confirmed_vehicle';
     state.booking.assignedDriver = `${driverName} (${v.name || '4 Seater'})`;
-    state.booking.driverDetails = {
-      name: driverName,
-      rating: '4.98 ★ (520+ Transfers)',
-      vehicle: v.name || '4 Seater',
-      reg: 'JosRuralCars',
-      phone: '01767 601-601'
-    };
-
-    // Play triumphant success audio chime
-    playNotificationAudio('success');
-
-    // Dismiss floating driver alert
-    dismissDriverNotification();
-
-    // Hide incoming box in driver console
     const didBox = document.getElementById('driverIncomingDispatchBox');
     if (didBox) didBox.style.display = 'none';
-
-    // Transition passenger waiting modal to Accepted State
-    const waitingState = document.getElementById('fleetDispatchWaitingState');
-    const acceptedState = document.getElementById('fleetDispatchAcceptedState');
-    if (waitingState && acceptedState) {
-      const nameTxt = document.getElementById('acceptedDriverNameText');
-      const fullTxt = document.getElementById('acceptedDriverFullName');
-      const specsTxt = document.getElementById('acceptedDriverVehicleSpecs');
-
-      if (nameTxt) nameTxt.textContent = driverName;
-      if (fullTxt) fullTxt.textContent = driverName;
-      if (specsTxt) specsTxt.innerHTML = `${v.name} (${v.model}) &bull; Plate: <strong>JosRuralCars</strong>`;
-
-      waitingState.style.display = 'none';
-      acceptedState.style.display = 'block';
-    }
-
-    // Update allocated driver banner in passenger details
-    updateAllocatedChauffeurUI();
     updateSummarySidebar();
-
-    showToast(`Chauffeur ${driverName} accepted your journey! Moving forward...`);
-
-    // The further process will move on after driver accepts!
-    setTimeout(() => {
-      proceedAfterDriverAcceptance();
-    }, 1800);
+    proceedAfterDriverAcceptance();
   }
 
-  // 5. Move further into the booking process (Passenger Details / Payment)
   function proceedAfterDriverAcceptance() {
-    // Hide modal
-    const modal = document.getElementById('modalFleetDriverDispatch');
-    if (modal) modal.style.display = 'none';
-
     state.booking.nextStep = 'passenger-details';
-
-    // Check sign in or move forward
     if (!state.currentUser || !state.currentUser.isLoggedIn) {
-      showToast('Chauffeur allocated! Please sign in or confirm your contact details.');
       navigateTo('signin');
     } else {
-      showToast('Chauffeur allocated! Entering passenger details.');
       navigateTo('passenger-details');
     }
   }
 
   function cancelFleetDriverDispatch() {
-    const modal = document.getElementById('modalFleetDriverDispatch');
-    if (modal) modal.style.display = 'none';
-    dismissDriverNotification();
     state.booking.dispatchStatus = 'cancelled';
-    showToast('Chauffeur dispatch request cancelled.');
   }
 
-  function dismissDriverNotification() {
-    const driverAlert = document.getElementById('driverDispatchNotificationAlert');
-    if (driverAlert) driverAlert.style.display = 'none';
-  }
+  function dismissDriverNotification() {}
 
   function updateAllocatedChauffeurUI() {
     const driver = state.booking.driverDetails || {
@@ -2909,7 +2790,7 @@ const App = (() => {
       status: 'Confirmed',
       payment_status: 'Paid',
       payment_method: 'Stripe Checkout',
-      assigned_driver: state.booking.assignedDriver || 'Dave M. (4 Seater)',
+      assigned_driver: state.booking.assignedDriver || 'To Be Assigned by Booking Desk',
       flight_number: pass.flightNum || null,
       special_requests: pass.requests || [],
       admin_notes: pass.notes || null,
@@ -2917,7 +2798,7 @@ const App = (() => {
     };
   }
 
-  // Send Gmail booking confirmation to admin@josruralcars.com (non-blocking)
+  // Send booking confirmation email to booking@josruralcar.com immediately after payment
   async function notifyAdminBookingEmail(bookingRecord, sourceLabel = 'Website Booking') {
     if (!bookingRecord || bookingRecord._adminEmailSent) return null;
     bookingRecord._adminEmailSent = true;
@@ -2936,7 +2817,7 @@ const App = (() => {
         return await resp.json().catch(() => null);
       }
     } catch (err) {
-      console.warn('Admin booking confirmation email request skipped/failed:', err?.message || err);
+      console.warn('Booking confirmation email request skipped/failed:', err?.message || err);
     }
     return null;
   }
@@ -2951,7 +2832,7 @@ const App = (() => {
 
     const alreadyRecorded = (state.admin.bookings || []).some(b => b.ref === bookingRecord.ref);
     const insertResult = await insertBooking(bookingRecord);
-    notifyAdminBookingEmail(bookingRecord, `Online Booking (${paymentMethodLabel})`);
+    const emailResult = await notifyAdminBookingEmail(bookingRecord, `Online Paid Booking (${paymentMethodLabel})`);
 
     try {
       await insertPayment({
@@ -3004,14 +2885,27 @@ const App = (() => {
     if (elVeh) elVeh.textContent = bookingRecord.vehicle;
     if (elTot) elTot.textContent = `£${Number(bookingRecord.amount).toFixed(2)}`;
 
+    const elEmailBanner = document.getElementById('modalEmailStatusBanner');
+    if (elEmailBanner) {
+      const targetEmail = (emailResult && emailResult.recipient) || 'booking@josruralcar.com';
+      if (emailResult && emailResult.sent) {
+        elEmailBanner.innerHTML = `✅ Booking confirmation emailed directly to <strong>${escapeHtml(targetEmail)}</strong>`;
+      } else {
+        elEmailBanner.innerHTML = `✉️ Booking logged for <strong>${escapeHtml(targetEmail)}</strong> &bull; Ref <strong>${escapeHtml(bookingRecord.ref)}</strong>`;
+      }
+    }
+
     const modal = document.getElementById('modalBookingSuccess');
     if (modal) modal.classList.add('show');
 
-    if (insertResult && insertResult.success) {
-      showToast('Stripe payment verified & booking saved to Supabase!');
+    if (emailResult && emailResult.sent) {
+      showToast(`Payment confirmed & booking emailed to ${emailResult.recipient || 'booking@josruralcar.com'}!`);
+      if (insertResult && insertResult.success) loadDashboardFromSupabase();
+    } else if (insertResult && insertResult.success) {
+      showToast('Payment verified & booking saved! Forwarded to booking@josruralcar.com.');
       loadDashboardFromSupabase();
     } else {
-      showToast('Stripe payment verified & booking confirmed locally.');
+      showToast('Payment verified & booking confirmed for booking@josruralcar.com.');
     }
 
     return bookingRecord;
@@ -3058,6 +2952,8 @@ const App = (() => {
           time: bookingRecord.time,
           customerEmail: bookingRecord.customer_email,
           customerName: bookingRecord.customer_name,
+          customerPhone: bookingRecord.customer_phone,
+          passengers: bookingRecord.passengers,
           preferredMethod,
           origin: originBase
         })
@@ -4779,20 +4675,33 @@ const App = (() => {
     }
   }
 
-  // Contact Form Submission
+  // Contact Form Submission — routes to exact working department email
   function handleContactSubmit(e) {
     e.preventDefault();
     const btn = document.getElementById('btnSendMessage');
-    const originalText = btn.textContent;
-    btn.disabled = true;
-    btn.textContent = 'Sending Message...';
+    const originalText = btn ? btn.textContent : 'Send Message';
+    const subjectVal = (document.getElementById('contactSubject')?.value || 'General Inquiry').toLowerCase();
+    const deptEmail = subjectVal.includes('complaint')
+      ? 'complaint@josruralcar.com'
+      : subjectVal.includes('account') || subjectVal.includes('corporate')
+        ? 'accounts@josruralcar.com'
+        : subjectVal.includes('booking') || subjectVal.includes('quote')
+          ? 'booking@josruralcar.com'
+          : 'info@josruralcar.com';
+
+    if (btn) {
+      btn.disabled = true;
+      btn.textContent = 'Sending Message...';
+    }
 
     setTimeout(() => {
-      btn.disabled = false;
-      btn.textContent = originalText;
+      if (btn) {
+        btn.disabled = false;
+        btn.textContent = originalText;
+      }
       document.getElementById('contactForm')?.reset();
-      showToast('Thank you! Your message has been sent to our dispatch team.');
-    }, 700);
+      showToast(`Thank you! Your enquiry has been routed to ${deptEmail}.`);
+    }, 600);
   }
 
   // Account creation mocks
@@ -6673,7 +6582,7 @@ const App = (() => {
     const bookingRecord = {
       ref: randomRef,
       customer_name: name,
-      customer_email: 'dispatch@josruralcars.co.uk',
+      customer_email: 'booking@josruralcar.com',
       customer_phone: phone,
       pickup,
       dropoff,

@@ -12089,3 +12089,93 @@ input:checked + .switch-slider:before {
   }
 }
 
+/* Department Email Directory & Post-Payment Booking Confirmation Banners */
+.cinfo-card-emails {
+  text-align: left;
+  align-items: stretch;
+}
+.cinfo-card-emails .cinfo-icon,
+.cinfo-card-emails .cinfo-title,
+.cinfo-card-emails .cinfo-desc {
+  text-align: center;
+}
+.cinfo-email-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 6px;
+  width: 100%;
+}
+.cinfo-email-row {
+  display: flex;
+  flex-direction: column;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 6px 10px;
+}
+.cinfo-email-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  color: #64748b;
+}
+.cinfo-link-sm {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--color-navy);
+  text-decoration: none;
+  word-break: break-word;
+}
+.cinfo-link-sm:hover {
+  color: var(--color-primary);
+  text-decoration: underline;
+}
+.footer-email-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 4px 0 8px;
+}
+.booking-email-confirm-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  background: linear-gradient(135deg, #f0fdf4 0%, #eff6ff 100%);
+  border: 1px solid #bbf7d0;
+  border-left: 4px solid #16a34a;
+  border-radius: 12px;
+  padding: 16px 18px;
+  margin-bottom: 20px;
+}
+.booking-email-confirm-banner .bec-icon {
+  font-size: 1.5rem;
+  line-height: 1;
+}
+.booking-email-confirm-banner strong {
+  color: #0f172a;
+  font-size: 0.95rem;
+}
+.booking-email-confirm-banner p {
+  margin: 4px 0 0;
+  font-size: 0.86rem;
+  color: #334155;
+  line-height: 1.45;
+}
+.booking-email-confirm-banner a {
+  color: #0f4c81;
+  text-decoration: underline;
+}
+.modal-email-status-banner {
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  color: #065f46;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 0.88rem;
+  text-align: center;
+  margin-bottom: 14px;
+}
+
+

@@ -1,11 +1,17 @@
 /**
  * Booking Email Confirmation Helpers for Jo's Rural Cars.
- * Sends formatted booking confirmation emails to admin@josruralcars.com via Gmail SMTP
- * (Google Workspace / Gmail App Password) with optional Resend API fallback.
+ * Sends formatted booking confirmation emails to booking@josruralcar.com via SMTP
+ * (Microsoft 365 / Hostinger / Gmail SMTP) with optional Resend API fallback.
  */
 import nodemailer from 'nodemailer';
 
-export const DEFAULT_ADMIN_BOOKING_EMAIL = 'admin@josruralcars.com';
+export const DEFAULT_ADMIN_BOOKING_EMAIL = 'booking@josruralcar.com';
+export const DEPARTMENT_EMAILS = {
+  booking: 'booking@josruralcar.com',
+  info: 'info@josruralcar.com',
+  accounts: 'accounts@josruralcar.com',
+  complaint: 'complaint@josruralcar.com'
+};
 
 const sentRefsCache = new Set();
 
@@ -19,7 +25,7 @@ export function escapeHtml(value) {
 }
 
 export function getAdminBookingEmail(env = process.env) {
-  const configured = String(env.ADMIN_BOOKING_EMAIL || '').trim();
+  const configured = String(env.BOOKING_EMAIL || env.ADMIN_BOOKING_EMAIL || '').trim();
   return configured || DEFAULT_ADMIN_BOOKING_EMAIL;
 }
 
@@ -90,7 +96,7 @@ export function normalizeBookingPayload(raw = {}) {
     status: String(raw.status || 'Confirmed').trim(),
     payment_status: String(raw.payment_status || raw.paymentStatus || 'Confirmed').trim(),
     payment_method: String(raw.payment_method || raw.paymentMethod || 'Online Booking').trim(),
-    assigned_driver: String(raw.assigned_driver || raw.assignedDriver || 'Pending Dispatch').trim(),
+    assigned_driver: String(raw.assigned_driver || raw.assignedDriver || 'To Be Assigned by Booking Desk').trim(),
     flight_number: String(raw.flight_number || raw.flightNumber || '').trim(),
     special_requests: specialRequests,
     admin_notes: String(raw.admin_notes || raw.notes || '').trim(),
@@ -128,8 +134,9 @@ export function buildBookingEmailContent(rawBooking) {
     `Email:            ${b.customer_email || 'Not provided'}`,
     `Source:           ${b.source}`,
     '',
-    'Open Dispatch Control Center: https://www.josruralcars.co.uk/#admin',
-    'Customer Landlines: 01767 601-601 | 01462 677-677'
+    'Open Booking Control Center: https://www.josruralcars.co.uk/#admin',
+    'Customer Landlines: 01767 601-601 | 01462 677-677',
+    'Emails: booking@josruralcar.com | info@josruralcar.com | accounts@josruralcar.com | complaint@josruralcar.com'
   ].filter(Boolean);
 
   const telClean = b.customer_phone.replace(/[^+\d]/g, '');
@@ -185,7 +192,8 @@ export function buildBookingEmailContent(rawBooking) {
     </tr>
     <tr>
       <td style="background:#f8fafc;padding:14px 28px;border-top:1px solid #e2e8f0;font-size:12px;color:#64748b;text-align:center;">
-        Jo's Rural Cars &bull; Central Bedfordshire &bull; 01767 601-601 | 01462 677-677
+        Jo's Rural Cars &bull; Central Bedfordshire &bull; 01767 601-601 | 01462 677-677<br />
+        Bookings: booking@josruralcar.com &bull; Info: info@josruralcar.com &bull; Accounts: accounts@josruralcar.com &bull; Complaints: complaint@josruralcar.com
       </td>
     </tr>
   </table>
@@ -226,7 +234,7 @@ export async function sendBookingConfirmationEmail(rawBooking, deps = {}) {
       provider: 'unconfigured',
       recipient: cfg.adminTo,
       bookingRef: booking.ref,
-      reason: 'Set GMAIL_USER and GMAIL_APP_PASSWORD (or RESEND_API_KEY) in Vercel Environment Variables to enable live Gmail delivery.'
+      reason: 'Set SMTP_HOST, SMTP_PORT, SMTP_USER and SMTP_PASS (or GMAIL_USER / GMAIL_APP_PASSWORD or RESEND_API_KEY) in Vercel Environment Variables to enable live email delivery to booking@josruralcar.com.'
     };
   }
 
@@ -240,6 +248,7 @@ export async function sendBookingConfirmationEmail(rawBooking, deps = {}) {
       host: cfg.smtpHost,
       port: cfg.smtpPort,
       secure: cfg.smtpPort === 465,
+      ...(cfg.smtpPort === 587 ? { requireTLS: true } : {}),
       auth: {
         user: cfg.gmailUser,
         pass: cfg.gmailPass

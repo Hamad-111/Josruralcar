@@ -111,7 +111,7 @@ export function createWebhookHandler(deps = {}) {
             });
             paymentRecorded = Boolean(paymentRes?.success);
 
-            // Send booking confirmation email to admin@josruralcars.com
+            // Send booking confirmation email to booking@josruralcar.com
             try {
               const updatedRow = Array.isArray(updateRes?.data) && updateRes.data[0] ? updateRes.data[0] : {};
               const emailRes = await db.sendBookingConfirmationEmail({
@@ -119,12 +119,13 @@ export function createWebhookHandler(deps = {}) {
                 ref: bookingRef,
                 customer_name: updatedRow.customer_name || session.customer_details?.name || session.metadata?.customer_name || 'Online Passenger',
                 customer_email: updatedRow.customer_email || session.customer_details?.email || session.customer_email || '',
-                customer_phone: updatedRow.customer_phone || session.customer_details?.phone || 'Not provided',
-                pickup: updatedRow.pickup || session.metadata?.pickup || 'See Dispatch Dashboard',
-                dropoff: updatedRow.dropoff || session.metadata?.dropoff || 'See Dispatch Dashboard',
+                customer_phone: updatedRow.customer_phone || session.customer_details?.phone || session.metadata?.customer_phone || 'Not provided',
+                pickup: updatedRow.pickup || session.metadata?.pickup || 'See Booking Dashboard',
+                dropoff: updatedRow.dropoff || session.metadata?.dropoff || 'See Booking Dashboard',
                 date: updatedRow.date || session.metadata?.date || 'Confirmed',
                 time: updatedRow.time || session.metadata?.time || '',
-                vehicle: updatedRow.vehicle || session.metadata?.vehicle || 'Executive Transfer',
+                passengers: updatedRow.passengers || session.metadata?.passengers || 2,
+                vehicle: updatedRow.vehicle || session.metadata?.vehicle || '4 Seater',
                 amount: amountGbp || updatedRow.amount || 0,
                 status: 'Confirmed',
                 payment_status: 'Paid',
@@ -133,7 +134,7 @@ export function createWebhookHandler(deps = {}) {
               });
               emailNotified = Boolean(emailRes?.sent);
             } catch (emailErr) {
-              console.warn('Webhook admin email confirmation failed (non-blocking):', emailErr.message);
+              console.warn('Webhook booking email confirmation failed (non-blocking):', emailErr.message);
             }
           }
         }

@@ -672,6 +672,9 @@ a { color: inherit; }
 .authority-phones-card h3 { margin: 0 0 12px; font-family: 'Fraunces', Georgia, serif; color: #fde68a; }
 .big-phone { display: block; font-size: 1.38rem; font-weight: 800; color: #fff; text-decoration: none; margin-top: 8px; }
 .big-phone-sub { display: block; font-size: 0.8rem; color: rgba(255, 255, 255, 0.8); margin-bottom: 6px; }
+.authority-emails-list { display: flex; flex-direction: column; gap: 6px; margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(255, 255, 255, 0.16); font-size: 0.82rem; }
+.authority-emails-list a { color: #e2e8f0; text-decoration: none; word-break: break-word; }
+.authority-emails-list a:hover { color: #fde68a; text-decoration: underline; }
 .authority-phones-card .btn-whatsapp { margin-top: 12px; }
 
 /* FAQs */

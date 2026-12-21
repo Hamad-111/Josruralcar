@@ -97,7 +97,13 @@
         "image": "https://www.josruralcars.co.uk/assets/images/logo.png",
         "description": "Licensed 24/7 local taxi and fixed-price airport transfer service covering Sandy (SG19), Biggleswade (SG18), Henlow (SG16), Campton (SG17), Potton (SG19), Shefford (SG17), Arlesey (SG15), Chicksands (SG17), Lower Stondon (SG16), and all Central Bedfordshire at £2.50 per mile out of area.",
         "telephone": "+44 1767 601-601",
-        "email": "dispatch@josruralcars.co.uk",
+        "email": "info@josruralcar.com",
+        "contactPoint": [
+          { "@type": "ContactPoint", "contactType": "reservations", "email": "booking@josruralcar.com", "telephone": "+44 1767 601-601", "areaServed": "GB", "availableLanguage": "en-GB" },
+          { "@type": "ContactPoint", "contactType": "customer service", "email": "info@josruralcar.com", "telephone": "+44 1462 677-677", "areaServed": "GB", "availableLanguage": "en-GB" },
+          { "@type": "ContactPoint", "contactType": "billing support", "email": "accounts@josruralcar.com", "areaServed": "GB", "availableLanguage": "en-GB" },
+          { "@type": "ContactPoint", "contactType": "complaints", "email": "complaint@josruralcar.com", "areaServed": "GB", "availableLanguage": "en-GB" }
+        ],
         "priceRange": "££",
         "currenciesAccepted": "GBP",
         "paymentAccepted": "Cash, Credit Card, Debit Card, Stripe",
@@ -2735,13 +2741,14 @@
                     href="tel:+441462677677"><strong>01462 677-677</strong></a>) for confirmation.</div>
               </div>
 
-              <!-- Prominent Fleet Dispatch Action Card -->
+              <!-- Proceed to Passenger Details & Booking Confirmation Action Card -->
               <div class="fleet-dispatch-action-card">
                 <div class="fda-info">
-                  <div class="fda-badge">⚡ INSTANT DISPATCH &amp; START RIDE</div>
-                  <h4>Ready to start your ride with Central Bedfordshire chauffeurs?</h4>
+                  <div class="fda-badge">✉️ BOOK ONLINE &bull; EMAIL CONFIRMATION AFTER PAYMENT</div>
+                  <h4>Ready to confirm your vehicle and complete your booking?</h4>
                   <p>Route: <strong id="fdaRouteSummary">Biggleswade, Central Bedfordshire, SG18 &rarr; London Heathrow
-                      Terminal 5</strong></p>
+                      Terminal 5</strong> &bull; After payment, your full ride booking is sent directly to
+                    <a href="mailto:booking@josruralcar.com" style="color: #fde68a; text-decoration: underline;">booking@josruralcar.com</a>.</p>
                 </div>
                 <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center;">
                   <a href="tel:+441767601601" id="btnFleetLocalCallDispatch" class="btn btn-outline-white btn-lg"
@@ -2750,7 +2757,7 @@
                   </a>
                   <button type="button" class="btn btn-gold btn-xl font-bold fda-btn" id="btnFleetDispatchSelected"
                     onclick="App.requestFleetChauffeur()">
-                    <span>🚀 Start Ride &amp; Notify Drivers</span>
+                    <span>Continue to Passenger Details</span>
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="btn-arrow"
                       style="width:20px; height:20px;">
                       <line x1="5" y1="12" x2="19" y2="12"></line>
@@ -2920,24 +2927,12 @@
                 coordination.</p>
             </div>
 
-            <!-- ALLOCATED CHAUFFEUR CONFIRMATION BANNER -->
-            <div class="allocated-chauffeur-banner" id="passAllocatedDriverBanner">
-              <div class="acb-icon-ring">
-                <span class="acb-emoji">👔</span>
-              </div>
-              <div class="acb-content">
-                <div class="acb-header-row">
-                  <span class="acb-badge-accepted">✓ CHAUFFEUR ACCEPTED &amp; ALLOCATED</span>
-                  <span class="acb-rating" id="passAllocatedRating">★ 4.98 (520+ Transfers)</span>
-                </div>
-                <div class="acb-driver-title">
-                  Chauffeur: <strong id="passAllocatedDriverName">Dave M.</strong>
-                  &bull; <span id="passAllocatedVehicle">4 Seater</span>
-                  &bull; Plate: <strong id="passAllocatedReg">JosRuralCars</strong>
-                </div>
-                <div class="acb-driver-status">
-                  <span>📍 Accepted notification &bull; On standby for your journey</span>
-                </div>
+            <!-- DIRECT BOOKING EMAIL CONFIRMATION NOTICE -->
+            <div class="booking-email-confirm-banner" id="passBookingEmailNotice">
+              <div class="bec-icon">✉️</div>
+              <div class="bec-content">
+                <strong>Instant Booking Desk Confirmation After Payment</strong>
+                <p>Complete your passenger details and secure payment on the next step. As soon as payment succeeds, your full ride booking is automatically emailed to <a href="mailto:booking@josruralcar.com"><strong>booking@josruralcar.com</strong></a> for immediate confirmation.</p>
               </div>
             </div>
 
@@ -3374,11 +3369,10 @@
                 </div>
 
                 <div class="stripe-hosted-callout">
-                  <span class="stripe-hosted-icon">⚡</span>
+                  <span class="stripe-hosted-icon">✉️</span>
                   <div>
-                    <strong>Hosted by Stripe</strong>
-                    <p>You will be redirected cleanly to Stripe's encrypted checkout to enter your card or use Apple Pay
-                      / Google Pay, then returned here automatically with your instant confirmation receipt.</p>
+                    <strong>Secure Payment &amp; Instant Booking Email</strong>
+                    <p>You will be redirected cleanly to Stripe's encrypted checkout to pay by card, Apple Pay, or Google Pay. Immediately after payment, your booking confirmation is emailed directly to <a href="mailto:booking@josruralcar.com"><strong>booking@josruralcar.com</strong></a>.</p>
                   </div>
                 </div>
 
@@ -4482,12 +4476,28 @@
             <span class="cinfo-sub">Click to open WhatsApp Direct</span>
           </div>
 
-          <div class="cinfo-card">
+          <div class="cinfo-card cinfo-card-emails">
             <div class="cinfo-icon">✉️</div>
-            <h3 class="cinfo-title">Email</h3>
-            <p class="cinfo-desc">Responses within 2 business hours.</p>
-            <a href="mailto:bookings@josruralcars.co.uk" class="cinfo-link">bookings@josruralcars.co.uk</a>
-            <span class="cinfo-sub">General, Booking & Customer Service</span>
+            <h3 class="cinfo-title">Department Emails</h3>
+            <p class="cinfo-desc">Direct working emails for every department.</p>
+            <div class="cinfo-email-list">
+              <div class="cinfo-email-row">
+                <span class="cinfo-email-label">Bookings:</span>
+                <a href="mailto:booking@josruralcar.com" class="cinfo-link-sm">booking@josruralcar.com</a>
+              </div>
+              <div class="cinfo-email-row">
+                <span class="cinfo-email-label">General Info:</span>
+                <a href="mailto:info@josruralcar.com" class="cinfo-link-sm">info@josruralcar.com</a>
+              </div>
+              <div class="cinfo-email-row">
+                <span class="cinfo-email-label">Accounts:</span>
+                <a href="mailto:accounts@josruralcar.com" class="cinfo-link-sm">accounts@josruralcar.com</a>
+              </div>
+              <div class="cinfo-email-row">
+                <span class="cinfo-email-label">Complaints:</span>
+                <a href="mailto:complaint@josruralcar.com" class="cinfo-link-sm">complaint@josruralcar.com</a>
+              </div>
+            </div>
           </div>
 
           <div class="cinfo-card">
@@ -4524,12 +4534,13 @@
                   <input type="tel" id="contactPhone" class="form-control" placeholder="+44 7000 000000" />
                 </div>
                 <div class="form-group">
-                  <label for="contactSubject" class="form-label">Subject</label>
+                  <label for="contactSubject" class="form-label">Department / Subject</label>
                   <select id="contactSubject" class="form-control">
-                    <option value="General Inquiry">General Inquiry</option>
-                    <option value="Quote Request">Quote Request</option>
-                    <option value="Existing Booking">Existing Booking Change</option>
-                    <option value="Corporate Account">Corporate Account</option>
+                    <option value="General Inquiry">General Info (info@josruralcar.com)</option>
+                    <option value="Booking / Quote Request">Bookings &amp; Quotes (booking@josruralcar.com)</option>
+                    <option value="Existing Booking">Existing Booking Change (booking@josruralcar.com)</option>
+                    <option value="Accounts / Corporate">Accounts &amp; Billing (accounts@josruralcar.com)</option>
+                    <option value="Complaint / Feedback">Complaints &amp; Customer Care (complaint@josruralcar.com)</option>
                   </select>
                 </div>
               </div>
@@ -4555,8 +4566,17 @@
                 <a href="tel:+441462677677" class="quick-btn">
                   <span>📞</span> Call: 01462 677-677
                 </a>
-                <a href="mailto:bookings@josruralcars.co.uk" class="quick-btn">
-                  <span>✉️</span> Email Us
+                <a href="mailto:booking@josruralcar.com" class="quick-btn">
+                  <span>🚕</span> Bookings: booking@josruralcar.com
+                </a>
+                <a href="mailto:info@josruralcar.com" class="quick-btn">
+                  <span>ℹ️</span> Info: info@josruralcar.com
+                </a>
+                <a href="mailto:accounts@josruralcar.com" class="quick-btn">
+                  <span>🧾</span> Accounts: accounts@josruralcar.com
+                </a>
+                <a href="mailto:complaint@josruralcar.com" class="quick-btn">
+                  <span>📝</span> Complaints: complaint@josruralcar.com
                 </a>
                 <a href="https://wa.me/447426885604" target="_blank" rel="noopener noreferrer" class="quick-btn">
                   <span>💬</span> WhatsApp: +44 7426 885604
@@ -5464,10 +5484,13 @@
       <div class="modal-header-success">
         <div class="modal-check-circle">✓</div>
         <h3 class="modal-title">Booking Confirmed!</h3>
-        <p class="modal-subtitle">Your chauffeur has been booked successfully.</p>
+        <p class="modal-subtitle">Payment received &amp; booking details sent to booking@josruralcar.com.</p>
       </div>
 
       <div class="modal-body">
+        <div class="modal-email-status-banner" id="modalEmailStatusBanner">
+          ✉️ Booking confirmation emailed directly to <strong>booking@josruralcar.com</strong>
+        </div>
         <div class="receipt-box">
           <div class="receipt-row">
             <span>Booking Reference:</span>
@@ -5495,16 +5518,13 @@
           </div>
           <div class="receipt-row total-highlight">
             <span>Total Paid (Fixed):</span>
-            <strong id="modalTotalPrice">£75.00</strong>
+            <strong id="modalTotalPrice">£123.00</strong>
           </div>
         </div>
-        <p class="receipt-notice">A confirmation email and SMS with live driver dispatch details have been sent to your
-          contact address.</p>
+        <p class="receipt-notice">Your confirmed booking has been forwarded to our booking desk at <a href="mailto:booking@josruralcar.com" style="color: var(--color-primary); font-weight: 600;">booking@josruralcar.com</a>. For receipts or billing queries email <a href="mailto:accounts@josruralcar.com" style="color: var(--color-primary); font-weight: 600;">accounts@josruralcar.com</a>, or call <strong>01767 601-601</strong> / <strong>01462 677-677</strong>.</p>
       </div>
 
       <div class="modal-footer">
-        <button class="btn btn-gold btn-block mb-2" onclick="App.trackTripFromModal()">🛰️ Track Chauffeur Live
-          Now</button>
         <button class="btn btn-navy btn-block" onclick="App.goToDashboardAfterBooking()">Go to Customer
           Dashboard</button>
         <button class="btn btn-outline btn-block mt-2" onclick="App.closeSuccessModal()">Close</button>
@@ -5630,9 +5650,9 @@
         </div>
 
         <p class="receipt-notice">
-          This receipt serves as an official proof of payment. For corporate expensing questions, email <a
-            href="mailto:accounts@josruralcars.co.uk"
-            style="color: var(--color-primary); font-weight: 600;">accounts@josruralcars.co.uk</a>.
+          This receipt serves as an official proof of payment. For corporate billing or invoice questions, email <a
+            href="mailto:accounts@josruralcar.com"
+            style="color: var(--color-primary); font-weight: 600;">accounts@josruralcar.com</a>.
         </p>
       </div>
 
@@ -5777,10 +5797,25 @@
             <span>💬 Live WhatsApp Dispatch Desk</span>
             <span>+44 7426 885604 &rarr;</span>
           </a>
-          <a href="mailto:dispatch@josruralcars.co.uk" class="btn btn-outline btn-block"
-            style="display: flex; justify-content: space-between; align-items: center; padding: 14px 18px;">
-            <span>✉️ Email Dispatch Team</span>
-            <span>dispatch@josruralcars.co.uk</span>
+          <a href="mailto:booking@josruralcar.com" class="btn btn-outline btn-block"
+            style="display: flex; justify-content: space-between; align-items: center; padding: 12px 16px;">
+            <span>🚕 Bookings Email</span>
+            <span>booking@josruralcar.com</span>
+          </a>
+          <a href="mailto:info@josruralcar.com" class="btn btn-outline btn-block"
+            style="display: flex; justify-content: space-between; align-items: center; padding: 12px 16px;">
+            <span>ℹ️ General Enquiries</span>
+            <span>info@josruralcar.com</span>
+          </a>
+          <a href="mailto:accounts@josruralcar.com" class="btn btn-outline btn-block"
+            style="display: flex; justify-content: space-between; align-items: center; padding: 12px 16px;">
+            <span>🧾 Accounts &amp; Billing</span>
+            <span>accounts@josruralcar.com</span>
+          </a>
+          <a href="mailto:complaint@josruralcar.com" class="btn btn-outline btn-block"
+            style="display: flex; justify-content: space-between; align-items: center; padding: 12px 16px;">
+            <span>📝 Complaints &amp; Care</span>
+            <span>complaint@josruralcar.com</span>
           </a>
         </div>
       </div>
@@ -6678,9 +6713,20 @@
           💬 <a href="https://wa.me/447426885604" target="_blank" rel="noopener noreferrer">WhatsApp: <strong>+44 7426
               885604</strong></a>
         </p>
-        <p class="footer-contact-item">
-          ✉️ <a href="mailto:bookings@josruralcars.co.uk">bookings@josruralcars.co.uk</a>
-        </p>
+        <div class="footer-email-list">
+          <p class="footer-contact-item">
+            🚕 <strong>Bookings:</strong> <a href="mailto:booking@josruralcar.com">booking@josruralcar.com</a>
+          </p>
+          <p class="footer-contact-item">
+            ℹ️ <strong>Info:</strong> <a href="mailto:info@josruralcar.com">info@josruralcar.com</a>
+          </p>
+          <p class="footer-contact-item">
+            🧾 <strong>Accounts:</strong> <a href="mailto:accounts@josruralcar.com">accounts@josruralcar.com</a>
+          </p>
+          <p class="footer-contact-item">
+            📝 <strong>Complaints:</strong> <a href="mailto:complaint@josruralcar.com">complaint@josruralcar.com</a>
+          </p>
+        </div>
         <p class="footer-contact-item">
           📍 Central Bedfordshire (Sandy, Biggleswade, Henlow, Campton, Potton, Shefford, Arlesey, Chicksands &amp;
           Lower Stondon), UK
@@ -6733,204 +6779,7 @@
     </div>
   </footer>
 
-  <!-- ============================================== -->
-  <!-- MODAL: PASSENGER WAITING FOR DRIVER ACCEPTANCE -->
-  <!-- ============================================== -->
-  <div class="modal-backdrop" id="modalFleetDriverDispatch" style="display: none;">
-    <div class="modal-card modal-radar-card" style="max-width: 620px;">
-
-      <!-- State A: Radar Searching / Waiting for Chauffeur Acceptance -->
-      <div id="fleetDispatchWaitingState">
-        <div class="radar-visual-container">
-          <div class="radar-sonar-circle">
-            <div class="radar-wave wave-1"></div>
-            <div class="radar-wave wave-2"></div>
-            <div class="radar-wave wave-3"></div>
-            <div class="radar-sweep-hand"></div>
-            <div class="radar-center-blip">
-              <span class="blip-car-icon">🚗</span>
-            </div>
-            <!-- Nearby Driver Blips -->
-            <div class="radar-driver-dot dot-1" title="Chauffeur Dave M. (2.4 miles away)"></div>
-            <div class="radar-driver-dot dot-2" title="Chauffeur Sarah J. (4.1 miles away)"></div>
-            <div class="radar-driver-dot dot-3" title="Chauffeur Marcus K. (6.8 miles away)"></div>
-          </div>
-        </div>
-
-        <div class="modal-body text-center pt-2">
-          <div class="dispatch-status-badge">
-            <span class="status-dot-pulse"></span>
-            <span id="dispatchStatusText">TRANSMITTING REQUEST TO FLEET CHAUFFEURS</span>
-          </div>
-
-          <h3 class="modal-title mt-2" style="font-size: 1.5rem; color:#ffffff;">Waiting for Driver Acceptance...</h3>
-          <p class="text-sm text-muted" style="max-width: 480px; margin: 6px auto 16px;">
-            Your journey notification has been dispatched to nearby verified executive drivers. The further booking
-            process will move on once a driver accepts.
-          </p>
-
-          <!-- Route Preview Box -->
-          <div class="dispatch-route-pill-box">
-            <div class="dr-point">
-              <span class="dr-label">PICKUP:</span>
-              <strong id="modalDispatchPickup">Biggleswade, Central Bedfordshire, SG18</strong>
-            </div>
-            <div class="dr-arrow">&rarr;</div>
-            <div class="dr-point">
-              <span class="dr-label">DROP-OFF:</span>
-              <strong id="modalDispatchDropoff">London Heathrow Terminal 5</strong>
-            </div>
-          </div>
-
-          <div class="dispatch-specs-row">
-            <span>🚗 <strong id="modalDispatchVehicle">4 Seater</strong></span>
-            <span>💷 Fare: <strong id="modalDispatchFare">£75.00</strong> (Fixed)</span>
-            <span>📅 <span id="modalDispatchDate">Today</span></span>
-            <span>⏰ <span id="modalDispatchTime">04:30 AM</span></span>
-          </div>
-
-          <!-- Driver Simulation Bar for effortless testing -->
-          <div class="driver-sim-card">
-            <div class="dsim-left">
-              <span class="dsim-tag">👨‍✈️ DRIVER PERSPECTIVE SIMULATION</span>
-              <div class="dsim-text">Want to test the driver's response right now?</div>
-            </div>
-            <button type="button" class="btn btn-gold btn-sm dsim-accept-btn"
-              onclick="App.acceptDriverDispatch('Dave M.')">
-              ⚡ Accept as Chauffeur Dave M.
-            </button>
-          </div>
-
-          <!-- Local Taxi Call Option Strip inside Dispatch Radar Modal -->
-          <div class="local-taxi-call-strip dark-strip" id="modalLocalCallStrip" style="display: none;">
-            <div class="strip-flex">
-              <div>
-                <span class="local-call-badge" style="background: #deb13b; color: #0b132b;">🚕 PREFER PHONE
-                  DISPATCH?</span>
-                <div style="margin-top: 4px; font-weight: 700; color: #ffffff; font-size: 0.85rem;">
-                  Speak with our Central Beds dispatch team right now for your local taxi:
-                </div>
-              </div>
-              <div class="strip-btns">
-                <a href="tel:+441767601601" class="btn btn-gold btn-sm">📞 01767 601-601</a>
-                <a href="tel:+441462677677" class="btn btn-outline-white btn-sm">📞 01462 677-677</a>
-              </div>
-            </div>
-          </div>
-
-          <div class="dispatch-timer-bar">
-            <div class="timer-spinner"></div>
-            <span id="dispatchCountdownText">Chauffeurs typically accept within 10-30 seconds</span>
-          </div>
-        </div>
-
-        <div class="modal-footer text-center"
-          style="border-top: 1px solid rgba(255,255,255,0.08); padding: 12px 24px; justify-content:center;">
-          <button type="button" class="btn btn-outline btn-sm text-muted" onclick="App.cancelFleetDriverDispatch()">
-            Cancel Request
-          </button>
-        </div>
-      </div>
-
-      <!-- State B: Chauffeur Accepted! Celebration & Move Further -->
-      <div id="fleetDispatchAcceptedState" style="display: none;">
-        <div class="modal-body text-center py-4">
-          <div class="accepted-success-icon-wrap">
-            <div class="success-checkmark-circle">
-              <svg viewBox="0 0 52 52" class="checkmark-svg" style="width:72px; height:72px;">
-                <circle class="checkmark-circle" cx="26" cy="26" r="25" fill="none" />
-                <path class="checkmark-check" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8" />
-              </svg>
-            </div>
-          </div>
-
-          <div class="badge-status badge-completed my-2" style="display: inline-block;">
-            ✓ RIDE REQUEST ACCEPTED
-          </div>
-
-          <h2 class="modal-title" style="font-size: 1.6rem; color: #10b981;">Chauffeur Allocated!</h2>
-          <p class="text-sm text-muted">
-            Chauffeur <strong id="acceptedDriverNameText" style="color: #ffffff;">Dave M.</strong> has accepted your
-            journey.
-          </p>
-
-          <!-- Driver Profile Card -->
-          <div class="allocated-driver-profile-card">
-            <div class="driver-avatar-circle">
-              <span id="acceptedDriverInitials">DM</span>
-            </div>
-            <div class="driver-profile-details">
-              <div class="dp-name-row">
-                <h4 id="acceptedDriverFullName">Dave M.</h4>
-                <span class="dp-rating">★ 4.98 (520+ Transfers)</span>
-              </div>
-              <div class="dp-car-specs" id="acceptedDriverVehicleSpecs">
-                4 Seater &bull; Plate: <strong>JosRuralCars</strong>
-              </div>
-              <div class="dp-compliance">
-                <span>🛡️ Private Hire Vetted</span>
-                <span>⏱️ Punctuality Guarantee</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="further-process-alert">
-            <div class="fpa-spinner"></div>
-            <span><strong>Moving to Passenger Details...</strong> Proceeding with your allocated chauffeur.</span>
-          </div>
-
-          <button type="button" class="btn btn-primary btn-xl btn-block font-bold mt-3"
-            onclick="App.proceedAfterDriverAcceptance()">
-            Continue to Passenger Details &rarr;
-          </button>
-        </div>
-      </div>
-
-    </div>
-  </div>
-
-  <!-- ============================================== -->
-  <!-- GLOBAL FLOATING DRIVER NOTIFICATION POPUP ALERT -->
-  <!-- ============================================== -->
-  <div class="driver-floating-alert" id="driverDispatchNotificationAlert" style="display: none;">
-    <div class="dfa-card">
-      <div class="dfa-header">
-        <div class="dfa-title-badge">
-          <span class="dfa-bell-ring">🔔</span>
-          <strong>NEW CHAUFFEUR DISPATCH</strong>
-        </div>
-        <button type="button" class="dfa-close-btn" onclick="App.dismissDriverNotification()"
-          aria-label="Dismiss notification">&times;</button>
-      </div>
-
-      <div class="dfa-body">
-        <div class="dfa-route-row">
-          <span class="route-point-marker pickup-marker"></span>
-          <span class="dfa-loc" id="dfaPickupLoc">Biggleswade, Central Bedfordshire, SG18</span>
-        </div>
-        <div class="dfa-connector-line"></div>
-        <div class="dfa-route-row">
-          <span class="route-point-marker dropoff-marker"></span>
-          <span class="dfa-loc" id="dfaDropoffLoc">London Heathrow Terminal 5</span>
-        </div>
-
-        <div class="dfa-meta-strip">
-          <span class="dfa-pill" id="dfaVehiclePill">🚗 Executive Class</span>
-          <span class="dfa-pill fare-pill" id="dfaFarePill">💷 £75.00 Payout</span>
-          <span class="dfa-pill time-pill" id="dfaTimePill">⏰ 04:30 AM</span>
-        </div>
-      </div>
-
-      <div class="dfa-actions">
-        <button type="button" class="btn btn-gold btn-sm dfa-accept-btn" onclick="App.acceptDriverDispatch('Dave M.')">
-          ✓ Accept Ride (Assign to Me)
-        </button>
-        <button type="button" class="btn btn-outline btn-sm dfa-decline-btn" onclick="App.dismissDriverNotification()">
-          Decline
-        </button>
-      </div>
-    </div>
-  </div>
+  <!-- Booking flow proceeds directly to Passenger Details & Payment -> Email sent to booking@josruralcar.com -->
 
   <!-- ============================================== -->
   <!-- FLOATING WHATSAPP APP ICON BUTTON              -->

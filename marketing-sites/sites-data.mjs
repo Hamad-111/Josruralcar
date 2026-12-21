@@ -22,7 +22,13 @@ export const BRAND_CONTACT = {
   landline2Label: 'Shefford, Henlow, Chicksands & Arlesey Line',
   whatsappDisplay: '+44 7426 885604',
   whatsappHref: 'https://wa.me/447426885604',
-  email: 'bookings@josruralcars.co.uk',
+  email: 'booking@josruralcar.com',
+  emails: {
+    booking: 'booking@josruralcar.com',
+    info: 'info@josruralcar.com',
+    accounts: 'accounts@josruralcar.com',
+    complaint: 'complaint@josruralcar.com'
+  },
   socials: {
     instagram: 'https://www.instagram.com/josruralcars?utm_source=qr&hvrq=M2QxdW55ZXV2Z3Q2',
     facebook: 'https://www.facebook.com/share/1JHS5WYEWs/',
