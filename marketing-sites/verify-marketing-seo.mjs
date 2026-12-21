@@ -342,6 +342,17 @@ async function runInboundPrefillCheck() {
   assert.equal(AppInstance.calculateVehicleQuote('exec_sedan', 'Biggleswade, SG18', 'London Heathrow Terminal 5').total, 143.5, 'Biggleswade -> Heathrow Executive 4-Seater (£120+£20) + 2.5% = £143.50');
   assert.equal(AppInstance.calculateVehicleQuote('sedan', 'Biggleswade, SG18', 'London City Airport (LCY)').total, 148.63, 'Biggleswade -> London City (LCY) 4-Seater £145 + 2.5% = £148.63');
   assert.equal(AppInstance.calculateVehicleQuote('sedan', 'Biggleswade, SG18', 'Manchester Airport (MAN)').total, 256.25, 'Biggleswade -> Manchester 4-Seater £250 + 2.5% = £256.25');
+
+  // Verify Book Your Transfer -> View Route Map & Fare Calculation (handleHeroSearch) -> Confirm Map -> Choose Vehicle flow
+  doc.getElementById('widgetPickup').value = 'Biggleswade, Central Bedfordshire, SG18';
+  doc.getElementById('widgetDropoff').value = 'London Heathrow Terminal 5';
+  doc.getElementById('widgetDate').value = '2026-12-25';
+  doc.getElementById('widgetTime').value = '05:00';
+  doc.getElementById('widgetPassengers').value = '2 Passengers';
+  AppInstance.handleHeroSearch({ preventDefault() {} });
+  assert.equal(doc.getElementById('cardSedanPrice').textContent, '£123.00', 'handleHeroSearch populates Heathrow 4-Seater price £123.00');
+  AppInstance.confirmRouteAndUnlockRide();
+  assert.equal(doc.getElementById('fleetVehicleSelectList').classList.contains('awaiting-map-confirm'), false, 'Confirm Map unlocks vehicle selection list');
 }
 
 try {
