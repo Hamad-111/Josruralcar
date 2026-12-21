@@ -13,6 +13,15 @@ import {
   sendJson,
   stripeApiRequest
 } from './stripe-helpers.js';
+import {
+  getSumUpApiKey,
+  getSumUpMerchantCode,
+  getSumUpMode,
+  getSumUpPayToEmail,
+  getSumUpStaticPaymentLink,
+  isSumUpApiConfigured,
+  sumupApiRequest
+} from './sumup-helpers.js';
 import { getBookingNotificationRecipients } from './email-helpers.js';
 
 function resolveBaseUrl(req, bodyOrigin) {
@@ -28,6 +37,7 @@ function resolveBaseUrl(req, bodyOrigin) {
 export function buildBrandedPaymentLinkUrl(baseUrl, details) {
   const params = new URLSearchParams();
   params.set('pay_link', '1');
+  if (details.provider) params.set('gateway', details.provider);
   if (details.bookingRef) params.set('ref', details.bookingRef);
   if (details.amountGbp) params.set('amount', Number(details.amountGbp).toFixed(2));
   if (details.vehicleName) params.set('vehicle', details.vehicleName);
@@ -44,6 +54,7 @@ export function buildBrandedPaymentLinkUrl(baseUrl, details) {
 
 export function createPaymentLinkHandler(deps = {}) {
   const stripeReq = deps.stripeApiRequest || stripeApiRequest;
+  const sumupReq = deps.sumupApiRequest || sumupApiRequest;
   const envObj = deps.env;
 
   return async function handler(req, res) {
@@ -72,8 +83,23 @@ export function createPaymentLinkHandler(deps = {}) {
       const baseUrl = resolveBaseUrl(req, body.origin);
       const activeEnv = envObj || process.env;
       const recipients = getBookingNotificationRecipients(activeEnv);
+      const requestedProvider = String(body.provider || body.gateway || '').trim().toLowerCase();
+
+      const sumupReady = isSumUpApiConfigured(activeEnv);
+      const sumupStaticLink = getSumUpStaticPaymentLink(activeEnv);
+      const stripeKey = getStripeSecretKey(activeEnv);
+      const effectiveProvider = requestedProvider === 'stripe'
+        ? 'stripe'
+        : requestedProvider === 'sumup'
+          ? 'sumup'
+          : (sumupReady || sumupStaticLink)
+            ? 'sumup'
+            : stripeKey
+              ? 'stripe'
+              : 'sumup';
 
       const brandedLinkUrl = buildBrandedPaymentLinkUrl(baseUrl, {
+        provider: effectiveProvider,
         bookingRef,
         amountGbp,
         vehicleName,
@@ -87,12 +113,88 @@ export function createPaymentLinkHandler(deps = {}) {
         passengers
       });
 
-      const secretKey = getStripeSecretKey(activeEnv);
+      // SumUp Hosted Checkout Payment Link (preferred when SumUp is selected or configured)
+      if (effectiveProvider === 'sumup') {
+        if (sumupReady) {
+          const apiKey = getSumUpApiKey(activeEnv);
+          const merchantCode = getSumUpMerchantCode(activeEnv);
+          const payToEmail = getSumUpPayToEmail(activeEnv);
+          const cleanRef = bookingRef.replace(/[^A-Za-z0-9_-]/g, '');
+          const checkoutReference = `${cleanRef}-${Date.now()}`.slice(0, 64);
+          const refEncoded = encodeURIComponent(bookingRef);
+          const payload = {
+            amount: Number(amountGbp.toFixed(2)),
+            currency: 'GBP',
+            checkout_reference: checkoutReference,
+            description: `Jo's Rural Cars ${bookingRef}: ${pickup} -> ${dropoff} (${vehicleName})`.slice(0, 250),
+            redirect_url: `${baseUrl}/?sumup_status=return&ref=${refEncoded}&via=payment_link#pay-link`,
+            return_url: `${baseUrl}/api/sumup-webhook`,
+            hosted_checkout: { enabled: true }
+          };
+          if (merchantCode) payload.merchant_code = merchantCode;
+          else if (payToEmail) payload.pay_to_email = payToEmail;
+
+          const checkout = await sumupReq(apiKey, 'checkouts', 'POST', payload);
+          return sendJson(res, 200, {
+            ok: true,
+            provider: 'sumup',
+            mode: getSumUpMode(activeEnv),
+            configured: true,
+            paymentLinkId: checkout.id,
+            checkoutId: checkout.id,
+            paymentLinkUrl: checkout.hosted_checkout_url || brandedLinkUrl,
+            sumupPaymentLinkUrl: checkout.hosted_checkout_url || null,
+            brandedLinkUrl,
+            bookingRef,
+            amountGbp: Number(amountGbp.toFixed(2)),
+            amountPence,
+            currency: 'gbp',
+            recipients
+          });
+        }
+
+        if (sumupStaticLink) {
+          return sendJson(res, 200, {
+            ok: true,
+            provider: 'sumup',
+            mode: 'static_link',
+            configured: true,
+            paymentLinkId: `sumup_static_${bookingRef.replace(/[^A-Za-z0-9_-]/g, '')}`,
+            paymentLinkUrl: sumupStaticLink,
+            sumupPaymentLinkUrl: sumupStaticLink,
+            brandedLinkUrl,
+            bookingRef,
+            amountGbp: Number(amountGbp.toFixed(2)),
+            amountPence,
+            currency: 'gbp',
+            recipients
+          });
+        }
+
+        return sendJson(res, 200, {
+          ok: true,
+          provider: 'sumup',
+          mode: 'local_test_sandbox',
+          configured: false,
+          paymentLinkId: `sumup_plink_local_${bookingRef.replace(/[^A-Za-z0-9_-]/g, '')}_${Date.now()}`,
+          paymentLinkUrl: brandedLinkUrl,
+          brandedLinkUrl,
+          sumupPaymentLinkUrl: null,
+          bookingRef,
+          amountGbp: Number(amountGbp.toFixed(2)),
+          amountPence,
+          currency: 'gbp',
+          recipients
+        });
+      }
+
+      const secretKey = stripeKey;
       const mode = getStripeMode(activeEnv);
 
       if (!secretKey) {
         return sendJson(res, 200, {
           ok: true,
+          provider: 'stripe',
           mode: 'local_test_sandbox',
           configured: false,
           paymentLinkId: `plink_local_${bookingRef.replace(/[^A-Za-z0-9_-]/g, '')}_${Date.now()}`,

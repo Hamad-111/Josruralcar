@@ -1,0 +1,144 @@
+/**
+ * SumUp Webhook Handler (POST /api/sumup-webhook)
+ * Receives CHECKOUT_STATUS_CHANGED alerts from SumUp, strictly verifies checkout status
+ * via GET https://api.sumup.com/v0.1/checkouts/{id}, updates Supabase, and automatically
+ * sends confirmation emails to BOTH booking@josruralcar.com and admin@josruralcars.com.
+ */
+import { readJsonBody, sendJson } from './stripe-helpers.js';
+import {
+  extractBookingRefFromSumUpRef,
+  getSumUpApiKey,
+  sumupApiRequest
+} from './sumup-helpers.js';
+import {
+  fetchPayments,
+  insertPayment,
+  updateBooking
+} from '../supabase.js';
+import { sendBookingConfirmationEmail } from './email-helpers.js';
+
+export function createSumUpWebhookHandler(deps = {}) {
+  const sumupReq = deps.sumupApiRequest || sumupApiRequest;
+  const db = {
+    updateBooking: deps.updateBooking || updateBooking,
+    fetchPayments: deps.fetchPayments || fetchPayments,
+    insertPayment: deps.insertPayment || insertPayment,
+    sendBookingConfirmationEmail: deps.sendBookingConfirmationEmail || sendBookingConfirmationEmail
+  };
+
+  return async function handler(req, res) {
+    if (req.method !== 'POST') {
+      return sendJson(res, 405, { ok: false, error: 'Method not allowed' });
+    }
+
+    try {
+      const env = deps.env || process.env;
+      const body = await readJsonBody(req);
+      const checkoutId = String(body?.id || '').trim();
+      const eventType = String(body?.event_type || 'CHECKOUT_STATUS_CHANGED').trim();
+
+      if (!checkoutId) {
+        return sendJson(res, 400, { ok: false, error: 'Missing SumUp checkout id in webhook payload.' });
+      }
+
+      const apiKey = getSumUpApiKey(env);
+      if (!apiKey) {
+        return sendJson(res, 503, { ok: false, error: 'SUMUP_API_KEY is not configured on the server.' });
+      }
+
+      // Always verify authoritative checkout status directly from SumUp API
+      const checkout = await sumupReq(apiKey, `checkouts/${encodeURIComponent(checkoutId)}`, 'GET');
+      const status = String(checkout.status || 'PENDING').toUpperCase();
+      const bookingRef = extractBookingRefFromSumUpRef(checkout.checkout_reference);
+
+      if (status !== 'PAID') {
+        if (status === 'FAILED' && bookingRef) {
+          await db.updateBooking(bookingRef, { payment_status: 'Failed' });
+        }
+        return sendJson(res, 200, {
+          ok: true,
+          received: true,
+          eventType,
+          checkoutId,
+          bookingRef,
+          status,
+          fulfilled: false
+        });
+      }
+
+      let bookingUpdated = false;
+      let paymentRecorded = false;
+      let emailNotified = false;
+
+      if (bookingRef) {
+        const updateRes = await db.updateBooking(bookingRef, {
+          payment_status: 'Paid',
+          payment_method: 'SumUp'
+        });
+        bookingUpdated = Boolean(updateRes?.success && Array.isArray(updateRes.data) && updateRes.data.length > 0);
+
+        const existingPayments = await db.fetchPayments(bookingRef);
+        const alreadyPaid = Array.isArray(existingPayments) && existingPayments.some(p => p.status === 'Paid');
+
+        if (!alreadyPaid) {
+          const updatedRow = Array.isArray(updateRes?.data) && updateRes.data[0] ? updateRes.data[0] : {};
+          const amountGbp = Number(checkout.amount || updatedRow.amount || 0);
+          const paymentRes = await db.insertPayment({
+            booking_ref: bookingRef,
+            customer_email: updatedRow.customer_email || '',
+            amount: amountGbp,
+            currency: String(checkout.currency || 'GBP').toUpperCase(),
+            status: 'Paid',
+            payment_method: 'SumUp Hosted Checkout'
+          });
+          paymentRecorded = Boolean(paymentRes?.success);
+
+          // Automatically email BOTH booking@josruralcar.com & admin@josruralcars.com
+          try {
+            const emailRes = await db.sendBookingConfirmationEmail({
+              ...updatedRow,
+              ref: bookingRef,
+              customer_name: updatedRow.customer_name || 'Online Passenger',
+              customer_email: updatedRow.customer_email || '',
+              customer_phone: updatedRow.customer_phone || 'Not provided',
+              pickup: updatedRow.pickup || checkout.description || 'See Booking Dashboard',
+              dropoff: updatedRow.dropoff || 'See Booking Dashboard',
+              date: updatedRow.date || 'Confirmed',
+              time: updatedRow.time || '',
+              vehicle: updatedRow.vehicle || '4 Seater',
+              amount: amountGbp,
+              status: 'Confirmed',
+              payment_status: 'Paid',
+              payment_method: 'SumUp Hosted Checkout (Webhook)',
+              source: 'SumUp Webhook'
+            });
+            emailNotified = Boolean(emailRes?.sent);
+          } catch (emailErr) {
+            console.warn('SumUp webhook booking+admin email failed (non-blocking):', emailErr.message);
+          }
+        }
+      }
+
+      return sendJson(res, 200, {
+        ok: true,
+        received: true,
+        eventType,
+        checkoutId,
+        bookingRef,
+        status: 'PAID',
+        fulfilled: true,
+        bookingUpdated,
+        paymentRecorded,
+        emailNotified
+      });
+    } catch (err) {
+      console.error('SumUp webhook processing error:', err);
+      return sendJson(res, err.statusCode || 500, {
+        ok: false,
+        error: err.message || 'SumUp webhook processing error.'
+      });
+    }
+  };
+}
+
+export default createSumUpWebhookHandler();

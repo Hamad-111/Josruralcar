@@ -231,6 +231,7 @@ const App = (() => {
   // Application Data & State
   const state = {
     currentView: 'home',
+    paymentGateway: 'sumup',
     currentUser: (() => {
       try {
         const saved = localStorage.getItem('jos_current_user');
@@ -2369,7 +2370,8 @@ const App = (() => {
     if (revCarName) revCarName.textContent = v.name;
     if (finalFare) finalFare.textContent = `£${v.total.toFixed(2)}`;
     if (finalTotal) finalTotal.textContent = `£${v.total.toFixed(2)}`;
-    if (btnPayText) btnPayText.textContent = `Pay £${v.total.toFixed(2)} Securely with Stripe`;
+    const activeGwLabel = state.paymentGateway === 'stripe' ? 'Stripe' : 'SumUp';
+    if (btnPayText) btnPayText.textContent = `Pay £${v.total.toFixed(2)} Securely with ${activeGwLabel}`;
 
     const passNameEl = document.getElementById('stripePaySummaryName');
     const passEmailEl = document.getElementById('stripePaySummaryEmail');
@@ -2698,11 +2700,205 @@ const App = (() => {
   }
 
   const STRIPE_PENDING_KEY = 'jos_pending_stripe_booking';
+  const SUMUP_PENDING_KEY = 'jos_pending_sumup_booking';
   const stripeRuntime = {
     mode: 'checking',
     configured: false,
     pendingSandbox: null
   };
+  const sumupRuntime = {
+    mode: 'checking',
+    configured: false,
+    hasStaticLink: false,
+    staticPaymentLinkUrl: null
+  };
+
+  function syncPaymentGatewayUI() {
+    const gw = state.paymentGateway === 'stripe' ? 'stripe' : 'sumup';
+    const isSumUp = gw === 'sumup';
+    const v = state.vehicles[state.booking.vehicleKey] || state.vehicles.sedan;
+    const fareVal = Number(v?.total || 123).toFixed(2);
+
+    const card = document.getElementById('paymentGatewayCard');
+    if (card) {
+      card.classList.toggle('sumup-active', isSumUp);
+      card.classList.toggle('stripe-active', !isSumUp);
+    }
+
+    const tabPairs = [
+      ['btnGatewaySumUp', 'btnGatewayStripe'],
+      ['btnPlGatewaySumUp', 'btnPlGatewayStripe']
+    ];
+    tabPairs.forEach(([sumupId, stripeId]) => {
+      const sBtn = document.getElementById(sumupId);
+      const stBtn = document.getElementById(stripeId);
+      if (sBtn) {
+        sBtn.classList?.toggle?.('active', isSumUp);
+        sBtn.setAttribute?.('aria-selected', isSumUp ? 'true' : 'false');
+      }
+      if (stBtn) {
+        stBtn.classList?.toggle?.('active', !isSumUp);
+        stBtn.setAttribute?.('aria-selected', !isSumUp ? 'true' : 'false');
+      }
+    });
+
+    const titleEl = document.getElementById('paymentGatewayTitle');
+    if (titleEl) titleEl.textContent = isSumUp ? 'SumUp Checkout' : 'Stripe Checkout';
+
+    const hostedBadge = document.getElementById('gatewayHostedBadge');
+    if (hostedBadge) hostedBadge.textContent = isSumUp ? '🛡️ SumUp Hosted Checkout' : '🛡️ Stripe Hosted Page';
+
+    const methodLabel = document.getElementById('gatewayMethodLabel');
+    if (methodLabel) {
+      methodLabel.textContent = isSumUp ? 'SUMUP HOSTED CHECKOUT OPTIONS' : 'STRIPE HOSTED CHECKOUT OPTIONS';
+    }
+
+    const methodSel = document.getElementById('stripePreferredMethod');
+    if (methodSel && methodSel.options && methodSel.options.length > 0) {
+      methodSel.options[0].textContent = isSumUp
+        ? 'All SumUp Methods (Card, Apple Pay, Google Pay)'
+        : 'All Stripe Methods (Card, Apple Pay, Google Pay)';
+    }
+
+    const badge = document.getElementById('stripeModeBadge');
+    const hint = document.getElementById('stripeModeHint');
+    const plHint = document.getElementById('payLinkGatewayHint');
+
+    if (badge) {
+      badge.className = 'stripe-mode-pill';
+      if (isSumUp) {
+        if (sumupRuntime.configured && sumupRuntime.mode === 'live') {
+          badge.classList.add('live');
+          badge.textContent = 'SumUp Live Checkout Active';
+        } else if (sumupRuntime.configured) {
+          badge.classList.add('test');
+          badge.textContent = 'SumUp Sandbox Checkout Active';
+        } else if (sumupRuntime.hasStaticLink) {
+          badge.classList.add('live');
+          badge.textContent = 'SumUp Payment Link Active';
+        } else {
+          badge.classList.add('sandbox');
+          badge.textContent = 'SumUp Test Mode Ready';
+        }
+      } else {
+        if (stripeRuntime.configured && stripeRuntime.mode === 'live') {
+          badge.classList.add('live');
+          badge.textContent = 'Stripe Live Checkout';
+        } else if (stripeRuntime.configured) {
+          badge.classList.add('test');
+          badge.textContent = 'Stripe Test Mode Active';
+        } else {
+          badge.classList.add('sandbox');
+          badge.textContent = 'Stripe Test Simulator Ready';
+        }
+      }
+    }
+
+    if (hint) {
+      if (isSumUp) {
+        hint.textContent = sumupRuntime.configured
+          ? 'Redirects to checkout.sumup.com (Visa, Mastercard, AMEX, Apple Pay & Google Pay)'
+          : sumupRuntime.hasStaticLink
+            ? 'Pay directly using your official SumUp Payment Link'
+            : 'Interactive SumUp Test Checkout (add SUMUP_API_KEY + SUMUP_MERCHANT_CODE in Vercel for live SumUp)';
+      } else {
+        hint.textContent = stripeRuntime.configured
+          ? 'Redirects to checkout.stripe.com (Card, Apple Pay, Google Pay)'
+          : 'Interactive Test Checkout (add STRIPE_SECRET_KEY in Vercel for checkout.stripe.com)';
+      }
+    }
+
+    if (plHint) {
+      plHint.textContent = isSumUp
+        ? (sumupRuntime.configured
+          ? 'Live SumUp Hosted Payment Links active — automatic webhook emails booking@josruralcar.com & admin@josruralcars.com.'
+          : 'Processing via SumUp UK Hosted Checkout (Card, Apple Pay & Google Pay).')
+        : (stripeRuntime.configured
+          ? 'Live Stripe Payment Links active — automatic webhook emails booking@josruralcar.com & admin@josruralcars.com.'
+          : 'Processing via Stripe Checkout (Card, Apple Pay & Google Pay).');
+    }
+
+    const payBtn = document.getElementById('btnCompletePayment');
+    if (payBtn) {
+      payBtn.classList.toggle('btn-sumup', isSumUp);
+      payBtn.classList.toggle('btn-stripe', !isSumUp);
+    }
+
+    const btnPayText = document.getElementById('btnPayText');
+    if (btnPayText) {
+      btnPayText.textContent = `Pay £${fareVal} Securely with ${isSumUp ? 'SumUp' : 'Stripe'}`;
+    }
+
+    const discEl = document.getElementById('paymentGatewayDisclaimer');
+    if (discEl) {
+      discEl.textContent = isSumUp
+        ? 'No card details touch or are stored on our servers. Processed securely by SumUp UK.'
+        : 'No card details touch or are stored on our servers. Processed securely by Stripe.';
+    }
+
+    const genBtn = document.getElementById('btnGeneratePaymentLink');
+    if (genBtn && !genBtn.disabled) {
+      genBtn.textContent = `🔗 Generate Shareable ${isSumUp ? 'SumUp' : 'Stripe'} Payment Link`;
+    }
+
+    const calloutTitle = document.getElementById('gatewayCalloutTitle');
+    if (calloutTitle) {
+      calloutTitle.textContent = `Secure ${isSumUp ? 'SumUp' : 'Stripe'} Payment & Instant Booking + Admin Email`;
+    }
+
+    const linkEyebrow = document.getElementById('paymentLinkEyebrow');
+    if (linkEyebrow) {
+      linkEyebrow.textContent = `🔗 PAY VIA ${isSumUp ? 'SUMUP' : 'STRIPE'} PAYMENT LINK`;
+    }
+
+    const plSubmitBtn = document.getElementById('btnPayLinkSubmit');
+    if (plSubmitBtn) {
+      plSubmitBtn.classList.toggle('btn-sumup', isSumUp);
+      plSubmitBtn.classList.toggle('btn-stripe', !isSumUp);
+    }
+    const plGwLabel = document.getElementById('plGatewayLabel');
+    if (plGwLabel) plGwLabel.textContent = isSumUp ? 'SumUp' : 'Stripe';
+
+    const plCreateBtn = document.getElementById('btnCreateStandalonePayLink');
+    if (plCreateBtn && !plCreateBtn.disabled) {
+      plCreateBtn.textContent = `🔗 Generate Shareable ${isSumUp ? 'SumUp' : 'Stripe'} Payment Link to Send`;
+    }
+  }
+
+  function setPaymentGateway(gateway) {
+    state.paymentGateway = String(gateway || '').toLowerCase() === 'stripe' ? 'stripe' : 'sumup';
+    syncPaymentGatewayUI();
+    return state.paymentGateway;
+  }
+
+  // Query backend SumUp mode (live / sandbox / static_link / local_test_sandbox)
+  async function refreshSumUpStatusBanner() {
+    let configData = { ok: true, mode: 'local_test_sandbox', configured: false, hasStaticLink: false, staticPaymentLinkUrl: null };
+    try {
+      const resp = await fetch('/api/sumup-config', { headers: { Accept: 'application/json' } });
+      if (resp.ok) {
+        const parsed = await resp.json();
+        if (parsed && parsed.ok) configData = parsed;
+      }
+    } catch (err) {}
+
+    sumupRuntime.mode = configData.mode || 'local_test_sandbox';
+    sumupRuntime.configured = Boolean(configData.configured);
+    sumupRuntime.hasStaticLink = Boolean(configData.hasStaticLink);
+    sumupRuntime.staticPaymentLinkUrl = configData.staticPaymentLinkUrl || null;
+
+    const adminSumUpBadge = document.getElementById('adminSumUpStatusBadge');
+    if (adminSumUpBadge) {
+      adminSumUpBadge.textContent = sumupRuntime.configured
+        ? (sumupRuntime.mode === 'live' ? 'SumUp Live Active' : 'SumUp Sandbox Active')
+        : sumupRuntime.hasStaticLink
+          ? 'SumUp Link Active'
+          : 'SumUp Test Mode';
+    }
+
+    syncPaymentGatewayUI();
+    return sumupRuntime;
+  }
 
   // Query backend Stripe mode (live / test / local test simulator)
   async function refreshStripeStatusBanner() {
@@ -2720,36 +2916,14 @@ const App = (() => {
     stripeRuntime.mode = configData.mode || 'local_test_sandbox';
     stripeRuntime.configured = Boolean(configData.configured);
 
-    const badge = document.getElementById('stripeModeBadge');
-    const hint = document.getElementById('stripeModeHint');
     const adminBadge = document.getElementById('adminStripeStatusBadge');
-
-    if (badge) {
-      badge.className = 'stripe-mode-pill';
-      if (stripeRuntime.configured && stripeRuntime.mode === 'live') {
-        badge.classList.add('live');
-        badge.textContent = 'Stripe Live Checkout';
-      } else if (stripeRuntime.configured) {
-        badge.classList.add('test');
-        badge.textContent = 'Stripe Test Mode Active';
-      } else {
-        badge.classList.add('sandbox');
-        badge.textContent = 'Stripe Test Simulator Ready';
-      }
-    }
-
-    if (hint) {
-      hint.textContent = stripeRuntime.configured
-        ? 'Redirects to checkout.stripe.com (Card, Apple Pay, Google Pay)'
-        : 'Interactive Test Checkout (add STRIPE_SECRET_KEY in .env for checkout.stripe.com)';
-    }
-
     if (adminBadge) {
       adminBadge.textContent = stripeRuntime.configured
         ? (stripeRuntime.mode === 'live' ? 'Stripe Live Active' : 'Stripe Test Mode Active')
         : 'Stripe Test Simulator';
     }
 
+    syncPaymentGatewayUI();
     return stripeRuntime;
   }
 
@@ -2772,7 +2946,7 @@ const App = (() => {
       amount: v.total,
       status: 'Confirmed',
       payment_status: 'Paid',
-      payment_method: 'Stripe Checkout',
+      payment_method: state.paymentGateway === 'stripe' ? 'Stripe Checkout' : 'SumUp Checkout',
       assigned_driver: state.booking.assignedDriver || 'To Be Assigned by Booking Desk',
       flight_number: pass.flightNum || null,
       special_requests: pass.requests || [],
@@ -2894,20 +3068,178 @@ const App = (() => {
     return bookingRecord;
   }
 
-  // Launch Stripe Hosted Checkout Session (or Test Simulator if key not configured yet)
+  // Configure and display the interactive Test Mode Checkout Modal for SumUp or Stripe
+  function openSandboxCheckoutModal({ gateway = 'sumup', bookingRecord, sessionId = null, checkoutId = null, paymentVia = 'checkout', staticPaymentLinkUrl = null }) {
+    const isSumUp = gateway !== 'stripe';
+    stripeRuntime.pendingSandbox = {
+      gateway: isSumUp ? 'sumup' : 'stripe',
+      bookingRecord,
+      sessionId,
+      checkoutId,
+      paymentVia
+    };
+
+    const headerEl = document.getElementById('sandboxModalHeader');
+    const wordmarkEl = document.getElementById('sandboxBrandWordmark');
+    const envTagEl = document.getElementById('sandboxEnvTag');
+    const noteEl = document.getElementById('sandboxTestNote');
+    const approveBtn = document.getElementById('btnApproveStripeSandbox');
+    const methodSel = document.getElementById('stripeTestMethodSelect');
+    const staticWrap = document.getElementById('sumupStaticLinkWrap');
+    const staticAnchor = document.getElementById('btnOpenStaticSumUpPay');
+
+    if (headerEl) headerEl.classList.toggle('sumup-header', isSumUp);
+    if (wordmarkEl) wordmarkEl.textContent = isSumUp ? 'SumUp' : 'stripe';
+    if (envTagEl) envTagEl.textContent = staticPaymentLinkUrl ? 'PAY LINK' : 'TEST MODE';
+
+    if (staticWrap && staticAnchor) {
+      if (isSumUp && staticPaymentLinkUrl) {
+        staticAnchor.href = staticPaymentLinkUrl;
+        staticWrap.style.display = 'block';
+      } else {
+        staticWrap.style.display = 'none';
+      }
+    }
+
+    if (methodSel) {
+      methodSel.innerHTML = isSumUp
+        ? `<option value="SumUp Visa •••• 4242 (${staticPaymentLinkUrl ? 'Pay Link' : 'Test'})">💳 SumUp Visa Card (4242 •••• 4242)</option>
+           <option value="SumUp Apple Pay (${staticPaymentLinkUrl ? 'Pay Link' : 'Test'})"> SumUp Apple Pay</option>
+           <option value="SumUp Google Pay (${staticPaymentLinkUrl ? 'Pay Link' : 'Test'})">🇬 SumUp Google Pay</option>`
+        : `<option value="Visa •••• 4242 (Stripe Test)">💳 Visa Test Card (4242 •••• 4242)</option>
+           <option value="Apple Pay (Stripe Test)"> Apple Pay (Test Wallet)</option>
+           <option value="Google Pay (Stripe Test)">🇬 Google Pay (Test Wallet)</option>`;
+    }
+
+    if (noteEl) {
+      noteEl.innerHTML = isSumUp
+        ? (staticPaymentLinkUrl
+          ? `<strong>Official SumUp Link Ready:</strong> Click the SumUp button above to pay <strong>£${Number(bookingRecord.amount).toFixed(2)}</strong>, then click Confirm below to send booking emails to <strong>booking@josruralcar.com</strong> &amp; <strong>admin@josruralcars.com</strong>.`
+          : `<strong>SumUp Test Mode Active:</strong> Live SumUp Hosted Checkout redirects automatically once <code>SUMUP_API_KEY</code> and <code>SUMUP_MERCHANT_CODE</code> (or <code>SUMUP_PAYMENT_LINK_URL</code>) are added in Vercel Environment Variables.`)
+        : `<strong>Local Test Simulator Active:</strong> Real Stripe API sessions redirect automatically once <code>STRIPE_SECRET_KEY</code> is added in Vercel Environment Variables.`;
+    }
+
+    if (approveBtn) {
+      approveBtn.classList.toggle('btn-sumup', isSumUp);
+      approveBtn.classList.toggle('btn-stripe', !isSumUp);
+      approveBtn.textContent = isSumUp
+        ? (staticPaymentLinkUrl ? '✓ I Have Completed SumUp Payment (Send Confirmation)' : '✓ Pay Now with SumUp (Approve Test Payment)')
+        : '✓ Pay Now with Stripe (Approve Test Payment)';
+    }
+
+    const amtEl = document.getElementById('stripeTestAmount');
+    const refEl = document.getElementById('stripeTestRef');
+    const routeEl = document.getElementById('stripeTestRoute');
+    const custEl = document.getElementById('stripeTestCustomer');
+    if (amtEl) amtEl.textContent = `£${Number(bookingRecord.amount).toFixed(2)}`;
+    if (refEl) refEl.textContent = `${paymentVia === 'payment_link' ? 'Payment Link' : 'Booking'} Ref: ${bookingRecord.ref}`;
+    if (routeEl) routeEl.textContent = `${bookingRecord.pickup} → ${bookingRecord.dropoff}`;
+    if (custEl) custEl.textContent = `${bookingRecord.customer_name} (${bookingRecord.customer_email || 'No email'})`;
+
+    const sandboxModal = document.getElementById('modalStripeTestCheckout');
+    if (sandboxModal) sandboxModal.classList.add('show');
+  }
+
+  // Launch SumUp (primary) or Stripe Hosted Checkout Session
   async function handlePaymentSubmit(e) {
     if (e && typeof e.preventDefault === 'function') e.preventDefault();
+    const isSumUp = state.paymentGateway !== 'stripe';
     const payBtn = document.getElementById('btnCompletePayment');
     const originalHtml = payBtn ? payBtn.innerHTML : '';
 
     if (payBtn) {
       payBtn.disabled = true;
-      payBtn.innerHTML = `<span>⏳ Opening Secure Stripe Checkout...</span>`;
+      payBtn.innerHTML = `<span>⏳ Opening Secure ${isSumUp ? 'SumUp' : 'Stripe'} Checkout...</span>`;
     }
 
     const randomRef = '#JR-' + Math.floor(1000 + Math.random() * 9000);
     const bookingRecord = buildCurrentBookingRecord(randomRef);
     const preferredMethod = document.getElementById('stripePreferredMethod')?.value || 'card_wallets';
+    const originBase = (typeof window !== 'undefined' && window.location && window.location.origin && window.location.origin !== 'null')
+      ? window.location.origin
+      : 'http://localhost:5173';
+
+    if (isSumUp) {
+      let sumupData = null;
+      try {
+        const resp = await fetch('/api/sumup-create-checkout', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            bookingRef: randomRef,
+            amountGbp: bookingRecord.amount,
+            vehicleName: bookingRecord.vehicle,
+            pickup: bookingRecord.pickup,
+            dropoff: bookingRecord.dropoff,
+            date: bookingRecord.date,
+            time: bookingRecord.time,
+            customerEmail: bookingRecord.customer_email,
+            customerName: bookingRecord.customer_name,
+            customerPhone: bookingRecord.customer_phone,
+            passengers: bookingRecord.passengers,
+            paymentVia: 'sumup_checkout',
+            origin: originBase
+          })
+        });
+        if (resp.ok) {
+          sumupData = await resp.json();
+        } else {
+          const errPayload = await resp.json().catch(() => ({}));
+          throw new Error(errPayload.error || `SumUp checkout error (${resp.status})`);
+        }
+      } catch (err) {
+        if (typeof window !== 'undefined' && (!window.location || window.location.protocol === 'file:' || err.message.includes('Failed to fetch'))) {
+          sumupData = {
+            ok: true,
+            provider: 'sumup',
+            mode: 'local_test_sandbox',
+            configured: false,
+            checkoutId: `sumup_local_${randomRef.replace(/[^A-Za-z0-9_-]/g, '')}_${Date.now()}`,
+            bookingRef: randomRef
+          };
+        } else {
+          if (payBtn) {
+            payBtn.disabled = false;
+            payBtn.innerHTML = originalHtml;
+          }
+          showToast(err.message || 'Could not start SumUp Checkout session.');
+          return;
+        }
+      }
+
+      try {
+        sessionStorage.setItem(SUMUP_PENDING_KEY, JSON.stringify({
+          bookingRecord,
+          checkoutId: sumupData?.checkoutId || null,
+          paymentVia: 'sumup_checkout',
+          gateway: 'sumup',
+          createdAt: Date.now()
+        }));
+      } catch (err) {}
+
+      if (payBtn) {
+        payBtn.disabled = false;
+        payBtn.innerHTML = originalHtml;
+      }
+
+      if (sumupData && sumupData.configured && sumupData.hostedCheckoutUrl) {
+        window.location.href = sumupData.hostedCheckoutUrl;
+        return;
+      }
+
+      if (sumupData && sumupData.staticPaymentLinkUrl) {
+        try { window.open(sumupData.staticPaymentLinkUrl, '_blank', 'noopener,noreferrer'); } catch (_) {}
+      }
+
+      openSandboxCheckoutModal({
+        gateway: 'sumup',
+        bookingRecord,
+        checkoutId: (sumupData && sumupData.checkoutId) || `sumup_local_${randomRef.replace(/[^A-Za-z0-9_-]/g, '')}_${Date.now()}`,
+        paymentVia: 'sumup_checkout',
+        staticPaymentLinkUrl: sumupData?.staticPaymentLinkUrl || null
+      });
+      return;
+    }
 
     try {
       sessionStorage.setItem(STRIPE_PENDING_KEY, JSON.stringify({
@@ -2918,10 +3250,6 @@ const App = (() => {
 
     let sessionData = null;
     try {
-      const originBase = (typeof window !== 'undefined' && window.location && window.location.origin && window.location.origin !== 'null')
-        ? window.location.origin
-        : 'http://localhost:5173';
-
       const resp = await fetch('/api/create-checkout-session', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -2967,58 +3295,56 @@ const App = (() => {
       }
     }
 
-    if (sessionData && sessionData.configured && sessionData.url) {
-      if (payBtn) {
-        payBtn.disabled = false;
-        payBtn.innerHTML = originalHtml;
-      }
-      window.location.href = sessionData.url;
-      return;
-    }
-
-    // Interactive Local Test Mode Simulator (used before STRIPE_SECRET_KEY is added to .env)
-    stripeRuntime.pendingSandbox = {
-      bookingRecord,
-      sessionId: (sessionData && sessionData.sessionId) || `cs_test_local_${randomRef.replace('#', '')}_${Date.now()}`
-    };
-
     if (payBtn) {
       payBtn.disabled = false;
       payBtn.innerHTML = originalHtml;
     }
 
-    const amtEl = document.getElementById('stripeTestAmount');
-    const refEl = document.getElementById('stripeTestRef');
-    const routeEl = document.getElementById('stripeTestRoute');
-    const custEl = document.getElementById('stripeTestCustomer');
-    if (amtEl) amtEl.textContent = `£${Number(bookingRecord.amount).toFixed(2)}`;
-    if (refEl) refEl.textContent = `Booking Ref: ${bookingRecord.ref}`;
-    if (routeEl) routeEl.textContent = `${bookingRecord.pickup} → ${bookingRecord.dropoff}`;
-    if (custEl) custEl.textContent = `${bookingRecord.customer_name} (${bookingRecord.customer_email})`;
+    if (sessionData && sessionData.configured && sessionData.url) {
+      window.location.href = sessionData.url;
+      return;
+    }
 
-    const sandboxModal = document.getElementById('modalStripeTestCheckout');
-    if (sandboxModal) sandboxModal.classList.add('show');
+    openSandboxCheckoutModal({
+      gateway: 'stripe',
+      bookingRecord,
+      sessionId: (sessionData && sessionData.sessionId) || `cs_test_local_${randomRef.replace('#', '')}_${Date.now()}`,
+      paymentVia: 'stripe_checkout'
+    });
   }
 
-  // Complete or cancel local Stripe Test Simulator checkout
+  // Complete or cancel local SumUp / Stripe Test Simulator checkout
   async function completeLocalStripeSandbox(action) {
     const sandboxModal = document.getElementById('modalStripeTestCheckout');
     if (sandboxModal) sandboxModal.classList.remove('show');
 
+    const activeGateway = stripeRuntime.pendingSandbox?.gateway || state.paymentGateway || 'sumup';
+    const isSumUp = activeGateway !== 'stripe';
+
     if (action !== 'paid') {
       stripeRuntime.pendingSandbox = null;
-      try { sessionStorage.removeItem(STRIPE_PENDING_KEY); } catch (err) {}
-      showToast('Stripe Test Checkout cancelled. No charge made.');
+      try {
+        sessionStorage.removeItem(STRIPE_PENDING_KEY);
+        sessionStorage.removeItem(SUMUP_PENDING_KEY);
+      } catch (err) {}
+      showToast(`${isSumUp ? 'SumUp' : 'Stripe'} Checkout cancelled. No charge made.`);
       return { status: 'cancelled' };
     }
 
     let pending = stripeRuntime.pendingSandbox;
     if (!pending) {
       try {
-        const stored = JSON.parse(sessionStorage.getItem(STRIPE_PENDING_KEY) || 'null');
+        const stored = JSON.parse(
+          sessionStorage.getItem(isSumUp ? SUMUP_PENDING_KEY : STRIPE_PENDING_KEY) ||
+          sessionStorage.getItem(STRIPE_PENDING_KEY) ||
+          'null'
+        );
         if (stored && stored.bookingRecord) {
           pending = {
+            gateway: stored.gateway || activeGateway,
             bookingRecord: stored.bookingRecord,
+            paymentVia: stored.paymentVia || 'checkout',
+            checkoutId: stored.checkoutId || `sumup_local_${stored.bookingRecord.ref.replace(/[^A-Za-z0-9_-]/g, '')}_${Date.now()}`,
             sessionId: `cs_test_local_${stored.bookingRecord.ref.replace('#', '')}_${Date.now()}`
           };
         }
@@ -3030,24 +3356,32 @@ const App = (() => {
       return { status: 'missing' };
     }
 
+    const pendingIsSumUp = pending.gateway !== 'stripe';
     const methodSelect = document.getElementById('stripeTestMethodSelect');
+    const rawMethod = (methodSelect && methodSelect.value) || (pendingIsSumUp ? 'SumUp Visa •••• 4242 (Test)' : 'Visa •••• 4242 (Stripe Test)');
     const selectedLabel = (pending.paymentVia === 'payment_link')
-      ? `Payment Link (${(methodSelect && methodSelect.value) || 'Visa •••• 4242'})`
-      : ((methodSelect && methodSelect.value) || 'Visa •••• 4242 (Stripe Test)');
+      ? `${pendingIsSumUp ? 'SumUp' : 'Stripe'} Payment Link (${rawMethod})`
+      : rawMethod;
 
     let verified = { ok: true, paid: true };
     try {
-      const resp = await fetch(`/api/verify-checkout-session?session_id=${encodeURIComponent(pending.sessionId)}`);
+      const verifyUrl = pendingIsSumUp
+        ? `/api/sumup-verify-checkout?checkout_id=${encodeURIComponent(pending.checkoutId || 'sumup_local_verified')}`
+        : `/api/verify-checkout-session?session_id=${encodeURIComponent(pending.sessionId)}`;
+      const resp = await fetch(verifyUrl);
       if (resp.ok) {
         verified = await resp.json();
       }
     } catch (err) {}
 
     stripeRuntime.pendingSandbox = null;
-    try { sessionStorage.removeItem(STRIPE_PENDING_KEY); } catch (err) {}
+    try {
+      sessionStorage.removeItem(STRIPE_PENDING_KEY);
+      sessionStorage.removeItem(SUMUP_PENDING_KEY);
+    } catch (err) {}
 
     if (!verified.paid) {
-      showToast('Stripe test session was not marked paid.');
+      showToast(`${pendingIsSumUp ? 'SumUp' : 'Stripe'} payment was not marked paid.`);
       return { status: 'unpaid' };
     }
 
@@ -3062,6 +3396,7 @@ const App = (() => {
       : 'https://www.josruralcars.co.uk';
     const params = new URLSearchParams();
     params.set('pay_link', '1');
+    params.set('gateway', state.paymentGateway || 'sumup');
     if (rec.ref) params.set('ref', rec.ref);
     if (rec.amount) params.set('amount', Number(rec.amount).toFixed(2));
     if (rec.vehicle) params.set('vehicle', rec.vehicle);
@@ -3079,11 +3414,13 @@ const App = (() => {
     const originBase = (typeof window !== 'undefined' && window.location && window.location.origin && window.location.origin !== 'null')
       ? window.location.origin
       : 'https://www.josruralcars.co.uk';
+    const provider = state.paymentGateway === 'stripe' ? 'stripe' : 'sumup';
     try {
       const resp = await fetch('/api/create-payment-link', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
+          provider,
           bookingRef: rec.ref,
           amountGbp: rec.amount,
           vehicleName: rec.vehicle,
@@ -3107,6 +3444,7 @@ const App = (() => {
     const fallbackUrl = buildClientPaymentLinkUrl(rec);
     return {
       ok: true,
+      provider,
       configured: false,
       paymentLinkUrl: fallbackUrl,
       brandedLinkUrl: fallbackUrl,
@@ -3296,7 +3634,7 @@ const App = (() => {
     }
   }
 
-  // Customer pays directly through the Payment Link checkout page
+  // Customer pays directly through the Payment Link checkout page (SumUp primary or Stripe)
   async function submitPaymentLinkCheckout(e) {
     if (e && typeof e.preventDefault === 'function') e.preventDefault();
     const rec = readPayLinkFormRecord();
@@ -3305,11 +3643,98 @@ const App = (() => {
       return;
     }
 
+    const isSumUp = state.paymentGateway !== 'stripe';
     const btn = document.getElementById('btnPayLinkSubmit');
     const origHtml = btn ? btn.innerHTML : '';
     if (btn) {
       btn.disabled = true;
-      btn.innerHTML = '<span>⏳ Opening Secure Payment Link Checkout...</span>';
+      btn.innerHTML = `<span>⏳ Opening Secure ${isSumUp ? 'SumUp' : 'Stripe'} Payment Link...</span>`;
+    }
+
+    const originBase = (typeof window !== 'undefined' && window.location && window.location.origin && window.location.origin !== 'null')
+      ? window.location.origin
+      : 'http://localhost:5173';
+
+    if (isSumUp) {
+      let sumupData = null;
+      try {
+        const resp = await fetch('/api/sumup-create-checkout', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            bookingRef: rec.ref,
+            amountGbp: rec.amount,
+            vehicleName: rec.vehicle,
+            pickup: rec.pickup,
+            dropoff: rec.dropoff,
+            date: rec.date,
+            time: rec.time,
+            customerEmail: rec.customer_email,
+            customerName: rec.customer_name,
+            customerPhone: rec.customer_phone,
+            passengers: rec.passengers,
+            paymentVia: 'payment_link',
+            origin: originBase
+          })
+        });
+        if (resp.ok) {
+          sumupData = await resp.json();
+        } else {
+          const errPayload = await resp.json().catch(() => ({}));
+          throw new Error(errPayload.error || `SumUp payment link error (${resp.status})`);
+        }
+      } catch (err) {
+        if (typeof window !== 'undefined' && (!window.location || window.location.protocol === 'file:' || err.message.includes('Failed to fetch'))) {
+          sumupData = {
+            ok: true,
+            provider: 'sumup',
+            mode: 'local_test_sandbox',
+            configured: false,
+            checkoutId: `sumup_local_${rec.ref.replace(/[^A-Za-z0-9_-]/g, '')}_${Date.now()}`,
+            bookingRef: rec.ref
+          };
+        } else {
+          if (btn) {
+            btn.disabled = false;
+            btn.innerHTML = origHtml;
+          }
+          showToast(err.message || 'Could not start SumUp Payment Link checkout.');
+          return;
+        }
+      }
+
+      try {
+        sessionStorage.setItem(SUMUP_PENDING_KEY, JSON.stringify({
+          bookingRecord: rec,
+          checkoutId: sumupData?.checkoutId || null,
+          paymentVia: 'payment_link',
+          gateway: 'sumup',
+          createdAt: Date.now()
+        }));
+      } catch (_) {}
+
+      if (btn) {
+        btn.disabled = false;
+        btn.innerHTML = origHtml;
+      }
+
+      if (sumupData && sumupData.configured && sumupData.hostedCheckoutUrl) {
+        window.location.href = sumupData.hostedCheckoutUrl;
+        return;
+      }
+
+      if (sumupData && sumupData.staticPaymentLinkUrl) {
+        try { window.open(sumupData.staticPaymentLinkUrl, '_blank', 'noopener,noreferrer'); } catch (_) {}
+      }
+
+      openSandboxCheckoutModal({
+        gateway: 'sumup',
+        bookingRecord: rec,
+        checkoutId: (sumupData && sumupData.checkoutId) || `sumup_local_${rec.ref.replace(/[^A-Za-z0-9_-]/g, '')}_${Date.now()}`,
+        paymentVia: 'payment_link',
+        staticPaymentLinkUrl: sumupData?.staticPaymentLinkUrl || null
+      });
+      return;
     }
 
     try {
@@ -3322,9 +3747,6 @@ const App = (() => {
 
     let sessionData = null;
     try {
-      const originBase = (typeof window !== 'undefined' && window.location && window.location.origin && window.location.origin !== 'null')
-        ? window.location.origin
-        : 'http://localhost:5173';
       const resp = await fetch('/api/create-checkout-session', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -3379,24 +3801,68 @@ const App = (() => {
       return;
     }
 
-    // Open interactive Test Mode Simulator when STRIPE_SECRET_KEY is not configured yet
-    stripeRuntime.pendingSandbox = {
+    openSandboxCheckoutModal({
+      gateway: 'stripe',
       bookingRecord: rec,
-      paymentVia: 'payment_link',
-      sessionId: (sessionData && sessionData.sessionId) || `cs_test_local_${rec.ref.replace(/[^A-Za-z0-9_-]/g, '')}_${Date.now()}`
-    };
+      sessionId: (sessionData && sessionData.sessionId) || `cs_test_local_${rec.ref.replace(/[^A-Za-z0-9_-]/g, '')}_${Date.now()}`,
+      paymentVia: 'payment_link'
+    });
+  }
 
-    const amtEl = document.getElementById('stripeTestAmount');
-    const refEl = document.getElementById('stripeTestRef');
-    const routeEl = document.getElementById('stripeTestRoute');
-    const custEl = document.getElementById('stripeTestCustomer');
-    if (amtEl) amtEl.textContent = formatGbp(rec.amount);
-    if (refEl) refEl.textContent = `Payment Link Ref: ${rec.ref}`;
-    if (routeEl) routeEl.textContent = `${rec.pickup} → ${rec.dropoff}`;
-    if (custEl) custEl.textContent = `${rec.customer_name} (${rec.customer_email || 'No email'})`;
+  // Handle redirect return from SumUp Hosted Checkout (?sumup_status=return&ref=...&via=...)
+  async function handleSumUpCheckoutReturn() {
+    if (typeof window === 'undefined' || !window.location) return false;
+    const params = new URLSearchParams(window.location.search || '');
+    const sumupStatus = params.get('sumup_status');
+    if (!sumupStatus) return false;
 
-    const sandboxModal = document.getElementById('modalStripeTestCheckout');
-    if (sandboxModal) sandboxModal.classList.add('show');
+    const refParam = params.get('ref');
+    const viaParam = params.get('via') || '';
+    const isViaPayLink = viaParam === 'payment_link';
+
+    let savedPending = null;
+    try {
+      savedPending = JSON.parse(sessionStorage.getItem(SUMUP_PENDING_KEY) || 'null');
+    } catch (_) {}
+
+    const checkoutId = params.get('checkout_id') || params.get('id') || savedPending?.checkoutId || '';
+
+    try {
+      window.history.replaceState(null, '', `${window.location.pathname}#${isViaPayLink ? 'pay-link' : 'payment'}`);
+    } catch (_) {}
+
+    navigateTo(isViaPayLink ? 'pay-link' : 'payment');
+
+    if (!checkoutId) {
+      showToast('Returned from SumUp. If payment completed, confirmation email is sent automatically.');
+      return 'missing_id';
+    }
+
+    let verifyData = null;
+    try {
+      const resp = await fetch(`/api/sumup-verify-checkout?checkout_id=${encodeURIComponent(checkoutId)}`);
+      if (resp.ok) verifyData = await resp.json();
+    } catch (_) {}
+
+    if (!verifyData || !verifyData.ok || !verifyData.paid) {
+      const statusText = verifyData?.status || 'PENDING';
+      showToast(`SumUp payment status: ${statusText}. Please complete payment or call 01767 601-601.`);
+      return 'unpaid';
+    }
+
+    let pendingRecord = savedPending?.bookingRecord || null;
+    if (!pendingRecord) {
+      pendingRecord = buildCurrentBookingRecord(verifyData.bookingRef || refParam || '#JR-SUMUP');
+      if (verifyData.amountTotalGbp) pendingRecord.amount = verifyData.amountTotalGbp;
+    }
+
+    try { sessionStorage.removeItem(SUMUP_PENDING_KEY); } catch (_) {}
+
+    const methodLabel = isViaPayLink
+      ? `SumUp Payment Link (${verifyData.paymentMethodLabel || 'SumUp'})`
+      : (verifyData.paymentMethodLabel || 'SumUp Hosted Checkout');
+    await finalizeConfirmedBooking(pendingRecord, methodLabel);
+    return 'paid';
   }
 
   // Handle redirect return from checkout.stripe.com (?stripe_status=success|cancelled&session_id=...)
@@ -7929,7 +8395,7 @@ CREATE POLICY "Public Insert Payments" ON public.payments FOR INSERT WITH CHECK 
     window.addEventListener('hashchange', () => {
       const rawHash = window.location.hash.replace('#', '') || 'home';
       const baseHash = rawHash.split('/')[0].split('?')[0];
-      const validViews = ['home', 'signin', 'airports', 'select-vehicle', 'fleet', 'passenger-details', 'payment', 'dashboard', 'contact', 'admin', 'track', 'driver'];
+      const validViews = ['home', 'signin', 'airports', 'select-vehicle', 'fleet', 'passenger-details', 'payment', 'pay-link', 'dashboard', 'contact', 'admin', 'track', 'driver'];
       if (validViews.includes(baseHash)) {
         navigateTo(rawHash);
         if (baseHash === 'dashboard') {
@@ -7959,6 +8425,10 @@ CREATE POLICY "Public Insert Payments" ON public.payments FOR INSERT WITH CHECK 
     try {
       if (typeof URLSearchParams !== 'undefined' && window.location && window.location.search) {
         const inbound = new URLSearchParams(window.location.search);
+        const qGateway = inbound.get('gateway')?.trim().toLowerCase();
+        if (qGateway === 'stripe' || qGateway === 'sumup') {
+          state.paymentGateway = qGateway;
+        }
         if (inbound.get('pay_link') === '1') {
           inboundPayLinkData = {
             ref: inbound.get('ref')?.trim() || '',
@@ -8024,7 +8494,10 @@ CREATE POLICY "Public Insert Payments" ON public.payments FOR INSERT WITH CHECK 
 
     // Run Supabase health check and load real bookings
     initSupabase();
+    syncPaymentGatewayUI();
+    refreshSumUpStatusBanner();
     refreshStripeStatusBanner();
+    handleSumUpCheckoutReturn();
     handleStripeCheckoutReturn();
   }
 
@@ -8221,6 +8694,9 @@ CREATE POLICY "Public Insert Payments" ON public.payments FOR INSERT WITH CHECK 
     isAuthorizedAdminSession,
     isAdminPanelUnlocked,
     completeLocalStripeSandbox,
+    setPaymentGateway,
+    refreshSumUpStatusBanner,
+    handleSumUpCheckoutReturn,
     refreshStripeStatusBanner,
     handleStripeCheckoutReturn,
     finalizeConfirmedBooking

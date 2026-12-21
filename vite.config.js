@@ -5,6 +5,10 @@ import verifyCheckoutSessionHandler from './api/verify-checkout-session.js';
 import webhookHandler from './api/webhook.js';
 import sendBookingEmailHandler from './api/send-booking-email.js';
 import createPaymentLinkHandler from './api/create-payment-link.js';
+import sumupConfigHandler from './api/sumup-config.js';
+import sumupCreateCheckoutHandler from './api/sumup-create-checkout.js';
+import sumupVerifyCheckoutHandler from './api/sumup-verify-checkout.js';
+import sumupWebhookHandler from './api/sumup-webhook.js';
 
 function createStripeDevMiddlewarePlugin() {
   return {
@@ -15,6 +19,10 @@ function createStripeDevMiddlewarePlugin() {
         'STRIPE_SECRET_KEY',
         'VITE_STRIPE_PUBLISHABLE_KEY',
         'STRIPE_WEBHOOK_SECRET',
+        'SUMUP_API_KEY',
+        'SUMUP_MERCHANT_CODE',
+        'SUMUP_PAY_TO_EMAIL',
+        'SUMUP_PAYMENT_LINK_URL',
         'BOOKING_EMAIL',
         'ADMIN_EMAIL',
         'ADMIN_BOOKING_EMAIL',
@@ -49,6 +57,18 @@ function createStripeDevMiddlewarePlugin() {
       });
       server.middlewares.use('/api/create-payment-link', (req, res) => {
         createPaymentLinkHandler(req, res);
+      });
+      server.middlewares.use('/api/sumup-config', (req, res) => {
+        sumupConfigHandler(req, res);
+      });
+      server.middlewares.use('/api/sumup-create-checkout', (req, res) => {
+        sumupCreateCheckoutHandler(req, res);
+      });
+      server.middlewares.use('/api/sumup-verify-checkout', (req, res) => {
+        sumupVerifyCheckoutHandler(req, res);
+      });
+      server.middlewares.use('/api/sumup-webhook', (req, res) => {
+        sumupWebhookHandler(req, res);
       });
     }
   };

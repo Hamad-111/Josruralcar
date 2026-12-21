@@ -386,11 +386,28 @@ export async function fetchPayments(bookingRef) {
 
 export async function insertPayment(paymentRecord) {
   try {
-    const { data, error } = await supabase
+    let payload = { ...paymentRecord };
+    let { data, error } = await supabase
       .from('payments')
-      .insert([paymentRecord])
+      .insert([payload])
       .select()
       .single();
+
+    if (error && (error.code === 'PGRST204' || /Could not find the '([^']+)' column/i.test(error.message || ''))) {
+      const colMatch = (error.message || '').match(/Could not find the '([^']+)' column/i);
+      if (colMatch && colMatch[1] && Object.prototype.hasOwnProperty.call(payload, colMatch[1])) {
+        delete payload[colMatch[1]];
+      } else {
+        delete payload.currency;
+      }
+      const retry = await supabase
+        .from('payments')
+        .insert([payload])
+        .select()
+        .single();
+      data = retry.data;
+      error = retry.error;
+    }
 
     if (error) {
       console.error('Error inserting payment:', error);
