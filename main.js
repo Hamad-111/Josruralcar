@@ -1283,29 +1283,29 @@ const App = (() => {
       mpg: 42,
       applianceFee: 0,
       classMultiplier: 1.0,
-      fuelLabel: '2.0L Petrol Hybrid (42 MPG)',
-      appliances: 'Dual-Zone Climate • Panoramic Roof • AMG Heated Leather'
+      fuelLabel: '4 Seater',
+      appliances: 'Up to 4 Passengers • 2–3 Suitcases'
     },
     executive: {
-      mpg: 40,
+      mpg: 34,
       applianceFee: 10,
       classMultiplier: 1.08,
-      fuelLabel: '2.0L Petrol Exec (40 MPG)',
-      appliances: 'Acoustic Cabin Glass • Onboard Wi-Fi & USB-C Hub'
+      fuelLabel: '6 Seater',
+      appliances: 'Up to 6 Passengers • 4–5 Suitcases'
     },
     estate: {
       mpg: 36,
       applianceFee: 15,
       classMultiplier: 1.18,
-      fuelLabel: '2.0L AWD Estate (36 MPG)',
-      appliances: 'AWD Air Suspension • 4-Suitcase Load Bay • ISOFIX'
+      fuelLabel: 'Terrain Car',
+      appliances: 'Up to 4 Passengers • 4 Suitcases'
     },
     mpv: {
       mpg: 30,
       applianceFee: 25,
       classMultiplier: 1.45,
-      fuelLabel: '2.0d LWB MPV (30 MPG)',
-      appliances: '8 Captain Leather Chairs • Tri-Zone A/C • 240V/USB Power'
+      fuelLabel: '8 Seater',
+      appliances: 'Up to 8 Passengers • 8 Suitcases'
     }
   };
 
@@ -2438,9 +2438,6 @@ const App = (() => {
     const sDate = document.getElementById('sidebarDate');
     const sTime = document.getElementById('sidebarTime');
     const sRouteBadge = document.getElementById('sidebarRouteBadgeText');
-    const sFuelNote = document.getElementById('sidebarFuelApplianceNote');
-    const sBaseFare = document.getElementById('sidebarBaseFare');
-    const sTaxes = document.getElementById('sidebarTaxes');
     const sTotal = document.getElementById('sidebarTotal');
 
     if (sPickup) sPickup.textContent = state.booking.pickup;
@@ -2448,20 +2445,12 @@ const App = (() => {
     if (sDate) sDate.textContent = dateDisplay;
     if (sTime) sTime.textContent = timeDisplay;
     if (sRouteBadge) sRouteBadge.textContent = `🚗 Est. ${metrics.time} (${metrics.miles} mi • ${metrics.regionLabel})`;
-    if (sFuelNote) {
-      const petrolRate = Number(state.admin?.rates?.petrolPrice || 1.45).toFixed(2);
-      sFuelNote.textContent = `⛽ Incl. ~£${v.fuelCost || 20} petrol (${v.mpg || 40} MPG @ £${petrolRate}/L) & ${v.appliances || 'Executive Specs'}`;
-    }
-    if (sBaseFare) sBaseFare.textContent = `£${v.basePrice.toFixed(2)}`;
-    if (sTaxes) sTaxes.textContent = `£${v.tax.toFixed(2)}`;
     if (sTotal) sTotal.textContent = `£${v.total.toFixed(2)}`;
 
     // Passenger Details View Sidebar
     const pPickup = document.getElementById('passSidebarPickup');
     const pDropoff = document.getElementById('passSidebarDropoff');
     const pDateTime = document.getElementById('passSidebarDateTime');
-    const pBaseFare = document.getElementById('passBaseFare');
-    const pTaxes = document.getElementById('passTaxes');
     const pTotal = document.getElementById('passTotalPrice');
     const pVehImg = document.getElementById('passVehicleImg');
     const pVehName = document.getElementById('passVehicleName');
@@ -2469,8 +2458,6 @@ const App = (() => {
     if (pPickup) pPickup.textContent = state.booking.pickup;
     if (pDropoff) pDropoff.textContent = state.booking.dropoff;
     if (pDateTime) pDateTime.textContent = `${dateDisplay}, ${timeDisplay}`;
-    if (pBaseFare) pBaseFare.textContent = `£${v.basePrice.toFixed(2)}`;
-    if (pTaxes) pTaxes.textContent = `£${v.tax.toFixed(2)}`;
     if (pTotal) pTotal.textContent = `£${v.total.toFixed(2)}`;
     if (pVehImg) pVehImg.src = v.img;
     if (pVehName) pVehName.textContent = v.name;
