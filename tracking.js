@@ -119,20 +119,20 @@ export function startOngoingRide(bookingData = {}) {
 
   const rideRecord = {
     ref: ref.startsWith('#') ? ref : `#${ref}`,
-    pickup: bookingData.pickup || 'Stroud, Cotswolds, GL5',
-    dropoff: bookingData.dropoff || 'London Heathrow Terminal 5',
+    pickup: bookingData.pickup || 'Central Bedfordshire',
+    dropoff: bookingData.dropoff || 'UK Airport Terminal',
     date: bookingData.date || now.toISOString().split('T')[0],
     time: bookingData.time || timeStr,
-    customer_name: bookingData.customer_name || 'James Doe',
-    customer_phone: bookingData.customer_phone || '+44 7700 900000',
-    customer_email: bookingData.customer_email || 'james@example.com',
-    vehicle: bookingData.vehicle || 'Executive Mercedes-Benz E-Class',
-    vehicleReg: bookingData.vehicleReg || 'YS24 OKL',
-    driverName: bookingData.assigned_driver || bookingData.driverName || 'Dave M.',
-    driverRating: '4.98 ★ (520+ Transfers)',
-    driverPhone: '+44 1453 888999',
-    flight_number: bookingData.flight_number || 'BA184',
-    amount: bookingData.amount || 75.00,
+    customer_name: bookingData.customer_name || 'Passenger',
+    customer_phone: bookingData.customer_phone || '',
+    customer_email: bookingData.customer_email || '',
+    vehicle: bookingData.vehicle || '4 Seater',
+    vehicleReg: bookingData.vehicleReg || 'JosRuralCars',
+    driverName: bookingData.assigned_driver || bookingData.driverName || 'To Be Assigned by Booking Desk',
+    driverRating: 'Licensed UK Driver',
+    driverPhone: '01767 601-601',
+    flight_number: bookingData.flight_number || '',
+    amount: Number(bookingData.amount) || 0,
     currency: 'GBP',
     status: RIDE_STAGES.CONFIRMED,
     isOngoing: true,
@@ -146,7 +146,7 @@ export function startOngoingRide(bookingData = {}) {
         stage: RIDE_STAGES.CONFIRMED,
         title: 'Pickup & Drop-off Confirmed',
         timestamp: timeStr,
-        note: `Journey confirmed: ${bookingData.pickup || 'Stroud'} → ${bookingData.dropoff || 'Heathrow T5'}`
+        note: `Journey confirmed: ${bookingData.pickup || 'Pickup'} → ${bookingData.dropoff || 'Drop-off'}`
       }
     ]
   };

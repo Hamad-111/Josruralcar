@@ -12,6 +12,7 @@ import {
 } from '../lib/sumup-helpers.js';
 import {
   fetchPayments,
+  insertNotification,
   insertPayment,
   updateBooking
 } from '../supabase.js';
@@ -23,6 +24,7 @@ export function createSumUpWebhookHandler(deps = {}) {
     updateBooking: deps.updateBooking || updateBooking,
     fetchPayments: deps.fetchPayments || fetchPayments,
     insertPayment: deps.insertPayment || insertPayment,
+    insertNotification: deps.insertNotification || (deps.insertPayment ? async () => ({ success: true }) : insertNotification),
     sendBookingConfirmationEmail: deps.sendBookingConfirmationEmail || sendBookingConfirmationEmail
   };
 
@@ -85,13 +87,26 @@ export function createSumUpWebhookHandler(deps = {}) {
           const amountGbp = Number(checkout.amount || updatedRow.amount || 0);
           const paymentRes = await db.insertPayment({
             booking_ref: bookingRef,
+            customer_name: updatedRow.customer_name || 'Online Passenger',
             customer_email: updatedRow.customer_email || '',
             amount: amountGbp,
             currency: String(checkout.currency || 'GBP').toUpperCase(),
             status: 'Paid',
+            method: 'SumUp Hosted Checkout',
             payment_method: 'SumUp Hosted Checkout'
           });
           paymentRecorded = Boolean(paymentRes?.success);
+
+          try {
+            await db.insertNotification({
+              ntf_id: `SUMUP-${Date.now().toString().slice(-6)}`,
+              title: `💳 SumUp Payment Received (${bookingRef})`,
+              message: `${updatedRow.customer_name || 'Passenger'} paid £${amountGbp.toFixed(2)} via SumUp (${updatedRow.pickup || ''} → ${updatedRow.dropoff || ''})`,
+              time: new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }),
+              type: 'payment',
+              read: false
+            });
+          } catch (_) {}
 
           // Automatically email BOTH booking@josruralcar.com & admin@josruralcars.com
           try {

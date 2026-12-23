@@ -6,6 +6,7 @@ import {
 } from '../lib/stripe-helpers.js';
 import {
   fetchPayments,
+  insertNotification,
   insertPayment,
   updateBooking
 } from '../supabase.js';
@@ -36,6 +37,7 @@ export function createWebhookHandler(deps = {}) {
     updateBooking: deps.updateBooking || updateBooking,
     fetchPayments: deps.fetchPayments || fetchPayments,
     insertPayment: deps.insertPayment || insertPayment,
+    insertNotification: deps.insertNotification || (deps.insertPayment ? async () => ({ success: true }) : insertNotification),
     sendBookingConfirmationEmail: deps.sendBookingConfirmationEmail || sendBookingConfirmationEmail
   };
 
@@ -103,15 +105,29 @@ export function createWebhookHandler(deps = {}) {
             const isPaymentLink = Boolean(session.payment_link || session.metadata?.payment_via === 'payment_link');
             const payMethodLabel = isPaymentLink ? 'Stripe Payment Link' : 'Stripe Checkout';
             const amountGbp = Number(session.amount_total || 0) / 100;
+            const customerName = session.customer_details?.name || session.metadata?.customer_name || 'Online Passenger';
             const paymentRes = await db.insertPayment({
               booking_ref: bookingRef,
+              customer_name: customerName,
               customer_email: session.customer_details?.email || session.customer_email || session.metadata?.customer_email || '',
               amount: amountGbp,
               currency: String(session.currency || 'gbp').toUpperCase(),
               status: 'Paid',
+              method: payMethodLabel,
               payment_method: payMethodLabel
             });
             paymentRecorded = Boolean(paymentRes?.success);
+
+            try {
+              await db.insertNotification({
+                ntf_id: `STRIPE-${Date.now().toString().slice(-6)}`,
+                title: `💳 Stripe Payment Received (${bookingRef})`,
+                message: `${customerName} paid £${amountGbp.toFixed(2)} via ${payMethodLabel}`,
+                time: new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }),
+                type: 'payment',
+                read: false
+              });
+            } catch (_) {}
 
             // Send booking confirmation email to BOTH booking@josruralcar.com & admin@josruralcars.com
             try {

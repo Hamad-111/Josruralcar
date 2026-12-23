@@ -93,13 +93,33 @@ export async function fetchUserBookings(customerEmail, customerPhone) {
 
 export async function insertBooking(bookingRecord) {
   try {
+    const allowedKeys = [
+      'ref', 'customer_name', 'customer_email', 'customer_phone',
+      'pickup', 'dropoff', 'date', 'time', 'passengers', 'luggage',
+      'vehicle', 'amount', 'status', 'payment_status', 'payment_method',
+      'assigned_driver', 'flight_number', 'special_requests', 'admin_notes', 'active'
+    ];
+    const cleanRecord = {};
+    allowedKeys.forEach((k) => {
+      if (bookingRecord && bookingRecord[k] !== undefined) {
+        cleanRecord[k] = bookingRecord[k];
+      }
+    });
+
     const { data, error } = await supabase
       .from('bookings')
-      .insert([bookingRecord])
+      .insert([cleanRecord])
       .select()
       .single();
 
     if (error) {
+      // Handle duplicate booking ref gracefully by updating existing booking
+      if (error.code === '23505' && cleanRecord.ref) {
+        const upd = await updateBooking(cleanRecord.ref, cleanRecord);
+        if (upd.success) {
+          return { success: true, data: Array.isArray(upd.data) ? upd.data[0] : upd.data, updatedExisting: true };
+        }
+      }
       console.error('Error saving booking to Supabase:', error);
       return { success: false, error: error.message };
     }
@@ -112,8 +132,22 @@ export async function insertBooking(bookingRecord) {
 
 export async function updateBooking(identifier, updates) {
   try {
-    let query = supabase.from('bookings').update({ ...updates, updated_at: new Date().toISOString() });
-    if (typeof identifier === 'number' || (!isNaN(identifier) && !String(identifier).startsWith('#'))) {
+    const allowedUpdateKeys = [
+      'customer_name', 'customer_email', 'customer_phone',
+      'pickup', 'dropoff', 'date', 'time', 'passengers', 'luggage',
+      'vehicle', 'amount', 'status', 'payment_status', 'payment_method',
+      'assigned_driver', 'flight_number', 'special_requests', 'admin_notes', 'active'
+    ];
+    const cleanUpdates = {};
+    allowedUpdateKeys.forEach((k) => {
+      if (updates && updates[k] !== undefined) {
+        cleanUpdates[k] = updates[k];
+      }
+    });
+
+    let query = supabase.from('bookings').update({ ...cleanUpdates, updated_at: new Date().toISOString() });
+    const isUuid = typeof identifier === 'string' && /^[0-9a-f]{8}-[0-9a-f]{4}-/i.test(identifier);
+    if (isUuid || (typeof identifier === 'number') || (!isNaN(identifier) && !String(identifier).startsWith('#'))) {
       query = query.eq('id', identifier);
     } else {
       query = query.eq('ref', identifier);
@@ -195,11 +229,41 @@ export async function fetchProfileByEmail(email) {
   }
 }
 
+function normalizeProfilePayload(raw = {}) {
+  const payload = {};
+  if (raw.user_id !== undefined) payload.user_id = raw.user_id;
+  if (raw.name !== undefined) payload.name = String(raw.name || '').trim();
+  if (raw.email !== undefined) payload.email = String(raw.email || '').trim().toLowerCase();
+  if (raw.phone !== undefined) payload.phone = String(raw.phone || '').trim();
+  if (raw.role !== undefined) payload.role = raw.role;
+  if (raw.tier !== undefined) payload.tier = raw.tier;
+  if (raw.address !== undefined || raw.location !== undefined) {
+    payload.address = String(raw.address ?? raw.location ?? '').trim();
+  }
+  if (raw.total_spent !== undefined || raw.spent !== undefined) {
+    payload.total_spent = Number(raw.total_spent ?? raw.spent ?? 0);
+  }
+  if (raw.trips_count !== undefined || raw.rides !== undefined) {
+    payload.trips_count = parseInt(raw.trips_count ?? raw.rides ?? 0, 10) || 0;
+  }
+  if (raw.status !== undefined) payload.status = raw.status;
+  if (raw.notes !== undefined) payload.notes = raw.notes;
+  return payload;
+}
+
 export async function insertProfile(profileRecord) {
   try {
+    const clean = normalizeProfilePayload(profileRecord);
+    if (!clean.user_id) {
+      clean.user_id = `USR-${Date.now()}-${Math.floor(100 + Math.random() * 900)}`;
+    }
+    if (!clean.role) clean.role = 'customer';
+    if (!clean.tier) clean.tier = 'Standard';
+    if (!clean.status) clean.status = 'Active';
+
     const { data, error } = await supabase
       .from('profiles')
-      .insert([profileRecord])
+      .insert([clean])
       .select()
       .single();
 
@@ -213,11 +277,47 @@ export async function insertProfile(profileRecord) {
   }
 }
 
+export async function upsertProfileByEmail(profileRecord, options = {}) {
+  try {
+    const cleanEmail = String(profileRecord?.email || '').trim().toLowerCase();
+    if (!cleanEmail || !cleanEmail.includes('@')) {
+      return { success: false, error: 'Valid email is required for profile upsert.' };
+    }
+    const existing = await fetchProfileByEmail(cleanEmail);
+    if (existing && existing.id) {
+      const updates = {};
+      if (profileRecord.name && String(profileRecord.name).trim()) updates.name = String(profileRecord.name).trim();
+      if (profileRecord.phone && String(profileRecord.phone).trim()) updates.phone = String(profileRecord.phone).trim();
+      if (profileRecord.address || profileRecord.location) updates.address = String(profileRecord.address || profileRecord.location).trim();
+      if (profileRecord.tier) updates.tier = profileRecord.tier;
+      if (profileRecord.status) updates.status = profileRecord.status;
+      if (profileRecord.notes) updates.notes = profileRecord.notes;
+      if (options.incrementTrips) {
+        updates.trips_count = (parseInt(existing.trips_count || 0, 10) || 0) + Number(options.incrementTrips);
+      }
+      if (options.addSpent) {
+        updates.total_spent = Number((Number(existing.total_spent || 0) + Number(options.addSpent)).toFixed(2));
+      }
+      const res = await updateProfile(existing.id, updates);
+      return { success: res.success, data: Array.isArray(res.data) ? res.data[0] : existing, updated: true };
+    }
+    return await insertProfile({
+      ...profileRecord,
+      email: cleanEmail,
+      trips_count: options.incrementTrips ? Number(options.incrementTrips) : (profileRecord.trips_count ?? profileRecord.rides ?? 0),
+      total_spent: options.addSpent ? Number(Number(options.addSpent).toFixed(2)) : (profileRecord.total_spent ?? profileRecord.spent ?? 0)
+    });
+  } catch (err) {
+    return { success: false, error: err.message };
+  }
+}
+
 export async function updateProfile(id, updates) {
   try {
+    const clean = normalizeProfilePayload(updates);
     const { data, error } = await supabase
       .from('profiles')
-      .update({ ...updates, updated_at: new Date().toISOString() })
+      .update({ ...clean, updated_at: new Date().toISOString() })
       .eq('id', id)
       .select();
 
@@ -347,9 +447,26 @@ export async function fetchSystemSettings() {
 
 export async function updateSystemSettings(updates) {
   try {
+    const clean = {};
+    const mapping = {
+      radar_announcement: updates.radar_announcement,
+      base_rate_per_mile: updates.base_rate_per_mile ?? updates.per_mile_rate,
+      airport_drop_fee: updates.airport_drop_fee,
+      night_surcharge_rate: updates.night_surcharge_rate,
+      waiting_charge_per_minute: updates.waiting_charge_per_minute,
+      emergency_phone: updates.emergency_phone,
+      dispatch_email: updates.dispatch_email,
+      vat_reg: updates.vat_reg,
+      pho_license: updates.pho_license,
+      promo_codes: updates.promo_codes
+    };
+    Object.keys(mapping).forEach((k) => {
+      if (mapping[k] !== undefined) clean[k] = mapping[k];
+    });
+
     const { data, error } = await supabase
       .from('system_settings')
-      .update({ ...updates, updated_at: new Date().toISOString() })
+      .update({ ...clean, updated_at: new Date().toISOString() })
       .eq('id', 1)
       .select();
 
@@ -386,7 +503,26 @@ export async function fetchPayments(bookingRef) {
 
 export async function insertPayment(paymentRecord) {
   try {
-    let payload = { ...paymentRecord };
+    const now = new Date();
+    const cleanRef = String(paymentRecord.booking_ref || paymentRecord.ref || '').trim();
+    const refDigits = cleanRef.replace(/[^A-Za-z0-9]/g, '').slice(-6) || String(Date.now()).slice(-6);
+    const formattedDate = paymentRecord.date || now.toLocaleString('en-GB', {
+      day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit'
+    });
+
+    const payload = {
+      txn_id: paymentRecord.txn_id || `TXN-${Date.now().toString().slice(-6)}-${Math.floor(10 + Math.random() * 89)}`,
+      booking_ref: cleanRef || '#JR-PAY',
+      customer_name: String(paymentRecord.customer_name || 'Online Passenger').trim(),
+      customer_email: String(paymentRecord.customer_email || '').trim(),
+      amount: Number(paymentRecord.amount || 0),
+      method: String(paymentRecord.method || paymentRecord.payment_method || 'SumUp Checkout').trim(),
+      status: String(paymentRecord.status || 'Paid').trim(),
+      date: formattedDate,
+      receipt_ref: paymentRecord.receipt_ref || `RCPT-${now.getFullYear()}-${refDigits}`,
+      auth_code: paymentRecord.auth_code || `AUTH_${refDigits}`
+    };
+
     let { data, error } = await supabase
       .from('payments')
       .insert([payload])
@@ -397,8 +533,6 @@ export async function insertPayment(paymentRecord) {
       const colMatch = (error.message || '').match(/Could not find the '([^']+)' column/i);
       if (colMatch && colMatch[1] && Object.prototype.hasOwnProperty.call(payload, colMatch[1])) {
         delete payload[colMatch[1]];
-      } else {
-        delete payload.currency;
       }
       const retry = await supabase
         .from('payments')
@@ -473,6 +607,62 @@ export async function markNotificationRead(id) {
   }
 }
 
+export async function deleteNotification(id) {
+  try {
+    const { data, error } = await supabase
+      .from('notifications')
+      .delete()
+      .eq('id', id);
+
+    if (error) return { success: false, error: error.message };
+    return { success: true, data };
+  } catch (err) {
+    return { success: false, error: err.message };
+  }
+}
+
+/* ============================================================== */
+/* 6B. LIVE REALTIME SUBSCRIPTION FOR ADMIN PANEL                 */
+/* ============================================================== */
+
+export function subscribeToAdminRealtime(onEvent, onStatus) {
+  try {
+    const tables = ['bookings', 'payments', 'profiles', 'fleet', 'notifications', 'system_settings'];
+    let channel = supabase.channel(`admin_live_command_${Date.now()}`);
+    tables.forEach((table) => {
+      channel = channel.on(
+        'postgres_changes',
+        { event: '*', schema: 'public', table },
+        (payload) => {
+          if (typeof onEvent === 'function') {
+            onEvent({
+              table,
+              eventType: payload.eventType,
+              newRow: payload.new || null,
+              oldRow: payload.old || null
+            });
+          }
+        }
+      );
+    });
+
+    channel.subscribe((status) => {
+      if (typeof onStatus === 'function') {
+        onStatus(status);
+      }
+    });
+
+    return () => {
+      try {
+        supabase.removeChannel(channel);
+      } catch (_) {}
+    };
+  } catch (err) {
+    console.warn('Admin realtime subscription unavailable:', err?.message || err);
+    return () => {};
+  }
+}
+
 /* ============================================================== */
 /* 7. LEGACY / COMPATIBILITY ALIASES                              */
 /* ============================================================== */
@@ -486,27 +676,44 @@ export async function fetchDriversFromSupabase() {
 }
 
 export async function insertDriverToSupabase(driverRecord) {
-  try {
-    const { data, error } = await supabase.from('drivers').insert([driverRecord]).select().single();
-    if (!error && data) return data;
-  } catch (e) {}
-  return insertFleetMember(driverRecord);
+  const fleetPayload = {
+    driver_id: driverRecord.driver_id || `DRV-${Date.now().toString().slice(-5)}`,
+    name: String(driverRecord.name || '').trim(),
+    email: String(driverRecord.email || '').trim(),
+    phone: String(driverRecord.phone || '').trim(),
+    role: driverRecord.role || 'Licensed Private Hire Driver',
+    vehicle: driverRecord.vehicle || driverRecord.assigned_car || 'Unassigned',
+    vehicle_category: driverRecord.vehicle_category || '4 Seater',
+    plate: driverRecord.plate || 'JosRuralCars',
+    rating: Number(driverRecord.rating || 5.0),
+    trips_completed: parseInt(driverRecord.trips_completed ?? driverRecord.rides ?? 0, 10) || 0,
+    status: driverRecord.status || 'On Duty',
+    mot_expires: driverRecord.mot_expires || driverRecord.badgeExpiry || '',
+    pho_badge: driverRecord.pho_badge || driverRecord.badge || ''
+  };
+  return insertFleetMember(fleetPayload);
 }
 
 export async function fetchVehiclesFromSupabase() {
-  try {
-    const { data, error } = await supabase.from('vehicles').select('*').order('name');
-    if (!error && data && data.length > 0) return data;
-  } catch (e) {}
   return fetchFleet();
 }
 
 export async function insertVehicleToSupabase(vehicleRecord) {
-  try {
-    const { data, error } = await supabase.from('vehicles').insert([vehicleRecord]).select().single();
-    if (!error && data) return data;
-  } catch (e) {}
-  return insertFleetMember(vehicleRecord);
+  const fleetPayload = {
+    driver_id: vehicleRecord.driver_id || `VEH-${Date.now().toString().slice(-5)}`,
+    name: String(vehicleRecord.driver_name || vehicleRecord.driver || 'Pool Vehicle').trim(),
+    email: String(vehicleRecord.email || '').trim(),
+    phone: String(vehicleRecord.phone || '01767 601-601').trim(),
+    role: 'Fleet Vehicle',
+    vehicle: String(vehicleRecord.name || vehicleRecord.vehicle || '4 Seater').trim(),
+    vehicle_category: String(vehicleRecord.category || vehicleRecord.vehicle_category || 'Sedan').trim(),
+    plate: String(vehicleRecord.plate || 'JosRuralCars').trim(),
+    rating: 5.0,
+    trips_completed: 0,
+    status: String(vehicleRecord.status || 'Available').trim(),
+    pho_badge: ''
+  };
+  return insertFleetMember(fleetPayload);
 }
 
 /* ============================================================== */

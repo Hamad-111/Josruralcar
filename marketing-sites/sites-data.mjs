@@ -247,18 +247,18 @@ export const SITES = [
     ],
     testimonials: [
       {
-        quote: 'I commute through Sandy Station four days a week and Jo\'s Rural Cars have never once left me waiting in the rain. Calling 01767 601-601 gets a polite local driver every time.',
-        author: 'Martin Gallagher',
-        route: 'Sandy Railway Station → Beeston SG19'
+        quote: 'Direct pre-booked pickups at Sandy Railway Station (SG19 1AW) for early morning and late-evening Great Northern services into Beeston, Girtford, and surrounding villages on 01767 601-601.',
+        author: 'Sandy Station Rail Pickups',
+        route: 'Sandy Railway Station → Beeston & SG19'
       },
       {
-        quote: 'Fixed £66.63 from our house near RSPB The Lodge to Luton Airport at 4 AM. Car was spotless, warm, and arrived ten minutes ahead of schedule.',
-        author: 'Rachel & Paul Cooper',
+        quote: 'Fixed inclusive £66.63 4-seater fares from Sandy and RSPB The Lodge to London Luton Airport (LTN), with up to 45 minutes of airport waiting included and no extra drop-off fees.',
+        author: 'Fixed Sandy Airport Transfers',
         route: 'Sandy SG19 → Luton Airport (LTN)'
       },
       {
-        quote: 'Booked an 8-seater from Blunham for a family holiday out of Heathrow T5. Plenty of room for six cases and zero hidden drop-off fees.',
-        author: 'Helen Brooks',
+        quote: 'Spacious 6-seater and 8-seater cars available for family holidays and group travel from Blunham, Moggerhanger, and Potton direct to Heathrow, Gatwick, Stansted, and London City.',
+        author: 'Group & Family Airport Runs',
         route: 'Blunham / Sandy → Heathrow Terminal 5'
       }
     ],
@@ -400,18 +400,18 @@ export const SITES = [
     ],
     testimonials: [
       {
-        quote: 'We live on Kings Reach in Biggleswade and use Jo\'s Rural Cars for every business flight out of Heathrow and Stansted. Always immaculate cars and honest fixed fares.',
-        author: 'Andrew & Nicola Kemp',
+        quote: 'Fixed inclusive business and leisure airport transfers from Kings Reach, Market Square, and Biggleswade SG18 directly to Heathrow, Stansted, Gatwick, Luton, and London City Airport.',
+        author: 'Biggleswade Airport Dispatch',
         route: 'Kings Reach Biggleswade → Heathrow T5'
       },
       {
-        quote: 'Booked two 8-seater MPVs for wedding guests travelling from Biggleswade hotels to Shuttleworth House and back at midnight. Flawless timing and courteous chauffeurs.',
-        author: 'Charlotte Davies',
+        quote: 'Pre-booked 4-seater, Estate, 6-seater, and 8-seater cars for guests travelling between Biggleswade hotels, Shuttleworth House, and local venues with transparent upfront pricing.',
+        author: 'Events & Shuttleworth Transfers',
         route: 'Biggleswade SG18 ↔ Shuttleworth House'
       },
       {
-        quote: 'Best 01767 taxi number to keep saved in your phone. Quick pickup from Biggleswade Station after a late London meeting straight home to Langford.',
-        author: 'Simon Pritchard',
+        quote: '24/7 direct booking line on 01767 601-601 for late-night Biggleswade Station collections and local runs to Langford, Sutton, and all surrounding SG18 villages.',
+        author: '24/7 Local Station Taxi',
         route: 'Biggleswade Station → Langford SG18'
       }
     ],
@@ -553,18 +553,18 @@ export const SITES = [
     ],
     testimonials: [
       {
-        quote: 'Living in Campton just outside Shefford, getting a reliable 5 AM taxi to Luton used to be stressful. Jo\'s Rural Cars charged £56.38 flat and knew the quietest route straight down the A6.',
-        author: 'Rebecca & Ian Forster',
+        quote: 'Fixed £56.38 inclusive Luton Airport transfers from Shefford, Campton, and Clifton via direct local routes with flight monitoring and 45 minutes of free airport waiting.',
+        author: 'Shefford to Luton Airport',
         route: 'Campton / Shefford → Luton Airport (LTN)'
       },
       {
-        quote: 'Booked a return taxi from Meppershall to Arlesey Station and back late Friday night. Driver was waiting right on the forecourt as our King\'s Cross train pulled in.',
-        author: 'Daniel Hughes',
+        quote: 'Pre-booked evening and commuter rail collections linking Meppershall, Clifton, and Shefford High Street directly with Arlesey and Flitwick Stations.',
+        author: 'Station & Commuter Connections',
         route: 'Meppershall SG17 ↔ Arlesey Station'
       },
       {
-        quote: 'Immaculate executive car for wedding guests attending Southill Park near Shefford. Polite, smartly dressed driver and simple card payment.',
-        author: 'Victoria Langley',
+        quote: 'Standard and Executive class cars available for wedding guests and private hire bookings around Southill Park, Haynes, and Shefford with SumUp online payment links.',
+        author: 'Southill Park & Local Hire',
         route: 'Shefford SG17 → Southill Park'
       }
     ],
@@ -706,18 +706,18 @@ export const SITES = [
     ],
     testimonials: [
       {
-        quote: 'Six friends booked a spa weekend at Champneys Henlow and used Jo\'s Rural Cars\' 8-seater from Hitchin Station and back to Heathrow. Smooth and comfortable from start to finish.',
-        author: 'Sarah-Jane Miller',
+        quote: 'Dedicated local transfers for Champneys Henlow Health Spa (SG16 6DB) in 4-seater, Estate, 6-seater, and 8-seater cars connecting Hitchin Station, Arlesey Station, and London airports.',
+        author: 'Champneys Henlow Transfers',
         route: 'Champneys Henlow SG16 → Heathrow (LHR)'
       },
       {
-        quote: 'Super reliable for morning runs from Henlow Camp to Arlesey Station. Always answer 01462 677-677 quickly and never cancel last minute.',
-        author: 'Craig Peterson',
+        quote: 'Direct 24/7 bookings on 01462 677-677 for daily commuter pickups between Henlow Camp, Henlow Village, and Arlesey or Hitchin railway stations.',
+        author: 'Henlow Camp Commuter Taxis',
         route: 'Henlow Camp SG16 → Arlesey Station'
       },
       {
-        quote: 'Fixed £112.75 from Lower Stondon to Stansted Airport for an early 6 AM flight. Comfortable Estate car with room for three large cases.',
-        author: 'Emma & Matt Foster',
+        quote: 'Fixed £112.75 inclusive Stansted Airport transfers from Lower Stondon and Henlow with Estate and Executive options for extra luggage.',
+        author: 'Lower Stondon Airport Runs',
         route: 'Lower Stondon SG16 → Stansted Airport'
       }
     ],
@@ -859,18 +859,18 @@ export const SITES = [
     ],
     testimonials: [
       {
-        quote: 'Used Jo\'s Rural Cars throughout a 6-month posting at MOD Chicksands for Heathrow and Flitwick Station runs. Always on time at the gate with clear receipts for travel claims.',
-        author: 'Maj. Owen Reynolds',
+        quote: 'Punctual pre-booked transfers from MOD Chicksands main gate directly to Heathrow, Luton, Stansted, and Flitwick Station with instant itemized email receipts for expenses.',
+        author: 'MOD Chicksands Transfers',
         route: 'MOD Chicksands → Heathrow Terminal 5'
       },
       {
-        quote: 'Seamless pickup from Flitwick Station to Priory House for a full-day council meeting and direct return. Professional, quiet executive saloon.',
-        author: 'Claire Henderson',
+        quote: 'Direct business pickups between Flitwick Station, Priory House council offices, and surrounding SG17 villages in quiet Standard or Executive saloons.',
+        author: 'Priory House & Civic Travel',
         route: 'Flitwick Station ↔ Priory House Chicksands'
       },
       {
-        quote: 'Booked an Estate car from Chicksands to Luton Airport with heavy kit bags and suitcases—effortless £61.50 fixed fare and friendly local driver.',
-        author: 'Luke & Megan Shaw',
+        quote: 'Estate, 6-seater, and 8-seater vehicles from Chicksands to London Luton Airport (LTN) from £56.38 (4-seater) / £61.50 (Estate) with all airport drop-off fees included.',
+        author: 'Chicksands Airport Coverage',
         route: 'Chicksands SG17 → Luton Airport (LTN)'
       }
     ],
@@ -1012,18 +1012,18 @@ export const SITES = [
     ],
     testimonials: [
       {
-        quote: 'Live in Fairfield Park and commute from Arlesey Station. Jo\'s Rural Cars are always my first call on 01462 677-677—especially for late trains and early Luton flights (£56.38 fixed!).',
-        author: 'James & Kelly Barker',
+        quote: 'Direct 24/7 dispatch on 01462 677-677 serving Fairfield Park, Arlesey High Street, and Arlesey Railway Station with fixed £56.38 transfers to London Luton Airport.',
+        author: 'Fairfield Park & Arlesey Cabs',
         route: 'Fairfield Park / Arlesey → Luton Airport'
       },
       {
-        quote: 'Fantastic fixed £112.75 transfer from Arlesey High Street to Stansted for our family holiday. Driver met us inside arrivals even though our flight was delayed an hour.',
-        author: 'Neil Robertson',
+        quote: 'Fixed £112.75 inclusive airport transfers from Arlesey SG15 to London Stansted (STN) with flight tracking, 45-minute airport wait policy, and online SumUp payment.',
+        author: 'Arlesey to Stansted Transfers',
         route: 'Arlesey SG15 ↔ Stansted Airport (STN)'
       },
       {
-        quote: 'Reliable local cab from Stotfold to Lister Hospital and back. Courteous, patient driver and clean comfortable car.',
-        author: 'Margaret Ellis',
+        quote: 'Door-to-door local journeys across Stotfold, Arlesey, and Hitchin including hospital appointments at Lister Hospital with clear upfront fares.',
+        author: 'Stotfold & Lister Hospital Rides',
         route: 'Stotfold / Arlesey → Lister Hospital'
       }
     ],
@@ -1165,18 +1165,18 @@ export const SITES = [
     ],
     testimonials: [
       {
-        quote: 'Living in Upper Caldecote means Uber never works out here. Jo\'s Rural Cars are genuinely local—called 01767 601-601 and our airport car to Heathrow arrived right on our driveway five minutes early.',
-        author: 'Philip & Jane Dawson',
+        quote: 'Dedicated rural village coverage across Upper Caldecote, Lower Caldecote, and Northill SG18 with direct 24/7 telephone booking on 01767 601-601 and fixed Heathrow fares.',
+        author: 'Upper Caldecote Village Service',
         route: 'Upper Caldecote SG18 → Heathrow (LHR)'
       },
       {
-        quote: 'Used them for a late return from dinner in Hitchin back to Ickwell Green. Driver knew the exact cottage without even needing sat-nav directions.',
-        author: 'Oliver Grant',
+        quote: 'Experienced local Central Bedfordshire drivers covering Ickwell Green, Old Warden, and Hitchin with door-to-door evening and rail transfers.',
+        author: 'Ickwell & Old Warden Coverage',
         route: 'Hitchin → Ickwell / Upper Caldecote'
       },
       {
-        quote: 'Quick, friendly school-holiday run to Luton Airport from Lower Caldecote in a spotless 8-seater car. Worth every penny.',
-        author: 'Tracey & Mark Wilkins',
+        quote: 'Family-sized 6-seater and 8-seater cars for holiday transfers from Lower Caldecote and Upper Caldecote direct to Luton, Stansted, Heathrow, Gatwick, and London City.',
+        author: 'Holiday & Airport Group Travel',
         route: 'Lower Caldecote SG18 → Luton Airport'
       }
     ],

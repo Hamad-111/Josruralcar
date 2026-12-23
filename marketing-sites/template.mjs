@@ -366,8 +366,8 @@ export function renderIndexHtml(site, allSites, domainsConfig) {
     .map(
       t => `
         <article class="review-card">
-          <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
-          <p class="review-quote">"${escapeHtml(t.quote)}"</p>
+          <div class="stars" aria-hidden="true">✓ LOCAL SERVICE</div>
+          <p class="review-quote">${escapeHtml(t.quote)}</p>
           <div class="review-meta">
             <strong>${escapeHtml(t.author)}</strong>
             <span>${escapeHtml(t.route)}</span>
@@ -830,13 +830,13 @@ ${jsonLd}
       </div>
     </section>
 
-    <!-- Local Reviews -->
+    <!-- Local Service Highlights -->
     <section class="section section-tint">
       <div class="container">
         <div class="section-head">
-          <span class="eyebrow">REAL LOCAL FEEDBACK</span>
-          <h2>Trusted by ${escapeHtml(site.townName)} Residents &amp; Visitors</h2>
-          <p>Over 5,000 local and airport transfers completed across Central Bedfordshire with a 99% on-time arrival record.</p>
+          <span class="eyebrow">LOCAL COVERAGE &amp; STANDARDS</span>
+          <h2>Why ${escapeHtml(site.townName)} Passengers Choose Jo's Rural Cars</h2>
+          <p>Licensed Central Bedfordshire private hire service with fixed inclusive fares, flight monitoring, and 24/7 local dispatch.</p>
         </div>
         <div class="reviews-grid">
           ${testimonialsHtml}

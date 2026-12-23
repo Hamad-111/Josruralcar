@@ -16,6 +16,7 @@ import {
   fetchProfiles,
   fetchProfileByEmail,
   insertProfile,
+  upsertProfileByEmail,
   updateProfile,
   deleteProfile,
   fetchFleet,
@@ -29,6 +30,8 @@ import {
   fetchNotifications,
   insertNotification,
   markNotificationRead,
+  deleteNotification,
+  subscribeToAdminRealtime,
   fetchUserBookings,
   isGoogleOAuthEnabledOnSupabase,
   signInWithGoogleOAuth,
@@ -228,7 +231,17 @@ const App = (() => {
     return false;
   }
 
-  // Application Data & State
+  // Clear any legacy local mock seed caches once so only live Supabase data is displayed
+  try {
+    if (typeof localStorage !== 'undefined' && localStorage.getItem('jos_live_data_v2') !== '1') {
+      ['jos_admin_bookings', 'jos_admin_users', 'jos_admin_cars', 'jos_admin_drivers', 'jos_ongoing_ride'].forEach(k => {
+        try { localStorage.removeItem(k); } catch (_) {}
+      });
+      localStorage.setItem('jos_live_data_v2', '1');
+    }
+  } catch (_) {}
+
+  // Application Data & State (100% Live Supabase — Zero Hardcoded Mock Data)
   const state = {
     currentView: 'home',
     paymentGateway: 'sumup',
@@ -249,37 +262,31 @@ const App = (() => {
     tracking: {
       activeCustomerTracker: null,
       activeAdminTracker: null,
-      currentTrackTripId: 'JR-8821',
-      selectedDriverTripId: 'JR-8821'
+      currentTrackTripId: '',
+      selectedDriverTripId: ''
     },
     booking: {
       bookingType: 'airport',
       confirmedRouteSignature: null,
       pickup: 'Biggleswade, Central Bedfordshire, SG18',
       dropoff: 'London Heathrow Terminal 5',
-      date: '2026-10-24',
+      date: new Date(Date.now() + 86400000).toISOString().split('T')[0],
       time: '04:30',
       passengers: '2 Passengers',
       vehicleKey: 'sedan',
       nextStep: 'select-vehicle',
       passenger: {
-        fullName: 'James Doe',
-        email: 'james@example.com',
-        phone: '7700 900000',
-        flightNum: 'BA123',
+        fullName: '',
+        email: '',
+        phone: '',
+        flightNum: '',
         requests: ['meet_greet'],
-        notes: 'Terminal 5 departures drop-off preferred, 2 medium suitcases.'
+        notes: ''
       },
-      bookingRef: 'JRC-2026-8821',
+      bookingRef: '',
       dispatchStatus: 'idle',
-      assignedDriver: 'Dave M. (4 Seater)',
-      driverDetails: {
-        name: 'Dave M.',
-        rating: '4.98 ★ (520+ Transfers)',
-        vehicle: '4 Seater',
-        reg: 'JosRuralCars',
-        phone: '01767 601-601'
-      }
+      assignedDriver: 'To Be Assigned by Booking Desk',
+      driverDetails: null
     },
     vehicles: {
       sedan: {
@@ -408,323 +415,13 @@ const App = (() => {
       driversFilter: 'all',
       usersFilter: 'all',
       usersSearch: '',
-      bookings: (() => {
-        try {
-          const saved = localStorage.getItem('jos_admin_bookings');
-          if (saved) return JSON.parse(saved);
-        } catch (e) {}
-        const todayStr = new Date().toISOString().split('T')[0];
-        return [
-          {
-            ref: '#JR-8821',
-            customer_name: 'James Doe',
-            customer_email: 'james@example.com',
-            customer_phone: '+44 7700 900000',
-            pickup: 'Biggleswade, Central Bedfordshire, SG18',
-            dropoff: 'London Heathrow Terminal 5',
-            date: '2026-10-24',
-            time: '04:30',
-            vehicle: '6 Seater',
-            amount: 75,
-            status: 'Confirmed',
-            payment_status: 'Paid',
-            assigned_driver: 'Arthur Pendelton',
-            flight_number: 'BA123'
-          },
-          {
-            ref: '#JR-8419',
-            customer_name: 'Lady Clara Morrison',
-            customer_email: 'clara@morrison.co.uk',
-            customer_phone: '+44 7700 900888',
-            pickup: 'Sandy, Central Bedfordshire, SG19',
-            dropoff: 'London Luton Airport (LTN)',
-            date: '2026-10-25',
-            time: '06:00',
-            vehicle: '6 Seater',
-            amount: 55,
-            status: 'Confirmed',
-            payment_status: 'Paid',
-            assigned_driver: 'Sarah Jenkins',
-            flight_number: 'VS003'
-          },
-          {
-            ref: '#JR-7930',
-            customer_name: 'Sir Robert Sterling',
-            customer_email: 'r.sterling@bedfordshire.org',
-            customer_phone: '+44 7700 900712',
-            pickup: 'Ampthill, Central Bedfordshire, MK45',
-            dropoff: 'London Gatwick North Terminal',
-            date: todayStr,
-            time: '14:15',
-            vehicle: '8 Seater',
-            amount: 220,
-            status: 'En Route',
-            payment_status: 'Paid',
-            assigned_driver: 'Marcus Brody',
-            flight_number: 'EK009'
-          },
-          {
-            ref: '#JR-6902',
-            customer_name: 'Dr. Alistair Finch',
-            customer_email: 'afinch@oxford.ac.uk',
-            customer_phone: '+44 7700 900334',
-            pickup: 'Oxford City Centre, OX1',
-            dropoff: 'London Luton Airport',
-            date: todayStr,
-            completed_date: todayStr,
-            completed_at: new Date().toISOString(),
-            time: '09:00',
-            vehicle: 'Estate Car',
-            amount: 120,
-            status: 'Completed',
-            payment_status: 'Paid',
-            assigned_driver: 'David Miller',
-            flight_number: 'EZY221'
-          }
-        ];
-      })(),
-      users: (() => {
-        try {
-          const saved = localStorage.getItem('jos_admin_users');
-          if (saved) {
-            const parsed = JSON.parse(saved);
-            if (Array.isArray(parsed)) {
-              const sanitizedUsersList = parsed
-                .filter(u => String(u.email || '').toLowerCase() !== 'admin@example.com')
-                .map(u => {
-                  if (!isAllowedAdminEmail(u.email) && (u.role === 'admin' || u.isAdmin)) {
-                    return { ...u, role: 'customer', isAdmin: false };
-                  }
-                  return u;
-                });
-              try { localStorage.setItem('jos_admin_users', JSON.stringify(sanitizedUsersList)); } catch (e) {}
-              return sanitizedUsersList;
-            }
-          }
-        } catch (e) {}
-        return [
-          {
-            id: 'bcc5fd7b-94ab-46b5-bb10-d8ef3b71bf10',
-            name: 'Marcus Vance',
-            email: 'admin@josruralcars.co.uk',
-            phone: '+44 1234 567 890',
-            tier: 'Executive Super Admin',
-            role: 'admin',
-            isAdmin: true,
-            status: 'Active',
-            location: "Jo's Rural Cars HQ, Biggleswade, SG18 0AA",
-            notes: 'Head of Executive Dispatch.',
-            rides: 0,
-            spent: 0
-          },
-          {
-            id: 'usr-1',
-            name: 'James Doe',
-            email: 'james@example.com',
-            phone: '+44 7700 900000',
-            tier: 'Standard',
-            status: 'Active',
-            location: 'Biggleswade, Central Bedfordshire',
-            notes: 'Prefers quiet rides, terminal 5 departures drop-off.',
-            rides: 14,
-            spent: 1050
-          },
-          {
-            id: 'usr-2',
-            name: 'Lady Clara Morrison',
-            email: 'clara@morrison.co.uk',
-            phone: '+44 7700 900888',
-            tier: 'Corporate',
-            status: 'Active',
-            location: 'Flitwick, Central Bedfordshire',
-            notes: 'Regular Flitwick to Luton & Heathrow executive transfers.',
-            rides: 8,
-            spent: 960
-          },
-          {
-            id: 'usr-3',
-            name: 'Sir Robert Sterling',
-            email: 'r.sterling@bedfordshire.org',
-            phone: '+44 7700 900712',
-            tier: 'Standard',
-            status: 'Active',
-            location: 'Ampthill, Central Bedfordshire',
-            notes: 'Luxury MPV preferred for Central Bedfordshire executive & airport transfers.',
-            rides: 22,
-            spent: 2450
-          },
-          {
-            id: 'usr-4',
-            name: 'Dr. Alistair Finch',
-            email: 'afinch@oxford.ac.uk',
-            phone: '+44 7700 900334',
-            tier: 'Standard',
-            status: 'Active',
-            location: 'Oxford City Centre',
-            notes: 'Academic travel to Heathrow and Luton.',
-            rides: 5,
-            spent: 480
-          }
-        ];
-      })(),
-      cars: (() => {
-        const defaultCars = [
-          {
-            id: 'car-1',
-            name: '4 Seater',
-            plate: 'JosRuralCars',
-            category: 'Sedan',
-            passengers: 4,
-            luggage: 3,
-            basePrice: 114,
-            mpg: 42,
-            fuelType: 'Standard 4 Seater',
-            appliances: 'Up to 4 Passengers, 2–3 Suitcases',
-            driver: 'Zahor Ahmed',
-            status: 'Available',
-            img: './assets/images/car_sedan.jpg'
-          },
-          {
-            id: 'car-2',
-            name: '6 Seater',
-            plate: 'JosRuralCars',
-            category: 'Executive',
-            passengers: 6,
-            luggage: 5,
-            basePrice: 139,
-            mpg: 34,
-            fuelType: 'Standard 6 Seater',
-            appliances: 'Up to 6 Passengers, 4–5 Suitcases',
-            driver: 'Ibrar Ali',
-            status: 'Available',
-            img: './assets/images/car_executive.jpg'
-          },
-          {
-            id: 'car-3',
-            name: 'Estate Car',
-            plate: 'JosRuralCars',
-            category: 'Estate',
-            passengers: 4,
-            luggage: 4,
-            basePrice: 119,
-            mpg: 36,
-            fuelType: 'Standard Estate Car',
-            appliances: 'Up to 4 Passengers, 4 Suitcases',
-            driver: 'David Miller',
-            status: 'Available',
-            img: './assets/images/car_estate.jpg'
-          },
-          {
-            id: 'car-4',
-            name: '8 Seater',
-            plate: 'JosRuralCars',
-            category: 'MPV',
-            passengers: 8,
-            luggage: 8,
-            basePrice: 164,
-            mpg: 30,
-            fuelType: '8 Seater Minibus',
-            appliances: 'Up to 8 Passengers, 8 Suitcases',
-            driver: 'Marcus Brody',
-            status: 'Available',
-            img: './assets/images/car_mpv.jpg'
-          }
-        ];
-        try {
-          const saved = localStorage.getItem('jos_admin_cars');
-          if (saved) {
-            const parsed = JSON.parse(saved);
-            if (Array.isArray(parsed) && parsed.some(c => c.name === '4 Seater' && c.img === './assets/images/car_sedan.jpg')) {
-              return parsed;
-            }
-          }
-        } catch (e) {}
-        return defaultCars;
-      })(),
-      drivers: (() => {
-        const defaultDrivers = [
-          {
-            id: 'drv-zahor',
-            name: 'Zahor Ahmed',
-            phone: '+44 7700 900521',
-            email: 'zahor.ahmed@josruralcars.co.uk',
-            badge: '2475',
-            badgeAuthority: 'Central Bedfordshire Council',
-            badgeExpiry: '31/10/2029',
-            licenceNo: 'AHMED701071Z99JD 09',
-            licenceExpiry: '22/10/2033',
-            address: '89 Eldon Road, Luton, LU4 0AY',
-            dob: '07.01.1971',
-            car: 'JosRuralCars (4 Seater)',
-            status: 'On Duty',
-            rating: 4.99,
-            rides: 540,
-            photo: './assets/images/drivers/zahor_ahmed_badge.jpg',
-            photoPos: '25% 45%',
-            docs: {
-              badge: './assets/images/drivers/zahor_ahmed_badge.jpg',
-              licenceFront: './assets/images/drivers/zahor_ahmed_licence_front.jpg',
-              licenceBack: './assets/images/drivers/zahor_ahmed_licence_back.jpg'
-            }
-          },
-          {
-            id: 'drv-ibrar',
-            name: 'Ibrar Ali',
-            phone: '+44 7700 900632',
-            email: 'ibrar.ali@josruralcars.co.uk',
-            badge: '1404',
-            badgeAuthority: 'Central Bedfordshire Council',
-            badgeExpiry: '28/02/2027',
-            licenceNo: 'ALI99701124I99VB 68',
-            licenceExpiry: '18/03/2035',
-            address: '18 Maple Road East, Luton, LU4 8BG',
-            dob: '12.01.1974',
-            car: 'JosRuralCars (6 Seater)',
-            status: 'On Duty',
-            rating: 4.98,
-            rides: 490,
-            photo: './assets/images/drivers/ibrar_ali_badge.jpg',
-            photoPos: '28% 55%',
-            docs: {
-              badge: './assets/images/drivers/ibrar_ali_badge.jpg',
-              licenceFront: './assets/images/drivers/ibrar_ali_licence_front.jpg',
-              licenceBack: './assets/images/drivers/ibrar_ali_licence_back.jpg'
-            }
-          },
-          {
-            id: 'drv-1',
-            name: 'Arthur Pendelton',
-            phone: '+44 7700 900142',
-            email: 'arthur@josruralcars.co.uk',
-            badge: 'PHD-GL-4412',
-            car: 'JosRuralCars (Estate Car)',
-            status: 'On Duty',
-            rating: 4.98,
-            rides: 412
-          },
-          {
-            id: 'drv-2',
-            name: 'Sarah Jenkins',
-            phone: '+44 7700 900298',
-            email: 'sarah.j@josruralcars.co.uk',
-            badge: 'PHD-GL-3891',
-            car: 'JosRuralCars (8 Seater)',
-            status: 'On Duty',
-            rating: 4.95,
-            rides: 348
-          }
-        ];
-        try {
-          const saved = localStorage.getItem('jos_admin_drivers');
-          if (saved) {
-            const parsed = JSON.parse(saved);
-            if (Array.isArray(parsed) && parsed.some(d => d.name === 'Zahor Ahmed' && d.docs && d.docs.badge)) {
-              return parsed;
-            }
-          }
-        } catch (e) {}
-        return defaultDrivers;
-      })(),
+      realtimeConnected: false,
+      bookings: [],
+      payments: [],
+      users: [],
+      cars: [],
+      drivers: [],
+      notifications: [],
       rates: (() => {
         const defaultRates = {
           rateVersion: 4,
@@ -850,10 +547,10 @@ const App = (() => {
 
       // Trigger tracking view controllers
       if (baseViewKey === 'track' || baseViewKey === 'tracking') {
-        const tripParam = viewId.includes('/') ? viewId.split('/')[1] : (state.tracking.currentTrackTripId || 'JR-8821');
+        const tripParam = viewId.includes('/') ? viewId.split('/')[1] : (state.tracking.currentTrackTripId || '');
         initCustomerTrackingView(tripParam);
       } else if (baseViewKey === 'driver') {
-        const driverTrip = viewId.includes('/') ? viewId.split('/')[1] : (state.tracking.selectedDriverTripId || 'JR-8821');
+        const driverTrip = viewId.includes('/') ? viewId.split('/')[1] : (state.tracking.selectedDriverTripId || '');
         initDriverPortalView(driverTrip);
       } else if (baseViewKey === 'select-vehicle' || baseViewKey === 'fleet') {
         syncFleetRouteInputs();
@@ -2295,7 +1992,7 @@ const App = (() => {
 
   function updateAllocatedChauffeurUI() {
     const driver = state.booking.driverDetails || {
-      name: 'Dave M.',
+      name: 'Assigned Driver',
       rating: '4.98 ★ (520+ Transfers)',
       vehicle: '4 Seater',
       reg: 'JosRuralCars'
@@ -2469,105 +2166,128 @@ const App = (() => {
     if (!isLoggedIn) return;
 
     try {
-      let bookings = await fetchBookings();
-      if (!bookings || bookings.length === 0) {
-        bookings = (state.admin && state.admin.bookings && state.admin.bookings.length > 0)
-          ? state.admin.bookings
-          : [
-            {
-              ref: '#JR-8821',
-              pickup: 'Biggleswade, Central Bedfordshire, SG18',
-              dropoff: 'London Heathrow Terminal 5',
-              date: '2026-10-24',
-              time: '04:30',
-              passengers: 2,
-              vehicle: '4 Seater',
-              amount: 135,
-              status: 'Confirmed',
-              payment_status: 'Paid',
-              assigned_driver: 'Dave M. (4 Seater)',
-              flight_number: 'BA184'
-            },
-            {
-              ref: '#JR-7412',
-              pickup: 'Sandy, Central Bedfordshire, SG19',
-              dropoff: 'London Luton Airport (LTN)',
-              date: '2026-10-14',
-              time: '08:15',
-              passengers: 4,
-              vehicle: '8 Seater',
-              amount: 55,
-              status: 'Completed',
-              payment_status: 'Paid',
-              assigned_driver: 'Sarah Jenkins',
-              flight_number: 'VS11'
-            }
-          ];
-      }
+      let bookings = isAuthorizedAdminSession()
+        ? await fetchBookings()
+        : await fetchUserBookings(u.email, u.phone);
+      if (!Array.isArray(bookings)) bookings = [];
 
       // Add ongoing recorded ride if present
       const ongoing = getOngoingRide();
-      const rawOngoingRef = ongoing ? String(ongoing.tripRef || ongoing.bookingRef || '').trim() : '';
+      const rawOngoingRef = ongoing ? String(ongoing.ref || ongoing.tripRef || ongoing.bookingRef || '').trim() : '';
       if (ongoing && rawOngoingRef && !bookings.some(b => b.ref === rawOngoingRef || b.ref === '#' + rawOngoingRef)) {
         bookings.unshift({
           ref: rawOngoingRef.startsWith('#') ? rawOngoingRef : '#' + rawOngoingRef,
-          pickup: ongoing.pickupAddress,
-          dropoff: ongoing.dropoffAddress,
-          date: ongoing.date || '2026-10-24',
+          pickup: ongoing.pickup || ongoing.pickupAddress,
+          dropoff: ongoing.dropoff || ongoing.dropoffAddress,
+          date: ongoing.date || new Date().toISOString().split('T')[0],
           time: ongoing.time || '04:30',
           passengers: ongoing.passengers || 2,
-          vehicle: ongoing.vehicleName || '4 Seater',
-          amount: ongoing.fare || 75,
+          vehicle: ongoing.vehicle || ongoing.vehicleName || '4 Seater',
+          amount: Number(ongoing.amount || ongoing.fare) || 0,
           status: ongoing.status === 'dropped_off' ? 'Completed' : 'Confirmed',
           payment_status: 'Paid',
-          assigned_driver: ongoing.driverName || 'Dave M.',
-          flight_number: ongoing.flightNumber || 'BA184'
+          assigned_driver: ongoing.driverName || 'To Be Assigned by Booking Desk',
+          flight_number: ongoing.flight_number || ongoing.flightNumber || ''
         });
       }
 
       state.bookingsCache = bookings;
-      if (state.admin && (!state.admin.bookings || state.admin.bookings.length === 0)) {
-        state.admin.bookings = [...bookings];
-      }
 
-      tableBody.innerHTML = bookings.map(b => {
-        const vName = b.vehicle || 'Executive Sedan';
-        const ref = b.ref && b.ref.startsWith('#') ? b.ref : `#${b.ref || 'JR-8900'}`;
-        const rawRef = ref.replace('#', '');
-        const statusClass = (b.status || 'confirmed').toLowerCase();
-        const pickupEscaped = (b.pickup || '').replace(/'/g, "\\'");
-        const dropoffEscaped = (b.dropoff || '').replace(/'/g, "\\'");
-        const vehicleEscaped = vName.replace(/'/g, "\\'");
-        const dateDisplay = formatDateDisplay(b.date);
-        const timeDisplay = (b.time || '').replace(/'/g, "\\'");
-        const fare = b.amount || 75;
-
-        return `
-          <tr data-status="${statusClass}">
-            <td><strong>${ref}</strong></td>
-            <td>${vName}</td>
-            <td>${b.pickup || ''}</td>
-            <td>${b.dropoff || ''}</td>
-            <td>${dateDisplay}, ${timeDisplay}</td>
-            <td><span class="badge-status badge-${statusClass}">${b.status || 'Confirmed'}</span></td>
-            <td class="text-right">
-              <div class="table-action-btns">
-                <button type="button" class="btn btn-outline btn-xs" style="color: #b45309; border-color: #fde68a; background: #fffbeb;" title="Live Chauffeur GPS Tracking" onclick="App.trackTripLive('${rawRef}')">
-                  <span>🛰️ Track</span>
-                </button>
-                <button type="button" class="btn btn-outline btn-xs" title="Manage Trip Amendments" onclick="App.showManageTripModal('${rawRef}')">
-                  <span>Manage</span>
-                </button>
-                <button type="button" class="btn btn-outline btn-xs" title="View & Print Official Receipt" onclick="App.viewReceipt('${ref}', '${pickupEscaped}', '${dropoffEscaped}', ${fare}, '${dateDisplay}', '${timeDisplay}', '${vehicleEscaped}')">
-                  <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
-                  <span>Receipt</span>
-                </button>
-                <button type="button" class="btn btn-navy btn-xs" onclick="App.rebookTrip('${pickupEscaped}', '${dropoffEscaped}', ${fare})">Rebook</button>
+      if (bookings.length === 0) {
+        tableBody.innerHTML = `
+          <tr>
+            <td colspan="7" class="text-center" style="padding: 36px 16px;">
+              <div style="display: flex; flex-direction: column; align-items: center; gap: 10px; color: var(--color-text-muted);">
+                <span style="font-size: 1.8rem;">🚕</span>
+                <strong>No journeys booked yet</strong>
+                <p style="font-size: 0.86rem; margin: 0;">Your confirmed airport transfers and local rides will appear here live.</p>
+                <button type="button" class="btn btn-navy btn-sm" onclick="App.navigateTo('select-vehicle')">Book Your First Journey</button>
               </div>
             </td>
           </tr>
         `;
-      }).join('');
+      } else {
+        tableBody.innerHTML = bookings.map(b => {
+          const vName = b.vehicle || '4 Seater';
+          const ref = b.ref && b.ref.startsWith('#') ? b.ref : `#${b.ref || 'JR-BOOK'}`;
+          const rawRef = ref.replace('#', '');
+          const statusClass = (b.status || 'confirmed').toLowerCase();
+          const pickupEscaped = (b.pickup || '').replace(/'/g, "\\'");
+          const dropoffEscaped = (b.dropoff || '').replace(/'/g, "\\'");
+          const vehicleEscaped = vName.replace(/'/g, "\\'");
+          const dateDisplay = formatDateDisplay(b.date);
+          const timeDisplay = (b.time || '').replace(/'/g, "\\'");
+          const fare = Number(b.amount) || 0;
+
+          return `
+            <tr data-status="${statusClass}">
+              <td><strong>${ref}</strong></td>
+              <td>${vName}</td>
+              <td>${b.pickup || ''}</td>
+              <td>${b.dropoff || ''}</td>
+              <td>${dateDisplay}, ${timeDisplay}</td>
+              <td><span class="badge-status badge-${statusClass}">${b.status || 'Confirmed'}</span></td>
+              <td class="text-right">
+                <div class="table-action-btns">
+                  <button type="button" class="btn btn-outline btn-xs" style="color: #b45309; border-color: #fde68a; background: #fffbeb;" title="Live Journey Tracking" onclick="App.trackTripLive('${rawRef}')">
+                    <span>🛰️ Track</span>
+                  </button>
+                  <button type="button" class="btn btn-outline btn-xs" title="Manage Trip Amendments" onclick="App.showManageTripModal('${rawRef}')">
+                    <span>Manage</span>
+                  </button>
+                  <button type="button" class="btn btn-outline btn-xs" title="View & Print Official Receipt" onclick="App.viewReceipt('${ref}', '${pickupEscaped}', '${dropoffEscaped}', ${fare}, '${dateDisplay}', '${timeDisplay}', '${vehicleEscaped}')">
+                    <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+                    <span>Receipt</span>
+                  </button>
+                  <button type="button" class="btn btn-navy btn-xs" onclick="App.rebookTrip('${pickupEscaped}', '${dropoffEscaped}', ${fare})">Rebook</button>
+                </div>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      // Render Recent/Favorite Routes dynamically from live bookings (zero mock routes)
+      const favListEl = document.getElementById('dashFavoriteRoutesList');
+      if (favListEl) {
+        const uniqueRoutes = [];
+        const seenRouteKeys = new Set();
+        bookings.forEach(b => {
+          const rk = `${(b.pickup || '').toLowerCase()}|${(b.dropoff || '').toLowerCase()}`;
+          if (b.pickup && b.dropoff && !seenRouteKeys.has(rk)) {
+            seenRouteKeys.add(rk);
+            uniqueRoutes.push(b);
+          }
+        });
+        const topRoutes = uniqueRoutes.slice(0, 3);
+        const elRoutesStat = document.getElementById('dashStatRoutes');
+        if (elRoutesStat) elRoutesStat.textContent = uniqueRoutes.length;
+
+        if (topRoutes.length === 0) {
+          favListEl.innerHTML = `<div style="text-align:center; padding: 24px 12px; color: var(--color-text-muted); font-size: 0.88rem;">Your booked routes will appear here automatically for 1-click rebooking.</div>`;
+        } else {
+          favListEl.innerHTML = topRoutes.map(r => {
+            const pEsc = (r.pickup || '').replace(/'/g, "\\'");
+            const dEsc = (r.dropoff || '').replace(/'/g, "\\'");
+            const amt = Number(r.amount) || 0;
+            return `
+              <div class="fav-route-item">
+                <div class="fav-route-info">
+                  <span class="fav-route-icon">✈️</span>
+                  <div>
+                    <strong>${escapeHtml(r.pickup.split(',')[0])} &rarr; ${escapeHtml(r.dropoff.split(',')[0])}</strong>
+                    <span class="text-muted text-xs">${escapeHtml(formatDateDisplay(r.date))}</span>
+                  </div>
+                </div>
+                <div class="fav-route-right">
+                  <span class="fav-price">${formatGbp(amt)}</span>
+                  <button class="btn btn-navy btn-xs" onclick="App.rebookTrip('${pEsc}', '${dEsc}', ${amt})">Rebook</button>
+                </div>
+              </div>
+            `;
+          }).join('');
+        }
+      }
 
       // Update Dashboard Metrics dynamically
       const now = new Date();
@@ -2594,8 +2314,17 @@ const App = (() => {
         sideDockBadge.textContent = count > 0 ? `${count} RIDE${count > 1 ? 'S' : ''}` : 'RIDES';
       }
 
-      // Update Next Journey card with first upcoming trip
-      if (upcomingBookings.length > 0) {
+      // Update Next Journey card with first upcoming trip (or clean empty state)
+      if (upcomingBookings.length === 0) {
+        const routeTitle = document.getElementById('liveRouteTitle');
+        const countdown = document.getElementById('liveCountdown');
+        const meta = document.getElementById('liveMeta');
+        if (routeTitle) routeTitle.textContent = 'No upcoming journeys scheduled';
+        if (countdown) countdown.textContent = 'Ready to Book';
+        if (meta) {
+          meta.innerHTML = `<span>📞 01767 601-601 / 01462 677-677</span><span>🚘 Book online anytime 24/7</span>`;
+        }
+      } else if (upcomingBookings.length > 0) {
         const nextBooking = upcomingBookings[0];
         const routeTitle = document.getElementById('liveRouteTitle');
         const countdown = document.getElementById('liveCountdown');
@@ -2933,9 +2662,9 @@ const App = (() => {
     const pass = state.booking.passenger || {};
     return {
       ref: bookingRef,
-      customer_name: pass.fullName || (state.currentUser && state.currentUser.name) || 'James Doe',
-      customer_email: pass.email || (state.currentUser && state.currentUser.email) || 'james@example.com',
-      customer_phone: pass.phone ? `+44 ${pass.phone}` : ((state.currentUser && state.currentUser.phone) || '+44 7700 900000'),
+      customer_name: pass.fullName || (state.currentUser && state.currentUser.name) || 'Online Passenger',
+      customer_email: pass.email || (state.currentUser && state.currentUser.email) || '',
+      customer_phone: pass.phone ? (pass.phone.startsWith('+44') ? pass.phone : `+44 ${pass.phone}`) : ((state.currentUser && state.currentUser.phone) || ''),
       pickup: state.booking.pickup,
       dropoff: state.booking.dropoff,
       date: state.booking.date,
@@ -2994,11 +2723,41 @@ const App = (() => {
     try {
       await insertPayment({
         booking_ref: bookingRecord.ref,
+        customer_name: bookingRecord.customer_name,
         customer_email: bookingRecord.customer_email,
-        amount: Number(bookingRecord.amount) || 75,
-        currency: 'GBP',
+        amount: Number(bookingRecord.amount) || 0,
         status: 'Paid',
-        payment_method: paymentMethodLabel
+        method: paymentMethodLabel
+      });
+    } catch (err) {}
+
+    // Record customer in Supabase profiles & increment trip/spend totals so Admin Client Directory updates live
+    try {
+      if (bookingRecord.customer_email && bookingRecord.customer_email.includes('@')) {
+        await upsertProfileByEmail(
+          {
+            name: bookingRecord.customer_name,
+            email: bookingRecord.customer_email,
+            phone: bookingRecord.customer_phone,
+            address: bookingRecord.pickup || 'Central Bedfordshire, UK',
+            tier: 'Standard',
+            status: 'Active',
+            notes: `Latest booking ${bookingRecord.ref}: ${bookingRecord.pickup} → ${bookingRecord.dropoff}`
+          },
+          { incrementTrips: alreadyRecorded ? 0 : 1, addSpent: alreadyRecorded ? 0 : (Number(bookingRecord.amount) || 0) }
+        );
+      }
+    } catch (err) {}
+
+    // Record real-time activity alert in Supabase notifications for Admin Panel
+    try {
+      await insertNotification({
+        ntf_id: `BK-${Date.now().toString().slice(-6)}`,
+        title: `🚕 New Paid Booking ${bookingRecord.ref}`,
+        message: `${bookingRecord.customer_name} (${bookingRecord.customer_phone || bookingRecord.customer_email || 'Online'}) — ${bookingRecord.pickup} → ${bookingRecord.dropoff} • ${bookingRecord.vehicle} • £${Number(bookingRecord.amount || 0).toFixed(2)} via ${paymentMethodLabel}`,
+        time: new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }),
+        type: 'booking',
+        read: false
       });
     } catch (err) {}
 
@@ -3953,7 +3712,13 @@ const App = (() => {
   }
 
   function rebookLastTrip() {
-    rebookTrip('Reading (RG1 2QE)', 'Heathrow T5 (TW6 2GA)', 75);
+    const recent = (state.bookingsCache && state.bookingsCache[0]) || (state.admin.bookings && state.admin.bookings[0]);
+    if (recent && recent.pickup && recent.dropoff) {
+      rebookTrip(recent.pickup, recent.dropoff, Number(recent.amount) || 0);
+    } else {
+      showToast('Enter your journey route below to book a transfer.');
+      navigateTo('select-vehicle');
+    }
   }
 
   function showDashboardTab(tabName, btn) {
@@ -4114,18 +3879,24 @@ const App = (() => {
 
     try {
       let payments = await fetchPayments();
-      if (!payments || payments.length === 0) {
-        const allBookings = state.admin.bookings && state.admin.bookings.length > 0 
-          ? state.admin.bookings 
-          : (state.bookingsCache || []);
+      if (!Array.isArray(payments)) payments = [];
 
-        if (allBookings.length > 0) {
-          payments = allBookings.map(b => ({
+      const u = state.currentUser;
+      const isAdmin = isAuthorizedAdminSession();
+      if (!isAdmin && u && u.email) {
+        const userEmail = String(u.email).trim().toLowerCase();
+        payments = payments.filter(p => String(p.customer_email || '').trim().toLowerCase() === userEmail);
+      }
+
+      if (payments.length === 0) {
+        const userBookings = state.bookingsCache || [];
+        if (userBookings.length > 0) {
+          payments = userBookings.map(b => ({
             id: b.id || b.ref,
             booking_ref: b.ref,
-            amount: b.amount || 75,
+            amount: Number(b.amount) || 0,
             status: b.payment_status || 'Paid',
-            payment_method: b.payment_method || 'Visa ending in 4242',
+            method: b.payment_method || 'Online Payment',
             created_at: b.created_at || b.date,
             pickup: b.pickup,
             dropoff: b.dropoff,
@@ -4133,61 +3904,37 @@ const App = (() => {
             date: b.date,
             time: b.time
           }));
-        } else {
-          payments = [
-            {
-              id: 'pay-1',
-              booking_ref: '#JR-8821',
-              amount: 135.00,
-              status: 'Paid',
-              payment_method: 'Visa •••• 4242',
-              created_at: '2026-10-21',
-              pickup: 'Biggleswade, Central Bedfordshire, SG18',
-              dropoff: 'London Heathrow Terminal 5',
-              vehicle: 'Executive Chauffeur Sedan',
-              date: '2026-10-24',
-              time: '04:30'
-            },
-            {
-              id: 'pay-2',
-              booking_ref: '#JR-7412',
-              amount: 55.00,
-              status: 'Paid',
-              payment_method: 'Mastercard •••• 8821',
-              created_at: '2026-10-14',
-              pickup: 'Sandy, Central Bedfordshire, SG19',
-              dropoff: 'London Luton Airport (LTN)',
-              vehicle: '8 Seater',
-              date: '2026-10-14',
-              time: '08:15'
-            }
-          ];
         }
       }
 
+      if (payments.length === 0) {
+        container.innerHTML = `<div style="text-align: center; padding: 28px 16px; color: var(--color-text-muted);"><span style="font-size:1.6rem; display:block; margin-bottom:6px;">💳</span><strong>No payment transactions yet</strong><p style="font-size:0.84rem; margin-top:4px;">Your receipts and paid booking invoices will appear here automatically.</p></div>`;
+        return;
+      }
+
       container.innerHTML = payments.map(p => {
-        const amt = Number(p.amount) || 135;
-        const ref = p.booking_ref || '#JR-8821';
-        const method = p.payment_method || 'Stripe Encrypted Card';
-        const dateStr = p.created_at ? new Date(p.created_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : 'Recent';
-        const pickup = (p.pickup || 'Biggleswade, Central Bedfordshire').replace(/'/g, "\\'");
-        const dropoff = (p.dropoff || 'Heathrow T5').replace(/'/g, "\\'");
-        const vehicle = (p.vehicle || 'Executive Sedan').replace(/'/g, "\\'");
+        const amt = Number(p.amount) || 0;
+        const ref = p.booking_ref || p.txn_id || 'RECEIPT';
+        const method = p.method || p.payment_method || 'SumUp Checkout';
+        const dateStr = p.date || (p.created_at ? new Date(p.created_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : 'Recent');
+        const pickup = (p.pickup || 'Central Bedfordshire').replace(/'/g, "\\'");
+        const dropoff = (p.dropoff || 'UK Airport Terminal').replace(/'/g, "\\'");
+        const vehicle = (p.vehicle || '4 Seater').replace(/'/g, "\\'");
         const dateVal = p.date || dateStr;
-        const timeVal = p.time || '04:30 AM';
+        const timeVal = p.time || '';
 
         return `
           <div class="payment-tx-card">
             <div class="payment-tx-left">
               <div class="payment-tx-icon">💳</div>
               <div class="payment-tx-details">
-                <strong>${ref} &bull; £${amt.toFixed(2)}</strong>
-                <span>${method} &bull; ${dateStr}</span>
+                <strong>${escapeHtml(ref)} &bull; £${amt.toFixed(2)}</strong>
+                <span>${escapeHtml(method)} &bull; ${escapeHtml(dateStr)}</span>
               </div>
             </div>
             <div class="payment-tx-right">
-              <span class="badge-status badge-completed">${p.status || 'Paid'}</span>
-              <button type="button" class="btn btn-outline btn-xs" onclick="App.viewReceipt('${ref}', '${pickup}', '${dropoff}', ${amt}, '${dateVal}', '${timeVal}', '${vehicle}')" title="View VAT Invoice">🧾 Invoice</button>
+              <span class="badge-status badge-completed">${escapeHtml(p.status || 'Paid')}</span>
+              <button type="button" class="btn btn-outline btn-xs" onclick="App.viewReceipt('${escapeHtml(ref)}', '${pickup}', '${dropoff}', ${amt}, '${dateVal}', '${timeVal}', '${vehicle}')" title="View VAT Invoice">🧾 Invoice</button>
             </div>
           </div>
         `;
@@ -4478,6 +4225,7 @@ const App = (() => {
   }
 
   function lockAdminSession() {
+    stopAdminRealtimeSync();
     clearAdminPanelUnlock();
     document.body.classList.remove('in-admin-portal');
     const admSidebar = document.getElementById('admSidebar');
@@ -4539,22 +4287,37 @@ const App = (() => {
         };
       } else {
         const generatedName = isAllowlistedAdmin
-          ? 'Marcus Vance'
+          ? "Jo's Rural Cars Admin"
           : email.split('@')[0].replace(/[._]/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
         user = {
           id: isAllowlistedAdmin ? 'bcc5fd7b-94ab-46b5-bb10-d8ef3b71bf10' : 'usr-' + Date.now(),
           name: generatedName || 'Valued Passenger',
           email: cleanEmail,
-          phone: isAllowlistedAdmin ? '+44 1234 567 890' : '+44 7700 900000',
+          phone: isAllowlistedAdmin ? '01767 601-601' : '',
           tier: isAllowlistedAdmin ? 'Executive Super Admin' : 'Standard',
           role: isAllowlistedAdmin ? 'admin' : 'customer',
           isAdmin: isAllowlistedAdmin,
           status: 'Active',
-          location: isAllowlistedAdmin ? "Jo's Rural Cars HQ, Biggleswade, SG18 0AA" : 'Central Bedfordshire, UK',
-          notes: isAllowlistedAdmin ? 'Head of Executive Dispatch.' : 'Verified via passenger portal',
+          location: 'Central Bedfordshire, UK',
+          notes: isAllowlistedAdmin ? 'Dispatch Operations Administrator' : 'Signed in via passenger portal',
           rides: 0,
           spent: 0
         };
+        if (!isAllowlistedAdmin) {
+          try {
+            const upRes = await upsertProfileByEmail({
+              name: user.name,
+              email: cleanEmail,
+              phone: user.phone,
+              address: user.location,
+              role: 'customer',
+              tier: 'Standard',
+              status: 'Active',
+              notes: user.notes
+            });
+            if (upRes?.data?.id) user.id = upRes.data.id;
+          } catch (_) {}
+        }
         state.admin.users.push(user);
         saveAdminUsers();
       }
@@ -4671,14 +4434,24 @@ const App = (() => {
       saveAdminUsers();
 
       try {
-        await insertProfile({
+        const upRes = await upsertProfileByEmail({
           name: fullName,
           email,
           phone,
+          role: 'customer',
           tier: 'Standard',
           status: 'Active',
-          location: 'Central Bedfordshire / London',
+          address: 'Central Bedfordshire, UK',
           notes: 'Registered via web portal'
+        });
+        if (upRes?.data?.id) newUser.id = upRes.data.id;
+        await insertNotification({
+          ntf_id: `USR-${Date.now().toString().slice(-6)}`,
+          title: `👤 New Customer Registered: ${fullName}`,
+          message: `${fullName} (${email}${phone ? `, ${phone}` : ''}) created a passenger account.`,
+          time: new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }),
+          type: 'user_signup',
+          read: false
         });
       } catch (err) {}
 
@@ -4714,6 +4487,7 @@ const App = (() => {
   }
 
   function handleSignOut() {
+    stopAdminRealtimeSync();
     clearAdminPanelUnlock();
     if (state.currentUser) {
       state.currentUser.isLoggedIn = false;
@@ -4822,17 +4596,30 @@ const App = (() => {
           id: 'usr-g-' + Date.now(),
           name: accountData.name || accountData.email.split('@')[0],
           email: cleanEmail,
-          phone: accountData.phone || '+44 7700 900888',
+          phone: accountData.phone || '',
           tier: accountData.tier || 'Standard',
           role: 'customer',
           isAdmin: false,
           status: 'Active',
-          location: 'Central Bedfordshire & London',
-          notes: 'Google OAuth Verified Profile',
-          rides: 1,
-          spent: 85,
+          location: 'Central Bedfordshire, UK',
+          notes: 'Google Sign-In Account',
+          rides: 0,
+          spent: 0,
           authProvider: 'google'
         };
+        try {
+          const upRes = await upsertProfileByEmail({
+            name: user.name,
+            email: cleanEmail,
+            phone: user.phone,
+            address: user.location,
+            role: 'customer',
+            tier: user.tier,
+            status: 'Active',
+            notes: user.notes
+          });
+          if (upRes?.data?.id) user.id = upRes.data.id;
+        } catch (_) {}
         state.admin.users.push(user);
         saveAdminUsers();
       } else {
@@ -4885,7 +4672,7 @@ const App = (() => {
     selectGoogleAccount({
       name: name || email.split('@')[0],
       email: email,
-      phone: '+44 7700 900555',
+      phone: '',
       tier: 'Standard'
     });
   }
@@ -4935,9 +4722,9 @@ const App = (() => {
         const admSideName = document.getElementById('admSidebarName');
         const admSideRole = document.getElementById('admSidebarRole');
         const admSideAvatar = document.getElementById('admSidebarAvatar');
-        if (admSideName) admSideName.textContent = u.name || 'Marcus Vance';
-        if (admSideRole) admSideRole.textContent = 'Super Dispatcher';
-        if (admSideAvatar) admSideAvatar.textContent = initials || 'MV';
+        if (admSideName) admSideName.textContent = u.name || "Jo's Rural Cars Admin";
+        if (admSideRole) admSideRole.textContent = 'Dispatch Control';
+        if (admSideAvatar) admSideAvatar.textContent = initials || 'JR';
 
         // Dynamically provide admin access link in mobile drawer if not already present
         let mAdmin = document.getElementById('mobileAdminDynamicLink');
@@ -5278,14 +5065,24 @@ const App = (() => {
       saveAdminUsers();
 
       try {
-        await insertProfile({
+        const upRes = await upsertProfileByEmail({
           name,
           email,
           phone: newUser.phone,
+          role: 'customer',
           tier: 'Standard',
           status: 'Active',
-          location: 'Central Bedfordshire / London',
-          notes: 'Registered via web portal'
+          address: 'Central Bedfordshire, UK',
+          notes: 'Registered via passenger sign-in portal'
+        });
+        if (upRes?.data?.id) newUser.id = upRes.data.id;
+        await insertNotification({
+          ntf_id: `USR-${Date.now().toString().slice(-6)}`,
+          title: `👤 New Customer Registered: ${name}`,
+          message: `${name} (${email}, ${newUser.phone}) registered an account.`,
+          time: new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }),
+          type: 'user_signup',
+          read: false
         });
       } catch (err) {}
 
@@ -5321,83 +5118,46 @@ const App = (() => {
     }
   }
 
-  // 1-Click Fast Sign In (Strictly limited to customer & guest accounts — admin quick-login disabled)
+  // Express Guest Sign-In (all demo/mock account shortcuts removed)
   function quickSignInAs(emailOrType) {
     const cleanTarget = String(emailOrType || '').trim().toLowerCase();
-    if (cleanTarget === 'admin' || isAllowedAdminEmail(cleanTarget) || cleanTarget === 'admin@example.com' || cleanTarget.includes('admin')) {
-      showToast('🔒 Administrator quick sign-in is disabled. Sign in manually with authorized password & Security PIN.');
+    if (cleanTarget !== 'guest') {
+      showToast('Please sign in with your real email address or continue as Guest.');
       return;
     }
 
-    const isBookingContext = Boolean(state.booking.inBookingFlow) || 
+    const isBookingContext = Boolean(state.booking.inBookingFlow) ||
       (Boolean(state.booking.nextStep) && ['passenger-details', 'payment'].includes(state.booking.nextStep));
 
-    if (cleanTarget === 'guest') {
-      const guestUser = {
-        id: 'usr-guest-' + Date.now(),
-        name: 'Verified Guest',
-        email: 'guest.' + Math.floor(1000 + Math.random() * 9000) + '@josruralcars.co.uk',
-        phone: '+44 7700 900555',
-        tier: 'Standard',
-        role: 'customer',
-        isAdmin: false,
-        status: 'Active',
-        location: 'United Kingdom',
-        notes: 'Verified express booking guest',
-        rides: 0,
-        spent: 0,
-        isLoggedIn: true
-      };
-      clearAdminPanelUnlock();
-      state.currentUser = guestUser;
-      localStorage.setItem('jos_current_user', JSON.stringify(guestUser));
-      state.booking.passenger.fullName = guestUser.name;
-      state.booking.passenger.email = guestUser.email;
-      state.booking.passenger.phone = '7700900555';
-      updateUserUI();
-
-      if (isBookingContext) {
-        showToast('Signed in as Verified Guest! Continuing your booking...');
-        navigateTo(state.booking.nextStep || (state.booking.vehicleKey ? 'passenger-details' : 'select-vehicle'));
-      } else {
-        showToast('Signed in as Verified Guest!');
-        navigateTo('dashboard');
-      }
-      return;
-    }
-
-    const emailInp = document.getElementById('pageSignInEmail');
-    if (emailInp) emailInp.value = emailOrType;
-
-    const existing = state.admin.users.find(u => (u.email || '').toLowerCase() === cleanTarget);
-    const user = existing ? { ...existing, role: 'customer', isAdmin: false } : {
-      id: 'usr-demo',
-      name: emailOrType.split('@')[0].replace(/[._]/g, ' ').replace(/\b\w/g, l => l.toUpperCase()),
-      email: emailOrType,
-      phone: '+44 7700 900000',
+    const guestUser = {
+      id: 'usr-guest-' + Date.now(),
+      name: 'Guest Passenger',
+      email: '',
+      phone: '',
       tier: 'Standard',
       role: 'customer',
       isAdmin: false,
+      status: 'Active',
+      location: 'United Kingdom',
+      notes: 'Express booking guest',
+      rides: 0,
+      spent: 0,
       isLoggedIn: true
     };
-
     clearAdminPanelUnlock();
-    user.isLoggedIn = true;
-    state.currentUser = user;
-    localStorage.setItem('jos_current_user', JSON.stringify(user));
-
-    state.booking.passenger.fullName = user.name;
-    state.booking.passenger.email = user.email;
-    state.booking.passenger.phone = (user.phone || '').replace('+44 ', '').replace('+44', '');
-
+    state.currentUser = guestUser;
+    localStorage.setItem('jos_current_user', JSON.stringify(guestUser));
+    state.booking.passenger.fullName = '';
+    state.booking.passenger.email = '';
+    state.booking.passenger.phone = '';
     updateUserUI();
 
     if (isBookingContext) {
-      showToast(`Signed in as ${user.name}! Continuing your booking...`);
+      showToast('Continuing as Guest Passenger — enter your details below.');
       navigateTo(state.booking.nextStep || (state.booking.vehicleKey ? 'passenger-details' : 'select-vehicle'));
     } else {
-      showToast(`Signed in as ${user.name}!`);
-      navigateTo('dashboard');
+      showToast('Continuing as Guest Passenger.');
+      navigateTo('select-vehicle');
     }
   }
 
@@ -5476,12 +5236,17 @@ const App = (() => {
     }
   }
 
-  // Contact Form Submission — routes to exact working department email
-  function handleContactSubmit(e) {
+  // Contact Form Submission — saves live to Supabase + Admin Panel Enquiries feed & routes to department email
+  async function handleContactSubmit(e) {
     e.preventDefault();
     const btn = document.getElementById('btnSendMessage');
     const originalText = btn ? btn.textContent : 'Send Message';
-    const subjectVal = (document.getElementById('contactSubject')?.value || 'General Inquiry').toLowerCase();
+    const nameVal = (document.getElementById('contactName')?.value || '').trim() || 'Website Visitor';
+    const emailVal = (document.getElementById('contactEmail')?.value || '').trim();
+    const phoneVal = (document.getElementById('contactPhone')?.value || '').trim();
+    const rawSubject = (document.getElementById('contactSubject')?.value || 'General Inquiry').trim();
+    const messageVal = (document.getElementById('contactMessage')?.value || '').trim();
+    const subjectVal = rawSubject.toLowerCase();
     const deptEmail = subjectVal.includes('complaint')
       ? 'complaint@josruralcar.com'
       : subjectVal.includes('account') || subjectVal.includes('corporate')
@@ -5492,26 +5257,58 @@ const App = (() => {
 
     if (btn) {
       btn.disabled = true;
-      btn.textContent = 'Sending Message...';
+      btn.textContent = 'Saving & Sending...';
     }
 
-    setTimeout(() => {
+    try {
+      await insertNotification({
+        ntf_id: `ENQ-${Date.now().toString().slice(-6)}`,
+        title: `📩 ${rawSubject} — ${nameVal}`,
+        message: `${messageVal} | From: ${nameVal}${emailVal ? ` <${emailVal}>` : ''}${phoneVal ? ` | Tel: ${phoneVal}` : ''} | Dept: ${deptEmail}`,
+        time: new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }),
+        type: 'inquiry',
+        read: false
+      });
+
+      if (emailVal && emailVal.includes('@')) {
+        await upsertProfileByEmail({
+          name: nameVal,
+          email: emailVal,
+          phone: phoneVal,
+          address: 'Central Bedfordshire, UK',
+          role: 'customer',
+          tier: 'Standard',
+          status: 'Active',
+          notes: `Contact Enquiry (${rawSubject}): ${messageVal.slice(0, 140)}`
+        });
+      }
+
+      document.getElementById('contactForm')?.reset();
+      showToast(`Thank you, ${nameVal}! Your enquiry has been recorded live in Dispatch & routed to ${deptEmail}.`);
+      if (isAdminPanelUnlocked()) {
+        loadAdminDashboard({ silent: true });
+      }
+    } catch (err) {
+      console.error('Contact enquiry save error:', err);
+      showToast(`Enquiry received for ${deptEmail}. For urgent rides call 01767 601-601.`);
+    } finally {
       if (btn) {
         btn.disabled = false;
         btn.textContent = originalText;
       }
-      document.getElementById('contactForm')?.reset();
-      showToast(`Thank you! Your enquiry has been routed to ${deptEmail}.`);
-    }, 600);
+    }
   }
 
-  // Account creation mocks
+  // Real Account Sign-Up & Guest Booking Actions
   function createAccountMock() {
-    showToast('Account credentials verified for James Doe.');
+    openSignInPage(true);
+    switchSignInPageTab('signup');
   }
 
   function guestCheckoutMock() {
-    showToast('Proceeding as guest checkout.');
+    const inp = document.getElementById('passFullName');
+    if (inp) inp.focus();
+    showToast('Guest checkout ready — complete your contact details below.');
   }
 
   // Toast Notification System
@@ -5685,142 +5482,200 @@ const App = (() => {
     }
   }
 
-  // Load Admin Dashboard Data & Render All Panes
-  async function loadAdminDashboard() {
+  let adminRealtimeUnsub = null;
+  let adminPollInterval = null;
+  let adminRealtimeReloadTimer = null;
+
+  function updateRealtimeStatusUI(isLive, detail = '') {
+    state.admin.realtimeConnected = Boolean(isLive);
+    const pill = document.getElementById('admRealtimeStatusPill');
+    if (pill) {
+      pill.innerHTML = isLive
+        ? `<span class="adm-status-dot"></span> LIVE REAL-TIME SYNC &bull; CONNECTED${detail ? ` (${escapeHtml(detail)})` : ''}`
+        : `<span class="adm-status-dot"></span> LIVE SYNC ACTIVE &bull; AUTO-REFRESH`;
+    }
+  }
+
+  function startAdminRealtimeSync() {
+    if (!isAdminPanelUnlocked()) return;
+    if (!adminRealtimeUnsub) {
+      adminRealtimeUnsub = subscribeToAdminRealtime(
+        (evt) => {
+          if (!isAdminPanelUnlocked()) return;
+          clearTimeout(adminRealtimeReloadTimer);
+          adminRealtimeReloadTimer = setTimeout(() => {
+            loadAdminDashboard({ silent: true });
+          }, 250);
+          if (evt && evt.eventType === 'INSERT') {
+            if (evt.table === 'bookings') {
+              showToast(`🔔 Live New Booking: ${evt.newRow?.ref || ''} (${evt.newRow?.customer_name || 'Customer'})`);
+            } else if (evt.table === 'payments') {
+              showToast(`💳 Live Payment Recorded: £${Number(evt.newRow?.amount || 0).toFixed(2)}`);
+            } else if (evt.table === 'notifications') {
+              showToast(`📩 Live Alert: ${evt.newRow?.title || 'New Website Activity'}`);
+            } else if (evt.table === 'profiles') {
+              showToast(`👤 New Customer Account: ${evt.newRow?.name || evt.newRow?.email || ''}`);
+            }
+          }
+        },
+        (status) => {
+          updateRealtimeStatusUI(status === 'SUBSCRIBED');
+        }
+      );
+    }
+
+    if (!adminPollInterval) {
+      adminPollInterval = setInterval(() => {
+        if (isAdminPanelUnlocked() && state.currentView === 'admin') {
+          loadAdminDashboard({ silent: true });
+        }
+      }, 20000);
+    }
+  }
+
+  function stopAdminRealtimeSync() {
+    if (adminRealtimeUnsub) {
+      try { adminRealtimeUnsub(); } catch (_) {}
+      adminRealtimeUnsub = null;
+    }
+    if (adminPollInterval) {
+      clearInterval(adminPollInterval);
+      adminPollInterval = null;
+    }
+    clearTimeout(adminRealtimeReloadTimer);
+    state.admin.realtimeConnected = false;
+  }
+
+  function mapFleetRowToDriver(row) {
+    return {
+      id: row.id,
+      driver_id: row.driver_id || '',
+      name: row.name || 'Driver',
+      phone: row.phone || '',
+      email: row.email || '',
+      badge: row.pho_badge || row.driver_id || 'Licensed',
+      badgeExpiry: row.mot_expires || '',
+      car: row.vehicle ? `${row.plate || 'JosRuralCars'} (${row.vehicle})` : '',
+      status: row.status === 'Available' ? 'On Duty' : (row.status || 'On Duty'),
+      rating: Number(row.rating || 5.0),
+      rides: parseInt(row.trips_completed || 0, 10) || 0,
+      role: row.role || 'Licensed Private Hire Driver'
+    };
+  }
+
+  function mapFleetRowToCar(row) {
+    const cat = String(row.vehicle_category || 'Sedan');
+    const lowerV = `${row.vehicle || ''} ${cat}`.toLowerCase();
+    const img = lowerV.includes('8 seater') || lowerV.includes('mpv') || lowerV.includes('v-class')
+      ? './assets/images/car_mpv.jpg'
+      : lowerV.includes('estate')
+        ? './assets/images/car_estate.jpg'
+        : lowerV.includes('6 seater') || lowerV.includes('business')
+          ? './assets/images/car_executive.jpg'
+          : './assets/images/car_sedan.jpg';
+    const normCat = lowerV.includes('mpv') || lowerV.includes('8 seater')
+      ? 'MPV'
+      : lowerV.includes('estate')
+        ? 'Estate'
+        : lowerV.includes('executive') || lowerV.includes('business') || lowerV.includes('6 seater')
+          ? 'Executive'
+          : 'Sedan';
+    return {
+      id: row.id,
+      name: row.vehicle || '4 Seater',
+      plate: row.plate || 'JosRuralCars',
+      category: normCat,
+      passengers: normCat === 'MPV' ? 8 : normCat === 'Executive' ? 6 : 4,
+      luggage: normCat === 'MPV' ? 8 : normCat === 'Executive' ? 5 : normCat === 'Estate' ? 4 : 3,
+      basePrice: normCat === 'MPV' ? 170 : normCat === 'Executive' ? 145 : normCat === 'Estate' ? 125 : 120,
+      mpg: normCat === 'MPV' ? 30 : 38,
+      driver: row.name && row.name !== 'Pool Vehicle' ? row.name : '',
+      status: row.status === 'On Duty' ? 'Available' : (row.status === 'On Trip' ? 'On Journey' : (row.status || 'Available')),
+      img
+    };
+  }
+
+  // Load 100% Live Admin Dashboard Data from Supabase (Zero Mock Fallbacks)
+  async function loadAdminDashboard(options = {}) {
     if (!isAdminPanelUnlocked()) {
       document.body.classList.remove('in-admin-portal');
+      stopAdminRealtimeSync();
       return;
     }
     try {
-      // 1. Fetch live bookings from Supabase
-      const fetched = await fetchBookings();
-      if (fetched && fetched.length > 0) {
-        state.admin.bookings = fetched;
-        saveAdminBookings();
-      } else if (!state.admin.bookings || state.admin.bookings.length === 0) {
-        try {
-          const saved = localStorage.getItem('jos_admin_bookings');
-          if (saved) state.admin.bookings = JSON.parse(saved);
-        } catch (e) {}
-        if (!state.admin.bookings || state.admin.bookings.length === 0) {
-          const todayStr = new Date().toISOString().split('T')[0];
-          state.admin.bookings = [
-            {
-              ref: '#JR-8821',
-              customer_name: 'James Doe',
-              customer_email: 'james@example.com',
-              customer_phone: '+44 7700 900000',
-              pickup: 'Biggleswade, Central Bedfordshire, SG18',
-              dropoff: 'London Heathrow Terminal 5',
-              date: '2026-10-24',
-              time: '04:30',
-              vehicle: '6 Seater',
-              amount: 135,
-              status: 'Confirmed',
-              payment_status: 'Paid',
-              assigned_driver: 'Arthur Pendelton',
-              flight_number: 'BA123'
-            },
-            {
-              ref: '#JR-8419',
-              customer_name: 'Lady Clara Morrison',
-              customer_email: 'clara@morrison.co.uk',
-              customer_phone: '+44 7700 900888',
-              pickup: 'Sandy, Central Bedfordshire, SG19',
-              dropoff: 'London Luton Airport (LTN)',
-              date: '2026-10-25',
-              time: '06:00',
-              vehicle: '6 Seater',
-              amount: 55,
-              status: 'Confirmed',
-              payment_status: 'Paid',
-              assigned_driver: 'Sarah Jenkins',
-              flight_number: 'VS003'
-            },
-            {
-              ref: '#JR-7930',
-              customer_name: 'Sir Robert Sterling',
-              customer_email: 'r.sterling@bedfordshire.org',
-              customer_phone: '+44 7700 900712',
-              pickup: 'Ampthill, Central Bedfordshire, MK45',
-              dropoff: 'London Gatwick North Terminal',
-              date: todayStr,
-              time: '14:15',
-              vehicle: '8 Seater',
-              amount: 220,
-              status: 'En Route',
-              payment_status: 'Paid',
-              assigned_driver: 'Marcus Brody',
-              flight_number: 'EK009'
-            },
-            {
-              ref: '#JR-6902',
-              customer_name: 'Dr. Alistair Finch',
-              customer_email: 'afinch@oxford.ac.uk',
-              customer_phone: '+44 7700 900334',
-              pickup: 'Oxford City Centre, OX1',
-              dropoff: 'London Luton Airport',
-              date: todayStr,
-              completed_date: todayStr,
-              completed_at: new Date().toISOString(),
-              time: '09:00',
-              vehicle: 'Estate Car',
-              amount: 120,
-              status: 'Completed',
-              payment_status: 'Paid',
-              assigned_driver: 'David Miller',
-              flight_number: 'EZY221'
-            }
-          ];
-          saveAdminBookings();
-        }
-      }
+      const [fetchedBookings, fetchedPayments, fetchedProfiles, fetchedFleet, fetchedNotifications, fetchedSettings] = await Promise.all([
+        fetchBookings(),
+        fetchPayments(),
+        fetchProfiles(),
+        fetchFleet(),
+        fetchNotifications(),
+        fetchSystemSettings()
+      ]);
 
-      // 2. Fetch live profiles from Supabase to keep admin & client records in sync
-      try {
-        const fetchedProfiles = await fetchProfiles();
-        if (fetchedProfiles && fetchedProfiles.length > 0) {
-          const mappedUsers = fetchedProfiles
-            .filter(p => String(p.email || '').toLowerCase() !== 'admin@example.com')
-            .map(p => {
-              const isAllowAdmin = isAllowedAdminEmail(p.email);
-              return {
-                id: p.id || p.user_id || 'usr-' + Date.now(),
-                name: p.name || p.email.split('@')[0],
-                email: p.email,
-                phone: p.phone || '+44 7700 900000',
-                tier: (p.tier && p.tier.toLowerCase().includes('vip')) ? 'Standard' : (isAllowAdmin ? 'Executive Super Admin' : (p.tier === 'Executive Super Admin' ? 'Standard' : (p.tier || 'Standard'))),
-                role: isAllowAdmin ? 'admin' : 'customer',
-                isAdmin: isAllowAdmin,
-                status: p.status || 'Active',
-                location: p.address || 'Central Bedfordshire, UK',
-                notes: p.notes || '',
-                rides: Number(p.trips_count || 0),
-                spent: Number(p.total_spent || 0)
-              };
-            });
+      // 1. Live Bookings
+      state.admin.bookings = Array.isArray(fetchedBookings) ? fetchedBookings : [];
 
-          const merged = [...mappedUsers];
-          (state.admin.users || []).forEach(local => {
-            if (!merged.some(m => m.email.toLowerCase() === local.email.toLowerCase())) {
-              merged.push(local);
-            }
+      // 2. Live Payments Ledger
+      state.admin.payments = Array.isArray(fetchedPayments) ? fetchedPayments : [];
+
+      // 3. Live Customer & Admin Profiles
+      if (Array.isArray(fetchedProfiles)) {
+        state.admin.users = fetchedProfiles
+          .filter(p => String(p.email || '').toLowerCase() !== 'admin@example.com')
+          .map(p => {
+            const isAllowAdmin = isAllowedAdminEmail(p.email);
+            return {
+              id: p.id || p.user_id || 'usr-' + Date.now(),
+              name: p.name || (p.email ? p.email.split('@')[0] : 'Customer'),
+              email: p.email || '',
+              phone: p.phone || '',
+              tier: isAllowAdmin ? 'Executive Super Admin' : (p.tier === 'Executive Super Admin' ? 'Standard' : (p.tier || 'Standard')),
+              role: isAllowAdmin ? 'admin' : 'customer',
+              isAdmin: isAllowAdmin,
+              status: p.status || 'Active',
+              location: p.address || 'Central Bedfordshire, UK',
+              notes: p.notes || '',
+              rides: Number(p.trips_count || 0),
+              spent: Number(p.total_spent || 0)
+            };
           });
-          state.admin.users = merged;
-          saveAdminUsers();
-        }
-      } catch (profErr) {
-        console.warn('Error loading Supabase profiles into admin users:', profErr);
+      } else {
+        state.admin.users = [];
       }
+
+      // 4. Live Fleet Vehicles & Drivers from Supabase `fleet`
+      if (Array.isArray(fetchedFleet)) {
+        state.admin.drivers = fetchedFleet
+          .filter(f => String(f.role || '').toLowerCase() !== 'fleet vehicle')
+          .map(mapFleetRowToDriver);
+        state.admin.cars = fetchedFleet
+          .filter(f => f.vehicle && String(f.vehicle).trim() !== '' && String(f.vehicle).toLowerCase() !== 'unassigned')
+          .map(mapFleetRowToCar);
+      } else {
+        state.admin.drivers = [];
+        state.admin.cars = [];
+      }
+
+      // 5. Live Website Activity & Enquiries Feed
+      state.admin.notifications = Array.isArray(fetchedNotifications) ? fetchedNotifications : [];
+
+      // 6. Live System Settings
+      if (fetchedSettings && fetchedSettings.base_rate_per_mile) {
+        state.admin.rates.perMileRate = Number(fetchedSettings.base_rate_per_mile) || 2.50;
+      }
+
+      // Start Supabase Realtime subscription for instant live updates
+      startAdminRealtimeSync();
 
       // Populate dropdowns in modals
       populateAdminModalDropdowns();
 
-      // Render tab components
+      // Render all live admin panes
       updateAdminKpis();
       updateAdminOverview();
       renderAdminBookings();
       renderAdminPayments();
+      renderAdminNotifications();
       renderAdminUsers();
       renderAdminDrivers();
       renderAdminCars();
@@ -5846,11 +5701,12 @@ const App = (() => {
       // Update DB Status indicator in Admin
       const adminDbBadge = document.getElementById('adminDbStatusBadge');
       if (adminDbBadge) {
-        adminDbBadge.textContent = 'Supabase Connected';
-        adminDbBadge.className = 'badge-status badge-confirmed';
+        const connected = Array.isArray(fetchedBookings);
+        adminDbBadge.textContent = connected ? 'Supabase Live Connected' : 'Supabase Sync Warning';
+        adminDbBadge.className = connected ? 'badge-status badge-confirmed' : 'badge-status badge-cancelled';
       }
     } catch (err) {
-      console.error('Error loading admin dashboard:', err);
+      if (!options.silent) console.error('Error loading admin dashboard:', err);
     }
   }
 
@@ -6029,41 +5885,169 @@ const App = (() => {
     if (elBusiness) elBusiness.textContent = `£${revBusiness.toFixed(2)}`;
     if (elMpv) elMpv.textContent = `£${revMpv.toFixed(2)}`;
 
-    // 5. Live Airport Telemetry
+    // 5. Live Airport Telemetry (Actual Covered Airports)
     let countLHR = 0;
     let countLGW = 0;
-    let countBHX = 0;
-    let countBRS = 0;
+    let countLTN = 0;
+    let countSTN = 0;
+    let countLCY = 0;
 
     bookings.forEach(b => {
       const route = `${b.pickup || ''} ${b.dropoff || ''}`.toLowerCase();
       if (route.includes('heathrow') || route.includes('lhr')) countLHR++;
       if (route.includes('gatwick') || route.includes('lgw')) countLGW++;
-      if (route.includes('birmingham') || route.includes('bhx')) countBHX++;
-      if (route.includes('bristol') || route.includes('brs')) countBRS++;
+      if (route.includes('luton') || route.includes('ltn')) countLTN++;
+      if (route.includes('stansted') || route.includes('stn')) countSTN++;
+      if (route.includes('london city') || route.includes('lcy')) countLCY++;
     });
 
     const elLHR = document.getElementById('adminAirportHeathrow');
     const elLGW = document.getElementById('adminAirportGatwick');
-    const elBHX = document.getElementById('adminAirportBirmingham');
-    const elBRS = document.getElementById('adminAirportBristol');
+    const elLTN = document.getElementById('adminAirportLuton');
+    const elSTN = document.getElementById('adminAirportStansted');
+    const elLCY = document.getElementById('adminAirportLondonCity');
 
     if (elLHR) elLHR.textContent = `${countLHR} Transfers`;
     if (elLGW) elLGW.textContent = `${countLGW} Transfers`;
-    if (elBHX) elBHX.textContent = `${countBHX} Transfers`;
-    if (elBRS) elBRS.textContent = `${countBRS} Transfers`;
+    if (elLTN) elLTN.textContent = `${countLTN} Transfers`;
+    if (elSTN) elSTN.textContent = `${countSTN} Transfers`;
+    if (elLCY) elLCY.textContent = `${countLCY} Transfers`;
+
+    // 6. Live Website Activity & Enquiries Preview in Overview
+    const alerts = state.admin.notifications || [];
+    const unreadCount = alerts.filter(n => !n.read).length;
+    const badgeAlerts = document.getElementById('admNavAlertsBadge');
+    if (badgeAlerts) badgeAlerts.textContent = unreadCount;
+
+    const overviewAlerts = document.getElementById('adminOverviewNotificationsList');
+    if (overviewAlerts) {
+      if (alerts.length === 0) {
+        overviewAlerts.innerHTML = `<div class="adm-empty-cell">No live bookings, payments, signups, or customer enquiries recorded yet.</div>`;
+      } else {
+        overviewAlerts.innerHTML = alerts.slice(0, 6).map(n => {
+          const ts = n.created_at
+            ? new Date(n.created_at).toLocaleString('en-GB', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' })
+            : (n.time || 'Live');
+          return `
+            <div class="adm-breakdown-item" style="align-items: flex-start; gap: 12px;">
+              <div style="flex:1; min-width:0;">
+                <strong style="display:block; color: var(--color-navy); font-size:0.86rem;">${escapeHtml(n.title || 'Activity')}</strong>
+                <span class="text-xs text-muted" style="display:block; margin-top:2px;">${escapeHtml(n.message || '')}</span>
+              </div>
+              <span class="adm-breakdown-badge" style="white-space:nowrap;">${escapeHtml(ts)}</span>
+            </div>
+          `;
+        }).join('');
+      }
+    }
   }
 
-  // Render Payments & Billing Tab
+  // Render Live Website Activity & Enquiries Tab
+  function renderAdminNotifications() {
+    const tbody = document.getElementById('adminNotificationsTableBody');
+    const alerts = state.admin.notifications || [];
+    const unreadCount = alerts.filter(n => !n.read).length;
+    const badgeAlerts = document.getElementById('admNavAlertsBadge');
+    if (badgeAlerts) badgeAlerts.textContent = unreadCount;
+    if (!tbody) return;
+
+    if (alerts.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="6" class="adm-empty-cell">No live activity or customer enquiries recorded yet. New bookings, payments, signups, and Contact Form messages appear here automatically.</td></tr>`;
+      return;
+    }
+
+    tbody.innerHTML = alerts.map(n => {
+      const ts = n.created_at
+        ? new Date(n.created_at).toLocaleString('en-GB', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' })
+        : (n.time || 'Recent');
+      const safeId = String(n.id || '').replace(/'/g, "\\'");
+      const typeLabel = String(n.type || 'event').replace(/_/g, ' ').toUpperCase();
+      return `
+        <tr>
+          <td><span class="badge-status badge-confirmed" style="font-size:0.68rem;">${escapeHtml(typeLabel)}</span></td>
+          <td><strong style="color: var(--color-navy);">${escapeHtml(n.title || 'Notification')}</strong></td>
+          <td style="max-width: 380px; font-size:0.84rem; color:#334155;">${escapeHtml(n.message || '')}</td>
+          <td class="text-xs text-muted">${escapeHtml(ts)}</td>
+          <td><span class="badge-status ${n.read ? 'badge-completed' : 'badge-confirmed'}">${n.read ? 'Read' : 'New'}</span></td>
+          <td class="text-right">
+            <div class="table-action-btns" style="justify-content: flex-end; gap: 4px;">
+              ${!n.read && n.id ? `<button type="button" class="btn btn-outline btn-xs" onclick="App.markAdminNotificationRead('${safeId}')">✓ Read</button>` : ''}
+              ${n.id ? `<button type="button" class="btn btn-outline btn-xs" style="color:#b91c1c; border-color:#fecaca;" onclick="App.removeAdminNotification('${safeId}')">🗑️</button>` : ''}
+            </div>
+          </td>
+        </tr>
+      `;
+    }).join('');
+  }
+
+  async function markAdminNotificationRead(id) {
+    if (!requireAdminAccess()) return;
+    const item = (state.admin.notifications || []).find(n => String(n.id) === String(id));
+    if (item) item.read = true;
+    await markNotificationRead(id);
+    renderAdminNotifications();
+    updateAdminOverview();
+  }
+
+  async function removeAdminNotification(id) {
+    if (!requireAdminAccess()) return;
+    state.admin.notifications = (state.admin.notifications || []).filter(n => String(n.id) !== String(id));
+    await deleteNotification(id);
+    renderAdminNotifications();
+    updateAdminOverview();
+    showToast('Activity record removed.');
+  }
+
+  // Render Live Payments & Billing Tab (combines Supabase payments ledger + bookings cleanly)
   function renderAdminPayments() {
     const tbody = document.getElementById('adminPaymentsTableBody');
     if (!tbody) return;
 
     const bookings = state.admin.bookings || [];
-    const totalRev = bookings.reduce((sum, b) => sum + (Number(b.amount) || 0), 0);
-    const settledBookings = bookings.filter(b => (b.payment_status || 'Paid') === 'Paid');
-    const avgFare = bookings.length > 0 ? totalRev / bookings.length : 0;
-    const pendingBal = bookings.filter(b => b.payment_status && b.payment_status !== 'Paid').reduce((sum, b) => sum + (Number(b.amount) || 0), 0);
+    const livePayments = state.admin.payments || [];
+
+    // Build unified deduplicated ledger (Supabase payments rows first, plus any bookings without a separate payment row)
+    const ledger = [];
+    const seenBookingRefs = new Set();
+
+    livePayments.forEach(p => {
+      const refKey = String(p.booking_ref || '').trim().toLowerCase();
+      if (refKey) seenBookingRefs.add(refKey);
+      const matchedBooking = bookings.find(b => String(b.ref || '').trim().toLowerCase() === refKey);
+      ledger.push({
+        ref: p.booking_ref || p.txn_id || 'TXN',
+        customer_name: p.customer_name || matchedBooking?.customer_name || 'Customer',
+        customer_email: p.customer_email || matchedBooking?.customer_email || '',
+        route: matchedBooking ? `${matchedBooking.pickup || ''} → ${matchedBooking.dropoff || ''}` : (p.receipt_ref || 'Online Payment'),
+        dateStr: p.date || (p.created_at ? new Date(p.created_at).toLocaleString('en-GB') : ''),
+        amount: Number(p.amount) || 0,
+        method: p.method || p.payment_method || matchedBooking?.payment_method || 'SumUp Checkout',
+        status: p.status || 'Paid'
+      });
+    });
+
+    bookings.forEach(b => {
+      const refKey = String(b.ref || '').trim().toLowerCase();
+      if (!seenBookingRefs.has(refKey)) {
+        ledger.push({
+          ref: b.ref && b.ref.startsWith('#') ? b.ref : `#${b.ref || 'JR-0000'}`,
+          customer_name: b.customer_name || 'Passenger',
+          customer_email: b.customer_email || '',
+          route: `${b.pickup || ''} → ${b.dropoff || ''}`,
+          dateStr: `${formatDateDisplay(b.date)} ${b.time || ''}`.trim(),
+          amount: Number(b.amount) || 0,
+          method: b.payment_method || 'Online Checkout',
+          status: b.payment_status || 'Paid'
+        });
+      }
+    });
+
+    const totalRev = ledger.reduce((sum, r) => sum + (Number(r.amount) || 0), 0);
+    const settledRows = ledger.filter(r => ['paid', 'confirmed'].includes(String(r.status || '').toLowerCase()));
+    const avgFare = ledger.length > 0 ? totalRev / ledger.length : 0;
+    const pendingBal = ledger
+      .filter(r => !['paid', 'confirmed'].includes(String(r.status || '').toLowerCase()))
+      .reduce((sum, r) => sum + (Number(r.amount) || 0), 0);
 
     const elTotRev = document.getElementById('adminPaymentsTotalRev');
     const elSettled = document.getElementById('adminPaymentsSettledCount');
@@ -6071,35 +6055,33 @@ const App = (() => {
     const elPending = document.getElementById('adminPaymentsPendingBal');
 
     if (elTotRev) elTotRev.textContent = `£${totalRev.toFixed(2)}`;
-    if (elSettled) elSettled.textContent = settledBookings.length;
+    if (elSettled) elSettled.textContent = settledRows.length;
     if (elAvg) elAvg.textContent = `£${avgFare.toFixed(2)}`;
     if (elPending) elPending.textContent = `£${pendingBal.toFixed(2)}`;
 
-    if (bookings.length === 0) {
-      tbody.innerHTML = `<tr><td colspan="7" class="adm-empty-cell">No billing transactions recorded yet.</td></tr>`;
+    if (ledger.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="7" class="adm-empty-cell">No billing transactions recorded yet. Payments via SumUp, Stripe, or Payment Links appear here live.</td></tr>`;
       return;
     }
 
-    tbody.innerHTML = bookings.map(b => {
-      const ref = b.ref && b.ref.startsWith('#') ? b.ref : `#${b.ref || 'JR-0000'}`;
-      const amount = Number(b.amount) || 75;
-      const status = b.payment_status || 'Paid';
-      const statusClass = status === 'Paid' ? 'badge-completed' : 'badge-confirmed';
+    tbody.innerHTML = ledger.map(r => {
+      const isPaid = ['paid', 'confirmed'].includes(String(r.status || '').toLowerCase());
+      const statusClass = isPaid ? 'badge-completed' : 'badge-confirmed';
       return `
         <tr>
-          <td><strong>${ref}</strong></td>
-          <td><strong>${b.customer_name || 'Passenger'}</strong><div class="text-xs text-muted">${b.customer_email || ''}</div></td>
-          <td>${b.pickup || ''} &rarr; ${b.dropoff || ''}</td>
-          <td>${formatDateDisplay(b.date)} ${b.time || ''}</td>
-          <td><strong>&pound;${amount.toFixed(2)}</strong></td>
-          <td><span class="badge-status badge-confirmed">💳 ${b.payment_method || 'Stripe Checkout'}</span></td>
-          <td><span class="badge-status ${statusClass}">✓ ${status}</span></td>
+          <td><strong>${escapeHtml(r.ref)}</strong></td>
+          <td><strong>${escapeHtml(r.customer_name)}</strong><div class="text-xs text-muted">${escapeHtml(r.customer_email)}</div></td>
+          <td>${escapeHtml(r.route)}</td>
+          <td>${escapeHtml(r.dateStr)}</td>
+          <td><strong>&pound;${Number(r.amount || 0).toFixed(2)}</strong></td>
+          <td><span class="badge-status badge-confirmed">💳 ${escapeHtml(r.method)}</span></td>
+          <td><span class="badge-status ${statusClass}">✓ ${escapeHtml(r.status)}</span></td>
         </tr>
       `;
     }).join('');
   }
 
-  // Switch Sub-tabs (Overview, Live Bookings, Payments, Users, Fleet, System)
+  // Switch Sub-tabs (Overview, Live Bookings, Payments, Alerts/Enquiries, Users, Fleet, System)
   function switchAdminTab(tabName, clickedBtn) {
     if (!tabName) tabName = 'overview';
     if (tabName === 'live-map') tabName = 'bookings';
@@ -6120,6 +6102,7 @@ const App = (() => {
       'overview': 'adminPaneOverview',
       'bookings': 'adminPaneBookings',
       'payments': 'adminPanePayments',
+      'notifications': 'adminPaneNotifications',
       'users': 'adminPaneUsers',
       'fleet': 'adminPaneFleet',
       'cars': 'adminPaneFleet',
@@ -6137,6 +6120,8 @@ const App = (() => {
       renderAdminBookings();
     } else if (tabName === 'payments') {
       renderAdminPayments();
+    } else if (tabName === 'notifications') {
+      renderAdminNotifications();
     } else if (tabName === 'users') {
       renderAdminUsers();
     } else if (tabName === 'fleet' || tabName === 'cars' || tabName === 'drivers') {
@@ -6379,13 +6364,19 @@ const App = (() => {
     // Persist to localStorage
     saveAdminBookings();
 
-    // Persist to Supabase
+    // Persist to Supabase `bookings` & `fleet`
     try {
+      const completedNote = `Completed on ${todayDateStr} at ${new Date(nowIso).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })}`;
       await updateBooking(ref, {
         status: 'Completed',
-        completed_at: nowIso,
-        completed_date: todayDateStr
+        admin_notes: found.admin_notes ? `${found.admin_notes} | ${completedNote}` : completedNote
       });
+      if (found.assigned_driver) {
+        const drv = state.admin.drivers.find(d => d.name === found.assigned_driver);
+        if (drv && drv.id) {
+          await updateFleetMember(drv.id, { trips_completed: drv.rides, status: 'Available' });
+        }
+      }
     } catch (e) {
       console.warn('Failed to update completed ride in Supabase:', e);
     }
@@ -6598,34 +6589,36 @@ const App = (() => {
     renderAdminUsers();
   }
 
-  function toggleUserStatus(userId) {
-    const user = state.admin.users.find(u => u.id === userId);
+  async function toggleUserStatus(userId) {
+    if (!requireAdminAccess()) return;
+    const user = state.admin.users.find(u => String(u.id) === String(userId));
     if (!user) return;
     user.status = user.status === 'Active' ? 'Suspended' : 'Active';
-    saveAdminUsers();
+    await updateProfile(user.id, { status: user.status });
     renderAdminUsers();
-    showToast(`Customer account for ${user.name} is now ${user.status}.`);
+    showToast(`Customer account for ${user.name} saved as ${user.status} in Supabase.`);
   }
 
-  function changeUserTier(userId, newTier) {
-    const user = state.admin.users.find(u => u.id === userId);
+  async function changeUserTier(userId, newTier) {
+    if (!requireAdminAccess()) return;
+    const user = state.admin.users.find(u => String(u.id) === String(userId));
     if (!user) return;
     user.tier = newTier;
-    saveAdminUsers();
+    await updateProfile(user.id, { tier: newTier });
     updateAdminKpis();
     renderAdminUsers();
-    showToast(`Upgraded ${user.name} to ${newTier} tier.`);
+    showToast(`Saved ${user.name} as ${newTier} tier in Supabase.`);
   }
 
-  function deleteUser(userId) {
+  async function deleteUser(userId) {
     if (!requireAdminAccess()) return;
-    const user = state.admin.users.find(u => u.id === userId);
-    if (!confirm(`Are you sure you want to remove customer account for ${user?.name || 'this user'}?`)) return;
-    state.admin.users = state.admin.users.filter(u => u.id !== userId);
-    saveAdminUsers();
+    const user = state.admin.users.find(u => String(u.id) === String(userId));
+    if (!confirm(`Are you sure you want to permanently remove customer account for ${user?.name || 'this user'}?`)) return;
+    await deleteProfile(userId);
+    state.admin.users = state.admin.users.filter(u => String(u.id) !== String(userId));
     updateAdminKpis();
     renderAdminUsers();
-    showToast('Customer account removed.');
+    showToast('Customer account removed from Supabase.');
   }
 
   function dispatchForUser(userName, userPhone) {
@@ -6648,18 +6641,30 @@ const App = (() => {
     document.getElementById('formAddUser')?.reset();
   }
 
-  function handleAddUserSubmit(e) {
+  async function handleAddUserSubmit(e) {
     e.preventDefault();
+    if (!requireAdminAccess()) return;
     const name = document.getElementById('usrFormName').value.trim();
     const phone = document.getElementById('usrFormPhone').value.trim();
     const email = document.getElementById('usrFormEmail').value.trim();
     const tier = document.getElementById('usrFormTier').value;
-    const location = document.getElementById('usrFormLocation').value.trim() || 'Central Bedfordshire & London';
+    const location = document.getElementById('usrFormLocation').value.trim() || 'Central Bedfordshire, UK';
     const status = document.getElementById('usrFormStatus').value;
-    const notes = document.getElementById('usrFormNotes').value.trim() || 'Standard executive service';
+    const notes = document.getElementById('usrFormNotes').value.trim() || 'Registered by Dispatch Admin';
+
+    const dbRes = await upsertProfileByEmail({
+      name,
+      phone,
+      email,
+      tier,
+      address: location,
+      status,
+      notes,
+      role: 'customer'
+    });
 
     const newUser = {
-      id: 'usr-' + Date.now(),
+      id: dbRes?.data?.id || ('usr-' + Date.now()),
       name,
       phone,
       email,
@@ -6667,16 +6672,18 @@ const App = (() => {
       location,
       status,
       notes,
-      rides: 0,
-      spent: 0
+      rides: Number(dbRes?.data?.trips_count || 0),
+      spent: Number(dbRes?.data?.total_spent || 0)
     };
 
-    state.admin.users.push(newUser);
-    saveAdminUsers();
+    const existingIdx = state.admin.users.findIndex(u => String(u.email || '').toLowerCase() === email.toLowerCase());
+    if (existingIdx >= 0) state.admin.users[existingIdx] = newUser;
+    else state.admin.users.unshift(newUser);
+
     closeAddUserModal();
     updateAdminKpis();
     renderAdminUsers();
-    showToast(`Customer account for ${name} registered successfully.`);
+    showToast(`Customer ${name} saved live to Supabase database.`);
   }
 
   // Render Cars Fleet Grid
@@ -6758,28 +6765,31 @@ const App = (() => {
     renderAdminCars();
   }
 
-  // Toggle Car Status between Available and Maintenance
-  function toggleCarStatus(carId) {
-    const car = state.admin.cars.find(c => c.id === carId);
+  // Toggle Car Status between Available and Maintenance (Live Supabase)
+  async function toggleCarStatus(carId) {
+    if (!requireAdminAccess()) return;
+    const car = state.admin.cars.find(c => String(c.id) === String(carId));
     if (!car) return;
     car.status = car.status === 'Available' ? 'Maintenance' : 'Available';
-    saveAdminCars();
+    await updateFleetMember(car.id, { status: car.status });
     updateAdminKpis();
     renderAdminCars();
-    showToast(`${car.plate} status changed to ${car.status}.`);
+    showToast(`${car.plate} status saved as ${car.status} in Supabase.`);
   }
 
-  // Delete Car from Fleet
-  function deleteCarFromFleet(carId) {
+  // Delete Car from Fleet (Live Supabase)
+  async function deleteCarFromFleet(carId) {
     if (!requireAdminAccess()) return;
-    const car = state.admin.cars.find(c => c.id === carId);
-    if (!confirm(`Are you sure you want to remove ${car?.name || 'this car'} from Jo's Rural Cars fleet?`)) return;
-    state.admin.cars = state.admin.cars.filter(c => c.id !== carId);
-    saveAdminCars();
+    const car = state.admin.cars.find(c => String(c.id) === String(carId));
+    if (!confirm(`Are you sure you want to permanently remove ${car?.name || 'this car'} from Supabase fleet?`)) return;
+    await deleteFleetMember(carId);
+    state.admin.cars = state.admin.cars.filter(c => String(c.id) !== String(carId));
+    state.admin.drivers = state.admin.drivers.filter(d => String(d.id) !== String(carId));
     updateAdminKpis();
     renderAdminCars();
+    renderAdminDrivers();
     populateAdminModalDropdowns();
-    showToast(`Vehicle removed from fleet.`);
+    showToast('Vehicle removed from Supabase fleet.');
   }
 
   // Render Chauffeur Drivers Grid
@@ -6931,86 +6941,52 @@ const App = (() => {
     renderAdminDrivers();
   }
 
-  // Toggle Driver Duty Status
-  function toggleDriverDutyStatus(driverId) {
-    const drv = state.admin.drivers.find(d => d.id === driverId);
+  // Toggle Driver Duty Status (Live Supabase)
+  async function toggleDriverDutyStatus(driverId) {
+    if (!requireAdminAccess()) return;
+    const drv = state.admin.drivers.find(d => String(d.id) === String(driverId));
     if (!drv) return;
     drv.status = drv.status === 'On Duty' ? 'Off Duty' : 'On Duty';
-    saveAdminDrivers();
+    await updateFleetMember(drv.id, { status: drv.status === 'On Duty' ? 'Available' : 'Off Duty' });
     updateAdminKpis();
     renderAdminDrivers();
-    showToast(`${drv.name} is now ${drv.status}.`);
+    showToast(`${drv.name} saved as ${drv.status} in Supabase.`);
   }
 
-  // Change Driver Status directly
-  function changeDriverStatus(driverId, newStatus) {
-    const drv = state.admin.drivers.find(d => d.id === driverId);
+  // Change Driver Status directly (Live Supabase)
+  async function changeDriverStatus(driverId, newStatus) {
+    if (!requireAdminAccess()) return;
+    const drv = state.admin.drivers.find(d => String(d.id) === String(driverId));
     if (!drv) return;
     drv.status = newStatus;
-    saveAdminDrivers();
+    await updateFleetMember(drv.id, { status: newStatus === 'On Duty' ? 'Available' : newStatus });
     updateAdminKpis();
     renderAdminDrivers();
-    showToast(`Chauffeur ${drv.name} status updated to ${newStatus}.`);
+    showToast(`Chauffeur ${drv.name} status saved as ${newStatus}.`);
   }
 
-  // Change Driver Vehicle pairing directly (Bidirectional)
-  function changeDriverCar(driverId, newCar) {
-    const drv = state.admin.drivers.find(d => d.id === driverId);
+  // Change Driver Vehicle pairing directly (Live Supabase)
+  async function changeDriverCar(driverId, newCar) {
+    if (!requireAdminAccess()) return;
+    const drv = state.admin.drivers.find(d => String(d.id) === String(driverId));
     if (!drv) return;
-    const oldCar = drv.car;
     drv.car = newCar;
-    saveAdminDrivers();
-
-    // If previous car had this driver, clear it if changed
-    if (oldCar && oldCar !== newCar) {
-      const prevCar = state.admin.cars.find(c => oldCar.includes(c.plate));
-      if (prevCar && prevCar.driver === drv.name) {
-        prevCar.driver = '';
-      }
-    }
-
-    // Link new car to this driver
-    if (newCar) {
-      const targetCar = state.admin.cars.find(c => newCar.includes(c.plate));
-      if (targetCar) {
-        targetCar.driver = drv.name;
-      }
-    }
-    saveAdminCars();
-
+    await updateFleetMember(drv.id, { vehicle: newCar || 'Unassigned' });
     renderAdminDrivers();
     renderAdminCars();
-    showToast(newCar ? `Assigned vehicle ${newCar} to ${drv.name}.` : `Vehicle unassigned from ${drv.name}.`);
+    showToast(newCar ? `Assigned vehicle ${newCar} to ${drv.name} in Supabase.` : `Vehicle unassigned from ${drv.name}.`);
   }
 
-  // Change Car Driver pairing directly (Bidirectional)
-  function changeCarDriver(carId, newDriverName) {
-    const car = state.admin.cars.find(c => c.id === carId);
+  // Change Car Driver pairing directly (Live Supabase)
+  async function changeCarDriver(carId, newDriverName) {
+    if (!requireAdminAccess()) return;
+    const car = state.admin.cars.find(c => String(c.id) === String(carId));
     if (!car) return;
-    const oldDriverName = car.driver;
     car.driver = newDriverName;
-    saveAdminCars();
-
-    // If previous driver had this car, clear their assignment if changed
-    if (oldDriverName && oldDriverName !== newDriverName) {
-      const prevDriver = state.admin.drivers.find(d => d.name === oldDriverName);
-      if (prevDriver && prevDriver.car && prevDriver.car.includes(car.plate)) {
-        prevDriver.car = '';
-      }
-    }
-
-    // Link new driver to this car
-    if (newDriverName) {
-      const targetDriver = state.admin.drivers.find(d => d.name === newDriverName);
-      if (targetDriver) {
-        targetDriver.car = `${car.plate} (${car.category})`;
-      }
-    }
-    saveAdminDrivers();
-
+    await updateFleetMember(car.id, { name: newDriverName || 'Pool Vehicle' });
     renderAdminCars();
     renderAdminDrivers();
-    showToast(newDriverName ? `Chauffeur ${newDriverName} assigned to ${car.plate}.` : `Chauffeur unassigned from ${car.plate}.`);
+    showToast(newDriverName ? `Chauffeur ${newDriverName} assigned to ${car.plate} in Supabase.` : `Chauffeur unassigned from ${car.plate}.`);
   }
 
   // Dispatch Trip specifically for this Driver
@@ -7021,17 +6997,19 @@ const App = (() => {
     showToast(`Dispatch modal opened with assigned chauffeur ${driverName}.`);
   }
 
-  // Delete Driver
-  function deleteDriver(driverId) {
+  // Delete Driver (Live Supabase)
+  async function deleteDriver(driverId) {
     if (!requireAdminAccess()) return;
-    const drv = state.admin.drivers.find(d => d.id === driverId);
-    if (!confirm(`Are you sure you want to remove chauffeur ${drv?.name || 'this driver'}?`)) return;
-    state.admin.drivers = state.admin.drivers.filter(d => d.id !== driverId);
-    saveAdminDrivers();
+    const drv = state.admin.drivers.find(d => String(d.id) === String(driverId));
+    if (!confirm(`Are you sure you want to permanently remove chauffeur ${drv?.name || 'this driver'} from Supabase?`)) return;
+    await deleteFleetMember(driverId);
+    state.admin.drivers = state.admin.drivers.filter(d => String(d.id) !== String(driverId));
+    state.admin.cars = state.admin.cars.filter(c => String(c.id) !== String(driverId));
     updateAdminKpis();
     renderAdminDrivers();
+    renderAdminCars();
     populateAdminModalDropdowns();
-    showToast(`Chauffeur removed.`);
+    showToast('Chauffeur removed from Supabase.');
   }
 
   // Modals Open & Close
@@ -7261,27 +7239,23 @@ const App = (() => {
       }
     }
 
-    // Attempt Supabase insert in background
-    try {
-      await insertVehicleToSupabase({
-        name,
-        plate,
-        category,
-        base_price: basePrice,
-        passengers,
-        luggage,
-        driver_name: driver,
-        status,
-        img
-      });
-    } catch (e) {}
+    // Save Vehicle live to Supabase `fleet`
+    const supRes = await insertVehicleToSupabase({
+      name,
+      plate,
+      category,
+      base_price: basePrice,
+      passengers,
+      luggage,
+      driver_name: driver,
+      status,
+      img
+    });
+    if (supRes?.data?.id) newCar.id = supRes.data.id;
 
     closeAddVehicleModal();
-    updateAdminKpis();
-    renderAdminCars();
-    renderAdminDrivers();
-    populateAdminModalDropdowns();
-    showToast(`Vehicle ${plate} registered and paired with ${driver || 'pool fleet'}.`);
+    await loadAdminDashboard({ silent: true });
+    showToast(`Vehicle ${plate} saved live to Supabase fleet.`);
   }
 
   // Handle Add Driver Form Submit
@@ -7342,26 +7316,23 @@ const App = (() => {
       }
     }
 
-    // Attempt Supabase insert in background
-    try {
-      await insertDriverToSupabase({
-        name,
-        phone,
-        email,
-        badge,
-        assigned_car: car,
-        status,
-        rating: 5.0,
-        rides: 0
-      });
-    } catch (e) {}
+    // Save Driver live to Supabase `fleet`
+    const drvRes = await insertDriverToSupabase({
+      name,
+      phone,
+      email,
+      badge,
+      badgeExpiry,
+      assigned_car: car,
+      status: status === 'On Duty' ? 'Available' : status,
+      rating: 5.0,
+      rides: 0
+    });
+    if (drvRes?.data?.id) newDriver.id = drvRes.data.id;
 
     closeAddDriverModal();
-    updateAdminKpis();
-    renderAdminDrivers();
-    renderAdminCars();
-    populateAdminModalDropdowns();
-    showToast(`Chauffeur ${name} registered and paired with ${car || 'pool'}.`);
+    await loadAdminDashboard({ silent: true });
+    showToast(`Chauffeur ${name} saved live to Supabase fleet.`);
   }
 
   // Handle Manual Dispatch Booking Form Submit
@@ -7400,23 +7371,36 @@ const App = (() => {
       active: true
     };
 
-    // Save to Supabase
+    // Save live to Supabase (bookings + payments + notifications)
     try {
       await insertBooking(bookingRecord);
+      if (String(paymentStatus || '').toLowerCase() === 'paid') {
+        await insertPayment({
+          booking_ref: randomRef,
+          customer_name: name,
+          customer_email: bookingRecord.customer_email,
+          amount,
+          status: 'Paid',
+          method: 'Dispatch Direct'
+        });
+      }
+      await insertNotification({
+        ntf_id: `MAN-${Date.now().toString().slice(-6)}`,
+        title: `📞 Manual Dispatch Created (${randomRef})`,
+        message: `${name} (${phone}) — ${pickup} → ${dropoff} • ${vehicle} • £${amount.toFixed(2)}`,
+        time: new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }),
+        type: 'booking',
+        read: false
+      });
     } catch (e) {
       console.warn('Failed to insert manual booking to Supabase:', e);
     }
     notifyAdminBookingEmail(bookingRecord, 'Admin Dispatch Direct');
 
-    // Add to local admin list at front and persist
-    state.admin.bookings.unshift(bookingRecord);
-    saveAdminBookings();
-
     closeManualBookingModal();
-    updateAdminKpis();
-    renderAdminBookings();
+    await loadAdminDashboard({ silent: true });
     loadDashboardFromSupabase();
-    showToast(`Dispatch transfer ${randomRef} created successfully.`);
+    showToast(`Dispatch transfer ${randomRef} saved live to Supabase.`);
   }
 
   // Render UK Regional & Car Appliance Tariff Matrix in Admin System Pane
@@ -7486,7 +7470,7 @@ const App = (() => {
     renderAdminRegionalRateMatrix();
 
     try {
-      await updateSystemSettings({ per_mile_rate: perMileRate, base_price: heathrow });
+      await updateSystemSettings({ base_rate_per_mile: perMileRate });
     } catch (e) {}
 
     showToast('Regional rates, petrol tariff, and car appliance tiers published live.');
@@ -7687,36 +7671,33 @@ CREATE POLICY "Public Insert Payments" ON public.payments FOR INSERT WITH CHECK 
 
   let ongoingRideTimerInterval = null;
 
-  // 1. Initialize Customer Normal Tracking View
-  function initCustomerTrackingView(tripId = 'JR-8821') {
-    const cleanRef = String(tripId || 'JR-8821').replace('#', '');
+  // 1. Initialize Customer Normal Tracking View (100% Live Supabase / Active Ride — Zero Mock Trips)
+  function initCustomerTrackingView(tripId = '') {
+    const cleanRef = String(tripId || '').replace('#', '').trim();
     state.tracking.currentTrackTripId = cleanRef;
 
-    // Check for existing ongoing ride
     let ride = getOngoingRide();
+    const allBookings = (state.admin.bookings && state.admin.bookings.length > 0)
+      ? state.admin.bookings
+      : (state.bookingsCache || []);
 
-    // If no ongoing ride or referencing a different trip, check existing bookings
-    if (!ride || (tripId && tripId !== 'JR-8821' && ride.ref.replace('#', '') !== cleanRef)) {
-      const allBookings = state.admin.bookings || state.bookingsCache || [];
+    if (cleanRef && (!ride || String(ride.ref || '').replace('#', '') !== cleanRef)) {
       const found = allBookings.find(b => String(b.ref || '').replace('#', '') === cleanRef);
       if (found) {
         ride = startOngoingRide(found);
-      } else {
-        // Fallback to currently confirmed booking in state or standard Central Bedfordshire transfer
-        ride = startOngoingRide({
-          ref: `#${cleanRef}`,
-          pickup: state.booking.pickup || 'Biggleswade, Central Bedfordshire, SG18',
-          dropoff: state.booking.dropoff || 'London Heathrow Terminal 5',
-          date: state.booking.date || new Date().toISOString().split('T')[0],
-          time: state.booking.time || '04:30',
-          amount: 135.00,
-          customer_name: (state.currentUser && state.currentUser.name) || 'James Doe',
-          assigned_driver: 'Dave M. (4 Seater)',
-          vehicle: '4 Seater',
-          vehicleReg: 'JosRuralCars',
-          flight_number: 'BA184'
-        });
       }
+    } else if (!ride && allBookings.length > 0) {
+      ride = startOngoingRide(allBookings[0]);
+    }
+
+    if (!ride) {
+      const refDisplay = document.getElementById('trackTripRefDisplay');
+      const routeTitle = document.getElementById('trackRouteTitle');
+      const fareDisplay = document.getElementById('trackFareDisplay');
+      if (refDisplay) refDisplay.textContent = 'No Active Ride';
+      if (routeTitle) routeTitle.textContent = 'Enter a confirmed booking reference below to track live';
+      if (fareDisplay) fareDisplay.textContent = '£0.00';
+      return;
     }
 
     state.ongoingRide = ride;
@@ -7729,7 +7710,7 @@ CREATE POLICY "Public Insert Payments" ON public.payments FOR INSERT WITH CHECK 
 
     if (refDisplay) refDisplay.textContent = ride.ref.startsWith('#') ? ride.ref : `#${ride.ref}`;
     if (routeTitle) routeTitle.innerHTML = `${ride.pickup} &rarr; ${ride.dropoff}`;
-    if (fareDisplay) fareDisplay.textContent = `£${parseFloat(ride.amount || 75).toFixed(2)}`;
+    if (fareDisplay) fareDisplay.textContent = `£${parseFloat(ride.amount || 0).toFixed(2)}`;
 
     // Populate Itinerary Stops
     const pickupAddress = document.getElementById('trackPickupAddress');
@@ -7737,19 +7718,19 @@ CREATE POLICY "Public Insert Payments" ON public.payments FOR INSERT WITH CHECK 
     const pickupMeta = document.getElementById('trackPickupMeta');
     const dropoffMeta = document.getElementById('trackDropoffMeta');
 
-    if (pickupAddress) pickupAddress.textContent = ride.pickup || 'Biggleswade, Central Bedfordshire, SG18';
-    if (dropoffAddress) dropoffAddress.textContent = ride.dropoff || 'London Heathrow Terminal 5';
-    if (pickupMeta) pickupMeta.textContent = `Pickup Scheduled: ${formatDateDisplay(ride.date)} at ${ride.time || '04:30 AM'}`;
-    if (dropoffMeta) dropoffMeta.innerHTML = `Drop-off: ${ride.dropoff} &bull; Flight Telemetry Active`;
+    if (pickupAddress) pickupAddress.textContent = ride.pickup || 'Central Bedfordshire';
+    if (dropoffAddress) dropoffAddress.textContent = ride.dropoff || 'Destination';
+    if (pickupMeta) pickupMeta.textContent = `Pickup Scheduled: ${formatDateDisplay(ride.date)} at ${ride.time || ''}`;
+    if (dropoffMeta) dropoffMeta.innerHTML = `Drop-off: ${ride.dropoff} &bull; Live Journey Tracking`;
 
     // Populate Chauffeur & Vehicle Info
     const driverDisplay = document.getElementById('trackDriverName');
     const vehicleDisplay = document.getElementById('trackVehicleModel');
     const flightDisplay = document.getElementById('trackFlightCard');
 
-    if (driverDisplay) driverDisplay.textContent = ride.driverName || 'Dave M.';
+    if (driverDisplay) driverDisplay.textContent = ride.driverName || 'Assigned by Booking Desk';
     if (vehicleDisplay) vehicleDisplay.textContent = `${ride.vehicle || '4 Seater'} • ${ride.vehicleReg || 'JosRuralCars'}`;
-    if (flightDisplay) flightDisplay.textContent = ride.flight_number || 'BA184';
+    if (flightDisplay) flightDisplay.textContent = ride.flight_number || 'Not specified';
 
     // Update Status Pill
     const stageConfig = STAGE_CONFIG[ride.status] || STAGE_CONFIG[RIDE_STAGES.CONFIRMED];
@@ -7807,23 +7788,23 @@ CREATE POLICY "Public Insert Payments" ON public.payments FOR INSERT WITH CHECK 
     const stagePositions = {
       [RIDE_STAGES.CONFIRMED]: {
         x: 80, y: 180,
-        driverStatus: `${ride.driverName || 'Dave M.'} • Standby at Depot (15 mins away)`,
-        speed: '0 mph • Chauffeur Pre-Trip Inspection',
+        driverStatus: `${ride.driverName || 'Assigned Driver'} • Standby at Depot`,
+        speed: '0 mph • Pre-Trip Check',
         carTag: 'Depot Standby',
         dist: `~${totalMiles} Miles`,
         eta: metrics.time || '~ETA'
       },
       [RIDE_STAGES.EN_ROUTE]: {
         x: 160, y: 160,
-        driverStatus: `${ride.driverName || 'Dave M.'} • En Route to Passenger (~7 mins away)`,
-        speed: '32 mph • On Central Bedfordshire Arterial',
+        driverStatus: `${ride.driverName || 'Assigned Driver'} • En Route to Passenger`,
+        speed: '32 mph • En Route to Pickup',
         carTag: 'En Route to Pickup',
         dist: `~${totalMiles} Miles`,
-        eta: 'Arriving in 7 mins'
+        eta: 'On the way'
       },
       [RIDE_STAGES.ARRIVED]: {
         x: 240, y: 150,
-        driverStatus: `${ride.driverName || 'Dave M.'} • Arrived at Passenger Pickup Location!`,
+        driverStatus: `${ride.driverName || 'Assigned Driver'} • Arrived at Passenger Pickup Location!`,
         speed: '0 mph • Meet & Greet at Doorstep',
         carTag: 'At Pickup Point',
         dist: `~${totalMiles} Miles to Drop`,
@@ -7831,7 +7812,7 @@ CREATE POLICY "Public Insert Payments" ON public.payments FOR INSERT WITH CHECK 
       },
       [RIDE_STAGES.IN_PROGRESS]: {
         x: 480, y: 210,
-        driverStatus: `${ride.driverName || 'Dave M.'} • Passenger On Board • In Transit to ${ride.dropoff || 'Airport'}`,
+        driverStatus: `${ride.driverName || 'Assigned Driver'} • Passenger On Board • In Transit to ${ride.dropoff || 'Airport'}`,
         speed: '65 mph • Cruising along Route Corridor',
         carTag: 'Passenger On Board',
         dist: `~${transitRemaining} Miles`,
@@ -7839,7 +7820,7 @@ CREATE POLICY "Public Insert Payments" ON public.payments FOR INSERT WITH CHECK 
       },
       [RIDE_STAGES.DROPPED_OFF]: {
         x: 720, y: 160,
-        driverStatus: `${ride.driverName || 'Dave M.'} • Safely Arrived at ${ride.dropoff || 'Destination'}`,
+        driverStatus: `${ride.driverName || 'Assigned Driver'} • Safely Arrived at ${ride.dropoff || 'Destination'}`,
         speed: '0 mph • Luggage Assisted & Dropped Off',
         carTag: 'Drop-off Complete',
         dist: '0 Miles',
@@ -7858,7 +7839,7 @@ CREATE POLICY "Public Insert Payments" ON public.payments FOR INSERT WITH CHECK 
     // Update Driver Tag inside SVG
     const carTag = document.getElementById('svgCarDriverTag');
     if (carTag) {
-      carTag.textContent = `${ride.driverName || 'Dave M.'} (${pos.carTag})`;
+      carTag.textContent = `${ride.driverName || 'Assigned Driver'} (${pos.carTag})`;
     }
 
     // Update SVG Destination and Pickup Labels
@@ -8117,9 +8098,9 @@ CREATE POLICY "Public Insert Payments" ON public.payments FOR INSERT WITH CHECK 
       ref: ref,
       pickup: pickup,
       dropoff: dropoff,
-      amount: 75.00,
-      customer_name: (state.currentUser && state.currentUser.name) || 'James Doe',
-      assigned_driver: 'Dave M. (4 Seater)'
+      amount: 0,
+      customer_name: (state.currentUser && state.currentUser.name) || 'Passenger',
+      assigned_driver: 'To Be Assigned by Booking Desk'
     });
 
     state.ongoingRide = ride;
@@ -8136,28 +8117,32 @@ CREATE POLICY "Public Insert Payments" ON public.payments FOR INSERT WITH CHECK 
   // 4. Open Receipt for Current Active/Completed Trip
   function openReceiptForActiveTrip() {
     const ride = state.ongoingRide || getOngoingRide();
-    const cleanRef = ride ? ride.ref : (state.tracking.currentTrackTripId || 'JR-8821');
+    const cleanRef = ride ? ride.ref : (state.tracking.currentTrackTripId || '');
+    if (!cleanRef) {
+      showToast('No active trip selected for receipt.');
+      return;
+    }
     viewReceipt(cleanRef);
   }
 
   // 5. Track Trip Live
   function trackTripLive(ref) {
-    const cleanRef = String(ref || 'JR-8821').replace('#', '');
+    const cleanRef = String(ref || '').replace('#', '');
     state.tracking.currentTrackTripId = cleanRef;
-    navigateTo(`track/${cleanRef}`);
+    navigateTo(cleanRef ? `track/${cleanRef}` : 'track');
     initCustomerTrackingView(cleanRef);
   }
 
   function trackTripFromModal() {
     const modalRef = document.getElementById('modalBookingRef');
-    const ref = (modalRef && modalRef.textContent) ? modalRef.textContent.replace('#', '') : 'JR-8821';
+    const ref = (modalRef && modalRef.textContent) ? modalRef.textContent.replace('#', '').trim() : '';
     closeSuccessModal();
     trackTripLive(ref);
   }
 
   function copyTrackingLink() {
-    const cleanRef = state.tracking.currentTrackTripId || 'JR-8821';
-    const trackingUrl = `${window.location.origin}${window.location.pathname}#track/${cleanRef}`;
+    const cleanRef = state.tracking.currentTrackTripId || '';
+    const trackingUrl = `${window.location.origin}${window.location.pathname}#track${cleanRef ? '/' + cleanRef : ''}`;
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(trackingUrl).then(() => {
         showToast(`Tracking link for #${cleanRef} copied!`);
@@ -8169,12 +8154,32 @@ CREATE POLICY "Public Insert Payments" ON public.payments FOR INSERT WITH CHECK 
     }
   }
 
-  // 6. Driver Portal View Controller
-  function initDriverPortalView(tripId = 'JR-8821') {
-    const cleanRef = String(tripId || 'JR-8821').replace('#', '');
-    state.tracking.selectedDriverTripId = cleanRef;
+  // 6. Driver Portal View Controller (Populated Live from Supabase Bookings)
+  async function initDriverPortalView(tripId = '') {
+    let bookings = (state.admin.bookings && state.admin.bookings.length > 0) ? state.admin.bookings : [];
+    if (bookings.length === 0) {
+      const fetched = await fetchBookings();
+      if (Array.isArray(fetched)) bookings = fetched;
+    }
 
-    const ride = getOngoingRide();
+    const selectEl = document.getElementById('driverTripSelect');
+    if (selectEl) {
+      if (bookings.length === 0) {
+        selectEl.innerHTML = `<option value="">No live trips scheduled</option>`;
+      } else {
+        selectEl.innerHTML = bookings.map(b => {
+          const cleanR = String(b.ref || '').replace('#', '');
+          return `<option value="${escapeHtml(cleanR)}">${escapeHtml(b.ref)} (${escapeHtml(b.customer_name || 'Passenger')} → ${escapeHtml((b.dropoff || '').split(',')[0])})</option>`;
+        }).join('');
+      }
+    }
+
+    const cleanRef = String(tripId || (bookings[0]?.ref || '')).replace('#', '').trim();
+    state.tracking.selectedDriverTripId = cleanRef;
+    if (selectEl && cleanRef) selectEl.value = cleanRef;
+
+    const matched = bookings.find(b => String(b.ref || '').replace('#', '') === cleanRef);
+    const ride = matched ? startOngoingRide(matched) : getOngoingRide();
     const tripTitle = document.getElementById('driverCurrentTripTitle');
     const statusBadge = document.getElementById('driverTripStatusBadge');
 
@@ -8182,7 +8187,7 @@ CREATE POLICY "Public Insert Payments" ON public.payments FOR INSERT WITH CHECK 
       if (ride) {
         tripTitle.textContent = `${ride.ref}: ${ride.pickup} → ${ride.dropoff}`;
       } else {
-        tripTitle.textContent = `#${cleanRef}: Biggleswade, Central Bedfordshire → London Heathrow T5`;
+        tripTitle.textContent = 'No Active Assigned Journeys';
       }
     }
 
@@ -8206,10 +8211,10 @@ CREATE POLICY "Public Insert Payments" ON public.payments FOR INSERT WITH CHECK 
 
   function acceptAssignedTripFromDriver() {
     if (state.booking.dispatchStatus === 'awaiting_driver_acceptance') {
-      acceptDriverDispatch('Dave M.');
+      acceptDriverDispatch('Assigned Driver');
       return;
     }
-    showToast(`Journey accepted. Chauffeur ready for dispatch.`);
+    showToast('Journey accepted. Driver ready for dispatch.');
     advanceRide(RIDE_STAGES.EN_ROUTE);
   }
 
@@ -8251,7 +8256,7 @@ CREATE POLICY "Public Insert Payments" ON public.payments FOR INSERT WITH CHECK 
             pickup: b.pickup || 'Biggleswade, Central Bedfordshire',
             dropoff: b.dropoff || 'London Heathrow',
             vehicle: b.vehicle || '4 Seater',
-            driverName: b.assigned_driver || 'Dave M.',
+            driverName: b.assigned_driver || 'Pending Assignment',
             status: b.status === 'Confirmed' ? RIDE_STAGES.CONFIRMED : RIDE_STAGES.EN_ROUTE,
             isOngoing: true,
             totalDuration: 'Active'
@@ -8277,7 +8282,7 @@ CREATE POLICY "Public Insert Payments" ON public.payments FOR INSERT WITH CHECK 
 
     tableBody.innerHTML = activeList.map(r => {
       const cfg = STAGE_CONFIG[r.status] || STAGE_CONFIG[RIDE_STAGES.CONFIRMED];
-      const safeRef = escapeHtml(r.ref || '#JR-8821');
+      const safeRef = escapeHtml(r.ref || 'LIVE');
       const cleanRef = safeRef.replace('#', '');
       return `
         <tr>
@@ -8288,7 +8293,7 @@ CREATE POLICY "Public Insert Payments" ON public.payments FOR INSERT WITH CHECK 
             <div style="font-size:0.75rem; color:#94a3b8;">&rarr; ${escapeHtml(r.dropoff || 'Drop-off')}</div>
           </td>
           <td>
-            <div style="font-size:0.82rem;">${escapeHtml(r.driverName || 'Dave M.')}</div>
+            <div style="font-size:0.82rem;">${escapeHtml(r.driverName || 'Pending Assignment')}</div>
             <div style="font-size:0.72rem; color:#94a3b8;">${escapeHtml(r.vehicle || '4 Seater')}</div>
           </td>
           <td>
@@ -8630,6 +8635,9 @@ CREATE POLICY "Public Insert Payments" ON public.payments FOR INSERT WITH CHECK 
     switchAdminTab,
     switchFleetSubTab,
     renderAdminPayments,
+    renderAdminNotifications,
+    markAdminNotificationRead,
+    removeAdminNotification,
     exportAdminDatabase,
     searchAdminGlobally,
     toggleAdminSidebar,
