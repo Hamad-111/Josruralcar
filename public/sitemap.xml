@@ -1,15 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-  <!-- Primary canonical website: https://www.josruralcars.co.uk/ (no fragment or redirecting URLs) -->
   <url>
     <loc>https://www.josruralcars.co.uk/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
       <image:loc>https://www.josruralcars.co.uk/assets/images/hero_car.jpg</image:loc>
-      <image:title>Jo's Rural Cars — Central Bedfordshire Taxi &amp; Executive Airport Transfers</image:title>
+      <image:title>Jo's Rural Cars — Central Bedfordshire Taxi &amp; UK Airport Transfers</image:title>
     </image:image>
     <image:image>
       <image:loc>https://www.josruralcars.co.uk/assets/images/logo.png</image:loc>
@@ -21,19 +20,109 @@
     </image:image>
     <image:image>
       <image:loc>https://www.josruralcars.co.uk/assets/images/airport_heathrow.jpg</image:loc>
-      <image:title>London Heathrow Airport (LHR) Executive Chauffeur Transfers</image:title>
+      <image:title>London Heathrow Airport (LHR) Fixed-Price Taxi Transfers</image:title>
     </image:image>
     <image:image>
       <image:loc>https://www.josruralcars.co.uk/assets/images/airport_stansted.jpg</image:loc>
-      <image:title>London Stansted Airport (STN) Fixed-Price Transfers</image:title>
+      <image:title>London Stansted Airport (STN) Fixed-Price Taxi Transfers</image:title>
     </image:image>
     <image:image>
       <image:loc>https://www.josruralcars.co.uk/assets/images/airport_gatwick.jpg</image:loc>
-      <image:title>London Gatwick Airport (LGW) Private Hire Transfers</image:title>
+      <image:title>London Gatwick Airport (LGW) Fixed-Price Taxi Transfers</image:title>
     </image:image>
     <image:image>
       <image:loc>https://www.josruralcars.co.uk/assets/images/airport_london_city.jpg</image:loc>
       <image:title>London City Airport (LCY) &amp; UK City Airports Taxi Transfers</image:title>
     </image:image>
+  </url>
+  <url>
+    <loc>https://www.josruralcars.co.uk/taxi-biggleswade/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.josruralcars.co.uk/taxi-sandy/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.josruralcars.co.uk/taxi-shefford/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.josruralcars.co.uk/taxi-henlow/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.josruralcars.co.uk/taxi-chicksands/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.josruralcars.co.uk/taxi-arlesey/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.josruralcars.co.uk/taxi-upper-caldecote/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.josruralcars.co.uk/taxi-potton/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.josruralcars.co.uk/taxi-lower-stondon/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.josruralcars.co.uk/luton-airport-taxi/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.josruralcars.co.uk/heathrow-airport-taxi/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.josruralcars.co.uk/stansted-airport-taxi/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.josruralcars.co.uk/gatwick-airport-taxi/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.josruralcars.co.uk/london-city-airport-taxi/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.josruralcars.co.uk/manchester-airport-taxi/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
   </url>
 </urlset>
