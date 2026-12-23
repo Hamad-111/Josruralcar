@@ -53,12 +53,6 @@
       ]
     },
     {
-      "source": "/(taxi-[a-z-]+|luton-airport-taxi|heathrow-airport-taxi|stansted-airport-taxi|gatwick-airport-taxi|london-city-airport-taxi|manchester-airport-taxi)/",
-      "headers": [
-        {"key": "Cache-Control", "value": "public, max-age=3600, s-maxage=86400"}
-      ]
-    },
-    {
       "source": "/assets/(.*car_mercedes.*|car_mpv-D16Z6knH\\.jpg|car_estate-B0ntEtxx\\.jpg|car_estate-a22DvWkO\\.jpg|car_executive-vqGttVFx\\.jpg|hero_car-CFwxXHXu\\.jpg)",
       "headers": [
         {"key": "X-Robots-Tag", "value": "noindex, noimageindex, noarchive"},
@@ -74,10 +68,6 @@
     }
   ],
   "rewrites": [
-    {
-      "source": "/(taxi-biggleswade|taxi-sandy|taxi-shefford|taxi-henlow|taxi-chicksands|taxi-arlesey|taxi-upper-caldecote|taxi-potton|taxi-lower-stondon|luton-airport-taxi|heathrow-airport-taxi|stansted-airport-taxi|gatwick-airport-taxi|london-city-airport-taxi|manchester-airport-taxi)/?",
-      "destination": "/$1/index.html"
-    },
     {
       "source": "/((?!api/|assets/|favicon\\.ico|favicon-.*\\.png|apple-touch-icon\\.png|site\\.webmanifest|robots\\.txt|sitemap\\.xml|josruralcarsuk2026indexnow89104\\.txt|taxi-|luton-airport-taxi|heathrow-airport-taxi|stansted-airport-taxi|gatwick-airport-taxi|london-city-airport-taxi|manchester-airport-taxi).*)",
       "destination": "/index.html"
