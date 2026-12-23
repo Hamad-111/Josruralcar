@@ -14,6 +14,11 @@
       "has": [{"type": "host", "value": "www.josruralcars.com"}],
       "destination": "https://www.josruralcars.co.uk/$1",
       "permanent": true
+    },
+    {
+      "source": "/(sitemaps\\.xml|Sitemap\\.xml|sitemap_index\\.xml|sitemap)",
+      "destination": "/sitemap.xml",
+      "permanent": true
     }
   ],
   "headers": [
