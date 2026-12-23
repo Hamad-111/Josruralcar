@@ -3,13 +3,7 @@
   "redirects": [
     {
       "source": "/(.*)",
-      "has": [
-        {
-          "type": "host",
-          "value": "josruralcarsarseley.com"
-        }
-      ],
-      "destination": "https://www.josruralcarsarseley.com/$1",
+      "destination": "https://www.josruralcars.co.uk/taxi-arlesey/",
       "permanent": true
     }
   ],

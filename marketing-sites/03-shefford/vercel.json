@@ -3,13 +3,7 @@
   "redirects": [
     {
       "source": "/(.*)",
-      "has": [
-        {
-          "type": "host",
-          "value": "josruralcarsshefford.com"
-        }
-      ],
-      "destination": "https://www.josruralcarsshefford.com/$1",
+      "destination": "https://www.josruralcars.co.uk/taxi-shefford/",
       "permanent": true
     }
   ],

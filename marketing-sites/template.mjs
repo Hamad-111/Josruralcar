@@ -2197,28 +2197,31 @@ ${imagesXml}
 `;
 }
 
-export function renderVercelJson(domainUrl) {
-  const origin = normalizeOrigin(domainUrl);
-  let redirects = [];
-  try {
-    const parsed = new URL(origin);
-    if (parsed.hostname.startsWith('www.')) {
-      const apex = parsed.hostname.replace(/^www\./, '');
-      redirects.push({
-        source: '/(.*)',
-        has: [{ type: 'host', value: apex }],
-        destination: `${origin}/$1`,
-        permanent: true
-      });
+const TOWN_CANONICAL_PATH_MAP = {
+  '01-sandy': '/taxi-sandy/',
+  '02-biggleswade': '/taxi-biggleswade/',
+  '03-shefford': '/taxi-shefford/',
+  '04-henlow': '/taxi-henlow/',
+  '05-chicksands': '/taxi-chicksands/',
+  '06-arlesey': '/taxi-arlesey/',
+  '07-upper-caldecote': '/taxi-upper-caldecote/'
+};
+
+export function renderVercelJson(domainUrl, siteFolder = '') {
+  const targetPath = TOWN_CANONICAL_PATH_MAP[siteFolder] || '/';
+  const destinationUrl = `https://www.josruralcars.co.uk${targetPath}`;
+  const redirects = [
+    {
+      source: '/(.*)',
+      destination: destinationUrl,
+      permanent: true
     }
-  } catch (_) {
-    // Ignore non-URL placeholders
-  }
+  ];
 
   return JSON.stringify(
     {
       cleanUrls: true,
-      ...(redirects.length ? { redirects } : {}),
+      redirects,
       headers: [
         {
           source: '/(.*)',

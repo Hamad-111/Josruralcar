@@ -3,13 +3,7 @@
   "redirects": [
     {
       "source": "/(.*)",
-      "has": [
-        {
-          "type": "host",
-          "value": "josruralcarsuppercaldecote.com"
-        }
-      ],
-      "destination": "https://www.josruralcarsuppercaldecote.com/$1",
+      "destination": "https://www.josruralcars.co.uk/taxi-upper-caldecote/",
       "permanent": true
     }
   ],

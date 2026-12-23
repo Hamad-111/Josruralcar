@@ -186,7 +186,13 @@ for (const site of SITES) {
     const imageCount = (sitemap.match(/<image:image>/g) || []).length;
     assert.ok(imageCount >= 5, `Expected >=5 sitemap image entries, found ${imageCount}`);
     assert.ok(Array.isArray(vercel.headers) && vercel.headers.length >= 1, 'vercel.json headers missing');
-    assert.ok(Array.isArray(vercel.redirects) && vercel.redirects.length === 1 && vercel.redirects[0].permanent === true, 'vercel.json apex->www 301 redirect missing');
+    assert.ok(
+      Array.isArray(vercel.redirects) &&
+      vercel.redirects.length === 1 &&
+      vercel.redirects[0].permanent === true &&
+      vercel.redirects[0].destination.startsWith('https://www.josruralcars.co.uk/taxi-'),
+      'vercel.json permanent redirect to canonical josruralcars.co.uk town page missing'
+    );
     assert.equal(siteCfg.domain, expectedOrigin, 'site-config.json domain mismatch');
   });
 

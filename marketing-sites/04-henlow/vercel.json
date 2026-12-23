@@ -3,13 +3,7 @@
   "redirects": [
     {
       "source": "/(.*)",
-      "has": [
-        {
-          "type": "host",
-          "value": "josruralcarhenlow.com"
-        }
-      ],
-      "destination": "https://www.josruralcarhenlow.com/$1",
+      "destination": "https://www.josruralcars.co.uk/taxi-henlow/",
       "permanent": true
     }
   ],

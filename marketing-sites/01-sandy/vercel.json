@@ -3,13 +3,7 @@
   "redirects": [
     {
       "source": "/(.*)",
-      "has": [
-        {
-          "type": "host",
-          "value": "josruralcarssandy.com"
-        }
-      ],
-      "destination": "https://www.josruralcarssandy.com/$1",
+      "destination": "https://www.josruralcars.co.uk/taxi-sandy/",
       "permanent": true
     }
   ],

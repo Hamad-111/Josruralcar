@@ -3,13 +3,7 @@
   "redirects": [
     {
       "source": "/(.*)",
-      "has": [
-        {
-          "type": "host",
-          "value": "josruralcarsbiggleswade.com"
-        }
-      ],
-      "destination": "https://www.josruralcarsbiggleswade.com/$1",
+      "destination": "https://www.josruralcars.co.uk/taxi-biggleswade/",
       "permanent": true
     }
   ],

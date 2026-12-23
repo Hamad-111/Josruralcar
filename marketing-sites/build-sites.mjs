@@ -253,7 +253,7 @@ export function buildAllMarketingSites({ skipImageRebuild = false } = {}) {
     fs.writeFileSync(path.join(siteDir, 'app.js'), renderAppJs(), 'utf8');
     fs.writeFileSync(path.join(siteDir, 'robots.txt'), renderRobotsTxt(domainUrl), 'utf8');
     fs.writeFileSync(path.join(siteDir, 'sitemap.xml'), renderSitemapXml(site, domainUrl), 'utf8');
-    fs.writeFileSync(path.join(siteDir, 'vercel.json'), renderVercelJson(domainUrl), 'utf8');
+    fs.writeFileSync(path.join(siteDir, 'vercel.json'), renderVercelJson(domainUrl, site.folder), 'utf8');
     fs.writeFileSync(
       path.join(siteDir, 'site-config.json'),
       renderSiteConfigJson(site, domainUrl, domainsConfig),

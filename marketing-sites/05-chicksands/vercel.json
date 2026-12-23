@@ -3,13 +3,7 @@
   "redirects": [
     {
       "source": "/(.*)",
-      "has": [
-        {
-          "type": "host",
-          "value": "josruralcarschicksands.com"
-        }
-      ],
-      "destination": "https://www.josruralcarschicksands.com/$1",
+      "destination": "https://www.josruralcars.co.uk/taxi-chicksands/",
       "permanent": true
     }
   ],
