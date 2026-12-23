@@ -168,13 +168,14 @@ export async function updateBooking(identifier, updates) {
 export async function deleteBooking(identifier) {
   try {
     let query = supabase.from('bookings').delete();
-    if (typeof identifier === 'number' || (!isNaN(identifier) && !String(identifier).startsWith('#'))) {
+    const isUuid = typeof identifier === 'string' && /^[0-9a-f]{8}-[0-9a-f]{4}-/i.test(identifier);
+    if (isUuid || typeof identifier === 'number' || (!isNaN(identifier) && !String(identifier).startsWith('#'))) {
       query = query.eq('id', identifier);
     } else {
       query = query.eq('ref', identifier);
     }
 
-    const { data, error } = await query;
+    const { data, error } = await query.select();
     if (error) {
       console.error('Error deleting booking:', error);
       return { success: false, error: error.message };
