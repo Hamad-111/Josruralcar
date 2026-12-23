@@ -23,10 +23,16 @@ import {
   insertFleetMember,
   updateFleetMember,
   deleteFleetMember,
+  fetchVehicles,
+  insertVehicle,
+  updateVehicle,
+  deleteVehicle,
   fetchSystemSettings,
   updateSystemSettings,
   fetchPayments,
   insertPayment,
+  updatePayment,
+  deletePayment,
   fetchNotifications,
   insertNotification,
   markNotificationRead,
@@ -411,6 +417,8 @@ const App = (() => {
       activeTab: 'bookings',
       bookingsFilter: 'all',
       bookingsSearch: '',
+      paymentsFilter: 'all',
+      paymentsSearch: '',
       carsFilter: 'all',
       driversFilter: 'all',
       usersFilter: 'all',
@@ -818,7 +826,8 @@ const App = (() => {
     document.querySelectorAll('.vehicle-card-row').forEach(row => {
       row.classList.remove('selected-vcard');
     });
-    const cardId = VEHICLE_CARD_ID_MAP[vehicleKey] || `card${capitalize(vehicleKey)}`;
+    const cardId = VEHICLE_CARD_ID_MAP[vehicleKey]
+      || (String(vehicleKey).startsWith('custom_veh_') ? `cardCustom_${vehicleKey}` : `card${capitalize(vehicleKey)}`);
     const selectedRow = document.getElementById(cardId);
     if (selectedRow) selectedRow.classList.add('selected-vcard');
 
@@ -1223,6 +1232,24 @@ const App = (() => {
   };
 
   function calculateRawVehicleQuote(vehicleKey, pickup, dropoff) {
+    const customVeh = state.vehicles && state.vehicles[vehicleKey];
+    if (customVeh && customVeh.isCustomAdminVehicle) {
+      const baseClassKey = customVeh.baseClassKey || 'sedan';
+      const baseQuote = calculateRawVehicleQuote(baseClassKey, pickup, dropoff);
+      const classDefaultBase = baseClassKey === 'mpv' ? 170 : baseClassKey === 'executive' ? 145 : baseClassKey === 'estate' ? 125 : 120;
+      const customBase = Number(customVeh.configuredBasePrice || classDefaultBase);
+      const ratio = classDefaultBase > 0 ? Math.max(0.5, Math.min(3.5, customBase / classDefaultBase)) : 1;
+      const execExtra = customVeh.isExecutive ? Number(customVeh.executiveSurcharge || (baseClassKey === 'mpv' ? 30 : 20)) : 0;
+      const gross = Math.max(15, Math.round(((baseQuote.total * ratio) + execExtra) / 5) * 5);
+      return {
+        ...baseQuote,
+        vehicleKey,
+        basePrice: Math.max(15, gross - (baseQuote.tax || 0)),
+        total: gross,
+        executiveSurcharge: execExtra
+      };
+    }
+
     const execCfg = EXECUTIVE_SURCHARGE_MAP[vehicleKey];
     if (execCfg) {
       const baseQuote = calculateRawVehicleQuote(execCfg.baseKey, pickup, dropoff);
@@ -1688,6 +1715,9 @@ const App = (() => {
           const feeTxt = quote.tax > 0 ? ` • £${quote.tax} Terminal/Zone` : '';
           metaEl.textContent = `⛽ ${quote.mpg} MPG (~£${quote.fuelCost} petrol)${quote.applianceFee > 0 ? ` • £${quote.applianceFee} Equip.` : ''}${feeTxt}`;
         }
+      } else if (String(key).startsWith('custom_veh_')) {
+        const customPriceEl = document.getElementById(`cardCustomPrice_${key}`);
+        if (customPriceEl) customPriceEl.textContent = formatGbp(quote.total);
       }
     });
 
@@ -2721,15 +2751,27 @@ const App = (() => {
     const emailResult = await notifyAdminBookingEmail(bookingRecord, `Online Paid Booking (${paymentMethodLabel})`);
 
     try {
-      await insertPayment({
+      const payRes = await insertPayment({
         booking_ref: bookingRecord.ref,
         customer_name: bookingRecord.customer_name,
         customer_email: bookingRecord.customer_email,
         amount: Number(bookingRecord.amount) || 0,
         status: 'Paid',
-        method: paymentMethodLabel
+        method: paymentMethodLabel,
+        route: `${bookingRecord.pickup || ''} → ${bookingRecord.dropoff || ''}`.trim()
       });
-    } catch (err) {}
+      if (payRes?.success && payRes.data) {
+        if (!Array.isArray(state.admin.payments)) state.admin.payments = [];
+        const pIdx = state.admin.payments.findIndex(p => String(p.id) === String(payRes.data.id) || (p.booking_ref && p.booking_ref === payRes.data.booking_ref));
+        if (pIdx >= 0) {
+          state.admin.payments[pIdx] = payRes.data;
+        } else {
+          state.admin.payments.unshift(payRes.data);
+        }
+      }
+    } catch (err) {
+      console.warn('Payment record sync warning:', err?.message || err);
+    }
 
     // Record customer in Supabase profiles & increment trip/spend totals so Admin Client Directory updates live
     try {
@@ -3253,6 +3295,28 @@ const App = (() => {
     }
 
     const finalUrl = data?.paymentLinkUrl || buildClientPaymentLinkUrl(rec);
+    // Record pending payment link in Supabase so Admin Panel tracks it immediately
+    try {
+      const gwLabel = state.paymentGateway === 'stripe' ? 'Stripe Payment Link' : 'SumUp Payment Link';
+      await insertPayment({
+        booking_ref: rec.ref,
+        customer_name: rec.customer_name || 'Online Passenger',
+        customer_email: rec.customer_email || '',
+        amount: Number(rec.amount) || 0,
+        status: 'Pending',
+        method: gwLabel,
+        route: `${rec.pickup || ''} → ${rec.dropoff || ''}`.trim(),
+        notes: 'Shareable payment link generated — awaiting payment'
+      });
+      await insertNotification({
+        ntf_id: `PLK-${Date.now().toString().slice(-6)}`,
+        title: `🔗 Payment Link Created (${rec.ref})`,
+        message: `${rec.customer_name || 'Passenger'} • £${Number(rec.amount || 0).toFixed(2)} via ${gwLabel} (${rec.pickup} → ${rec.dropoff})`,
+        time: new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }),
+        type: 'payment',
+        read: false
+      });
+    } catch (_) {}
     populateShareLinkButtons(finalUrl, rec, {
       input: 'bookingPaymentLinkUrl',
       wrap: 'paymentLinkResultWrap',
@@ -3260,7 +3324,7 @@ const App = (() => {
       wa: 'btnSharePaymentLinkWhatsApp',
       email: 'btnSharePaymentLinkEmail'
     });
-    showToast('🔗 Secure Payment Link ready! Copy or share via WhatsApp/Email.');
+    showToast('🔗 Secure Payment Link ready & logged in Admin Panel! Copy or share via WhatsApp/Email.');
     return finalUrl;
   }
 
@@ -3374,6 +3438,27 @@ const App = (() => {
       btn.textContent = orig;
     }
     const finalUrl = data?.paymentLinkUrl || buildClientPaymentLinkUrl(rec);
+    try {
+      const gwLabel = state.paymentGateway === 'stripe' ? 'Stripe Payment Link' : 'SumUp Payment Link';
+      await insertPayment({
+        booking_ref: rec.ref,
+        customer_name: rec.customer_name || 'Online Customer',
+        customer_email: rec.customer_email || '',
+        amount: Number(rec.amount) || 0,
+        status: 'Pending',
+        method: gwLabel,
+        route: `${rec.pickup || ''} → ${rec.dropoff || ''}`.trim(),
+        notes: 'Standalone shareable payment link generated — awaiting payment'
+      });
+      await insertNotification({
+        ntf_id: `PLK-${Date.now().toString().slice(-6)}`,
+        title: `🔗 Payment Link Sent (${rec.ref})`,
+        message: `${rec.customer_name || 'Customer'} • £${Number(rec.amount || 0).toFixed(2)} via ${gwLabel} (${rec.pickup} → ${rec.dropoff})`,
+        time: new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }),
+        type: 'payment',
+        read: false
+      });
+    } catch (_) {}
     populateShareLinkButtons(finalUrl, rec, {
       input: 'standalonePayLinkUrl',
       wrap: 'standalonePayLinkResult',
@@ -3381,7 +3466,7 @@ const App = (() => {
       wa: 'btnStandaloneLinkWhatsApp',
       email: 'btnStandaloneLinkEmail'
     });
-    showToast('🔗 Shareable Payment Link created! Send it via WhatsApp or Email.');
+    showToast('🔗 Shareable Payment Link created & saved to Admin Panel! Send it via WhatsApp or Email.');
     return finalUrl;
   }
 
@@ -5372,7 +5457,10 @@ const App = (() => {
       if (health.connected) {
         console.log('✅ Supabase connected successfully to Jo\'s Rural Cars database');
         updateSupabaseStatusBadge(true);
-        await loadDashboardFromSupabase();
+        await Promise.all([
+          loadDashboardFromSupabase(),
+          syncPublicFleetFromSupabase()
+        ]);
       } else {
         console.warn('⚠️ Supabase connection issue:', health.error);
         updateSupabaseStatusBadge(false, health.error);
@@ -5461,24 +5549,164 @@ const App = (() => {
     }
   }
 
-  // Populate dynamic chauffeur and car dropdowns in modals
+  // Populate dynamic chauffeur and car dropdowns in modals & public booking controls
   function populateAdminModalDropdowns() {
     const drvSelectForCar = document.getElementById('carFormDriver');
     if (drvSelectForCar) {
-      const activeDrivers = state.admin.drivers.map(d => `<option value="${d.name}">${d.name} (${d.badge})</option>`).join('');
+      const prev = drvSelectForCar.value;
+      const activeDrivers = state.admin.drivers.map(d => `<option value="${escapeHtml(d.name)}">${escapeHtml(d.name)} (${escapeHtml(d.badge || 'Driver')})</option>`).join('');
       drvSelectForCar.innerHTML = `<option value="">Unassigned (Pool Vehicle)</option>${activeDrivers}`;
+      if (prev) drvSelectForCar.value = prev;
     }
 
     const carSelectForDrv = document.getElementById('drvFormCar');
     if (carSelectForDrv) {
-      const carOptions = state.admin.cars.map(c => `<option value="${c.plate} (${c.category})">${c.plate} - ${c.name}</option>`).join('');
+      const prev = carSelectForDrv.value;
+      const carOptions = state.admin.cars.map(c => `<option value="${escapeHtml(c.name)} (${escapeHtml(c.plate)})">${escapeHtml(c.name)} — ${escapeHtml(c.plate)} (${escapeHtml(c.category)})</option>`).join('');
       carSelectForDrv.innerHTML = `<option value="">Unassigned (Relief Driver)</option>${carOptions}`;
+      if (prev) carSelectForDrv.value = prev;
     }
 
     const drvSelectForBooking = document.getElementById('mbFormDriver');
     if (drvSelectForBooking) {
-      const activeDrivers = state.admin.drivers.map(d => `<option value="${d.name}">${d.name} (${d.status})</option>`).join('');
+      const prev = drvSelectForBooking.value;
+      const activeDrivers = state.admin.drivers.map(d => `<option value="${escapeHtml(d.name)}">${escapeHtml(d.name)} (${escapeHtml(d.status)})</option>`).join('');
       drvSelectForBooking.innerHTML = `<option value="">Unassigned (Dispatch Pending)</option>${activeDrivers}`;
+      if (prev) drvSelectForBooking.value = prev;
+    }
+
+    const syncVehicleSelectOptions = (selectId) => {
+      const sel = document.getElementById(selectId);
+      if (!sel) return;
+      const prev = sel.value;
+      const defaultOpts = [
+        '4 Seater',
+        'Estate Car',
+        '6 Seater',
+        '8 Seater',
+        'Executive 4 Seater',
+        'Executive Estate Car',
+        'Executive 6 Seater',
+        'Executive 8 Seater'
+      ];
+      const existingNames = new Set(defaultOpts.map(n => n.toLowerCase()));
+      const customOpts = (state.admin.cars || [])
+        .filter(c => c.status !== 'Maintenance' && c.name && !existingNames.has(c.name.toLowerCase()))
+        .map(c => c.name);
+      const allOpts = [...defaultOpts, ...Array.from(new Set(customOpts))];
+      sel.innerHTML = allOpts.map(name => `<option value="${escapeHtml(name)}">${escapeHtml(name)}</option>`).join('');
+      if (prev && allOpts.includes(prev)) sel.value = prev;
+    };
+    syncVehicleSelectOptions('mbFormVehicle');
+    syncVehicleSelectOptions('plVehicle');
+  }
+
+  // Sync Admin-managed Vehicles from Supabase to the Public Booking Page & Dropdowns
+  async function syncPublicFleetFromSupabase(preloadedVehicles = null) {
+    try {
+      const rows = Array.isArray(preloadedVehicles) ? preloadedVehicles : await fetchVehicles();
+      if (!Array.isArray(rows)) return;
+
+      // Remove stale custom vehicle entries from state.vehicles
+      Object.keys(state.vehicles).forEach((k) => {
+        if (k.startsWith('custom_veh_')) {
+          delete state.vehicles[k];
+        }
+      });
+
+      const visibleCustom = rows.filter(r => r.show_on_website === true && String(r.status || 'Available') !== 'Maintenance');
+      const stdCards = [];
+      const execCards = [];
+
+      visibleCustom.forEach((row) => {
+        const key = `custom_veh_${row.id}`;
+        const catLower = String(row.category || 'Sedan').toLowerCase();
+        const baseClassKey = catLower.includes('mpv') || Number(row.passengers) >= 7
+          ? 'mpv'
+          : catLower.includes('estate')
+            ? 'estate'
+            : catLower.includes('executive') || Number(row.passengers) >= 5
+              ? 'executive'
+              : 'sedan';
+        const isExec = Boolean(row.is_executive);
+        const execSurcharge = isExec ? (Number(row.exec_surcharge) || (baseClassKey === 'mpv' ? 30 : 20)) : 0;
+        const basePrice = Number(row.base_price) || 120;
+        const passengers = Number(row.passengers) || 4;
+        const luggage = Number(row.luggage) || 3;
+        const imgSrc = row.img || './assets/images/car_sedan.jpg';
+
+        state.vehicles[key] = {
+          name: row.name || '4 Seater',
+          model: isExec ? `Executive ${row.name || 'Vehicle'}` : `${row.name || 'Vehicle'} (${row.category || 'Standard'})`,
+          plate: row.plate || 'JosRuralCars',
+          img: imgSrc,
+          basePrice,
+          configuredBasePrice: basePrice,
+          baseClassKey,
+          isCustomAdminVehicle: true,
+          isExecutive: isExec,
+          executiveSurcharge: execSurcharge,
+          tax: 6,
+          total: basePrice,
+          mpg: Number(row.mpg) || 40,
+          fuelCost: 22,
+          applianceFee: 0,
+          appliances: `Up to ${passengers} Passengers • ${luggage} Suitcases`,
+          specs: `👤 Up to ${passengers} Passengers • 🧳 ${luggage} Suitcases`
+        };
+
+        const quote = calculateVehicleQuote(key, state.booking.pickup, state.booking.dropoff);
+        state.vehicles[key].total = quote.total;
+        state.vehicles[key].basePrice = quote.basePrice;
+
+        const safeKey = key.replace(/'/g, "\\'");
+        const cardHtml = `
+          <div class="vehicle-card-row simple-vcard ${isExec ? 'exec-vcard' : ''}" id="cardCustom_${escapeHtml(key)}"
+            onclick="App.selectVehicle('${safeKey}')">
+            <div class="vcard-img-wrap ${isExec ? 'exec-img-wrap' : ''}">
+              <img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(row.name || 'Vehicle')} — JosRuralCars" />
+            </div>
+            <div class="vcard-info simple-vcard-info">
+              <div class="vcard-title-row">
+                <div>
+                  <h3 class="vcard-name">${escapeHtml(row.name || 'Custom Vehicle')}</h3>
+                  ${isExec ? `<span class="exec-surcharge-pill">★ Executive Class</span>` : ''}
+                </div>
+                <div class="vcard-price-block">
+                  <span class="vcard-price-label">FIXED</span>
+                  <span class="vcard-price-value" id="cardCustomPrice_${escapeHtml(key)}">${formatGbp(quote.total)}</span>
+                </div>
+              </div>
+              <div class="vcard-specs">
+                <span>👤 Up to ${passengers} Passengers</span>
+                <span>🧳 ${luggage} Suitcases</span>
+              </div>
+              <button type="button" class="btn ${isExec ? 'btn-gold' : 'btn-navy'} vcard-action-btn"
+                onclick="App.requestFleetChauffeur('${safeKey}', event)">
+                <span>Select ${escapeHtml(row.name || 'Vehicle')}</span>
+                <span class="btn-arrow">&rarr;</span>
+              </button>
+            </div>
+          </div>
+        `;
+
+        if (isExec) execCards.push(cardHtml);
+        else stdCards.push(cardHtml);
+      });
+
+      const stdContainer = document.getElementById('adminCustomStandardVehicles');
+      const execContainer = document.getElementById('adminCustomExecutiveVehicles');
+      if (stdContainer) stdContainer.innerHTML = stdCards.join('');
+      if (execContainer) execContainer.innerHTML = execCards.join('');
+
+      // Ensure Admin & Payment Link vehicle dropdowns include live fleet cars
+      const mapped = rows.map(mapVehicleRowToCar);
+      if (!state.admin.cars || state.admin.cars.length === 0) {
+        state.admin.cars = mapped;
+      }
+      populateAdminModalDropdowns();
+    } catch (err) {
+      console.warn('Public fleet sync warning:', err?.message || err);
     }
   }
 
@@ -5515,6 +5743,10 @@ const App = (() => {
               showToast(`📩 Live Alert: ${evt.newRow?.title || 'New Website Activity'}`);
             } else if (evt.table === 'profiles') {
               showToast(`👤 New Customer Account: ${evt.newRow?.name || evt.newRow?.email || ''}`);
+            } else if (evt.table === 'vehicles') {
+              showToast(`🚗 Fleet Vehicle Added: ${evt.newRow?.name || ''}`);
+            } else if (evt.table === 'fleet') {
+              showToast(`👔 Driver Added: ${evt.newRow?.name || ''}`);
             }
           }
         },
@@ -5554,8 +5786,14 @@ const App = (() => {
       phone: row.phone || '',
       email: row.email || '',
       badge: row.pho_badge || row.driver_id || 'Licensed',
+      badgeAuthority: row.badge_authority || '',
       badgeExpiry: row.mot_expires || '',
-      car: row.vehicle ? `${row.plate || 'JosRuralCars'} (${row.vehicle})` : '',
+      licenceNo: row.licence_no || '',
+      licenceExpiry: row.licence_expiry || '',
+      address: row.address || '',
+      photo: row.photo_url || '',
+      docs: row.docs || null,
+      car: row.vehicle && String(row.vehicle).toLowerCase() !== 'unassigned' ? String(row.vehicle) : '',
       status: row.status === 'Available' ? 'On Duty' : (row.status || 'On Duty'),
       rating: Number(row.rating || 5.0),
       rides: parseInt(row.trips_completed || 0, 10) || 0,
@@ -5563,35 +5801,39 @@ const App = (() => {
     };
   }
 
-  function mapFleetRowToCar(row) {
-    const cat = String(row.vehicle_category || 'Sedan');
-    const lowerV = `${row.vehicle || ''} ${cat}`.toLowerCase();
-    const img = lowerV.includes('8 seater') || lowerV.includes('mpv') || lowerV.includes('v-class')
+  function mapVehicleRowToCar(row) {
+    const cat = String(row.category || row.vehicle_category || 'Sedan');
+    const lowerV = `${row.name || row.vehicle || ''} ${cat}`.toLowerCase();
+    const defaultImg = lowerV.includes('8 seater') || lowerV.includes('mpv')
       ? './assets/images/car_mpv.jpg'
       : lowerV.includes('estate')
         ? './assets/images/car_estate.jpg'
-        : lowerV.includes('6 seater') || lowerV.includes('business')
+        : lowerV.includes('6 seater')
           ? './assets/images/car_executive.jpg'
           : './assets/images/car_sedan.jpg';
     const normCat = lowerV.includes('mpv') || lowerV.includes('8 seater')
       ? 'MPV'
       : lowerV.includes('estate')
         ? 'Estate'
-        : lowerV.includes('executive') || lowerV.includes('business') || lowerV.includes('6 seater')
+        : lowerV.includes('executive') || lowerV.includes('6 seater')
           ? 'Executive'
           : 'Sedan';
     return {
       id: row.id,
-      name: row.vehicle || '4 Seater',
+      vehicle_code: row.vehicle_code || '',
+      name: row.name || row.vehicle || '4 Seater',
       plate: row.plate || 'JosRuralCars',
       category: normCat,
-      passengers: normCat === 'MPV' ? 8 : normCat === 'Executive' ? 6 : 4,
-      luggage: normCat === 'MPV' ? 8 : normCat === 'Executive' ? 5 : normCat === 'Estate' ? 4 : 3,
-      basePrice: normCat === 'MPV' ? 170 : normCat === 'Executive' ? 145 : normCat === 'Estate' ? 125 : 120,
-      mpg: normCat === 'MPV' ? 30 : 38,
-      driver: row.name && row.name !== 'Pool Vehicle' ? row.name : '',
+      passengers: Number(row.passengers) || (normCat === 'MPV' ? 8 : normCat === 'Executive' ? 6 : 4),
+      luggage: Number(row.luggage) || (normCat === 'MPV' ? 8 : normCat === 'Executive' ? 5 : normCat === 'Estate' ? 4 : 3),
+      basePrice: Number(row.base_price) || (normCat === 'MPV' ? 170 : normCat === 'Executive' ? 145 : normCat === 'Estate' ? 125 : 120),
+      mpg: Number(row.mpg) || (normCat === 'MPV' ? 30 : 38),
+      isExecutive: Boolean(row.is_executive),
+      execSurcharge: Number(row.exec_surcharge) || 0,
+      showOnWebsite: row.show_on_website !== false,
+      driver: row.assigned_driver || '',
       status: row.status === 'On Duty' ? 'Available' : (row.status === 'On Trip' ? 'On Journey' : (row.status || 'Available')),
-      img
+      img: row.img || defaultImg
     };
   }
 
@@ -5603,11 +5845,12 @@ const App = (() => {
       return;
     }
     try {
-      const [fetchedBookings, fetchedPayments, fetchedProfiles, fetchedFleet, fetchedNotifications, fetchedSettings] = await Promise.all([
+      const [fetchedBookings, fetchedPayments, fetchedProfiles, fetchedFleet, fetchedVehicles, fetchedNotifications, fetchedSettings] = await Promise.all([
         fetchBookings(),
         fetchPayments(),
         fetchProfiles(),
         fetchFleet(),
+        fetchVehicles(),
         fetchNotifications(),
         fetchSystemSettings()
       ]);
@@ -5643,16 +5886,19 @@ const App = (() => {
         state.admin.users = [];
       }
 
-      // 4. Live Fleet Vehicles & Drivers from Supabase `fleet`
+      // 4. Live Chauffeur Drivers (`public.fleet`) & Dedicated Fleet Vehicles (`public.vehicles`)
       if (Array.isArray(fetchedFleet)) {
         state.admin.drivers = fetchedFleet
           .filter(f => String(f.role || '').toLowerCase() !== 'fleet vehicle')
           .map(mapFleetRowToDriver);
-        state.admin.cars = fetchedFleet
-          .filter(f => f.vehicle && String(f.vehicle).trim() !== '' && String(f.vehicle).toLowerCase() !== 'unassigned')
-          .map(mapFleetRowToCar);
       } else {
         state.admin.drivers = [];
+      }
+
+      if (Array.isArray(fetchedVehicles)) {
+        state.admin.cars = fetchedVehicles.map(mapVehicleRowToCar);
+        await syncPublicFleetFromSupabase(fetchedVehicles);
+      } else {
         state.admin.cars = [];
       }
 
@@ -5710,15 +5956,66 @@ const App = (() => {
     }
   }
 
+  function buildUnifiedPaymentsLedger() {
+    const bookings = state.admin.bookings || [];
+    const livePayments = state.admin.payments || [];
+    const ledger = [];
+    const seenBookingRefs = new Set();
+
+    livePayments.forEach(p => {
+      const refKey = String(p.booking_ref || '').trim().toLowerCase();
+      if (refKey) seenBookingRefs.add(refKey);
+      const matchedBooking = bookings.find(b => String(b.ref || '').trim().toLowerCase() === refKey);
+      ledger.push({
+        paymentId: p.id || null,
+        txn_id: p.txn_id || '',
+        receipt_ref: p.receipt_ref || '',
+        ref: p.booking_ref || p.txn_id || 'TXN',
+        customer_name: p.customer_name || matchedBooking?.customer_name || 'Customer',
+        customer_email: p.customer_email || matchedBooking?.customer_email || '',
+        route: p.route || (matchedBooking ? `${matchedBooking.pickup || ''} → ${matchedBooking.dropoff || ''}` : (p.notes || p.receipt_ref || 'Online Payment')),
+        notes: p.notes || '',
+        dateStr: p.date || (p.created_at ? new Date(p.created_at).toLocaleString('en-GB') : ''),
+        amount: Number(p.amount) || 0,
+        method: p.method || p.payment_method || matchedBooking?.payment_method || 'SumUp Checkout',
+        status: p.status || 'Paid'
+      });
+    });
+
+    bookings.forEach(b => {
+      const refKey = String(b.ref || '').trim().toLowerCase();
+      if (!seenBookingRefs.has(refKey)) {
+        ledger.push({
+          paymentId: null,
+          txn_id: '',
+          receipt_ref: '',
+          ref: b.ref && b.ref.startsWith('#') ? b.ref : `#${b.ref || 'JR-0000'}`,
+          customer_name: b.customer_name || 'Passenger',
+          customer_email: b.customer_email || '',
+          route: `${b.pickup || ''} → ${b.dropoff || ''}`,
+          notes: '',
+          dateStr: `${formatDateDisplay(b.date)} ${b.time || ''}`.trim(),
+          amount: Number(b.amount) || 0,
+          method: b.payment_method || 'Online Checkout',
+          status: b.payment_status || 'Pending'
+        });
+      }
+    });
+    return ledger;
+  }
+
   // Update KPI Metric Cards & Tab Badges
   function updateAdminKpis() {
     const bookings = state.admin.bookings || [];
     const cars = state.admin.cars || [];
     const drivers = state.admin.drivers || [];
     const users = state.admin.users || [];
+    const ledger = buildUnifiedPaymentsLedger();
 
     const totalBookings = bookings.length;
-    const totalRev = bookings.reduce((sum, b) => sum + (Number(b.amount) || 0), 0);
+    const totalRev = ledger
+      .filter(r => ['paid', 'confirmed'].includes(String(r.status || '').toLowerCase()))
+      .reduce((sum, r) => sum + (Number(r.amount) || 0), 0);
     const activeCarsCount = cars.filter(c => c.status === 'Available' || c.status === 'On Journey').length;
     const onDutyDriversCount = drivers.filter(d => d.status === 'On Duty' || d.status === 'On Trip').length;
     const pendingTrips = bookings.filter(b => b.status === 'Confirmed' || b.status === 'En Route').length;
@@ -5779,11 +6076,12 @@ const App = (() => {
   function updateAdminOverview() {
     const bookings = state.admin.bookings || [];
     const drivers = state.admin.drivers || [];
+    const ledger = buildUnifiedPaymentsLedger();
 
-    // Confirmed Revenue: settled / paid bookings (or all active dispatches)
-    const confirmedRev = bookings
-      .filter(b => b.status !== 'Cancelled')
-      .reduce((sum, b) => sum + (Number(b.amount) || 0), 0);
+    // Confirmed Revenue: settled / paid records from live payments + active bookings
+    const confirmedRev = ledger
+      .filter(r => ['paid', 'confirmed'].includes(String(r.status || '').toLowerCase()))
+      .reduce((sum, r) => sum + (Number(r.amount) || 0), 0);
 
     const totalBookings = bookings.length;
     const activeTransit = bookings.filter(b => {
@@ -6003,82 +6301,214 @@ const App = (() => {
     const tbody = document.getElementById('adminPaymentsTableBody');
     if (!tbody) return;
 
-    const bookings = state.admin.bookings || [];
-    const livePayments = state.admin.payments || [];
+    const fullLedger = buildUnifiedPaymentsLedger();
+    const filter = state.admin.paymentsFilter || 'all';
+    const query = String(state.admin.paymentsSearch || '').trim().toLowerCase();
 
-    // Build unified deduplicated ledger (Supabase payments rows first, plus any bookings without a separate payment row)
-    const ledger = [];
-    const seenBookingRefs = new Set();
-
-    livePayments.forEach(p => {
-      const refKey = String(p.booking_ref || '').trim().toLowerCase();
-      if (refKey) seenBookingRefs.add(refKey);
-      const matchedBooking = bookings.find(b => String(b.ref || '').trim().toLowerCase() === refKey);
-      ledger.push({
-        ref: p.booking_ref || p.txn_id || 'TXN',
-        customer_name: p.customer_name || matchedBooking?.customer_name || 'Customer',
-        customer_email: p.customer_email || matchedBooking?.customer_email || '',
-        route: matchedBooking ? `${matchedBooking.pickup || ''} → ${matchedBooking.dropoff || ''}` : (p.receipt_ref || 'Online Payment'),
-        dateStr: p.date || (p.created_at ? new Date(p.created_at).toLocaleString('en-GB') : ''),
-        amount: Number(p.amount) || 0,
-        method: p.method || p.payment_method || matchedBooking?.payment_method || 'SumUp Checkout',
-        status: p.status || 'Paid'
-      });
-    });
-
-    bookings.forEach(b => {
-      const refKey = String(b.ref || '').trim().toLowerCase();
-      if (!seenBookingRefs.has(refKey)) {
-        ledger.push({
-          ref: b.ref && b.ref.startsWith('#') ? b.ref : `#${b.ref || 'JR-0000'}`,
-          customer_name: b.customer_name || 'Passenger',
-          customer_email: b.customer_email || '',
-          route: `${b.pickup || ''} → ${b.dropoff || ''}`,
-          dateStr: `${formatDateDisplay(b.date)} ${b.time || ''}`.trim(),
-          amount: Number(b.amount) || 0,
-          method: b.payment_method || 'Online Checkout',
-          status: b.payment_status || 'Paid'
-        });
-      }
-    });
-
-    const totalRev = ledger.reduce((sum, r) => sum + (Number(r.amount) || 0), 0);
-    const settledRows = ledger.filter(r => ['paid', 'confirmed'].includes(String(r.status || '').toLowerCase()));
-    const avgFare = ledger.length > 0 ? totalRev / ledger.length : 0;
-    const pendingBal = ledger
-      .filter(r => !['paid', 'confirmed'].includes(String(r.status || '').toLowerCase()))
-      .reduce((sum, r) => sum + (Number(r.amount) || 0), 0);
+    const settledRows = fullLedger.filter(r => ['paid', 'confirmed'].includes(String(r.status || '').toLowerCase()));
+    const pendingRows = fullLedger.filter(r => String(r.status || '').toLowerCase() === 'pending' || String(r.status || '').toLowerCase().includes('cash'));
+    const totalRev = settledRows.reduce((sum, r) => sum + (Number(r.amount) || 0), 0);
+    const avgFare = settledRows.length > 0 ? totalRev / settledRows.length : 0;
+    const pendingBal = pendingRows.reduce((sum, r) => sum + (Number(r.amount) || 0), 0);
 
     const elTotRev = document.getElementById('adminPaymentsTotalRev');
     const elSettled = document.getElementById('adminPaymentsSettledCount');
     const elAvg = document.getElementById('adminPaymentsAvgFare');
     const elPending = document.getElementById('adminPaymentsPendingBal');
+    const elPendingNote = document.getElementById('adminPaymentsPendingCountNote');
 
     if (elTotRev) elTotRev.textContent = `£${totalRev.toFixed(2)}`;
     if (elSettled) elSettled.textContent = settledRows.length;
     if (elAvg) elAvg.textContent = `£${avgFare.toFixed(2)}`;
     if (elPending) elPending.textContent = `£${pendingBal.toFixed(2)}`;
+    if (elPendingNote) elPendingNote.textContent = `${pendingRows.length} pending payment${pendingRows.length === 1 ? '' : 's'}`;
 
-    if (ledger.length === 0) {
-      tbody.innerHTML = `<tr><td colspan="7" class="adm-empty-cell">No billing transactions recorded yet. Payments via SumUp, Stripe, or Payment Links appear here live.</td></tr>`;
+    let filtered = fullLedger;
+    if (filter !== 'all') {
+      filtered = filtered.filter(r => {
+        const s = String(r.status || '').toLowerCase();
+        if (filter === 'Paid') return s === 'paid' || s === 'confirmed';
+        if (filter === 'Pending') return s === 'pending' || s.includes('cash') || s === 'unpaid';
+        return s === filter.toLowerCase();
+      });
+    }
+    if (query) {
+      filtered = filtered.filter(r => {
+        const hay = `${r.ref} ${r.txn_id} ${r.customer_name} ${r.customer_email} ${r.route} ${r.method} ${r.status} ${r.notes}`.toLowerCase();
+        return hay.includes(query);
+      });
+    }
+
+    if (filtered.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="8" class="adm-empty-cell">No payment records found. Online checkouts, SumUp/Stripe Payment Links, and manually logged payments save here automatically.</td></tr>`;
       return;
     }
 
-    tbody.innerHTML = ledger.map(r => {
-      const isPaid = ['paid', 'confirmed'].includes(String(r.status || '').toLowerCase());
-      const statusClass = isPaid ? 'badge-completed' : 'badge-confirmed';
+    tbody.innerHTML = filtered.map(r => {
+      const lowerStatus = String(r.status || '').toLowerCase();
+      const isPaid = lowerStatus === 'paid' || lowerStatus === 'confirmed';
+      const isRefunded = lowerStatus === 'refunded' || lowerStatus === 'failed';
+      const statusClass = isPaid ? 'badge-completed' : (isRefunded ? 'badge-cancelled' : 'badge-en-route');
+      const statusIcon = isPaid ? '✓' : (isRefunded ? '↩' : '⏳');
+      const safeId = String(r.paymentId || '').replace(/'/g, "\\'");
+      const safeRef = String(r.ref || '').replace(/'/g, "\\'");
+
       return `
         <tr>
-          <td><strong>${escapeHtml(r.ref)}</strong></td>
-          <td><strong>${escapeHtml(r.customer_name)}</strong><div class="text-xs text-muted">${escapeHtml(r.customer_email)}</div></td>
-          <td>${escapeHtml(r.route)}</td>
+          <td>
+            <strong>${escapeHtml(r.ref)}</strong>
+            ${r.txn_id ? `<div class="text-xs text-muted">${escapeHtml(r.txn_id)}</div>` : ''}
+          </td>
+          <td>
+            <strong>${escapeHtml(r.customer_name)}</strong>
+            <div class="text-xs text-muted">${escapeHtml(r.customer_email || '—')}</div>
+          </td>
+          <td>
+            <div>${escapeHtml(r.route)}</div>
+            ${r.notes ? `<div class="text-xs text-muted">${escapeHtml(r.notes)}</div>` : ''}
+          </td>
           <td>${escapeHtml(r.dateStr)}</td>
           <td><strong>&pound;${Number(r.amount || 0).toFixed(2)}</strong></td>
           <td><span class="badge-status badge-confirmed">💳 ${escapeHtml(r.method)}</span></td>
-          <td><span class="badge-status ${statusClass}">✓ ${escapeHtml(r.status)}</span></td>
+          <td><span class="badge-status ${statusClass}">${statusIcon} ${escapeHtml(r.status)}</span></td>
+          <td class="text-right">
+            <div class="table-action-btns" style="justify-content: flex-end; gap: 4px;">
+              ${!isPaid ? `<button type="button" class="btn btn-outline btn-xs" style="color: #15803d; border-color: #86efac; background: #f0fdf4;" onclick="App.markPaymentStatusFromAdmin('${safeId}', '${safeRef}', 'Paid')">✓ Mark Paid</button>` : ''}
+              ${isPaid && r.paymentId ? `<button type="button" class="btn btn-outline btn-xs" style="color: #b45309; border-color: #fde68a;" onclick="App.markPaymentStatusFromAdmin('${safeId}', '${safeRef}', 'Refunded')">↩ Refund</button>` : ''}
+              ${r.paymentId ? `<button type="button" class="btn btn-outline btn-xs" style="color: #b91c1c; border-color: #fecaca;" title="Delete Payment Record" onclick="App.deletePaymentFromAdmin('${safeId}')">🗑️</button>` : ''}
+            </div>
+          </td>
         </tr>
       `;
     }).join('');
+  }
+
+  function filterAdminPayments(status, btn) {
+    state.admin.paymentsFilter = status || 'all';
+    document.querySelectorAll('#adminPaymentFilterTabs .bstatus-tab').forEach(b => b.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+    renderAdminPayments();
+  }
+
+  function searchAdminPayments(query) {
+    state.admin.paymentsSearch = query || '';
+    renderAdminPayments();
+  }
+
+  function openRecordPaymentModal() {
+    if (!requireAdminAccess()) return;
+    const modal = document.getElementById('modalAdminRecordPayment');
+    const refInput = document.getElementById('payFormRef');
+    if (refInput && !refInput.value) {
+      refInput.value = '#JR-' + Math.floor(1000 + Math.random() * 9000);
+    }
+    if (modal) modal.classList.add('show');
+  }
+
+  function closeRecordPaymentModal() {
+    const modal = document.getElementById('modalAdminRecordPayment');
+    if (modal) modal.classList.remove('show');
+    document.getElementById('formAdminRecordPayment')?.reset();
+  }
+
+  async function handleRecordPaymentSubmit(e) {
+    e.preventDefault();
+    if (!requireAdminAccess()) return;
+
+    const rawRef = (document.getElementById('payFormRef')?.value || '').trim();
+    const bookingRef = rawRef || ('#JR-' + Math.floor(1000 + Math.random() * 9000));
+    const amount = Number(document.getElementById('payFormAmount')?.value || 0);
+    const customerName = (document.getElementById('payFormCustomerName')?.value || '').trim();
+    const customerEmail = (document.getElementById('payFormCustomerEmail')?.value || '').trim();
+    const route = (document.getElementById('payFormRoute')?.value || '').trim() || 'Direct Transfer Payment';
+    const method = document.getElementById('payFormMethod')?.value || 'SumUp Card Machine';
+    const status = document.getElementById('payFormStatus')?.value || 'Paid';
+    const notes = (document.getElementById('payFormNotes')?.value || '').trim();
+
+    if (!customerName || !Number.isFinite(amount) || amount <= 0) {
+      showToast('Please enter a valid customer name and amount (£).');
+      return;
+    }
+
+    const res = await insertPayment({
+      booking_ref: bookingRef,
+      customer_name: customerName,
+      customer_email: customerEmail,
+      amount,
+      method,
+      status,
+      route,
+      notes: notes || 'Recorded manually in Admin Panel',
+      allowDuplicate: true
+    });
+
+    if (!res?.success) {
+      showToast(`❌ Could not save payment to Supabase: ${res?.error || 'Database error'}`);
+      return;
+    }
+
+    // If booking_ref matches an existing booking, synchronize its payment status too
+    const matchedBooking = (state.admin.bookings || []).find(b => String(b.ref || '').trim().toLowerCase() === bookingRef.toLowerCase());
+    if (matchedBooking) {
+      await updateBooking(bookingRef, { payment_status: status, payment_method: method });
+    }
+
+    await insertNotification({
+      ntf_id: `PAY-${Date.now().toString().slice(-6)}`,
+      title: `💳 Payment Recorded (${bookingRef})`,
+      message: `${customerName} • £${amount.toFixed(2)} (${status}) via ${method} — ${route}`,
+      time: new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }),
+      type: 'payment',
+      read: false
+    });
+
+    closeRecordPaymentModal();
+    await loadAdminDashboard({ silent: true });
+    showToast(`✅ Payment £${amount.toFixed(2)} (${bookingRef}) saved live to Admin Panel!`);
+  }
+
+  async function markPaymentStatusFromAdmin(paymentId, bookingRef, newStatus) {
+    if (!requireAdminAccess()) return;
+    if (paymentId) {
+      const res = await updatePayment(paymentId, { status: newStatus });
+      if (!res?.success) {
+        showToast(`❌ Failed to update payment status: ${res?.error || 'Error'}`);
+        return;
+      }
+    } else if (bookingRef) {
+      const matchedBooking = (state.admin.bookings || []).find(b => String(b.ref || '').trim().toLowerCase() === String(bookingRef).trim().toLowerCase());
+      await insertPayment({
+        booking_ref: bookingRef,
+        customer_name: matchedBooking?.customer_name || 'Passenger',
+        customer_email: matchedBooking?.customer_email || '',
+        amount: Number(matchedBooking?.amount || 0),
+        method: matchedBooking?.payment_method || 'Dispatch Direct',
+        status: newStatus,
+        route: matchedBooking ? `${matchedBooking.pickup || ''} → ${matchedBooking.dropoff || ''}` : 'Direct Payment'
+      });
+    }
+
+    if (bookingRef) {
+      const matchedBooking = (state.admin.bookings || []).find(b => String(b.ref || '').trim().toLowerCase() === String(bookingRef).trim().toLowerCase());
+      if (matchedBooking) {
+        await updateBooking(bookingRef, { payment_status: newStatus });
+      }
+    }
+
+    await loadAdminDashboard({ silent: true });
+    showToast(`✅ Payment ${bookingRef || ''} updated to ${newStatus} in Supabase.`);
+  }
+
+  async function deletePaymentFromAdmin(paymentId) {
+    if (!requireAdminAccess() || !paymentId) return;
+    if (!confirm('Permanently delete this payment record from Supabase?')) return;
+    const res = await deletePayment(paymentId);
+    if (!res?.success) {
+      showToast(`❌ Failed to delete payment: ${res?.error || 'Error'}`);
+      return;
+    }
+    await loadAdminDashboard({ silent: true });
+    showToast('Payment record deleted from Supabase.');
   }
 
   // Switch Sub-tabs (Overview, Live Bookings, Payments, Alerts/Enquiries, Users, Fleet, System)
@@ -6722,30 +7152,34 @@ const App = (() => {
           <div class="admin-car-info">
             <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px;">
               <div>
-                <strong class="admin-car-name">${car.name}</strong>
-                <span class="text-xs text-muted" style="display: block;">${car.category} Class</span>
+                <strong class="admin-car-name">${escapeHtml(car.name)}</strong>
+                <span class="text-xs text-muted" style="display: block;">
+                  ${escapeHtml(car.category)} Class
+                  ${car.isExecutive ? ' • ★ Executive' : ''}
+                  ${car.showOnWebsite ? ' • 🌐 Live on Website' : ' • Dispatch Only'}
+                </span>
               </div>
-              <span class="plate-badge">${car.plate}</span>
+              <span class="plate-badge">${escapeHtml(car.plate)}</span>
             </div>
 
             <div class="admin-car-specs-row">
-              <span class="spec-pill">👤 ${car.passengers || 3} Max</span>
-              <span class="spec-pill">🧳 ${car.luggage || 2} Luggage</span>
-              <span class="spec-pill">⛽ ${car.mpg || 40} MPG</span>
-              <span class="spec-pill">💷 &pound;${car.basePrice || 184} Base</span>
+              <span class="spec-pill">👤 ${car.passengers || 4} Max</span>
+              <span class="spec-pill">🧳 ${car.luggage || 3} Luggage</span>
+              <span class="spec-pill">💷 &pound;${Number(car.basePrice || 120).toFixed(2)} Base</span>
             </div>
 
             <div style="font-size: 0.82rem; color: #475569; margin-bottom: 14px; background: #f8fafc; padding: 8px 10px; border-radius: 6px; border: 1px solid var(--color-border); display: flex; align-items: center; justify-content: space-between; gap: 8px;">
-              <strong>Chauffeur:</strong>
-              <select class="admin-select-sm" onchange="App.changeCarDriver('${car.id}', this.value)" title="Assign Registered Chauffeur" style="font-size: 0.76rem; max-width: 170px;">
+              <strong>Driver:</strong>
+              <select class="admin-select-sm" onchange="App.changeCarDriver('${car.id}', this.value)" title="Assign Registered Driver" style="font-size: 0.76rem; max-width: 170px;">
                 <option value="">Unassigned (Pool Vehicle)</option>
-                ${state.admin.drivers.map(d => `<option value="${d.name}" ${car.driver === d.name ? 'selected' : ''}>${d.name} (${d.badge})</option>`).join('')}
+                ${state.admin.drivers.map(d => `<option value="${escapeHtml(d.name)}" ${car.driver === d.name ? 'selected' : ''}>${escapeHtml(d.name)} (${escapeHtml(d.badge || 'Driver')})</option>`).join('')}
               </select>
             </div>
 
             <div class="admin-car-actions">
+              <button type="button" class="btn btn-navy btn-xs" onclick="App.openEditVehicleModal('${car.id}')">✏️ Edit</button>
               <button type="button" class="btn btn-outline btn-xs" style="flex: 1;" onclick="App.toggleCarStatus('${car.id}')">
-                ${isAvailable ? 'Set In Maintenance' : 'Set Available'}
+                ${isAvailable ? 'Maintenance' : 'Set Available'}
               </button>
               <button type="button" class="btn btn-outline btn-xs" style="color: #b91c1c; border-color: #fecaca;" title="Remove Vehicle" onclick="App.deleteCarFromFleet('${car.id}')">
                 🗑️
@@ -6765,31 +7199,42 @@ const App = (() => {
     renderAdminCars();
   }
 
-  // Toggle Car Status between Available and Maintenance (Live Supabase)
+  // Toggle Car Status between Available and Maintenance (Live Supabase `vehicles`)
   async function toggleCarStatus(carId) {
     if (!requireAdminAccess()) return;
     const car = state.admin.cars.find(c => String(c.id) === String(carId));
     if (!car) return;
-    car.status = car.status === 'Available' ? 'Maintenance' : 'Available';
-    await updateFleetMember(car.id, { status: car.status });
+    const nextStatus = car.status === 'Available' ? 'Maintenance' : 'Available';
+    const res = await updateVehicle(car.id, { status: nextStatus });
+    if (!res?.success) {
+      showToast(`❌ Could not update vehicle status: ${res?.error || 'Error'}`);
+      return;
+    }
+    car.status = nextStatus;
     updateAdminKpis();
     renderAdminCars();
-    showToast(`${car.plate} status saved as ${car.status} in Supabase.`);
+    await syncPublicFleetFromSupabase();
+    showToast(`✅ ${car.name} (${car.plate}) status updated to ${nextStatus} in Supabase.`);
   }
 
-  // Delete Car from Fleet (Live Supabase)
+  // Delete Car from Fleet (Live Supabase `vehicles` — keeps driver intact!)
   async function deleteCarFromFleet(carId) {
     if (!requireAdminAccess()) return;
     const car = state.admin.cars.find(c => String(c.id) === String(carId));
     if (!confirm(`Are you sure you want to permanently remove ${car?.name || 'this car'} from Supabase fleet?`)) return;
-    await deleteFleetMember(carId);
-    state.admin.cars = state.admin.cars.filter(c => String(c.id) !== String(carId));
-    state.admin.drivers = state.admin.drivers.filter(d => String(d.id) !== String(carId));
-    updateAdminKpis();
-    renderAdminCars();
-    renderAdminDrivers();
-    populateAdminModalDropdowns();
-    showToast('Vehicle removed from Supabase fleet.');
+    const res = await deleteVehicle(carId);
+    if (!res?.success) {
+      showToast(`❌ Could not remove vehicle: ${res?.error || 'Error'}`);
+      return;
+    }
+    if (car?.driver) {
+      const assignedDrv = state.admin.drivers.find(d => d.name === car.driver);
+      if (assignedDrv?.id) {
+        await updateFleetMember(assignedDrv.id, { vehicle: 'Unassigned' });
+      }
+    }
+    await loadAdminDashboard({ silent: true });
+    showToast('✅ Vehicle removed from Supabase fleet & website updated.');
   }
 
   // Render Chauffeur Drivers Grid
@@ -6872,9 +7317,13 @@ const App = (() => {
             ` : ''}
             <div class="admin-driver-detail-item">
               <span>Assigned Vehicle:</span>
-              <select class="admin-select-sm" onchange="App.changeDriverCar('${drv.id}', this.value)" title="Assign Fleet Car" style="font-size: 0.76rem; max-width: 170px;">
+              <select class="admin-select-sm" onchange="App.changeDriverCar('${drv.id}', this.value)" title="Assign Fleet Car" style="font-size: 0.76rem; max-width: 175px;">
                 <option value="">Unassigned (Relief)</option>
-                ${state.admin.cars.map(c => `<option value="${c.plate} (${c.category})" ${drv.car && drv.car.includes(c.plate) ? 'selected' : ''}>${c.plate} - ${c.name}</option>`).join('')}
+                ${state.admin.cars.map(c => {
+                  const optVal = `${c.name} (${c.plate})`;
+                  const isSel = drv.car && (drv.car === optVal || drv.car === c.name || drv.car.includes(c.name));
+                  return `<option value="${escapeHtml(optVal)}" ${isSel ? 'selected' : ''}>${escapeHtml(c.name)} — ${escapeHtml(c.plate)}</option>`;
+                }).join('')}
               </select>
             </div>
             <div class="admin-driver-detail-item">
@@ -6919,13 +7368,11 @@ const App = (() => {
           ` : ''}
 
           <div class="admin-driver-actions">
-            <button type="button" class="btn btn-navy btn-xs" style="flex: 1;" title="Dispatch new trip for this driver" onclick="App.dispatchForDriver('${safeName}')">
+            <button type="button" class="btn btn-navy btn-xs" onclick="App.openEditDriverModal('${drv.id}')">✏️ Edit</button>
+            <button type="button" class="btn btn-outline btn-xs" style="flex: 1;" title="Dispatch new trip for this driver" onclick="App.dispatchForDriver('${safeName}')">
               🚖 Dispatch
             </button>
-            <a href="tel:${drv.phone}" class="btn btn-outline btn-xs" title="Call Chauffeur">📞 Call</a>
-            <button type="button" class="btn btn-outline btn-xs" onclick="App.toggleDriverDutyStatus('${drv.id}')">
-              ${isOnDuty ? 'Set Off Duty' : 'Set On Duty'}
-            </button>
+            <a href="tel:${drv.phone}" class="btn btn-outline btn-xs" title="Call Driver">📞</a>
             <button type="button" class="btn btn-outline btn-xs" style="color: #b91c1c; border-color: #fecaca;" title="Remove Driver" onclick="App.deleteDriver('${drv.id}')">🗑️</button>
           </div>
         </div>
@@ -6965,28 +7412,44 @@ const App = (() => {
     showToast(`Chauffeur ${drv.name} status saved as ${newStatus}.`);
   }
 
-  // Change Driver Vehicle pairing directly (Live Supabase)
+  // Change Driver Vehicle pairing directly (Live Supabase `fleet` + `vehicles`)
   async function changeDriverCar(driverId, newCar) {
     if (!requireAdminAccess()) return;
     const drv = state.admin.drivers.find(d => String(d.id) === String(driverId));
     if (!drv) return;
     drv.car = newCar;
     await updateFleetMember(drv.id, { vehicle: newCar || 'Unassigned' });
-    renderAdminDrivers();
-    renderAdminCars();
-    showToast(newCar ? `Assigned vehicle ${newCar} to ${drv.name} in Supabase.` : `Vehicle unassigned from ${drv.name}.`);
+    // Sync bidirectional vehicle assignment in `public.vehicles`
+    for (const c of state.admin.cars || []) {
+      const label = `${c.name} (${c.plate})`;
+      if (newCar && (newCar === label || newCar === c.name)) {
+        await updateVehicle(c.id, { assigned_driver: drv.name });
+      } else if (c.driver === drv.name) {
+        await updateVehicle(c.id, { assigned_driver: '' });
+      }
+    }
+    await loadAdminDashboard({ silent: true });
+    showToast(newCar ? `✅ Assigned ${newCar} to ${drv.name} in Supabase.` : `Vehicle unassigned from ${drv.name}.`);
   }
 
-  // Change Car Driver pairing directly (Live Supabase)
+  // Change Car Driver pairing directly (Live Supabase `vehicles` + `fleet`)
   async function changeCarDriver(carId, newDriverName) {
     if (!requireAdminAccess()) return;
     const car = state.admin.cars.find(c => String(c.id) === String(carId));
     if (!car) return;
+    const prevDriver = car.driver;
     car.driver = newDriverName;
-    await updateFleetMember(car.id, { name: newDriverName || 'Pool Vehicle' });
-    renderAdminCars();
-    renderAdminDrivers();
-    showToast(newDriverName ? `Chauffeur ${newDriverName} assigned to ${car.plate} in Supabase.` : `Chauffeur unassigned from ${car.plate}.`);
+    await updateVehicle(car.id, { assigned_driver: newDriverName || '' });
+    if (prevDriver && prevDriver !== newDriverName) {
+      const oldDrv = state.admin.drivers.find(d => d.name === prevDriver);
+      if (oldDrv?.id) await updateFleetMember(oldDrv.id, { vehicle: 'Unassigned' });
+    }
+    if (newDriverName) {
+      const newDrv = state.admin.drivers.find(d => d.name === newDriverName);
+      if (newDrv?.id) await updateFleetMember(newDrv.id, { vehicle: `${car.name} (${car.plate})` });
+    }
+    await loadAdminDashboard({ silent: true });
+    showToast(newDriverName ? `✅ Driver ${newDriverName} assigned to ${car.name} in Supabase.` : `Driver unassigned from ${car.name}.`);
   }
 
   // Dispatch Trip specifically for this Driver
@@ -6997,24 +7460,75 @@ const App = (() => {
     showToast(`Dispatch modal opened with assigned chauffeur ${driverName}.`);
   }
 
-  // Delete Driver (Live Supabase)
+  // Delete Driver (Live Supabase `fleet` — keeps car intact!)
   async function deleteDriver(driverId) {
     if (!requireAdminAccess()) return;
     const drv = state.admin.drivers.find(d => String(d.id) === String(driverId));
-    if (!confirm(`Are you sure you want to permanently remove chauffeur ${drv?.name || 'this driver'} from Supabase?`)) return;
-    await deleteFleetMember(driverId);
-    state.admin.drivers = state.admin.drivers.filter(d => String(d.id) !== String(driverId));
-    state.admin.cars = state.admin.cars.filter(c => String(c.id) !== String(driverId));
-    updateAdminKpis();
-    renderAdminDrivers();
-    renderAdminCars();
-    populateAdminModalDropdowns();
-    showToast('Chauffeur removed from Supabase.');
+    if (!confirm(`Are you sure you want to permanently remove driver ${drv?.name || 'this driver'} from Supabase?`)) return;
+    const res = await deleteFleetMember(driverId);
+    if (!res?.success) {
+      showToast(`❌ Failed to remove driver: ${res?.error || 'Error'}`);
+      return;
+    }
+    // Clear driver assignment from any vehicle in `public.vehicles` without deleting the car
+    if (drv?.name) {
+      for (const c of state.admin.cars || []) {
+        if (c.driver === drv.name && c.id) {
+          await updateVehicle(c.id, { assigned_driver: '' });
+        }
+      }
+    }
+    await loadAdminDashboard({ silent: true });
+    showToast('✅ Driver removed from Supabase.');
   }
 
-  // Modals Open & Close
+  // Modals Open & Close (Add & Edit Vehicle + Add & Edit Driver)
   function openAddVehicleModal() {
+    if (!requireAdminAccess()) return;
     populateAdminModalDropdowns();
+    document.getElementById('formAddVehicle')?.reset();
+    const editId = document.getElementById('carFormEditId');
+    if (editId) editId.value = '';
+    const titleEl = document.getElementById('carModalTitle');
+    if (titleEl) titleEl.textContent = 'Register New Fleet Vehicle';
+    const submitBtn = document.getElementById('carModalSubmitBtn');
+    if (submitBtn) submitBtn.textContent = 'Save Vehicle to Fleet';
+    const plateInp = document.getElementById('carFormPlate');
+    if (plateInp) plateInp.value = 'JosRuralCars';
+    const showWeb = document.getElementById('carFormShowWebsite');
+    if (showWeb) showWeb.checked = true;
+    const modal = document.getElementById('modalAddVehicle');
+    if (modal) modal.classList.add('show');
+  }
+
+  function openEditVehicleModal(carId) {
+    if (!requireAdminAccess()) return;
+    const car = state.admin.cars.find(c => String(c.id) === String(carId));
+    if (!car) return;
+    populateAdminModalDropdowns();
+    document.getElementById('formAddVehicle')?.reset();
+    const setVal = (id, v) => { const el = document.getElementById(id); if (el) el.value = v ?? ''; };
+    setVal('carFormEditId', car.id);
+    setVal('carFormName', car.name);
+    setVal('carFormPlate', car.plate || 'JosRuralCars');
+    setVal('carFormCategory', car.category || 'Sedan');
+    setVal('carFormBasePrice', car.basePrice || 120);
+    setVal('carFormPassengers', car.passengers || 4);
+    setVal('carFormLuggage', car.luggage || 3);
+    setVal('carFormDriver', car.driver || '');
+    setVal('carFormStatus', car.status || 'Available');
+    const imgSel = document.getElementById('carFormImg');
+    if (imgSel && Array.from(imgSel.options).some(o => o.value === car.img)) {
+      imgSel.value = car.img;
+    }
+    const execChk = document.getElementById('carFormExecutive');
+    if (execChk) execChk.checked = Boolean(car.isExecutive);
+    const webChk = document.getElementById('carFormShowWebsite');
+    if (webChk) webChk.checked = car.showOnWebsite !== false;
+    const titleEl = document.getElementById('carModalTitle');
+    if (titleEl) titleEl.textContent = `Edit Vehicle — ${car.name}`;
+    const submitBtn = document.getElementById('carModalSubmitBtn');
+    if (submitBtn) submitBtn.textContent = 'Update Vehicle in Supabase';
     const modal = document.getElementById('modalAddVehicle');
     if (modal) modal.classList.add('show');
   }
@@ -7022,11 +7536,52 @@ const App = (() => {
   function closeAddVehicleModal() {
     const modal = document.getElementById('modalAddVehicle');
     if (modal) modal.classList.remove('show');
+    const editId = document.getElementById('carFormEditId');
+    if (editId) editId.value = '';
     document.getElementById('formAddVehicle')?.reset();
   }
 
   function openAddDriverModal() {
+    if (!requireAdminAccess()) return;
     populateAdminModalDropdowns();
+    document.getElementById('formAddDriver')?.reset();
+    const editId = document.getElementById('drvFormEditId');
+    if (editId) editId.value = '';
+    const titleEl = document.getElementById('drvModalTitle');
+    if (titleEl) titleEl.textContent = 'Register New Driver';
+    const submitBtn = document.getElementById('drvModalSubmitBtn');
+    if (submitBtn) submitBtn.textContent = 'Register Driver';
+    const modal = document.getElementById('modalAddDriver');
+    if (modal) modal.classList.add('show');
+  }
+
+  function openEditDriverModal(driverId) {
+    if (!requireAdminAccess()) return;
+    const drv = state.admin.drivers.find(d => String(d.id) === String(driverId));
+    if (!drv) return;
+    populateAdminModalDropdowns();
+    document.getElementById('formAddDriver')?.reset();
+    const setVal = (id, v) => { const el = document.getElementById(id); if (el) el.value = v ?? ''; };
+    setVal('drvFormEditId', drv.id);
+    setVal('drvFormName', drv.name);
+    setVal('drvFormPhone', drv.phone);
+    setVal('drvFormEmail', drv.email);
+    setVal('drvFormBadge', drv.badge);
+    setVal('drvFormAuthority', drv.badgeAuthority);
+    setVal('drvFormBadgeExpiry', drv.badgeExpiry);
+    setVal('drvFormLicenceNo', drv.licenceNo);
+    setVal('drvFormLicenceExpiry', drv.licenceExpiry);
+    setVal('drvFormAddress', drv.address);
+    setVal('drvFormStatus', drv.status || 'On Duty');
+    const carSel = document.getElementById('drvFormCar');
+    if (carSel && drv.car) {
+      const matchedOpt = Array.from(carSel.options).find(o => o.value === drv.car || o.value.includes(drv.car) || drv.car.includes(o.value));
+      if (matchedOpt) carSel.value = matchedOpt.value;
+    }
+    const titleEl = document.getElementById('drvModalTitle');
+    if (titleEl) titleEl.textContent = `Edit Driver — ${drv.name}`;
+    const submitBtn = document.getElementById('drvModalSubmitBtn');
+    if (submitBtn) submitBtn.textContent = 'Update Driver in Supabase';
     const modal = document.getElementById('modalAddDriver');
     if (modal) modal.classList.add('show');
   }
@@ -7034,6 +7589,8 @@ const App = (() => {
   function closeAddDriverModal() {
     const modal = document.getElementById('modalAddDriver');
     if (modal) modal.classList.remove('show');
+    const editId = document.getElementById('drvFormEditId');
+    if (editId) editId.value = '';
     document.getElementById('formAddDriver')?.reset();
   }
 
@@ -7201,66 +7758,81 @@ const App = (() => {
     document.getElementById('formManualBooking')?.reset();
   }
 
-  // Handle Add Vehicle Form Submit
+  // Handle Add or Edit Vehicle Form Submit (Live Supabase `vehicles`)
   async function handleAddVehicleSubmit(e) {
     e.preventDefault();
+    if (!requireAdminAccess()) return;
+
+    const editId = (document.getElementById('carFormEditId')?.value || '').trim();
+    const existingCar = editId ? state.admin.cars.find(c => String(c.id) === editId) : null;
     const name = document.getElementById('carFormName').value.trim();
-    const plate = document.getElementById('carFormPlate').value.trim().toUpperCase();
+    const plate = (document.getElementById('carFormPlate').value.trim() || 'JosRuralCars');
     const category = document.getElementById('carFormCategory').value;
-    const basePrice = Number(document.getElementById('carFormBasePrice').value) || 45;
-    const passengers = Number(document.getElementById('carFormPassengers').value) || 3;
-    const luggage = Number(document.getElementById('carFormLuggage').value) || 2;
+    const basePrice = Number(document.getElementById('carFormBasePrice').value) || 120;
+    const passengers = Number(document.getElementById('carFormPassengers').value) || 4;
+    const luggage = Number(document.getElementById('carFormLuggage').value) || 3;
     const driver = document.getElementById('carFormDriver').value;
     const status = document.getElementById('carFormStatus').value;
-    const img = document.getElementById('carFormImg').value;
+    const isExecutive = Boolean(document.getElementById('carFormExecutive')?.checked);
+    const showOnWebsite = document.getElementById('carFormShowWebsite') ? Boolean(document.getElementById('carFormShowWebsite').checked) : true;
 
-    const newCar = {
-      id: 'car-' + Date.now(),
-      name,
-      plate,
-      category,
-      basePrice,
-      passengers,
-      luggage,
-      driver,
-      status,
-      img
-    };
+    const photoFile = document.getElementById('carFormPhotoFile')?.files?.[0] || null;
+    const uploadedImg = photoFile ? await compressDriverDocImage(photoFile) : null;
+    const img = uploadedImg || document.getElementById('carFormImg').value || existingCar?.img || './assets/images/car_sedan.jpg';
 
-    state.admin.cars.push(newCar);
-    saveAdminCars();
-
-    // If chauffeur was assigned at registration, bidirectionally link to driver
-    if (driver) {
-      const assignedDrv = state.admin.drivers.find(d => d.name === driver);
-      if (assignedDrv) {
-        assignedDrv.car = `${plate} (${category})`;
-        saveAdminDrivers();
-      }
-    }
-
-    // Save Vehicle live to Supabase `fleet`
-    const supRes = await insertVehicleToSupabase({
+    const payload = {
       name,
       plate,
       category,
       base_price: basePrice,
       passengers,
       luggage,
-      driver_name: driver,
+      is_executive: isExecutive,
+      exec_surcharge: isExecutive ? (category === 'MPV' ? 30 : 20) : 0,
+      assigned_driver: driver || '',
       status,
-      img
+      img,
+      show_on_website: showOnWebsite
+    };
+
+    const supRes = editId
+      ? await updateVehicle(editId, payload)
+      : await insertVehicle(payload);
+
+    if (!supRes?.success) {
+      showToast(`❌ Failed to save vehicle to Supabase: ${supRes?.error || 'Database error'}`);
+      return;
+    }
+
+    // Bidirectionally sync driver's vehicle assignment in `public.fleet`
+    if (driver) {
+      const assignedDrv = state.admin.drivers.find(d => d.name === driver);
+      if (assignedDrv?.id) {
+        await updateFleetMember(assignedDrv.id, { vehicle: `${name} (${plate})` });
+      }
+    }
+
+    await insertNotification({
+      ntf_id: `VEH-${Date.now().toString().slice(-6)}`,
+      title: editId ? `🚗 Fleet Vehicle Updated: ${name}` : `🚗 New Fleet Vehicle Added: ${name}`,
+      message: `${name} (${category}${isExecutive ? ' Executive' : ''}, £${basePrice.toFixed(2)} base, ${passengers} seats)${showOnWebsite ? ' — Live on booking website' : ''}`,
+      time: new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }),
+      type: 'system',
+      read: false
     });
-    if (supRes?.data?.id) newCar.id = supRes.data.id;
 
     closeAddVehicleModal();
     await loadAdminDashboard({ silent: true });
-    showToast(`Vehicle ${plate} saved live to Supabase fleet.`);
+    showToast(editId ? `✅ Vehicle ${name} updated live in Supabase & website!` : `✅ Vehicle ${name} added live to Supabase fleet & website!`);
   }
 
-  // Handle Add Driver Form Submit
+  // Handle Add or Edit Driver Form Submit (Live Supabase `fleet`)
   async function handleAddDriverSubmit(e) {
     e.preventDefault();
+    if (!requireAdminAccess()) return;
+
+    const editId = (document.getElementById('drvFormEditId')?.value || '').trim();
+    const existingDrv = editId ? state.admin.drivers.find(d => String(d.id) === editId) : null;
     const name = document.getElementById('drvFormName').value.trim();
     const phone = document.getElementById('drvFormPhone').value.trim();
     const email = document.getElementById('drvFormEmail').value.trim();
@@ -7269,6 +7841,7 @@ const App = (() => {
     const badgeExpiry = document.getElementById('drvFormBadgeExpiry')?.value.trim() || '';
     const licenceNo = document.getElementById('drvFormLicenceNo')?.value.trim().toUpperCase() || '';
     const licenceExpiry = document.getElementById('drvFormLicenceExpiry')?.value.trim() || '';
+    const address = document.getElementById('drvFormAddress')?.value.trim() || '';
     const car = document.getElementById('drvFormCar').value;
     const status = document.getElementById('drvFormStatus').value;
 
@@ -7282,57 +7855,76 @@ const App = (() => {
       compressDriverDocImage(licBackFile)
     ]);
 
-    const newDriver = {
-      id: 'drv-' + Date.now(),
-      name,
-      phone,
-      email,
-      badge,
-      badgeAuthority: badgeAuthority || undefined,
-      badgeExpiry: badgeExpiry || undefined,
-      licenceNo: licenceNo || undefined,
-      licenceExpiry: licenceExpiry || undefined,
-      car,
-      status,
-      rating: 5.0,
-      rides: 0,
-      photo: badgeImgData || licFrontImgData || undefined,
-      docs: (badgeImgData || licFrontImgData || licBackImgData) ? {
-        badge: badgeImgData || undefined,
-        licenceFront: licFrontImgData || undefined,
-        licenceBack: licBackImgData || undefined
-      } : undefined
-    };
+    const mergedDocs = (badgeImgData || licFrontImgData || licBackImgData || existingDrv?.docs)
+      ? {
+          badge: badgeImgData || existingDrv?.docs?.badge || undefined,
+          licenceFront: licFrontImgData || existingDrv?.docs?.licenceFront || undefined,
+          licenceBack: licBackImgData || existingDrv?.docs?.licenceBack || undefined
+        }
+      : null;
 
-    state.admin.drivers.push(newDriver);
-    saveAdminDrivers();
+    const photoUrl = badgeImgData || licFrontImgData || existingDrv?.photo || null;
+    const dbStatus = status === 'On Duty' ? 'Available' : status;
 
-    // If car was assigned at driver registration, bidirectionally link to vehicle
+    const drvRes = editId
+      ? await updateFleetMember(editId, {
+          name,
+          phone,
+          email: email || null,
+          pho_badge: badge,
+          badge_authority: badgeAuthority,
+          mot_expires: badgeExpiry,
+          licence_no: licenceNo,
+          licence_expiry: licenceExpiry,
+          address,
+          vehicle: car || 'Unassigned',
+          status: dbStatus,
+          photo_url: photoUrl,
+          docs: mergedDocs
+        })
+      : await insertDriverToSupabase({
+          name,
+          phone,
+          email,
+          badge,
+          badgeAuthority,
+          badgeExpiry,
+          licenceNo,
+          licenceExpiry,
+          address,
+          assigned_car: car || 'Unassigned',
+          status: dbStatus,
+          photo_url: photoUrl,
+          docs: mergedDocs,
+          rating: 5.0,
+          rides: 0
+        });
+
+    if (!drvRes?.success) {
+      showToast(`❌ Failed to save driver to Supabase: ${drvRes?.error || 'Database error'}`);
+      return;
+    }
+
+    // Bidirectionally link assigned car in `public.vehicles`
     if (car) {
-      const assignedCar = state.admin.cars.find(c => car.includes(c.plate));
-      if (assignedCar) {
-        assignedCar.driver = name;
-        saveAdminCars();
+      const assignedCar = state.admin.cars.find(c => car === `${c.name} (${c.plate})` || car.includes(c.name));
+      if (assignedCar?.id) {
+        await updateVehicle(assignedCar.id, { assigned_driver: name });
       }
     }
 
-    // Save Driver live to Supabase `fleet`
-    const drvRes = await insertDriverToSupabase({
-      name,
-      phone,
-      email,
-      badge,
-      badgeExpiry,
-      assigned_car: car,
-      status: status === 'On Duty' ? 'Available' : status,
-      rating: 5.0,
-      rides: 0
+    await insertNotification({
+      ntf_id: `DRV-${Date.now().toString().slice(-6)}`,
+      title: editId ? `👔 Driver Updated: ${name}` : `👔 New Driver Added: ${name}`,
+      message: `${name} (${phone}) • Badge #${badge}${car ? ` • Car: ${car}` : ''}`,
+      time: new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }),
+      type: 'driver',
+      read: false
     });
-    if (drvRes?.data?.id) newDriver.id = drvRes.data.id;
 
     closeAddDriverModal();
     await loadAdminDashboard({ silent: true });
-    showToast(`Chauffeur ${name} saved live to Supabase fleet.`);
+    showToast(editId ? `✅ Driver ${name} updated live in Supabase!` : `✅ Driver ${name} added live to Supabase!`);
   }
 
   // Handle Manual Dispatch Booking Form Submit
@@ -7371,23 +7963,25 @@ const App = (() => {
       active: true
     };
 
-    // Save live to Supabase (bookings + payments + notifications)
+    // Save live to Supabase (bookings + payments + notifications — ALL payment statuses recorded!)
     try {
       await insertBooking(bookingRecord);
-      if (String(paymentStatus || '').toLowerCase() === 'paid') {
-        await insertPayment({
-          booking_ref: randomRef,
-          customer_name: name,
-          customer_email: bookingRecord.customer_email,
-          amount,
-          status: 'Paid',
-          method: 'Dispatch Direct'
-        });
-      }
+      const isPaidNow = String(paymentStatus || '').toLowerCase() === 'paid';
+      const payMethod = String(paymentStatus || '').toLowerCase().includes('cash') ? 'Cash to Driver' : 'Dispatch Direct';
+      await insertPayment({
+        booking_ref: randomRef,
+        customer_name: name,
+        customer_email: bookingRecord.customer_email,
+        amount,
+        status: isPaidNow ? 'Paid' : 'Pending',
+        method: payMethod,
+        route: `${pickup} → ${dropoff}`,
+        notes: isPaidNow ? 'Manual dispatch paid upfront' : `Manual dispatch (${paymentStatus || 'Pending'})`
+      });
       await insertNotification({
         ntf_id: `MAN-${Date.now().toString().slice(-6)}`,
         title: `📞 Manual Dispatch Created (${randomRef})`,
-        message: `${name} (${phone}) — ${pickup} → ${dropoff} • ${vehicle} • £${amount.toFixed(2)}`,
+        message: `${name} (${phone}) — ${pickup} → ${dropoff} • ${vehicle} • £${amount.toFixed(2)} (${paymentStatus})`,
         time: new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }),
         type: 'booking',
         read: false
@@ -8635,6 +9229,13 @@ CREATE POLICY "Public Insert Payments" ON public.payments FOR INSERT WITH CHECK 
     switchAdminTab,
     switchFleetSubTab,
     renderAdminPayments,
+    filterAdminPayments,
+    searchAdminPayments,
+    openRecordPaymentModal,
+    closeRecordPaymentModal,
+    handleRecordPaymentSubmit,
+    markPaymentStatusFromAdmin,
+    deletePaymentFromAdmin,
     renderAdminNotifications,
     markAdminNotificationRead,
     removeAdminNotification,
@@ -8672,11 +9273,14 @@ CREATE POLICY "Public Insert Payments" ON public.payments FOR INSERT WITH CHECK 
     dispatchForDriver,
     deleteDriver,
     openAddVehicleModal,
+    openEditVehicleModal,
     closeAddVehicleModal,
     handleAddVehicleSubmit,
     openAddDriverModal,
+    openEditDriverModal,
     closeAddDriverModal,
     handleAddDriverSubmit,
+    syncPublicFleetFromSupabase,
     openDriverDocsModal,
     closeDriverDocsModal,
     openManualBookingModal,

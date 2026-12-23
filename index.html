@@ -2593,6 +2593,9 @@
                   </div>
                 </div>
 
+                <!-- Dynamically Added Standard Fleet Vehicles from Admin Panel -->
+                <div id="adminCustomStandardVehicles"></div>
+
                 <!-- Executive Class Portion (+£20 for 4 Seater / Estate / 6 Seater, +£30 for 8 Seater) -->
                 <div class="executive-portion-header" id="executiveVehicleSection">
                   <div class="exec-portion-title-row">
@@ -2718,6 +2721,9 @@
                     </button>
                   </div>
                 </div>
+
+                <!-- Dynamically Added Executive Fleet Vehicles from Admin Panel -->
+                <div id="adminCustomExecutiveVehicles"></div>
               </div>
 
               <!-- Booking, Inclusive Fares, Waiting & Cancellation Policy Notice -->
@@ -5242,6 +5248,20 @@
                       outstanding balances.</p>
                   </div>
                   <div class="admin-search-wrap">
+                    <div class="booking-status-tabs" id="adminPaymentFilterTabs">
+                      <button type="button" class="bstatus-tab active" data-pay-filter="all"
+                        onclick="App.filterAdminPayments('all', this)">All</button>
+                      <button type="button" class="bstatus-tab" data-pay-filter="Paid"
+                        onclick="App.filterAdminPayments('Paid', this)">Paid</button>
+                      <button type="button" class="bstatus-tab" data-pay-filter="Pending"
+                        onclick="App.filterAdminPayments('Pending', this)">Pending</button>
+                      <button type="button" class="bstatus-tab" data-pay-filter="Refunded"
+                        onclick="App.filterAdminPayments('Refunded', this)">Refunded</button>
+                    </div>
+                    <input type="text" id="adminPaymentSearch" class="form-control form-control-sm"
+                      placeholder="🔍 Search ref, customer, method..." oninput="App.searchAdminPayments(this.value)"
+                      style="min-width: 200px;" />
+                    <button type="button" class="btn btn-navy btn-sm" onclick="App.openRecordPaymentModal()">+ Record Payment</button>
                     <button type="button" class="btn btn-gold btn-sm" onclick="App.navigateTo('pay-link')">🔗 Create Payment Link</button>
                     <button type="button" class="btn btn-outline btn-sm" onclick="App.exportAdminDatabase()">📥 Export
                       Ledger</button>
@@ -5255,7 +5275,7 @@
                       <span class="adm-kpi-icon adm-kpi-icon-green">💷</span>
                     </div>
                     <div class="adm-kpi-val" id="adminPaymentsTotalRev">&pound;0.00</div>
-                    <div class="adm-kpi-footer text-green">100% Settled</div>
+                    <div class="adm-kpi-footer text-green" id="adminPaymentsRevNote">Live Supabase Ledger</div>
                   </div>
                   <div class="adm-kpi-card">
                     <div class="adm-kpi-header">
@@ -5263,7 +5283,7 @@
                       <span class="adm-kpi-icon adm-kpi-icon-blue">🧾</span>
                     </div>
                     <div class="adm-kpi-val" id="adminPaymentsSettledCount">0</div>
-                    <div class="adm-kpi-footer">Completed bookings</div>
+                    <div class="adm-kpi-footer">Paid transactions</div>
                   </div>
                   <div class="adm-kpi-card">
                     <div class="adm-kpi-header">
@@ -5271,7 +5291,7 @@
                       <span class="adm-kpi-icon adm-kpi-icon-purple">📊</span>
                     </div>
                     <div class="adm-kpi-val" id="adminPaymentsAvgFare">&pound;0.00</div>
-                    <div class="adm-kpi-footer">Across all routes</div>
+                    <div class="adm-kpi-footer">Across all payments</div>
                   </div>
                   <div class="adm-kpi-card">
                     <div class="adm-kpi-header">
@@ -5279,7 +5299,7 @@
                       <span class="adm-kpi-icon adm-kpi-icon-orange">⏳</span>
                     </div>
                     <div class="adm-kpi-val adm-kpi-val-orange" id="adminPaymentsPendingBal">&pound;0.00</div>
-                    <div class="adm-kpi-footer">0 uncollected trips</div>
+                    <div class="adm-kpi-footer" id="adminPaymentsPendingCountNote">0 pending payments</div>
                   </div>
                 </div>
 
@@ -5287,13 +5307,14 @@
                   <table class="admin-table">
                     <thead>
                       <tr>
-                        <th>Invoice Ref</th>
+                        <th>Invoice / Txn Ref</th>
                         <th>Customer / Passenger</th>
-                        <th>Trip Route</th>
+                        <th>Route / Details</th>
                         <th>Date &amp; Time</th>
                         <th>Amount</th>
                         <th>Payment Method</th>
-                        <th>Settlement Status</th>
+                        <th>Status</th>
+                        <th class="text-right">Actions</th>
                       </tr>
                     </thead>
                     <tbody id="adminPaymentsTableBody">
@@ -6359,32 +6380,33 @@
   </div>
 
   <!-- ============================================== -->
-  <!-- MODAL: ADD FLEET VEHICLE -->
+  <!-- MODAL: ADD / EDIT FLEET VEHICLE -->
   <!-- ============================================== -->
   <div class="modal-backdrop" id="modalAddVehicle">
-    <div class="modal-card" style="max-width: 580px;">
+    <div class="modal-card" style="max-width: 600px;">
       <div class="modal-header-standard">
         <div>
-          <h3 class="modal-title">Register New Fleet Vehicle</h3>
-          <p class="text-xs" style="color: #cbd5e1; margin-top: 2px;">Add executive saloon, estate, or MPV to Jo's Rural
-            Cars fleet</p>
+          <h3 class="modal-title" id="carModalTitle">Register New Fleet Vehicle</h3>
+          <p class="text-xs" style="color: #cbd5e1; margin-top: 2px;">Add or update vehicles in Supabase — syncs live to
+            the Admin Panel &amp; public booking page</p>
         </div>
         <button type="button" class="modal-close-icon" onclick="App.closeAddVehicleModal()"
           aria-label="Close modal">&times;</button>
       </div>
 
       <form id="formAddVehicle" onsubmit="App.handleAddVehicleSubmit(event)">
+        <input type="hidden" id="carFormEditId" value="" />
         <div class="modal-body">
           <div class="form-row-2">
             <div class="form-group">
-              <label for="carFormName" class="form-label">VEHICLE MAKE &amp; MODEL *</label>
-              <input type="text" id="carFormName" class="form-control" placeholder="e.g. 4 Seater / 6 Seater / 8 Seater"
+              <label for="carFormName" class="form-label">VEHICLE NAME / CLASS *</label>
+              <input type="text" id="carFormName" class="form-control" placeholder="e.g. 4 Seater / Estate Car / 8 Seater"
                 required />
             </div>
             <div class="form-group">
-              <label for="carFormPlate" class="form-label">REGISTRATION / NUMBER PLATE *</label>
-              <input type="text" id="carFormPlate" class="form-control" placeholder="e.g. KV74 ZLA"
-                style="text-transform: uppercase;" required />
+              <label for="carFormPlate" class="form-label">DISPLAY PLATE / TAG *</label>
+              <input type="text" id="carFormPlate" class="form-control" value="JosRuralCars" placeholder="JosRuralCars"
+                required />
             </div>
           </div>
 
@@ -6392,15 +6414,15 @@
             <div class="form-group">
               <label for="carFormCategory" class="form-label">CATEGORY *</label>
               <select id="carFormCategory" class="form-control" required>
-                <option value="Sedan">Executive Sedan / Saloon</option>
-                <option value="Executive">6 Seater</option>
-                <option value="Estate">Executive Estate / Touring</option>
-                <option value="MPV">Luxury MPV (up to 8 passengers)</option>
+                <option value="Sedan">4 Seater (Saloon / Sedan)</option>
+                <option value="Estate">Estate Car</option>
+                <option value="Executive">6 Seater / Executive</option>
+                <option value="MPV">8 Seater / MPV</option>
               </select>
             </div>
             <div class="form-group">
-              <label for="carFormBasePrice" class="form-label">BASE RATE (&pound;) *</label>
-              <input type="number" id="carFormBasePrice" class="form-control" placeholder="45" min="20" step="5"
+              <label for="carFormBasePrice" class="form-label">BASE AIRPORT FARE (&pound;) *</label>
+              <input type="number" id="carFormBasePrice" class="form-control" value="120" placeholder="120" min="15" step="0.5"
                 required />
             </div>
           </div>
@@ -6408,46 +6430,68 @@
           <div class="form-row-2">
             <div class="form-group">
               <label for="carFormPassengers" class="form-label">MAX PASSENGERS</label>
-              <input type="number" id="carFormPassengers" class="form-control" value="3" min="1" max="16" required />
+              <input type="number" id="carFormPassengers" class="form-control" value="4" min="1" max="16" required />
             </div>
             <div class="form-group">
               <label for="carFormLuggage" class="form-label">SUITCASE CAPACITY</label>
-              <input type="number" id="carFormLuggage" class="form-control" value="2" min="1" max="16" required />
+              <input type="number" id="carFormLuggage" class="form-control" value="3" min="0" max="16" required />
             </div>
           </div>
 
           <div class="form-row-2">
             <div class="form-group">
-              <label for="carFormDriver" class="form-label">ASSIGN PRIMARY CHAUFFEUR</label>
+              <label for="carFormDriver" class="form-label">ASSIGN PRIMARY DRIVER</label>
               <select id="carFormDriver" class="form-control">
                 <option value="">Unassigned (Pool Vehicle)</option>
                 <!-- Populated dynamically -->
               </select>
             </div>
             <div class="form-group">
-              <label for="carFormStatus" class="form-label">INITIAL STATUS</label>
+              <label for="carFormStatus" class="form-label">FLEET STATUS</label>
               <select id="carFormStatus" class="form-control">
-                <option value="Available">Available / On Duty</option>
+                <option value="Available">Available / Active</option>
                 <option value="On Journey">On Journey</option>
                 <option value="Maintenance">Maintenance / Inspection</option>
               </select>
             </div>
           </div>
 
-          <div class="form-group">
-            <label for="carFormImg" class="form-label">VEHICLE IMAGE</label>
-            <select id="carFormImg" class="form-control">
-              <option value="./assets/images/car_sedan.jpg">4 Seater Car</option>
-              <option value="./assets/images/car_estate.jpg">Estate Car</option>
-              <option value="./assets/images/car_executive.jpg">6 Seater Car</option>
-              <option value="./assets/images/car_mpv.jpg">8 Seater Car</option>
-            </select>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="carFormImg" class="form-label">PRESET VEHICLE PHOTO</label>
+              <select id="carFormImg" class="form-control">
+                <option value="./assets/images/car_sedan.jpg">4 Seater Standard Car</option>
+                <option value="./assets/images/car_estate.jpg">Estate Car</option>
+                <option value="./assets/images/car_executive.jpg">6 Seater Car</option>
+                <option value="./assets/images/car_mpv.jpg">8 Seater Car</option>
+                <option value="./assets/images/car_exec_4seater.jpg">Executive 4 Seater</option>
+                <option value="./assets/images/car_exec_terrain.jpg">Executive Estate Car</option>
+                <option value="./assets/images/car_exec_6seater.jpg">Executive 6 Seater</option>
+                <option value="./assets/images/car_exec_8seater.jpg">Executive 8 Seater</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="carFormPhotoFile" class="form-label">OR UPLOAD CUSTOM PHOTO</label>
+              <input type="file" id="carFormPhotoFile" class="form-control" accept="image/*"
+                style="padding: 5px; font-size: 0.78rem;" />
+            </div>
+          </div>
+
+          <div class="form-row-2" style="align-items: center; margin-top: 6px; padding: 10px 12px; background: #f8fafc; border-radius: var(--radius-md); border: 1px solid var(--color-border);">
+            <label style="display: flex; align-items: center; gap: 8px; font-size: 0.82rem; font-weight: 600; color: var(--color-navy); cursor: pointer;">
+              <input type="checkbox" id="carFormExecutive" />
+              <span>★ Executive Class Vehicle</span>
+            </label>
+            <label style="display: flex; align-items: center; gap: 8px; font-size: 0.82rem; font-weight: 600; color: #15803d; cursor: pointer;">
+              <input type="checkbox" id="carFormShowWebsite" checked />
+              <span>🌐 Show on Public Booking Website</span>
+            </label>
           </div>
         </div>
 
         <div class="modal-footer">
           <div class="modal-actions-row">
-            <button type="submit" class="btn btn-navy">Save Vehicle to Fleet</button>
+            <button type="submit" class="btn btn-navy" id="carModalSubmitBtn">Save Vehicle to Fleet</button>
             <button type="button" class="btn btn-outline" onclick="App.closeAddVehicleModal()">Cancel</button>
           </div>
         </div>
@@ -6456,14 +6500,14 @@
   </div>
 
   <!-- ============================================== -->
-  <!-- MODAL: ADD CHAUFFEUR DRIVER -->
+  <!-- MODAL: ADD / EDIT CHAUFFEUR DRIVER -->
   <!-- ============================================== -->
   <div class="modal-backdrop" id="modalAddDriver">
-    <div class="modal-card" style="max-width: 560px;">
+    <div class="modal-card" style="max-width: 580px;">
       <div class="modal-header-standard">
         <div>
-          <h3 class="modal-title">Register Chauffeur Driver</h3>
-          <p class="text-xs" style="color: #cbd5e1; margin-top: 2px;">Add verified driver with UK private hire licensing
+          <h3 class="modal-title" id="drvModalTitle">Register Chauffeur Driver</h3>
+          <p class="text-xs" style="color: #cbd5e1; margin-top: 2px;">Add or update licensed drivers live in Supabase
           </p>
         </div>
         <button type="button" class="modal-close-icon" onclick="App.closeAddDriverModal()"
@@ -6471,11 +6515,12 @@
       </div>
 
       <form id="formAddDriver" onsubmit="App.handleAddDriverSubmit(event)">
+        <input type="hidden" id="drvFormEditId" value="" />
         <div class="modal-body">
           <div class="form-row-2">
             <div class="form-group">
-              <label for="drvFormName" class="form-label">CHAUFFEUR FULL NAME *</label>
-              <input type="text" id="drvFormName" class="form-control" placeholder="e.g. Richard Evans" required />
+              <label for="drvFormName" class="form-label">DRIVER FULL NAME *</label>
+              <input type="text" id="drvFormName" class="form-control" placeholder="e.g. Full Name" required />
             </div>
             <div class="form-group">
               <label for="drvFormPhone" class="form-label">CONTACT MOBILE *</label>
@@ -6485,12 +6530,12 @@
 
           <div class="form-row-2">
             <div class="form-group">
-              <label for="drvFormEmail" class="form-label">EMAIL ADDRESS</label>
-              <input type="email" id="drvFormEmail" class="form-control" placeholder="driver@josruralcars.co.uk" />
+              <label for="drvFormEmail" class="form-label">EMAIL ADDRESS (OPTIONAL)</label>
+              <input type="email" id="drvFormEmail" class="form-control" placeholder="driver@josruralcar.com" />
             </div>
             <div class="form-group">
               <label for="drvFormBadge" class="form-label">PRIVATE HIRE BADGE ID *</label>
-              <input type="text" id="drvFormBadge" class="form-control" placeholder="e.g. PHD-GL-9102" required />
+              <input type="text" id="drvFormBadge" class="form-control" placeholder="e.g. CBC-2475" required />
             </div>
           </div>
 
@@ -6508,6 +6553,7 @@
                 <option value="On Duty">On Duty (Available)</option>
                 <option value="On Trip">On Journey</option>
                 <option value="Off Duty">Off Duty</option>
+                <option value="Suspended">Suspended</option>
               </select>
             </div>
           </div>
@@ -6519,7 +6565,7 @@
                 placeholder="e.g. Central Bedfordshire Council" />
             </div>
             <div class="form-group">
-              <label for="drvFormBadgeExpiry" class="form-label">BADGE EXPIRY DATE</label>
+              <label for="drvFormBadgeExpiry" class="form-label">BADGE / MOT EXPIRY DATE</label>
               <input type="text" id="drvFormBadgeExpiry" class="form-control" placeholder="DD/MM/YYYY" />
             </div>
           </div>
@@ -6527,12 +6573,17 @@
           <div class="form-row-2">
             <div class="form-group">
               <label for="drvFormLicenceNo" class="form-label">DVLA DRIVING LICENCE NO</label>
-              <input type="text" id="drvFormLicenceNo" class="form-control" placeholder="e.g. AHMED701071Z99JD 09" />
+              <input type="text" id="drvFormLicenceNo" class="form-control" placeholder="e.g. UK Driving Licence No." />
             </div>
             <div class="form-group">
               <label for="drvFormLicenceExpiry" class="form-label">LICENCE VALID UNTIL</label>
               <input type="text" id="drvFormLicenceExpiry" class="form-control" placeholder="DD/MM/YYYY" />
             </div>
+          </div>
+
+          <div class="form-group">
+            <label for="drvFormAddress" class="form-label">REGISTERED ADDRESS (OPTIONAL)</label>
+            <input type="text" id="drvFormAddress" class="form-control" placeholder="e.g. Sandy / Biggleswade, Central Bedfordshire" />
           </div>
 
           <div
@@ -6564,8 +6615,89 @@
 
         <div class="modal-footer">
           <div class="modal-actions-row">
-            <button type="submit" class="btn btn-navy">Register Chauffeur</button>
+            <button type="submit" class="btn btn-navy" id="drvModalSubmitBtn">Save Driver</button>
             <button type="button" class="btn btn-outline" onclick="App.closeAddDriverModal()">Cancel</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ============================================== -->
+  <!-- MODAL: RECORD MANUAL PAYMENT (ADMIN)           -->
+  <!-- ============================================== -->
+  <div class="modal-backdrop" id="modalAdminRecordPayment">
+    <div class="modal-card" style="max-width: 560px;">
+      <div class="modal-header-standard">
+        <div>
+          <h3 class="modal-title">💳 Record Payment in Admin Ledger</h3>
+          <p class="text-xs" style="color: #cbd5e1; margin-top: 2px;">Save SumUp terminal, payment link, card, cash, or bank transfer directly to Supabase</p>
+        </div>
+        <button type="button" class="modal-close-icon" onclick="App.closeRecordPaymentModal()" aria-label="Close modal">&times;</button>
+      </div>
+
+      <form id="formAdminRecordPayment" onsubmit="App.handleRecordPaymentSubmit(event)">
+        <div class="modal-body">
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="payFormRef" class="form-label">BOOKING / INVOICE REF</label>
+              <input type="text" id="payFormRef" class="form-control" placeholder="Auto-generated e.g. #JR-1042" />
+            </div>
+            <div class="form-group">
+              <label for="payFormAmount" class="form-label">AMOUNT (&pound; GBP) *</label>
+              <input type="number" id="payFormAmount" class="form-control" placeholder="123.00" min="1" step="0.01" required />
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="payFormCustomerName" class="form-label">CUSTOMER NAME *</label>
+              <input type="text" id="payFormCustomerName" class="form-control" placeholder="Passenger or Company Name" required />
+            </div>
+            <div class="form-group">
+              <label for="payFormCustomerEmail" class="form-label">CUSTOMER EMAIL</label>
+              <input type="email" id="payFormCustomerEmail" class="form-control" placeholder="customer@email.com" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="payFormRoute" class="form-label">JOURNEY ROUTE / DESCRIPTION</label>
+            <input type="text" id="payFormRoute" class="form-control" placeholder="e.g. Biggleswade SG18 → London Heathrow Terminal 5" />
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="payFormMethod" class="form-label">PAYMENT METHOD *</label>
+              <select id="payFormMethod" class="form-control" required>
+                <option value="SumUp Card Machine">SumUp Card Machine</option>
+                <option value="SumUp Payment Link">SumUp Payment Link</option>
+                <option value="SumUp Hosted Checkout">SumUp Hosted Checkout</option>
+                <option value="Stripe Card / Checkout">Stripe Card / Checkout</option>
+                <option value="Cash to Driver">Cash to Driver</option>
+                <option value="Bank Transfer (BACS)">Bank Transfer (BACS)</option>
+                <option value="Corporate Account Invoice">Corporate Account Invoice</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="payFormStatus" class="form-label">SETTLEMENT STATUS *</label>
+              <select id="payFormStatus" class="form-control" required>
+                <option value="Paid">Paid (Settled)</option>
+                <option value="Pending">Pending (Awaiting Payment)</option>
+                <option value="Refunded">Refunded</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group" style="margin-bottom: 0;">
+            <label for="payFormNotes" class="form-label">PAYMENT NOTES / RECEIPT CODE</label>
+            <input type="text" id="payFormNotes" class="form-control" placeholder="Optional receipt reference or driver note" />
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <div class="modal-actions-row">
+            <button type="submit" class="btn btn-navy">Save Payment Record</button>
+            <button type="button" class="btn btn-outline" onclick="App.closeRecordPaymentModal()">Cancel</button>
           </div>
         </div>
       </form>

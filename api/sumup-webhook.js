@@ -72,65 +72,75 @@ export function createSumUpWebhookHandler(deps = {}) {
       let paymentRecorded = false;
       let emailNotified = false;
 
-      if (bookingRef) {
-        const updateRes = await db.updateBooking(bookingRef, {
-          payment_status: 'Paid',
-          payment_method: 'SumUp'
+      const effectiveRef = bookingRef || `SUMUP-${checkoutId.slice(-8)}`;
+      const updateRes = bookingRef
+        ? await db.updateBooking(bookingRef, {
+            payment_status: 'Paid',
+            payment_method: 'SumUp Hosted Checkout'
+          })
+        : { success: false, data: [] };
+      bookingUpdated = Boolean(updateRes?.success && Array.isArray(updateRes.data) && updateRes.data.length > 0);
+
+      const existingPayments = await db.fetchPayments(effectiveRef);
+      const alreadyPaid = Array.isArray(existingPayments) && existingPayments.some(p => ['paid', 'confirmed'].includes(String(p.status || '').toLowerCase()));
+
+      if (!alreadyPaid) {
+        const updatedRow = Array.isArray(updateRes?.data) && updateRes.data[0] ? updateRes.data[0] : {};
+        const amountGbp = Number(checkout.amount || updatedRow.amount || 0);
+        const txn = Array.isArray(checkout.transactions) && checkout.transactions.length > 0
+          ? checkout.transactions[checkout.transactions.length - 1]
+          : null;
+        const routeStr = updatedRow.pickup && updatedRow.dropoff
+          ? `${updatedRow.pickup} → ${updatedRow.dropoff}`
+          : (checkout.description || 'SumUp Hosted Payment');
+        const paymentRes = await db.insertPayment({
+          txn_id: txn?.transaction_code ? `SUMUP-${txn.transaction_code}` : undefined,
+          booking_ref: effectiveRef,
+          customer_name: updatedRow.customer_name || 'Online Passenger',
+          customer_email: updatedRow.customer_email || '',
+          amount: amountGbp,
+          currency: String(checkout.currency || 'GBP').toUpperCase(),
+          status: 'Paid',
+          method: 'SumUp Hosted Checkout',
+          payment_method: 'SumUp Hosted Checkout',
+          route: routeStr,
+          notes: `Verified via SumUp Webhook (Checkout ${checkoutId})`
         });
-        bookingUpdated = Boolean(updateRes?.success && Array.isArray(updateRes.data) && updateRes.data.length > 0);
+        paymentRecorded = Boolean(paymentRes?.success);
 
-        const existingPayments = await db.fetchPayments(bookingRef);
-        const alreadyPaid = Array.isArray(existingPayments) && existingPayments.some(p => p.status === 'Paid');
+        try {
+          await db.insertNotification({
+            ntf_id: `SUMUP-${Date.now().toString().slice(-6)}`,
+            title: `💳 SumUp Payment Received (${effectiveRef})`,
+            message: `${updatedRow.customer_name || 'Passenger'} paid £${amountGbp.toFixed(2)} via SumUp (${routeStr})`,
+            time: new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }),
+            type: 'payment',
+            read: false
+          });
+        } catch (_) {}
 
-        if (!alreadyPaid) {
-          const updatedRow = Array.isArray(updateRes?.data) && updateRes.data[0] ? updateRes.data[0] : {};
-          const amountGbp = Number(checkout.amount || updatedRow.amount || 0);
-          const paymentRes = await db.insertPayment({
-            booking_ref: bookingRef,
+        // Automatically email BOTH booking@josruralcar.com & admin@josruralcars.com
+        try {
+          const emailRes = await db.sendBookingConfirmationEmail({
+            ...updatedRow,
+            ref: effectiveRef,
             customer_name: updatedRow.customer_name || 'Online Passenger',
             customer_email: updatedRow.customer_email || '',
+            customer_phone: updatedRow.customer_phone || 'Not provided',
+            pickup: updatedRow.pickup || checkout.description || 'See Booking Dashboard',
+            dropoff: updatedRow.dropoff || 'See Booking Dashboard',
+            date: updatedRow.date || 'Confirmed',
+            time: updatedRow.time || '',
+            vehicle: updatedRow.vehicle || '4 Seater',
             amount: amountGbp,
-            currency: String(checkout.currency || 'GBP').toUpperCase(),
-            status: 'Paid',
-            method: 'SumUp Hosted Checkout',
-            payment_method: 'SumUp Hosted Checkout'
+            status: 'Confirmed',
+            payment_status: 'Paid',
+            payment_method: 'SumUp Hosted Checkout (Webhook)',
+            source: 'SumUp Webhook'
           });
-          paymentRecorded = Boolean(paymentRes?.success);
-
-          try {
-            await db.insertNotification({
-              ntf_id: `SUMUP-${Date.now().toString().slice(-6)}`,
-              title: `💳 SumUp Payment Received (${bookingRef})`,
-              message: `${updatedRow.customer_name || 'Passenger'} paid £${amountGbp.toFixed(2)} via SumUp (${updatedRow.pickup || ''} → ${updatedRow.dropoff || ''})`,
-              time: new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }),
-              type: 'payment',
-              read: false
-            });
-          } catch (_) {}
-
-          // Automatically email BOTH booking@josruralcar.com & admin@josruralcars.com
-          try {
-            const emailRes = await db.sendBookingConfirmationEmail({
-              ...updatedRow,
-              ref: bookingRef,
-              customer_name: updatedRow.customer_name || 'Online Passenger',
-              customer_email: updatedRow.customer_email || '',
-              customer_phone: updatedRow.customer_phone || 'Not provided',
-              pickup: updatedRow.pickup || checkout.description || 'See Booking Dashboard',
-              dropoff: updatedRow.dropoff || 'See Booking Dashboard',
-              date: updatedRow.date || 'Confirmed',
-              time: updatedRow.time || '',
-              vehicle: updatedRow.vehicle || '4 Seater',
-              amount: amountGbp,
-              status: 'Confirmed',
-              payment_status: 'Paid',
-              payment_method: 'SumUp Hosted Checkout (Webhook)',
-              source: 'SumUp Webhook'
-            });
-            emailNotified = Boolean(emailRes?.sent);
-          } catch (emailErr) {
-            console.warn('SumUp webhook booking+admin email failed (non-blocking):', emailErr.message);
-          }
+          emailNotified = Boolean(emailRes?.sent);
+        } catch (emailErr) {
+          console.warn('SumUp webhook booking+admin email failed (non-blocking):', emailErr.message);
         }
       }
 

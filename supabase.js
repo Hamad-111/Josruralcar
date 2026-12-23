@@ -373,9 +373,14 @@ export async function fetchFleet() {
 
 export async function insertFleetMember(fleetRecord) {
   try {
+    const clean = { ...fleetRecord };
+    if (clean.email !== undefined) {
+      const trimmed = String(clean.email || '').trim();
+      clean.email = trimmed ? trimmed : null;
+    }
     const { data, error } = await supabase
       .from('fleet')
-      .insert([fleetRecord])
+      .insert([clean])
       .select()
       .single();
 
@@ -391,9 +396,14 @@ export async function insertFleetMember(fleetRecord) {
 
 export async function updateFleetMember(id, updates) {
   try {
+    const clean = { ...updates };
+    if (clean.email !== undefined) {
+      const trimmed = String(clean.email || '').trim();
+      clean.email = trimmed ? trimmed : null;
+    }
     const { data, error } = await supabase
       .from('fleet')
-      .update({ ...updates, updated_at: new Date().toISOString() })
+      .update({ ...clean, updated_at: new Date().toISOString() })
       .eq('id', id)
       .select();
 
@@ -412,10 +422,130 @@ export async function deleteFleetMember(id) {
     const { data, error } = await supabase
       .from('fleet')
       .delete()
-      .eq('id', id);
+      .eq('id', id)
+      .select();
 
     if (error) {
       console.error('Error deleting fleet member:', error);
+      return { success: false, error: error.message };
+    }
+    return { success: true, data };
+  } catch (err) {
+    return { success: false, error: err.message };
+  }
+}
+
+/* ============================================================== */
+/* 3B. VEHICLES (CARS) CRUD OPERATIONS                            */
+/* ============================================================== */
+
+function normalizeVehiclePayload(vehicleRecord = {}) {
+  const payload = {};
+  if (vehicleRecord.vehicle_code !== undefined) payload.vehicle_code = String(vehicleRecord.vehicle_code).trim();
+  if (vehicleRecord.name !== undefined || vehicleRecord.vehicle !== undefined) {
+    payload.name = String(vehicleRecord.name || vehicleRecord.vehicle || '4 Seater').trim();
+  }
+  if (vehicleRecord.plate !== undefined) payload.plate = String(vehicleRecord.plate || 'JosRuralCars').trim() || 'JosRuralCars';
+  if (vehicleRecord.category !== undefined || vehicleRecord.vehicle_category !== undefined) {
+    payload.category = String(vehicleRecord.category || vehicleRecord.vehicle_category || 'Sedan').trim();
+  }
+  if (vehicleRecord.passengers !== undefined) payload.passengers = Math.max(1, parseInt(vehicleRecord.passengers, 10) || 4);
+  if (vehicleRecord.luggage !== undefined) payload.luggage = Math.max(0, parseInt(vehicleRecord.luggage, 10) || 2);
+  if (vehicleRecord.base_price !== undefined || vehicleRecord.basePrice !== undefined) {
+    payload.base_price = Number(vehicleRecord.base_price ?? vehicleRecord.basePrice ?? 120) || 120;
+  }
+  if (vehicleRecord.mpg !== undefined) payload.mpg = Math.max(10, parseInt(vehicleRecord.mpg, 10) || 40);
+  if (vehicleRecord.is_executive !== undefined || vehicleRecord.isExecutive !== undefined) {
+    payload.is_executive = Boolean(vehicleRecord.is_executive ?? vehicleRecord.isExecutive);
+  }
+  if (vehicleRecord.exec_surcharge !== undefined || vehicleRecord.execSurcharge !== undefined) {
+    payload.exec_surcharge = Number(vehicleRecord.exec_surcharge ?? vehicleRecord.execSurcharge ?? 0) || 0;
+  }
+  if (vehicleRecord.assigned_driver !== undefined || vehicleRecord.driver_name !== undefined || vehicleRecord.driver !== undefined) {
+    payload.assigned_driver = String(vehicleRecord.assigned_driver ?? vehicleRecord.driver_name ?? vehicleRecord.driver ?? '').trim();
+  }
+  if (vehicleRecord.status !== undefined) payload.status = String(vehicleRecord.status || 'Available').trim();
+  if (vehicleRecord.img !== undefined) payload.img = String(vehicleRecord.img || './assets/images/car_sedan.jpg').trim();
+  if (vehicleRecord.show_on_website !== undefined || vehicleRecord.showOnWebsite !== undefined) {
+    payload.show_on_website = Boolean(vehicleRecord.show_on_website ?? vehicleRecord.showOnWebsite);
+  }
+  return payload;
+}
+
+export async function fetchVehicles() {
+  try {
+    const { data, error } = await supabase
+      .from('vehicles')
+      .select('*')
+      .order('created_at', { ascending: true });
+
+    if (error) {
+      console.error('Error fetching vehicles:', error);
+      return null;
+    }
+    return data;
+  } catch (err) {
+    console.error('Fetch vehicles exception:', err);
+    return null;
+  }
+}
+
+export async function insertVehicle(vehicleRecord) {
+  try {
+    const clean = normalizeVehiclePayload(vehicleRecord);
+    if (!clean.vehicle_code) {
+      clean.vehicle_code = `VEH-${Date.now().toString().slice(-6)}-${Math.floor(10 + Math.random() * 89)}`;
+    }
+    if (!clean.name) clean.name = '4 Seater';
+    if (!clean.plate) clean.plate = 'JosRuralCars';
+    if (!clean.category) clean.category = 'Sedan';
+    if (clean.show_on_website === undefined) clean.show_on_website = true;
+
+    const { data, error } = await supabase
+      .from('vehicles')
+      .insert([clean])
+      .select()
+      .single();
+
+    if (error) {
+      console.error('Error inserting vehicle:', error);
+      return { success: false, error: error.message };
+    }
+    return { success: true, data };
+  } catch (err) {
+    return { success: false, error: err.message };
+  }
+}
+
+export async function updateVehicle(id, updates) {
+  try {
+    const clean = normalizeVehiclePayload(updates);
+    const { data, error } = await supabase
+      .from('vehicles')
+      .update({ ...clean, updated_at: new Date().toISOString() })
+      .eq('id', id)
+      .select();
+
+    if (error) {
+      console.error('Error updating vehicle:', error);
+      return { success: false, error: error.message };
+    }
+    return { success: true, data };
+  } catch (err) {
+    return { success: false, error: err.message };
+  }
+}
+
+export async function deleteVehicle(id) {
+  try {
+    const { data, error } = await supabase
+      .from('vehicles')
+      .delete()
+      .eq('id', id)
+      .select();
+
+    if (error) {
+      console.error('Error deleting vehicle:', error);
       return { success: false, error: error.message };
     }
     return { success: true, data };
@@ -510,19 +640,49 @@ export async function insertPayment(paymentRecord) {
     const formattedDate = paymentRecord.date || now.toLocaleString('en-GB', {
       day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit'
     });
+    const desiredStatus = String(paymentRecord.status || 'Paid').trim();
+
+    // Prevent duplicate Paid/Pending rows for the same booking_ref when settling a pending payment
+    if (cleanRef && paymentRecord.allowDuplicate !== true) {
+      const existing = await fetchPayments(cleanRef);
+      if (Array.isArray(existing) && existing.length > 0) {
+        const existingPaid = existing.find((p) => ['paid', 'confirmed'].includes(String(p.status || '').toLowerCase()));
+        if (existingPaid && ['paid', 'confirmed'].includes(desiredStatus.toLowerCase())) {
+          return { success: true, data: existingPaid, alreadyRecorded: true };
+        }
+        const existingPending = existing.find((p) => String(p.status || '').toLowerCase() === 'pending');
+        if (existingPending) {
+          const upd = await updatePayment(existingPending.id, {
+            customer_name: String(paymentRecord.customer_name || existingPending.customer_name || 'Online Passenger').trim(),
+            customer_email: String(paymentRecord.customer_email || existingPending.customer_email || '').trim(),
+            amount: Number(paymentRecord.amount ?? existingPending.amount ?? 0),
+            method: String(paymentRecord.method || paymentRecord.payment_method || existingPending.method || 'SumUp Checkout').trim(),
+            status: desiredStatus,
+            date: formattedDate,
+            route: paymentRecord.route || existingPending.route || null,
+            notes: paymentRecord.notes || existingPending.notes || null
+          });
+          if (upd.success) {
+            return { success: true, data: Array.isArray(upd.data) ? upd.data[0] : existingPending, updatedPending: true };
+          }
+        }
+      }
+    }
 
     const payload = {
-      txn_id: paymentRecord.txn_id || `TXN-${Date.now().toString().slice(-6)}-${Math.floor(10 + Math.random() * 89)}`,
-      booking_ref: cleanRef || '#JR-PAY',
+      txn_id: paymentRecord.txn_id || `TXN-${Date.now().toString().slice(-6)}-${Math.floor(100 + Math.random() * 899)}`,
+      booking_ref: cleanRef || `#JR-PAY-${Date.now().toString().slice(-4)}`,
       customer_name: String(paymentRecord.customer_name || 'Online Passenger').trim(),
       customer_email: String(paymentRecord.customer_email || '').trim(),
       amount: Number(paymentRecord.amount || 0),
       method: String(paymentRecord.method || paymentRecord.payment_method || 'SumUp Checkout').trim(),
-      status: String(paymentRecord.status || 'Paid').trim(),
+      status: desiredStatus,
       date: formattedDate,
       receipt_ref: paymentRecord.receipt_ref || `RCPT-${now.getFullYear()}-${refDigits}`,
       auth_code: paymentRecord.auth_code || `AUTH_${refDigits}`
     };
+    if (paymentRecord.route) payload.route = String(paymentRecord.route).trim();
+    if (paymentRecord.notes) payload.notes = String(paymentRecord.notes).trim();
 
     let { data, error } = await supabase
       .from('payments')
@@ -546,6 +706,51 @@ export async function insertPayment(paymentRecord) {
 
     if (error) {
       console.error('Error inserting payment:', error);
+      return { success: false, error: error.message };
+    }
+    return { success: true, data };
+  } catch (err) {
+    return { success: false, error: err.message };
+  }
+}
+
+export async function updatePayment(id, updates) {
+  try {
+    const allowed = ['booking_ref', 'customer_name', 'customer_email', 'amount', 'method', 'status', 'date', 'receipt_ref', 'auth_code', 'route', 'notes'];
+    const clean = {};
+    allowed.forEach((k) => {
+      if (updates && updates[k] !== undefined) clean[k] = updates[k];
+    });
+    if (updates && updates.payment_method !== undefined && clean.method === undefined) {
+      clean.method = updates.payment_method;
+    }
+
+    const { data, error } = await supabase
+      .from('payments')
+      .update(clean)
+      .eq('id', id)
+      .select();
+
+    if (error) {
+      console.error('Error updating payment:', error);
+      return { success: false, error: error.message };
+    }
+    return { success: true, data };
+  } catch (err) {
+    return { success: false, error: err.message };
+  }
+}
+
+export async function deletePayment(id) {
+  try {
+    const { data, error } = await supabase
+      .from('payments')
+      .delete()
+      .eq('id', id)
+      .select();
+
+    if (error) {
+      console.error('Error deleting payment:', error);
       return { success: false, error: error.message };
     }
     return { success: true, data };
@@ -628,7 +833,7 @@ export async function deleteNotification(id) {
 
 export function subscribeToAdminRealtime(onEvent, onStatus) {
   try {
-    const tables = ['bookings', 'payments', 'profiles', 'fleet', 'notifications', 'system_settings'];
+    const tables = ['bookings', 'payments', 'profiles', 'fleet', 'vehicles', 'notifications', 'system_settings'];
     let channel = supabase.channel(`admin_live_command_${Date.now()}`);
     tables.forEach((table) => {
       channel = channel.on(
@@ -677,10 +882,11 @@ export async function fetchDriversFromSupabase() {
 }
 
 export async function insertDriverToSupabase(driverRecord) {
+  const cleanEmail = String(driverRecord.email || '').trim();
   const fleetPayload = {
-    driver_id: driverRecord.driver_id || `DRV-${Date.now().toString().slice(-5)}`,
+    driver_id: driverRecord.driver_id || `DRV-${Date.now().toString().slice(-6)}-${Math.floor(10 + Math.random() * 89)}`,
     name: String(driverRecord.name || '').trim(),
-    email: String(driverRecord.email || '').trim(),
+    email: cleanEmail ? cleanEmail : null,
     phone: String(driverRecord.phone || '').trim(),
     role: driverRecord.role || 'Licensed Private Hire Driver',
     vehicle: driverRecord.vehicle || driverRecord.assigned_car || 'Unassigned',
@@ -688,33 +894,27 @@ export async function insertDriverToSupabase(driverRecord) {
     plate: driverRecord.plate || 'JosRuralCars',
     rating: Number(driverRecord.rating || 5.0),
     trips_completed: parseInt(driverRecord.trips_completed ?? driverRecord.rides ?? 0, 10) || 0,
-    status: driverRecord.status || 'On Duty',
+    status: driverRecord.status || 'Available',
     mot_expires: driverRecord.mot_expires || driverRecord.badgeExpiry || '',
-    pho_badge: driverRecord.pho_badge || driverRecord.badge || ''
+    pho_badge: driverRecord.pho_badge || driverRecord.badge || '',
+    badge_authority: driverRecord.badge_authority || driverRecord.badgeAuthority || '',
+    licence_no: driverRecord.licence_no || driverRecord.licenceNo || '',
+    licence_expiry: driverRecord.licence_expiry || driverRecord.licenceExpiry || '',
+    address: driverRecord.address || '',
+    photo_url: driverRecord.photo_url || driverRecord.photo || null,
+    docs: driverRecord.docs || null,
+    lat: Number(driverRecord.lat ?? 52.0858),
+    lng: Number(driverRecord.lng ?? -0.2646)
   };
   return insertFleetMember(fleetPayload);
 }
 
 export async function fetchVehiclesFromSupabase() {
-  return fetchFleet();
+  return fetchVehicles();
 }
 
 export async function insertVehicleToSupabase(vehicleRecord) {
-  const fleetPayload = {
-    driver_id: vehicleRecord.driver_id || `VEH-${Date.now().toString().slice(-5)}`,
-    name: String(vehicleRecord.driver_name || vehicleRecord.driver || 'Pool Vehicle').trim(),
-    email: String(vehicleRecord.email || '').trim(),
-    phone: String(vehicleRecord.phone || '01767 601-601').trim(),
-    role: 'Fleet Vehicle',
-    vehicle: String(vehicleRecord.name || vehicleRecord.vehicle || '4 Seater').trim(),
-    vehicle_category: String(vehicleRecord.category || vehicleRecord.vehicle_category || 'Sedan').trim(),
-    plate: String(vehicleRecord.plate || 'JosRuralCars').trim(),
-    rating: 5.0,
-    trips_completed: 0,
-    status: String(vehicleRecord.status || 'Available').trim(),
-    pho_badge: ''
-  };
-  return insertFleetMember(fleetPayload);
+  return insertVehicle(vehicleRecord);
 }
 
 /* ============================================================== */

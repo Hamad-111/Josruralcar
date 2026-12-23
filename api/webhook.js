@@ -92,68 +92,76 @@ export function createWebhookHandler(deps = {}) {
         let paymentRecorded = false;
         let emailNotified = false;
 
-        if (bookingRef) {
-          const updateRes = await db.updateBooking(bookingRef, {
-            payment_status: 'Paid',
-            payment_method: 'Stripe Checkout'
+        const effectiveRef = bookingRef || `STRIPE-${String(session.id || Date.now()).slice(-8)}`;
+        const updateRes = bookingRef
+          ? await db.updateBooking(bookingRef, {
+              payment_status: 'Paid',
+              payment_method: 'Stripe Checkout'
+            })
+          : { success: false, data: [] };
+        bookingUpdated = Boolean(updateRes?.success && Array.isArray(updateRes.data) && updateRes.data.length > 0);
+
+        const existingPayments = await db.fetchPayments(effectiveRef);
+        const alreadyPaid = Array.isArray(existingPayments) && existingPayments.some((p) => ['paid', 'confirmed'].includes(String(p.status || '').toLowerCase()));
+        if (!alreadyPaid) {
+          const isPaymentLink = Boolean(session.payment_link || session.metadata?.payment_via === 'payment_link');
+          const payMethodLabel = isPaymentLink ? 'Stripe Payment Link' : 'Stripe Checkout';
+          const amountGbp = Number(session.amount_total || 0) / 100;
+          const customerName = session.customer_details?.name || session.metadata?.customer_name || 'Online Passenger';
+          const updatedRow = Array.isArray(updateRes?.data) && updateRes.data[0] ? updateRes.data[0] : {};
+          const routeStr = updatedRow.pickup && updatedRow.dropoff
+            ? `${updatedRow.pickup} → ${updatedRow.dropoff}`
+            : (session.metadata?.pickup && session.metadata?.dropoff
+              ? `${session.metadata.pickup} → ${session.metadata.dropoff}`
+              : payMethodLabel);
+          const paymentRes = await db.insertPayment({
+            booking_ref: effectiveRef,
+            customer_name: customerName,
+            customer_email: session.customer_details?.email || session.customer_email || session.metadata?.customer_email || '',
+            amount: amountGbp,
+            currency: String(session.currency || 'gbp').toUpperCase(),
+            status: 'Paid',
+            method: payMethodLabel,
+            payment_method: payMethodLabel,
+            route: routeStr,
+            notes: `Verified via Stripe Webhook (${session.id || eventType})`
           });
-          bookingUpdated = Boolean(updateRes?.success && Array.isArray(updateRes.data) && updateRes.data.length > 0);
+          paymentRecorded = Boolean(paymentRes?.success);
 
-          const existingPayments = await db.fetchPayments(bookingRef);
-          const alreadyPaid = Array.isArray(existingPayments) && existingPayments.some((p) => p.status === 'Paid');
-          if (!alreadyPaid) {
-            const isPaymentLink = Boolean(session.payment_link || session.metadata?.payment_via === 'payment_link');
-            const payMethodLabel = isPaymentLink ? 'Stripe Payment Link' : 'Stripe Checkout';
-            const amountGbp = Number(session.amount_total || 0) / 100;
-            const customerName = session.customer_details?.name || session.metadata?.customer_name || 'Online Passenger';
-            const paymentRes = await db.insertPayment({
-              booking_ref: bookingRef,
-              customer_name: customerName,
-              customer_email: session.customer_details?.email || session.customer_email || session.metadata?.customer_email || '',
-              amount: amountGbp,
-              currency: String(session.currency || 'gbp').toUpperCase(),
-              status: 'Paid',
-              method: payMethodLabel,
-              payment_method: payMethodLabel
+          try {
+            await db.insertNotification({
+              ntf_id: `STRIPE-${Date.now().toString().slice(-6)}`,
+              title: `💳 Stripe Payment Received (${effectiveRef})`,
+              message: `${customerName} paid £${amountGbp.toFixed(2)} via ${payMethodLabel} (${routeStr})`,
+              time: new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }),
+              type: 'payment',
+              read: false
             });
-            paymentRecorded = Boolean(paymentRes?.success);
+          } catch (_) {}
 
-            try {
-              await db.insertNotification({
-                ntf_id: `STRIPE-${Date.now().toString().slice(-6)}`,
-                title: `💳 Stripe Payment Received (${bookingRef})`,
-                message: `${customerName} paid £${amountGbp.toFixed(2)} via ${payMethodLabel}`,
-                time: new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }),
-                type: 'payment',
-                read: false
-              });
-            } catch (_) {}
-
-            // Send booking confirmation email to BOTH booking@josruralcar.com & admin@josruralcars.com
-            try {
-              const updatedRow = Array.isArray(updateRes?.data) && updateRes.data[0] ? updateRes.data[0] : {};
-              const emailRes = await db.sendBookingConfirmationEmail({
-                ...updatedRow,
-                ref: bookingRef,
-                customer_name: updatedRow.customer_name || session.customer_details?.name || session.metadata?.customer_name || 'Online Passenger',
-                customer_email: updatedRow.customer_email || session.customer_details?.email || session.customer_email || session.metadata?.customer_email || '',
-                customer_phone: updatedRow.customer_phone || session.customer_details?.phone || session.metadata?.customer_phone || 'Not provided',
-                pickup: updatedRow.pickup || session.metadata?.pickup || 'See Booking Dashboard',
-                dropoff: updatedRow.dropoff || session.metadata?.dropoff || 'See Booking Dashboard',
-                date: updatedRow.date || session.metadata?.date || 'Confirmed',
-                time: updatedRow.time || session.metadata?.time || '',
-                passengers: updatedRow.passengers || session.metadata?.passengers || 2,
-                vehicle: updatedRow.vehicle || session.metadata?.vehicle || '4 Seater',
-                amount: amountGbp || updatedRow.amount || 0,
-                status: 'Confirmed',
-                payment_status: 'Paid',
-                payment_method: `${payMethodLabel} (Webhook)`,
-                source: isPaymentLink ? 'Stripe Payment Link (Webhook)' : 'Stripe Webhook'
-              });
-              emailNotified = Boolean(emailRes?.sent);
-            } catch (emailErr) {
-              console.warn('Webhook booking & admin email confirmation failed (non-blocking):', emailErr.message);
-            }
+          // Send booking confirmation email to BOTH booking@josruralcar.com & admin@josruralcars.com
+          try {
+            const emailRes = await db.sendBookingConfirmationEmail({
+              ...updatedRow,
+              ref: effectiveRef,
+              customer_name: updatedRow.customer_name || session.customer_details?.name || session.metadata?.customer_name || 'Online Passenger',
+              customer_email: updatedRow.customer_email || session.customer_details?.email || session.customer_email || session.metadata?.customer_email || '',
+              customer_phone: updatedRow.customer_phone || session.customer_details?.phone || session.metadata?.customer_phone || 'Not provided',
+              pickup: updatedRow.pickup || session.metadata?.pickup || 'See Booking Dashboard',
+              dropoff: updatedRow.dropoff || session.metadata?.dropoff || 'See Booking Dashboard',
+              date: updatedRow.date || session.metadata?.date || 'Confirmed',
+              time: updatedRow.time || session.metadata?.time || '',
+              passengers: updatedRow.passengers || session.metadata?.passengers || 2,
+              vehicle: updatedRow.vehicle || session.metadata?.vehicle || '4 Seater',
+              amount: amountGbp || updatedRow.amount || 0,
+              status: 'Confirmed',
+              payment_status: 'Paid',
+              payment_method: `${payMethodLabel} (Webhook)`,
+              source: isPaymentLink ? 'Stripe Payment Link (Webhook)' : 'Stripe Webhook'
+            });
+            emailNotified = Boolean(emailRes?.sent);
+          } catch (emailErr) {
+            console.warn('Webhook booking & admin email confirmation failed (non-blocking):', emailErr.message);
           }
         }
 
