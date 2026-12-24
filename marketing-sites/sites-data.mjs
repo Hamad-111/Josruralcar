@@ -22,6 +22,8 @@ export const BRAND_CONTACT = {
   landline2Label: 'Shefford, Henlow, Chicksands & Arlesey Line',
   whatsappDisplay: '+44 7426 885604',
   whatsappHref: 'https://wa.me/447426885604',
+  officeAddress: 'The White House, 23 Clifton Road, Shefford, SG17 5AF',
+  googleMapsUrl: 'https://www.google.com/maps/search/?api=1&query=The+White+House%2C+23+Clifton+Road%2C+Shefford%2C+SG17+5AF%2C+UK',
   email: 'booking@josruralcar.com',
   emails: {
     booking: 'booking@josruralcar.com',

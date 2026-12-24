@@ -6,6 +6,8 @@ const PUBLIC_DIR = path.join(ROOT, 'public');
 const DOMAIN = 'https://www.josruralcars.co.uk';
 const LASTMOD = '2026-12-24';
 const INDEXNOW_KEY = 'josruralcarsuk2026indexnow89104';
+const OFFICE_ADDRESS = 'The White House, 23 Clifton Road, Shefford, SG17 5AF';
+const OFFICE_MAPS_URL = 'https://www.google.com/maps/search/?api=1&query=The+White+House%2C+23+Clifton+Road%2C+Shefford%2C+SG17+5AF%2C+UK';
 
 const applyMarkup = (raw) => Math.floor((Math.round(raw * 100) * 1025 + 500) / 1000) / 100;
 const gbp = (raw) => `£${applyMarkup(raw).toFixed(2)}`;
@@ -575,16 +577,18 @@ function renderPage(page) {
           telephone: ['+44 1767 601-601', '+44 1462 677-677'],
           address: {
             '@type': 'PostalAddress',
-            addressLocality: isTown ? page.name : 'Biggleswade',
+            streetAddress: 'The White House, 23 Clifton Road',
+            addressLocality: 'Shefford',
             addressRegion: 'Central Bedfordshire',
-            postalCode: isTown ? page.postcode : 'SG18',
+            postalCode: 'SG17 5AF',
             addressCountry: 'GB'
           },
           geo: {
             '@type': 'GeoCoordinates',
-            latitude: page.lat || 52.0858,
-            longitude: page.lng || -0.2646
-          }
+            latitude: 52.0372,
+            longitude: -0.3264
+          },
+          hasMap: OFFICE_MAPS_URL
         }
       },
       {
@@ -643,7 +647,8 @@ function renderPage(page) {
           <p style="margin:0 0 10px;"><strong>Alternative Line:</strong> <a href="tel:${esc(page.secondaryPhoneTel)}"><strong>${esc(page.secondaryPhone)}</strong></a></p>
           <p style="margin:0 0 10px;"><strong>WhatsApp Dispatch:</strong> <a href="https://wa.me/447426885604" target="_blank" rel="noopener noreferrer"><strong>+44 7426 885604</strong></a></p>
           <p style="margin:0 0 10px;"><strong>Bookings Email:</strong> <a href="mailto:booking@josruralcar.com">booking@josruralcar.com</a></p>
-          <p style="margin:0;"><strong>General Enquiries:</strong> <a href="mailto:info@josruralcar.com">info@josruralcar.com</a></p>
+          <p style="margin:0 0 10px;"><strong>General Enquiries:</strong> <a href="mailto:info@josruralcar.com">info@josruralcar.com</a></p>
+          <p style="margin:0;"><strong>Office Address:</strong> <a href="${esc(OFFICE_MAPS_URL)}" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">📍 ${esc(OFFICE_ADDRESS)} (Google Maps ↗)</a></p>
         </div>
       </div>`
     : `
@@ -766,6 +771,9 @@ function renderPage(page) {
         <span>✓ 45 Mins Airport Waiting Time</span>
         <span>✓ Pay via SumUp, Card or Payment Link</span>
       </div>
+      <p style="margin:12px 0 0;font-size:.86rem;color:#e2e8f0;">
+        📍 <strong>Office:</strong> <a href="${esc(OFFICE_MAPS_URL)}" target="_blank" rel="noopener noreferrer" style="color:#fde68a;text-decoration:underline;">${esc(OFFICE_ADDRESS)} (Open in Google Maps ↗)</a>
+      </p>
       ${!isTown && page.image ? `<img class="hero-img" src="${esc(page.image)}" alt="${esc(page.name)} — Jo's Rural Cars UK Airport Transfer" loading="eager" />` : ''}
     </div>
   </section>
@@ -795,11 +803,14 @@ function renderPage(page) {
 
   <footer>
     <div class="wrap">
-      <strong>JO'S RURAL CARS</strong> &bull; Central Bedfordshire Local Taxis &amp; UK Airport Transfers &bull;
+      <strong>JO'S RURAL CARS</strong> &bull; <a href="${esc(OFFICE_MAPS_URL)}" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">📍 ${esc(OFFICE_ADDRESS)} (Google Maps ↗)</a><br/>
+      Central Bedfordshire Local Taxis &amp; UK Airport Transfers &bull;
       <a href="tel:+441767601601">01767 601-601</a> &bull;
       <a href="tel:+441462677677">01462 677-677</a> &bull;
       <a href="mailto:booking@josruralcar.com">booking@josruralcar.com</a> &bull;
-      <a href="mailto:info@josruralcar.com">info@josruralcar.com</a>
+      <a href="mailto:info@josruralcar.com">info@josruralcar.com</a> &bull;
+      <a href="mailto:accounts@josruralcar.com">accounts@josruralcar.com</a> &bull;
+      <a href="mailto:complaint@josruralcar.com">complaint@josruralcar.com</a>
       <div class="social-row">
         <span>Follow us:</span>
         <a href="https://www.instagram.com/josruralcars?utm_source=qr&amp;hvrq=M2QxdW55ZXV2Z3Q2" target="_blank" rel="noopener noreferrer">Instagram</a> &bull;

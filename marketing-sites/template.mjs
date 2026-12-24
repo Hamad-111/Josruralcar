@@ -127,10 +127,13 @@ export function renderJsonLd(site, domainUrl, domainsConfig) {
           email: BRAND_CONTACT.email,
           address: {
             '@type': 'PostalAddress',
-            addressLocality: site.townName,
+            streetAddress: 'The White House, 23 Clifton Road',
+            addressLocality: 'Shefford',
             addressRegion: 'Central Bedfordshire',
+            postalCode: 'SG17 5AF',
             addressCountry: 'GB'
-          }
+          },
+          hasMap: BRAND_CONTACT.googleMapsUrl
         },
         hasOfferCatalog: {
           '@type': 'OfferCatalog',
@@ -953,6 +956,7 @@ ${jsonLd}
           <li><a href="mailto:${BRAND_CONTACT.emails.info}">ℹ️ Info: ${BRAND_CONTACT.emails.info}</a></li>
           <li><a href="mailto:${BRAND_CONTACT.emails.accounts}">🧾 Accounts: ${BRAND_CONTACT.emails.accounts}</a></li>
           <li><a href="mailto:${BRAND_CONTACT.emails.complaint}">📝 Complaints: ${BRAND_CONTACT.emails.complaint}</a></li>
+          <li><a href="${escapeHtml(BRAND_CONTACT.googleMapsUrl)}" target="_blank" rel="noopener noreferrer">📍 ${escapeHtml(BRAND_CONTACT.officeAddress)} (Google Maps ↗)</a></li>
         </ul>
       </div>
     </div>
