@@ -8,6 +8,20 @@ const LASTMOD = '2026-12-24';
 const INDEXNOW_KEY = 'josruralcarsuk2026indexnow89104';
 const OFFICE_ADDRESS = 'The White House, 23 Clifton Road, Shefford, SG17 5AF';
 const OFFICE_MAPS_URL = 'https://www.google.com/maps/search/?api=1&query=The+White+House%2C+23+Clifton+Road%2C+Shefford%2C+SG17+5AF%2C+UK';
+const OFFICIAL_SAME_AS = [
+  'https://www.josruralcars.com/',
+  'https://www.josruralcarssandy.com/',
+  'https://www.josruralcarsbiggleswade.com/',
+  'https://www.josruralcarsshefford.com/',
+  'https://www.josruralcarhenlow.com/',
+  'https://www.josruralcarschicksands.com/',
+  'https://www.josruralcarsarseley.com/',
+  'https://www.josruralcarsuppercaldecote.com/',
+  'https://www.instagram.com/josruralcars/',
+  'https://www.facebook.com/share/1JHS5WYEWs/',
+  'https://www.tiktok.com/@jos.rural.cars',
+  OFFICE_MAPS_URL
+];
 
 const applyMarkup = (raw) => Math.floor((Math.round(raw * 100) * 1025 + 500) / 1000) / 100;
 const gbp = (raw) => `£${applyMarkup(raw).toFixed(2)}`;
@@ -535,7 +549,7 @@ function renderInternalMesh(currentSlug) {
       <h2>More Central Bedfordshire Town &amp; UK Airport Taxi Guides</h2>
       <p style="margin:0 0 10px;font-size:.88rem;color:var(--muted);">Explore all local Central Bedfordshire coverage areas and fixed-price UK airport routes operated 24/7 by Jo's Rural Cars:</p>
       <div class="mesh" style="margin-bottom:12px;">${townLinks}</div>
-      <div class="mesh">${airportLinks}<a href="/">← Main Booking Calculator</a></div>
+      <div class="mesh">${airportLinks}${currentSlug === 'partners' ? `<span style="background:#0b1630;color:#fde68a;border-radius:8px;padding:7px 11px;font-size:.83rem;font-weight:700;">Local Travel Partners</span>` : `<a href="/partners/">Local Partners &amp; Travel Guide</a>`}<a href="/">← Main Booking Calculator</a></div>
     </div>`;
 }
 
@@ -588,7 +602,8 @@ function renderPage(page) {
             latitude: 52.0372,
             longitude: -0.3264
           },
-          hasMap: OFFICE_MAPS_URL
+          hasMap: OFFICE_MAPS_URL,
+          sameAs: OFFICIAL_SAME_AS
         }
       },
       {
@@ -824,6 +839,233 @@ function renderPage(page) {
 </html>`;
 }
 
+function renderPartnersPage() {
+  const canonical = `${DOMAIN}/partners/`;
+  const ldGraph = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: "Jo's Rural Cars Home", item: `${DOMAIN}/` },
+          { '@type': 'ListItem', position: 2, name: 'Local Travel Guide & Taxi Partners', item: canonical }
+        ]
+      },
+      {
+        '@type': 'WebPage',
+        '@id': `${canonical}#webpage`,
+        url: canonical,
+        name: "Central Bedfordshire Local Travel Guide & Taxi Partners | Jo's Rural Cars",
+        description: "Official Central Bedfordshire airport transfer guide, railway station taxi connections, and local hospitality partner link kit for hotels, B&Bs, wedding venues, and community sites around Shefford, Biggleswade, Sandy & Henlow.",
+        inLanguage: 'en-GB',
+        about: {
+          '@type': 'LocalBusiness',
+          name: "Jo's Rural Cars",
+          url: `${DOMAIN}/`,
+          telephone: ['+44 1767 601-601', '+44 1462 677-677'],
+          email: 'booking@josruralcar.com',
+          address: {
+            '@type': 'PostalAddress',
+            streetAddress: 'The White House, 23 Clifton Road',
+            addressLocality: 'Shefford',
+            addressRegion: 'Central Bedfordshire',
+            postalCode: 'SG17 5AF',
+            addressCountry: 'GB'
+          },
+          geo: { '@type': 'GeoCoordinates', latitude: 52.0372, longitude: -0.3264 },
+          hasMap: OFFICE_MAPS_URL,
+          sameAs: OFFICIAL_SAME_AS
+        }
+      }
+    ]
+  };
+
+  const snippetMain = `<a href="https://www.josruralcars.co.uk/" target="_blank" rel="noopener">Jo's Rural Cars — 24/7 Central Bedfordshire Taxi &amp; Fixed-Price Airport Transfers</a>`;
+  const snippetShefford = `<a href="https://www.josruralcars.co.uk/taxi-shefford/" target="_blank" rel="noopener">Local Shefford, Henlow &amp; Chicksands Taxi — Jo's Rural Cars (01462 677-677)</a>`;
+  const snippetLuton = `<a href="https://www.josruralcars.co.uk/luton-airport-taxi/" target="_blank" rel="noopener">Fixed-Price Luton &amp; London Airport Transfers from Central Bedfordshire — Jo's Rural Cars</a>`;
+
+  return `<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Central Bedfordshire Local Travel Guide &amp; Taxi Partners | Jo's Rural Cars</title>
+  <meta name="description" content="Central Bedfordshire local taxi &amp; UK airport transfer travel reference guide for hotels, B&amp;Bs, wedding venues, Champneys guests, corporate offices &amp; parish sites. Based in Shefford SG17 5AF." />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <link rel="canonical" href="${esc(canonical)}" />
+  <link rel="alternate" hreflang="en-gb" href="${esc(canonical)}" />
+  <link rel="alternate" hreflang="x-default" href="${esc(canonical)}" />
+  <meta name="geo.region" content="GB-BDF" />
+  <meta name="geo.placename" content="The White House, 23 Clifton Road, Shefford, SG17 5AF, Central Bedfordshire, UK" />
+  <meta name="geo.position" content="52.0372;-0.3264" />
+  <meta name="ICBM" content="52.0372, -0.3264" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="en_GB" />
+  <meta property="og:site_name" content="Jo's Rural Cars" />
+  <meta property="og:url" content="${esc(canonical)}" />
+  <meta property="og:title" content="Central Bedfordshire Local Travel Guide &amp; Taxi Partners | Jo's Rural Cars" />
+  <meta property="og:description" content="Fixed-price UK airport transfer times, Central Bedfordshire station links, and partner website link snippets for local hotels, venues, and community directories." />
+  <meta property="og:image" content="${DOMAIN}/assets/images/hero_car.jpg" />
+  <script type="application/ld+json">${JSON.stringify(ldGraph)}</script>
+  ${renderSharedStyles()}
+  <style>
+    .code-box{background:#0f172a;color:#e2e8f0;padding:12px 14px;border-radius:10px;font-family:ui-monospace,Consolas,monospace;font-size:.82rem;overflow-x:auto;margin:8px 0 10px;border:1px solid #334155}
+    .copy-btn{background:#0b1630;color:#fde68a;border:1px solid #d4af37;padding:7px 12px;border-radius:8px;font-size:.82rem;font-weight:700;cursor:pointer}
+    .copy-btn:hover{background:#1e293b}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap nav">
+      <a class="brand" href="/">
+        <img src="/assets/images/logo.png" alt="Jo's Rural Cars Official Logo" width="40" height="40" />
+        <span>JO'S RURAL CARS &bull; CENTRAL BEDFORDSHIRE</span>
+      </a>
+      <div class="nav-cta">
+        <a class="btn btn-outline" href="tel:+441767601601">📞 01767 601-601</a>
+        <a class="btn btn-outline" href="tel:+441462677677">📞 01462 677-677</a>
+        <a class="btn btn-gold" href="/#select-vehicle">Book Online →</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href="/">Home (josruralcars.co.uk)</a> &rsaquo; <span>Local Travel Guide &amp; Partners</span>
+      </nav>
+      <h1>Central Bedfordshire Local Travel Guide &amp; Hospitality Taxi Partners</h1>
+      <p class="lead">A practical local travel reference for Central Bedfordshire hotels, B&amp;Bs, wedding venues, parish websites, corporate offices, and visitors travelling between Shefford, Biggleswade, Sandy, Henlow, Chicksands, Arlesey, UK rail stations, and major UK airports.</p>
+      <div class="hero-actions">
+        <a class="btn btn-gold" href="/#select-vehicle">🚕 Calculate Route &amp; Book Transfer →</a>
+        <a class="btn btn-outline" href="mailto:booking@josruralcar.com?subject=Local%20Taxi%20Partner%20Enquiry">🤝 Become a Local Partner</a>
+        <a class="btn btn-wa" href="https://wa.me/447426885604" target="_blank" rel="noopener noreferrer">💬 WhatsApp Dispatch</a>
+      </div>
+      <p style="margin:12px 0 0;font-size:.86rem;color:#e2e8f0;">
+        📍 <strong>Head Office:</strong> <a href="${esc(OFFICE_MAPS_URL)}" target="_blank" rel="noopener noreferrer" style="color:#fde68a;text-decoration:underline;">${esc(OFFICE_ADDRESS)} (Open in Google Maps ↗)</a>
+      </p>
+    </div>
+  </section>
+
+  <main class="section">
+    <div class="wrap">
+      <div class="card">
+        <h2>Central Bedfordshire UK Airport Transfer Times &amp; Inclusive Fares</h2>
+        <p style="margin:0 0 14px;font-size:.9rem;color:var(--muted);">All quoted booking fares are fully inclusive, covering applicable airport pick-up and drop-off point charges where available. Standard &amp; Executive Class cars available 24/7.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>UK Airport</th>
+                <th>Typical Drive Time (Central Beds)</th>
+                <th>4 Seater</th>
+                <th>Estate Car</th>
+                <th>6 Seater</th>
+                <th>8 Seater</th>
+                <th>Dedicated Guide</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${AIRPORT_PAGES.map(a => `
+                <tr>
+                  <td><strong>${esc(a.shortName)} (${esc(a.code)})</strong></td>
+                  <td>${esc(a.driveTime)}</td>
+                  <td class="price">${gbp(a.prices.s4)}</td>
+                  <td class="price">${gbp(a.prices.es)}</td>
+                  <td class="price">${gbp(a.prices.s6)}</td>
+                  <td class="price">${gbp(a.prices.s8)}</td>
+                  <td><a href="/${esc(a.slug)}/"><strong>View Guide →</strong></a></td>
+                </tr>`).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h2>Local Venues, Rail Stations &amp; Destinations Served</h2>
+          <ul class="pill-list">
+            <li>🚂 Arlesey Railway Station (SG15)</li>
+            <li>🚂 Biggleswade Railway Station (SG18)</li>
+            <li>🚂 Sandy Railway Station (SG19)</li>
+            <li>🚂 Flitwick &amp; Hitchin Stations</li>
+            <li>🌿 Champneys Henlow Health Spa</li>
+            <li>✈️ Shuttleworth &amp; Old Warden Park</li>
+            <li>🏛️ MOD Chicksands &amp; Priory House</li>
+            <li>🌲 RSPB The Lodge (Sandy)</li>
+            <li>⛳ John O'Gaunt Golf Club (Sutton)</li>
+            <li>🏥 Bedford, Lister &amp; Addenbrooke's Hospitals</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h2>Official Business Details (For Directories &amp; Partners)</h2>
+          <p style="margin:0 0 8px;"><strong>Business Name:</strong> Jo's Rural Cars</p>
+          <p style="margin:0 0 8px;"><strong>Official Address:</strong> <a href="${esc(OFFICE_MAPS_URL)}" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">${esc(OFFICE_ADDRESS)} (Google Maps ↗)</a></p>
+          <p style="margin:0 0 8px;"><strong>Primary Landlines:</strong> <a href="tel:+441767601601">01767 601-601</a> &bull; <a href="tel:+441462677677">01462 677-677</a></p>
+          <p style="margin:0 0 8px;"><strong>WhatsApp (24/7):</strong> <a href="https://wa.me/447426885604" target="_blank" rel="noopener noreferrer">+44 7426 885604</a></p>
+          <p style="margin:0 0 8px;"><strong>Bookings:</strong> <a href="mailto:booking@josruralcar.com">booking@josruralcar.com</a></p>
+          <p style="margin:0 0 8px;"><strong>General Enquiries:</strong> <a href="mailto:info@josruralcar.com">info@josruralcar.com</a></p>
+          <p style="margin:0;"><strong>Accounts / Corporate:</strong> <a href="mailto:accounts@josruralcar.com">accounts@josruralcar.com</a></p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Link to Jo's Rural Cars (For Local Hotels, B&amp;Bs, Venues &amp; Community Sites)</h2>
+        <p style="margin:0 0 14px;font-size:.92rem;color:var(--muted);">If you run a hotel, guesthouse, Airbnb, wedding venue, pub, or local Bedfordshire community page and want to share a trusted local 24/7 licensed taxi link on your <em>"Getting Here"</em> or <em>"Local Taxis"</em> page, feel free to copy any snippet below:</p>
+
+        <p style="margin:0;font-weight:700;font-size:.9rem;">1. Main Central Bedfordshire Taxi &amp; Airport Transfers Link:</p>
+        <div class="code-box" id="snip1">${esc(snippetMain)}</div>
+        <button class="copy-btn" type="button" onclick="copySnippet('snip1', this)">Copy HTML Link</button>
+
+        <p style="margin:16px 0 0;font-weight:700;font-size:.9rem;">2. Shefford, Henlow &amp; Chicksands Local Taxi Link:</p>
+        <div class="code-box" id="snip2">${esc(snippetShefford)}</div>
+        <button class="copy-btn" type="button" onclick="copySnippet('snip2', this)">Copy HTML Link</button>
+
+        <p style="margin:16px 0 0;font-weight:700;font-size:.9rem;">3. Luton &amp; UK Airport Transfers Link:</p>
+        <div class="code-box" id="snip3">${esc(snippetLuton)}</div>
+        <button class="copy-btn" type="button" onclick="copySnippet('snip3', this)">Copy HTML Link</button>
+      </div>
+
+      ${renderInternalMesh('partners')}
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <strong>JO'S RURAL CARS</strong> &bull; <a href="${esc(OFFICE_MAPS_URL)}" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">📍 ${esc(OFFICE_ADDRESS)} (Google Maps ↗)</a><br/>
+      Central Bedfordshire Local Taxis &amp; UK Airport Transfers &bull;
+      <a href="tel:+441767601601">01767 601-601</a> &bull;
+      <a href="tel:+441462677677">01462 677-677</a> &bull;
+      <a href="mailto:booking@josruralcar.com">booking@josruralcar.com</a> &bull;
+      <a href="mailto:info@josruralcar.com">info@josruralcar.com</a> &bull;
+      <a href="mailto:accounts@josruralcar.com">accounts@josruralcar.com</a> &bull;
+      <a href="mailto:complaint@josruralcar.com">complaint@josruralcar.com</a>
+      <div class="social-row">
+        <span>Follow us:</span>
+        <a href="https://www.instagram.com/josruralcars?utm_source=qr&amp;hvrq=M2QxdW55ZXV2Z3Q2" target="_blank" rel="noopener noreferrer">Instagram</a> &bull;
+        <a href="https://www.facebook.com/share/1JHS5WYEWs/" target="_blank" rel="noopener noreferrer">Facebook</a> &bull;
+        <a href="https://www.tiktok.com/@jos.rural.cars?_r=1&amp;_t=ZS-9BnEJ3CUkk9" target="_blank" rel="noopener noreferrer">TikTok</a> &bull;
+        <a href="/">Main Website</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+    function copySnippet(id, btn) {
+      var text = document.getElementById(id).textContent;
+      navigator.clipboard.writeText(text).then(function() {
+        var orig = btn.textContent;
+        btn.textContent = '✓ Copied HTML Link!';
+        setTimeout(function() { btn.textContent = orig; }, 2000);
+      });
+    }
+  </script>
+</body>
+</html>`;
+}
+
 const allPages = [...TOWN_PAGES, ...AIRPORT_PAGES];
 
 for (const page of allPages) {
@@ -835,12 +1077,49 @@ for (const page of allPages) {
   console.log(`✅ Built public/${page.slug}/index.html (${kb} KB)`);
 }
 
+// Build dedicated Local Travel Guide & Partners backlink hub page
+const partnersDir = path.join(PUBLIC_DIR, 'partners');
+fs.mkdirSync(partnersDir, { recursive: true });
+const partnersFile = path.join(partnersDir, 'index.html');
+fs.writeFileSync(partnersFile, renderPartnersPage(), 'utf8');
+console.log(`✅ Built public/partners/index.html (${(fs.statSync(partnersFile).size / 1024).toFixed(1)} KB)`);
+
 // Write IndexNow verification key file
 const keyFile = path.join(PUBLIC_DIR, `${INDEXNOW_KEY}.txt`);
 fs.writeFileSync(keyFile, INDEXNOW_KEY, 'utf8');
 console.log(`✅ Wrote IndexNow key file: public/${INDEXNOW_KEY}.txt`);
 
-// Build complete canonical sitemap.xml with all 16 UK pages
+// Build llms.txt for AI search engines (ChatGPT Search, Perplexity, Copilot, Google AI Overviews)
+const llmsTxt = `# Jo's Rural Cars — Central Bedfordshire 24/7 Taxi & UK Airport Transfers
+
+> Licensed 24/7 private hire taxi and fixed-price UK airport transfer service based in Shefford, Central Bedfordshire, serving Sandy, Biggleswade, Shefford, Henlow, Chicksands, Arlesey, Upper Caldecote, Potton, Lower Stondon, and all surrounding villages.
+
+## Official Business Details
+- Business Name: Jo's Rural Cars
+- Website: ${DOMAIN}/
+- Head Office Address: ${OFFICE_ADDRESS}
+- Google Maps: ${OFFICE_MAPS_URL}
+- Dispatch Landlines: 01767 601-601 (Biggleswade, Sandy, Potton) | 01462 677-677 (Shefford, Henlow, Arlesey, Chicksands)
+- WhatsApp (24/7): +44 7426 885604
+- Emails: booking@josruralcar.com (Bookings) | info@josruralcar.com (Info) | accounts@josruralcar.com (Accounts) | complaint@josruralcar.com (Complaints)
+- Fleet: Standard & Executive Class 4 Seater, Estate Car, 6 Seater, and 8 Seater vehicles
+- Pricing Policy: All quoted airport fares are fully inclusive of applicable airport pick-up & drop-off point charges. Out-of-area journeys £2.50/mile.
+- Airport Waiting Policy: 45 minutes airport wait time; waiting charges apply after 45 minutes.
+- Cancellation Policy: No cancellations allowed 24 hours before booking; extenuating circumstances require calling the Bookings Office.
+
+## Local Central Bedfordshire Town Pages
+${TOWN_PAGES.map(t => `- [${t.name} Taxi (${t.postcode})](${DOMAIN}/${t.slug}/): ${t.description}`).join('\n')}
+
+## Fixed-Price UK Airport Transfer Pages
+${AIRPORT_PAGES.map(a => `- [${a.name}](${DOMAIN}/${a.slug}/): ${a.description}`).join('\n')}
+
+## Local Hospitality & Travel Partners
+- [Central Bedfordshire Travel Guide & Partners](${DOMAIN}/partners/): Transfer times, rail station links, and partner link snippets for hotels, B&Bs, wedding venues, and community directories.
+`;
+fs.writeFileSync(path.join(PUBLIC_DIR, 'llms.txt'), llmsTxt, 'utf8');
+console.log('✅ Wrote public/llms.txt for AI search & citation discovery.');
+
+// Build complete canonical sitemap.xml with all 17 UK pages
 const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
@@ -884,8 +1163,14 @@ ${allPages.map(p => `  <url>
     <changefreq>weekly</changefreq>
     <priority>${p.kind === 'town' ? '0.9' : '0.85'}</priority>
   </url>`).join('\n')}
+  <url>
+    <loc>${DOMAIN}/partners/</loc>
+    <lastmod>${LASTMOD}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
 </urlset>
 `;
 
 fs.writeFileSync(path.join(PUBLIC_DIR, 'sitemap.xml'), sitemapXml, 'utf8');
-console.log(`✅ Updated public/sitemap.xml with ${allPages.length + 1} canonical UK URLs.`);
+console.log(`✅ Updated public/sitemap.xml with ${allPages.length + 2} canonical UK URLs.`);
